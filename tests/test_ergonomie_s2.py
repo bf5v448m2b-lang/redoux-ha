@@ -55,7 +55,7 @@ fautes = [c for c, t in textes(fr) if bruit.search(sans_replie(t)) and ".service
 check(not fautes, "aucun identifiant, chemin, URL ni « pyscript » %s" % fautes[:3])
 check("_note" not in fr, "plus de note de travail dans fr.json")
 en = json.load(open(os.path.join(INTEGRATION, "translations", "en.json"), encoding="utf-8"))
-check(en == {"exceptions": fr["exceptions"]}, "en.json : les messages d'erreur de fr.json, à l'identique (HA les lit en anglais)")
+check(en == {"exceptions": fr["exceptions"], "selector": fr["selector"]}, "en.json : les messages d'erreur de fr.json, à l'identique (HA les lit en anglais)")
 
 print("--- Longueurs : une idée par écran ---")
 trop = []

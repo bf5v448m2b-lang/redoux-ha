@@ -3,6 +3,7 @@ import logging
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
 from . import carte_grille, descriptions, file_radio_ha, moteur_ha, programme, radiateurs_electriques, reparations, schemas, services_ha, signal_ha, tableau, version_code, volets_ha
@@ -12,6 +13,9 @@ from .moteur_ha import MoteurConfigEntry, MoteurHA
 from .entite import appareils_piles, associer_pieces_ha, nettoyer_registre
 
 _LOGGER = logging.getLogger(__name__)
+
+# Réglée seulement depuis l'interface : rien n'est lu dans configuration.yaml.
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 # `CLE_RECHARGEMENT` (const.py) : entrées dont un rechargement est déjà programmé (clé de `hass.data`, séparée de `hass.data[DOMAIN]`).
 

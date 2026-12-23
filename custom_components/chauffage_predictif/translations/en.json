@@ -72,5 +72,41 @@
     "volets_aucun_choisi_interrupteur": {
       "message": "Choisissez d'abord les volets à piloter : Configurer, puis Volets roulants."
     }
+  },
+  "selector": {
+    "apprentissage_quoi": {
+      "options": {
+        "tout": "Tout",
+        "pertes": "Pertes",
+        "solaire": "Solaire",
+        "chauffe": "Chauffe"
+      }
+    },
+    "suivi_etat": {
+      "options": {
+        "en_cours": "En cours",
+        "ok": "Terminé sans problème",
+        "erreur": "Erreur",
+        "termine": "Suivi terminé"
+      }
+    },
+    "volets_periode": {
+      "options": {
+        "auto": "Automatique",
+        "chaude": "Toujours chaude",
+        "froide": "Toujours froide"
+      }
+    },
+    "volets_jours": {
+      "options": {
+        "mon": "Lundi",
+        "tue": "Mardi",
+        "wed": "Mercredi",
+        "thu": "Jeudi",
+        "fri": "Vendredi",
+        "sat": "Samedi",
+        "sun": "Dimanche"
+      }
+    }
   }
 }

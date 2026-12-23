@@ -200,7 +200,7 @@ cles_refus = ("fonction_inconnue", "fonction_indisponible", "fonction_gaz_sans_c
               "fonction_gaz_debut", "fonction_volets_sans_fenetre", "fonction_humidite_sans_capteur", "fonction_exterieur_choix",
               "fonction_notifications_choix", "fonction_configuration_invalide")
 check(all(fr["exceptions"].get(c, {}).get("message") for c in cles_refus), "un message pour chaque refus")
-check(en == {"exceptions": fr["exceptions"]}, "en.json : les mêmes messages")
+check(en == {"exceptions": fr["exceptions"], "selector": fr["selector"]}, "en.json : les mêmes messages")
 source = open(os.path.join(INTEGRATION, "fonctions.py"), encoding="utf-8").read() + open(os.path.join(INTEGRATION, "fonctions_ha.py"), encoding="utf-8").read()
 utilisees = set(re.findall(r'"(fonction_[a-z_]+)"', source))
 check(utilisees <= set(cles_refus), "toutes les clés de refus du code sont traduites %s" % sorted(utilisees - set(cles_refus)))

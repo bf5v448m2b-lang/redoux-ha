@@ -12,6 +12,8 @@ jobs:
   bancs:
     name: Bancs sans Home Assistant
     runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Paris     # trois bancs rejouent des journées à l'heure de Paris
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

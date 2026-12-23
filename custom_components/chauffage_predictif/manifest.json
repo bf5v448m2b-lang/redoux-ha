@@ -2,6 +2,7 @@
   "domain": "chauffage_predictif",
   "name": "Redoux",
   "after_dependencies": ["calendar", "weather", "zha", "recorder"],
+  "categories": ["climate.thermostats_heating", "blinds_curtains"],
   "codeowners": ["@bf5v448m2b-lang"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "lovelace", "file_upload"],
