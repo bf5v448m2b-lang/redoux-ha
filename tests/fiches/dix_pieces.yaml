@@ -1,0 +1,305 @@
+# Fiche de test : 10 pièces, 2 têtes par pièce (pire cas), une pièce (bureau) en rôle « consigne » ; mesure de la taille des attributs publiés (P12).
+version_fiche: 1
+emetteur: plancher
+chaudiere:
+  relais: switch.test_chaudiere
+  piece_securite: sejour
+tetes:
+  consigne_ouverture: 30
+  consigne_fermeture: 5
+  decalage: -6
+  confirmation: hvac_action
+calendrier:
+  entite: calendar.test_chauffage
+  zones:
+  - Z1
+  - Z2
+  - Z3
+meteo:
+  previsions: weather.test_previsions
+  nebulosite: weather.test_nebulosite
+  nuages: sensor.test_nuages
+  uv: sensor.test_uv
+exterieur:
+  sonde: sensor.test_exterieur_temperature
+  batterie: sensor.test_exterieur_batterie
+  rssi: sensor.test_exterieur_rssi
+  lqi: sensor.test_exterieur_lqi
+notifications:
+  services:
+  - notify.mobile_app_test
+options:
+  humidite: true
+  volets: true
+  essais: true
+  piles: true
+  piece_reference_humidite: sejour
+  gaz:
+    gazpar: sensor.test_gazpar
+    prix_kwh: 0.11
+    debut_journee_h: 6
+pieces:
+  sejour:
+    nom: sejour
+    calendrier: Z1
+    sonde: sensor.test_sejour_temperature
+    sonde_nom: Thermomètre sejour
+    humidite: sensor.test_sejour_humidite
+    sonde_batterie: sensor.test_sejour_batterie
+    sonde_rssi: sensor.test_sejour_rssi
+    sonde_lqi: sensor.test_sejour_lqi
+    tetes:
+    - entite: climate.test_tete_sejour_1
+      nom: sejour 1
+      decalage_entite: number.test_tete_sejour_1_decalage
+      rssi: sensor.test_tete_sejour_1_rssi
+      lqi: sensor.test_tete_sejour_1_lqi
+      defaut: binary_sensor.test_tete_sejour_1_defaut
+    - entite: climate.test_tete_sejour_2
+      nom: sejour 2
+      decalage_entite: number.test_tete_sejour_2_decalage
+      rssi: sensor.test_tete_sejour_2_rssi
+      lqi: sensor.test_tete_sejour_2_lqi
+      defaut: binary_sensor.test_tete_sejour_2_defaut
+    fenetres:
+    - surface: 2.0
+      orientation: 90
+      volet: cover.test_sejour_1
+  cuisine:
+    nom: cuisine
+    calendrier: Z2
+    sonde: sensor.test_cuisine_temperature
+    sonde_nom: Thermomètre cuisine
+    humidite: sensor.test_cuisine_humidite
+    sonde_batterie: sensor.test_cuisine_batterie
+    sonde_rssi: sensor.test_cuisine_rssi
+    sonde_lqi: sensor.test_cuisine_lqi
+    tetes:
+    - entite: climate.test_tete_cuisine_1
+      nom: cuisine 1
+      decalage_entite: number.test_tete_cuisine_1_decalage
+      rssi: sensor.test_tete_cuisine_1_rssi
+      lqi: sensor.test_tete_cuisine_1_lqi
+      defaut: binary_sensor.test_tete_cuisine_1_defaut
+    - entite: climate.test_tete_cuisine_2
+      nom: cuisine 2
+      decalage_entite: number.test_tete_cuisine_2_decalage
+      rssi: sensor.test_tete_cuisine_2_rssi
+      lqi: sensor.test_tete_cuisine_2_lqi
+      defaut: binary_sensor.test_tete_cuisine_2_defaut
+    fenetres:
+    - surface: 2.1
+      orientation: 120
+      volet: cover.test_cuisine_1
+  bureau:
+    nom: bureau
+    calendrier: Z3
+    sonde: sensor.test_bureau_temperature
+    sonde_nom: Thermomètre bureau
+    humidite: sensor.test_bureau_humidite
+    sonde_batterie: sensor.test_bureau_batterie
+    sonde_rssi: sensor.test_bureau_rssi
+    sonde_lqi: sensor.test_bureau_lqi
+    role_tetes: consigne
+    tetes:
+    - entite: climate.test_tete_bureau_1
+      nom: bureau 1
+      decalage_entite: number.test_tete_bureau_1_decalage
+      rssi: sensor.test_tete_bureau_1_rssi
+      lqi: sensor.test_tete_bureau_1_lqi
+      defaut: binary_sensor.test_tete_bureau_1_defaut
+      sonde_deportee: number.test_tete_bureau_1_sonde
+    - entite: climate.test_tete_bureau_2
+      nom: bureau 2
+      decalage_entite: number.test_tete_bureau_2_decalage
+      rssi: sensor.test_tete_bureau_2_rssi
+      lqi: sensor.test_tete_bureau_2_lqi
+      defaut: binary_sensor.test_tete_bureau_2_defaut
+      sonde_deportee: number.test_tete_bureau_2_sonde
+    fenetres:
+    - surface: 2.2
+      orientation: 150
+      volet: cover.test_bureau_1
+  chambre_1:
+    nom: chambre 1
+    calendrier: Z1
+    sonde: sensor.test_chambre_1_temperature
+    sonde_nom: Thermomètre chambre 1
+    humidite: sensor.test_chambre_1_humidite
+    sonde_batterie: sensor.test_chambre_1_batterie
+    sonde_rssi: sensor.test_chambre_1_rssi
+    sonde_lqi: sensor.test_chambre_1_lqi
+    tetes:
+    - entite: climate.test_tete_chambre_1_1
+      nom: chambre 1 1
+      decalage_entite: number.test_tete_chambre_1_1_decalage
+      rssi: sensor.test_tete_chambre_1_1_rssi
+      lqi: sensor.test_tete_chambre_1_1_lqi
+      defaut: binary_sensor.test_tete_chambre_1_1_defaut
+    - entite: climate.test_tete_chambre_1_2
+      nom: chambre 1 2
+      decalage_entite: number.test_tete_chambre_1_2_decalage
+      rssi: sensor.test_tete_chambre_1_2_rssi
+      lqi: sensor.test_tete_chambre_1_2_lqi
+      defaut: binary_sensor.test_tete_chambre_1_2_defaut
+    fenetres:
+    - surface: 2.3
+      orientation: 180
+      volet: cover.test_chambre_1_1
+  chambre_2:
+    nom: chambre 2
+    calendrier: Z2
+    sonde: sensor.test_chambre_2_temperature
+    sonde_nom: Thermomètre chambre 2
+    humidite: sensor.test_chambre_2_humidite
+    sonde_batterie: sensor.test_chambre_2_batterie
+    sonde_rssi: sensor.test_chambre_2_rssi
+    sonde_lqi: sensor.test_chambre_2_lqi
+    tetes:
+    - entite: climate.test_tete_chambre_2_1
+      nom: chambre 2 1
+      decalage_entite: number.test_tete_chambre_2_1_decalage
+      rssi: sensor.test_tete_chambre_2_1_rssi
+      lqi: sensor.test_tete_chambre_2_1_lqi
+      defaut: binary_sensor.test_tete_chambre_2_1_defaut
+    - entite: climate.test_tete_chambre_2_2
+      nom: chambre 2 2
+      decalage_entite: number.test_tete_chambre_2_2_decalage
+      rssi: sensor.test_tete_chambre_2_2_rssi
+      lqi: sensor.test_tete_chambre_2_2_lqi
+      defaut: binary_sensor.test_tete_chambre_2_2_defaut
+    fenetres:
+    - surface: 2.4
+      orientation: 210
+      volet: cover.test_chambre_2_1
+  chambre_3:
+    nom: chambre 3
+    calendrier: Z3
+    sonde: sensor.test_chambre_3_temperature
+    sonde_nom: Thermomètre chambre 3
+    humidite: sensor.test_chambre_3_humidite
+    sonde_batterie: sensor.test_chambre_3_batterie
+    sonde_rssi: sensor.test_chambre_3_rssi
+    sonde_lqi: sensor.test_chambre_3_lqi
+    tetes:
+    - entite: climate.test_tete_chambre_3_1
+      nom: chambre 3 1
+      decalage_entite: number.test_tete_chambre_3_1_decalage
+      rssi: sensor.test_tete_chambre_3_1_rssi
+      lqi: sensor.test_tete_chambre_3_1_lqi
+      defaut: binary_sensor.test_tete_chambre_3_1_defaut
+    - entite: climate.test_tete_chambre_3_2
+      nom: chambre 3 2
+      decalage_entite: number.test_tete_chambre_3_2_decalage
+      rssi: sensor.test_tete_chambre_3_2_rssi
+      lqi: sensor.test_tete_chambre_3_2_lqi
+      defaut: binary_sensor.test_tete_chambre_3_2_defaut
+    fenetres:
+    - surface: 2.5
+      orientation: 240
+      volet: cover.test_chambre_3_1
+  salle_de_bain:
+    nom: salle de bain
+    calendrier: Z1
+    sonde: sensor.test_salle_de_bain_temperature
+    sonde_nom: Thermomètre salle de bain
+    humidite: sensor.test_salle_de_bain_humidite
+    sonde_batterie: sensor.test_salle_de_bain_batterie
+    sonde_rssi: sensor.test_salle_de_bain_rssi
+    sonde_lqi: sensor.test_salle_de_bain_lqi
+    tetes:
+    - entite: climate.test_tete_salle_de_bain_1
+      nom: salle de bain 1
+      decalage_entite: number.test_tete_salle_de_bain_1_decalage
+      rssi: sensor.test_tete_salle_de_bain_1_rssi
+      lqi: sensor.test_tete_salle_de_bain_1_lqi
+      defaut: binary_sensor.test_tete_salle_de_bain_1_defaut
+    - entite: climate.test_tete_salle_de_bain_2
+      nom: salle de bain 2
+      decalage_entite: number.test_tete_salle_de_bain_2_decalage
+      rssi: sensor.test_tete_salle_de_bain_2_rssi
+      lqi: sensor.test_tete_salle_de_bain_2_lqi
+      defaut: binary_sensor.test_tete_salle_de_bain_2_defaut
+    fenetres:
+    - surface: 2.6
+      orientation: 270
+      volet: cover.test_salle_de_bain_1
+  entree:
+    nom: entree
+    calendrier: Z2
+    sonde: sensor.test_entree_temperature
+    sonde_nom: Thermomètre entree
+    humidite: sensor.test_entree_humidite
+    sonde_batterie: sensor.test_entree_batterie
+    sonde_rssi: sensor.test_entree_rssi
+    sonde_lqi: sensor.test_entree_lqi
+    tetes:
+    - entite: climate.test_tete_entree_1
+      nom: entree 1
+      decalage_entite: number.test_tete_entree_1_decalage
+      rssi: sensor.test_tete_entree_1_rssi
+      lqi: sensor.test_tete_entree_1_lqi
+      defaut: binary_sensor.test_tete_entree_1_defaut
+    - entite: climate.test_tete_entree_2
+      nom: entree 2
+      decalage_entite: number.test_tete_entree_2_decalage
+      rssi: sensor.test_tete_entree_2_rssi
+      lqi: sensor.test_tete_entree_2_lqi
+      defaut: binary_sensor.test_tete_entree_2_defaut
+    fenetres:
+    - surface: 2.7
+      orientation: 300
+      volet: cover.test_entree_1
+  buanderie:
+    nom: buanderie
+    calendrier: Z3
+    sonde: sensor.test_buanderie_temperature
+    sonde_nom: Thermomètre buanderie
+    humidite: sensor.test_buanderie_humidite
+    sonde_batterie: sensor.test_buanderie_batterie
+    sonde_rssi: sensor.test_buanderie_rssi
+    sonde_lqi: sensor.test_buanderie_lqi
+    tetes:
+    - entite: climate.test_tete_buanderie_1
+      nom: buanderie 1
+      decalage_entite: number.test_tete_buanderie_1_decalage
+      rssi: sensor.test_tete_buanderie_1_rssi
+      lqi: sensor.test_tete_buanderie_1_lqi
+      defaut: binary_sensor.test_tete_buanderie_1_defaut
+    - entite: climate.test_tete_buanderie_2
+      nom: buanderie 2
+      decalage_entite: number.test_tete_buanderie_2_decalage
+      rssi: sensor.test_tete_buanderie_2_rssi
+      lqi: sensor.test_tete_buanderie_2_lqi
+      defaut: binary_sensor.test_tete_buanderie_2_defaut
+    fenetres:
+    - surface: 2.8
+      orientation: 330
+      volet: cover.test_buanderie_1
+  mezzanine:
+    nom: mezzanine
+    calendrier: Z1
+    sonde: sensor.test_mezzanine_temperature
+    sonde_nom: Thermomètre mezzanine
+    humidite: sensor.test_mezzanine_humidite
+    sonde_batterie: sensor.test_mezzanine_batterie
+    sonde_rssi: sensor.test_mezzanine_rssi
+    sonde_lqi: sensor.test_mezzanine_lqi
+    tetes:
+    - entite: climate.test_tete_mezzanine_1
+      nom: mezzanine 1
+      decalage_entite: number.test_tete_mezzanine_1_decalage
+      rssi: sensor.test_tete_mezzanine_1_rssi
+      lqi: sensor.test_tete_mezzanine_1_lqi
+      defaut: binary_sensor.test_tete_mezzanine_1_defaut
+    - entite: climate.test_tete_mezzanine_2
+      nom: mezzanine 2
+      decalage_entite: number.test_tete_mezzanine_2_decalage
+      rssi: sensor.test_tete_mezzanine_2_rssi
+      lqi: sensor.test_tete_mezzanine_2_lqi
+      defaut: binary_sensor.test_tete_mezzanine_2_defaut
+    fenetres:
+    - surface: 2.9
+      orientation: 0
+      volet: cover.test_mezzanine_1
+reglages: {}

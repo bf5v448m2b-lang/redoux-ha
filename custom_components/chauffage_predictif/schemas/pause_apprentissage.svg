@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" font-family="sans-serif">
+<title>Pause de l'apprentissage</title>
+<desc>On met l'apprentissage en pause en cas de panne du chauffage ou d'essai manuel. On le reprend quand rien ne chauffe et qu'aucune préchauffe n'est prévue dans les 2 heures.</desc>
+<rect x="0" y="0" width="360" height="450" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Pause de l'apprentissage</text>
+<rect x="16" y="52" width="328" height="170" rx="12" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<g transform="translate(48 86) scale(0.9)"><circle r="20" fill="#E8833A" stroke="#333" stroke-width="2"/><rect x="-8" y="-9" width="5" height="18" fill="#FFF"/><rect x="3" y="-9" width="5" height="18" fill="#FFF"/></g>
+<text x="80" y="92" font-size="16" text-anchor="start" fill="#222" font-weight="bold">On met en pause si</text>
+<g transform="translate(64 168) scale(1.3)"><circle r="14" fill="#C8453B" stroke="#C8453B"/><path d="M-6,-6 L6,6 M6,-6 L-6,6" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/></g>
+<text x="104" y="160" font-size="15" text-anchor="start" fill="#222" font-weight="bold">le chauffage</text>
+<text x="104" y="178" font-size="15" text-anchor="start" fill="#222" font-weight="bold">est en panne</text>
+<g transform="translate(224 166) scale(0.7)"><rect x="-24" y="-16" width="48" height="32" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="-14" y1="-9" x2="-14" y2="9" stroke="#E8833A" stroke-width="5" stroke-linecap="round"/><line x1="-5" y1="-9" x2="-5" y2="9" stroke="#E8833A" stroke-width="5" stroke-linecap="round"/><line x1="5" y1="-9" x2="5" y2="9" stroke="#E8833A" stroke-width="5" stroke-linecap="round"/><line x1="14" y1="-9" x2="14" y2="9" stroke="#E8833A" stroke-width="5" stroke-linecap="round"/></g>
+<text x="262" y="160" font-size="15" text-anchor="start" fill="#222" font-weight="bold">essai</text>
+<text x="262" y="178" font-size="15" text-anchor="start" fill="#222" font-weight="bold">manuel</text>
+<rect x="16" y="238" width="328" height="190" rx="12" fill="#DCF0E3" stroke="#3A9D5D" stroke-width="2"/>
+<g transform="translate(48 272) scale(0.9)"><circle r="20" fill="#3A9D5D" stroke="#333" stroke-width="2"/><polygon points="-6,-10 11,0 -6,10" fill="#FFF"/></g>
+<text x="80" y="278" font-size="16" text-anchor="start" fill="#222" font-weight="bold">On reprend quand</text>
+<text x="32" y="326" font-size="16" text-anchor="start" fill="#222">Rien ne chauffe, et aucune</text>
+<text x="32" y="352" font-size="16" text-anchor="start" fill="#222">préchauffe n'est prévue</text>
+<text x="32" y="378" font-size="16" text-anchor="start" fill="#222">dans les 2 heures</text>
+<g transform="translate(308 336) scale(0.9)"><circle r="14" fill="#3A9D5D" stroke="#3A9D5D"/><path d="M-7,0 L-2,6 L8,-6" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

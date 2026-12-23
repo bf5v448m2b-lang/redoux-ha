@@ -1,0 +1,43 @@
+# Fiche de test : plancher en rôle « vanne » (commun) et une pièce à radiateur en rôle « consigne » ; chaudière commandée par relais.
+version_fiche: 1
+emetteur: plancher
+chaudiere:
+  relais: switch.test_chaudiere
+  piece_securite: sejour
+tetes:
+  consigne_ouverture: 30
+  consigne_fermeture: 5
+  decalage: -6
+  confirmation: hvac_action
+calendrier:
+  entite: calendar.test_chauffage
+  zones: [Z1]
+meteo:
+  previsions: weather.test_previsions
+options:
+  humidite: false
+  volets: false
+  essais: true
+  piles: false
+pieces:
+  sejour:
+    nom: séjour
+    calendrier: Z1
+    sonde: sensor.test_sejour_temperature
+    tetes:
+      - {entite: climate.test_tete_sejour_1, decalage_entite: number.test_tete_sejour_1_decalage}
+  chambre:
+    nom: chambre
+    calendrier: Z1
+    sonde: sensor.test_chambre_temperature
+    tetes:
+      - {entite: climate.test_tete_chambre_1, decalage_entite: number.test_tete_chambre_1_decalage}
+  bureau:
+    nom: bureau
+    role_tetes: consigne
+    calendrier: Z1
+    sonde: sensor.test_bureau_temperature
+    tetes:
+      - entite: climate.test_tete_bureau_1
+        decalage_entite: number.test_tete_bureau_1_decalage
+        sonde_deportee: number.test_tete_bureau_1_sonde

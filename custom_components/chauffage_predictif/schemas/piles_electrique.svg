@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" width="360" height="420" role="img" font-family="sans-serif">
+<title>Pile changée</title>
+<desc>Après un changement de pile, appuyez sur Pile changée : les mesures de la période sont mises de côté.</desc>
+<rect x="0" y="0" width="360" height="420" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Vous changez une pile</text>
+<rect x="16" y="52" width="328" height="92" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<circle cx="44" cy="80" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="44" y="85" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">1</text>
+<g transform="translate(300 98) scale(1.1)"><rect x="-20" y="-11" width="34" height="22" rx="4" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="-5" width="5" height="10" fill="#333"/><rect x="-16" y="-7" width="10" height="14" fill="#3A9D5D"/><rect x="-3" y="-7" width="10" height="14" fill="#3A9D5D"/></g>
+<text x="66" y="86" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Changez la pile</text>
+<text x="36" y="118" font-size="14" text-anchor="start" fill="#222">du thermomètre</text>
+<line x1="180" y1="144" x2="180.0" y2="157.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="180,168 174.0,157.0 186.0,157.0" fill="#333"/>
+<rect x="16" y="168" width="328" height="92" rx="12" fill="#FFFFFF" stroke="#E8833A" stroke-width="2"/>
+<circle cx="44" cy="196" r="13" fill="#E8833A" stroke="#E8833A" stroke-width="1"/>
+<text x="44" y="201" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">2</text>
+<text x="66" y="202" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Appuyez sur le bouton</text>
+<rect x="100" y="220" width="160" height="30" rx="15" fill="#2F7FC1" stroke="#333" stroke-width="2"/>
+<text x="180" y="241" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">Pile changée</text>
+<line x1="180" y1="260" x2="180.0" y2="273.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="180,284 174.0,273.0 186.0,273.0" fill="#333"/>
+<rect x="16" y="284" width="328" height="110" rx="12" fill="#DCF0E3" stroke="#3A9D5D" stroke-width="2"/>
+<circle cx="44" cy="312" r="13" fill="#3A9D5D" stroke="#3A9D5D" stroke-width="1"/>
+<text x="44" y="317" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">3</text>
+<text x="66" y="318" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Ensuite, automatiquement</text>
+<text x="36" y="352" font-size="14" text-anchor="start" fill="#222">Les mesures de la période sont</text>
+<text x="36" y="374" font-size="14" text-anchor="start" fill="#222">mises de côté</text>
+</svg>

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Crochet git : bloque le commit si la vérification de confidentialité trouve quoi que ce soit.
+RACINE="$(git rev-parse --show-toplevel)"
+python3 "$RACINE/outils/verif_confidentialite.py" --racine "$RACINE" || {
+    echo "Commit bloqué : corriger les résultats ci-dessus (voir outils/verif_confidentialite.py)." >&2
+    exit 1
+}

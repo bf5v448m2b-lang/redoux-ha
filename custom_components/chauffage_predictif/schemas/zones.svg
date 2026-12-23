@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" font-family="sans-serif">
+<title>Les zones</title>
+<desc>Les pièces sont regroupées en zones, par exemple Jour et Nuit. Le titre d'un événement du calendrier commence par le repère calendrier de la zone, puis le mode.</desc>
+<rect x="0" y="0" width="360" height="450" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Des pièces regroupées en zones</text>
+<rect x="16" y="56" width="160" height="150" rx="12" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<text x="96" y="84" font-size="17" text-anchor="middle" fill="#222" font-weight="bold">Zone Jour</text>
+<rect x="34" y="100" width="124" height="38" rx="8" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+<text x="96" y="125" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Séjour</text>
+<rect x="34" y="148" width="124" height="38" rx="8" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+<text x="96" y="173" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Cuisine</text>
+<rect x="184" y="56" width="160" height="150" rx="12" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<text x="264" y="84" font-size="17" text-anchor="middle" fill="#222" font-weight="bold">Zone Nuit</text>
+<rect x="202" y="100" width="124" height="38" rx="8" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+<text x="264" y="125" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Chambre</text>
+<rect x="202" y="148" width="124" height="38" rx="8" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+<text x="264" y="173" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Bureau</text>
+<line x1="96" y1="212" x2="96.0" y2="241.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="96,252 90.0,241.0 102.0,241.0" fill="#333"/>
+<line x1="264" y1="212" x2="264.0" y2="241.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="264,252 258.0,241.0 270.0,241.0" fill="#333"/>
+<g transform="translate(40 302) scale(0.9)"><rect x="-21" y="-21" width="42" height="42" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-21,-10 V-16 a5,5 0 0 1 5,-5 H16 a5,5 0 0 1 5,5 V-10Z" fill="#E8833A" stroke="#333" stroke-width="2"/><circle cx="-11" cy="-1" r="2.6" fill="#333"/><circle cx="-11" cy="8" r="2.6" fill="#333"/><circle cx="-11" cy="16" r="2.6" fill="#333"/><circle cx="0" cy="-1" r="2.6" fill="#333"/><circle cx="0" cy="8" r="2.6" fill="#333"/><circle cx="0" cy="16" r="2.6" fill="#333"/><circle cx="11" cy="-1" r="2.6" fill="#333"/><circle cx="11" cy="8" r="2.6" fill="#333"/><circle cx="11" cy="16" r="2.6" fill="#333"/></g>
+<rect x="16" y="262" width="328" height="60" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<g transform="translate(50 292) scale(0.8)"><rect x="-21" y="-21" width="42" height="42" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-21,-10 V-16 a5,5 0 0 1 5,-5 H16 a5,5 0 0 1 5,5 V-10Z" fill="#E8833A" stroke="#333" stroke-width="2"/><circle cx="-11" cy="-1" r="2.6" fill="#333"/><circle cx="-11" cy="8" r="2.6" fill="#333"/><circle cx="-11" cy="16" r="2.6" fill="#333"/><circle cx="0" cy="-1" r="2.6" fill="#333"/><circle cx="0" cy="8" r="2.6" fill="#333"/><circle cx="0" cy="16" r="2.6" fill="#333"/><circle cx="11" cy="-1" r="2.6" fill="#333"/><circle cx="11" cy="8" r="2.6" fill="#333"/><circle cx="11" cy="16" r="2.6" fill="#333"/></g>
+<text x="84" y="288" font-size="16" text-anchor="start" fill="#A8470F" font-weight="bold">Jour - Confort</text>
+<text x="84" y="310" font-size="16" text-anchor="start" fill="#1F5F99" font-weight="bold">Nuit - Éco</text>
+<text x="180" y="366" font-size="15" text-anchor="middle" fill="#222">Le titre = repère calendrier</text>
+<text x="180" y="387" font-size="15" text-anchor="middle" fill="#222">de la zone + le mode voulu</text>
+<text x="180" y="430" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Confort, Éco, Absent ou Hors-gel</text>
+</svg>

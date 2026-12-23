@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" font-family="sans-serif">
+<title>Essais pendant l'absence</title>
+<desc>Pendant une absence, le système peut faire de courts essais Confort ou Éco, dans la limite d'un budget d'heures.</desc>
+<rect x="0" y="0" width="360" height="450" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Essais pendant l'absence</text>
+<rect x="24" y="60" width="312" height="146" rx="12" fill="#E6E0F0" stroke="#7B61A8" stroke-width="2"/>
+<text x="40" y="88" font-size="17" text-anchor="start" fill="#4B3A73" font-weight="bold">Absent</text>
+<rect x="46" y="104" width="118" height="40" rx="8" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<text x="105" y="130" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Essai Confort</text>
+<rect x="196" y="104" width="118" height="40" rx="8" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<text x="255" y="130" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Essai Éco</text>
+<text x="180" y="184" font-size="14" text-anchor="middle" fill="#222">de courts essais pendant l'absence</text>
+<line x1="30" y1="214" x2="330" y2="214" stroke="#BBB" stroke-width="1" stroke-linecap="round"/>
+<text x="24" y="246" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Budget d'heures</text>
+<rect x="24" y="258" width="312" height="30" rx="15" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+<rect x="24" y="258" width="190" height="30" rx="15" fill="#3A9D5D" stroke="#333" stroke-width="2"/>
+<text x="119" y="279" font-size="14" text-anchor="middle" fill="#FFFFFF" font-weight="bold">utilisé</text>
+<text x="275" y="279" font-size="14" text-anchor="middle" fill="#222">reste</text>
+<g transform="translate(44 342) scale(0.9)"><circle r="18" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-10 V0 L8,5" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="80" y="336" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Budget épuisé :</text>
+<text x="80" y="357" font-size="15" text-anchor="start" fill="#222" font-weight="bold">plus d'essai</text>
+<line x1="30" y1="386" x2="330" y2="386" stroke="#BBB" stroke-width="1" stroke-linecap="round"/>
+<text x="180" y="414" font-size="14" text-anchor="middle" fill="#222">Réglé dans les options</text>
+</svg>

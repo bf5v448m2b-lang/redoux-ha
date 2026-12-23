@@ -1,0 +1,41 @@
+# Fiche de test : radiateurs, 3 pièces, une zone de calendrier, sans volets, sans sonde extérieure, sans gaz, sans humidité.
+version_fiche: 1
+emetteur: radiateurs
+chaudiere:
+  relais: switch.test_chaudiere
+tetes:
+  confirmation: aucune
+calendrier:
+  entite: calendar.test_chauffage
+  zones: [Z1]
+meteo:
+  previsions: weather.test_previsions
+options:
+  humidite: false
+  volets: false
+  essais: true
+  piles: false
+pieces:
+  sejour:
+    nom: séjour
+    calendrier: Z1
+    sonde: sensor.test_sejour_temperature
+    tetes:
+      - {entite: climate.test_tete_sejour_1, nom: séjour gauche}
+      - {entite: climate.test_tete_sejour_2, nom: séjour droite}
+    fenetres:
+      - {surface: 3.0, orientation: 180}
+  chambre:
+    nom: chambre
+    calendrier: Z1
+    sonde: sensor.test_chambre_temperature
+    tetes:
+      - {entite: climate.test_tete_chambre_1}
+    fenetres:
+      - {surface: 1.2, orientation: 90}
+  bureau:
+    nom: bureau
+    calendrier: Z1
+    sonde: sensor.test_bureau_temperature
+    tetes:
+      - {entite: climate.test_tete_bureau_1}

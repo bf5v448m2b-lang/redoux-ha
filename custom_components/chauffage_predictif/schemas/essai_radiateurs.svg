@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="360" height="460" role="img" font-family="sans-serif">
+<title>Essai des radiateurs</title>
+<desc>On allume le radiateur : Home Assistant ferme le relais. Le relais doit répondre en moins de 3 minutes, puis on le remet dans son état d'origine. Restez près des radiateurs.</desc>
+<rect x="0" y="0" width="360" height="460" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Essai des radiateurs</text>
+<rect x="16" y="52" width="328" height="92" rx="12" fill="#FFFFFF" stroke="#E8833A" stroke-width="2"/>
+<circle cx="44" cy="80" r="13" fill="#E8833A" stroke="#E8833A" stroke-width="1"/>
+<text x="44" y="85" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">1</text>
+<text x="66" y="86" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Allumer le radiateur</text>
+<text x="36" y="110" font-size="14" text-anchor="start" fill="#222">Home Assistant ferme</text>
+<text x="36" y="128" font-size="14" text-anchor="start" fill="#222">le relais</text>
+<g transform="translate(300 98) scale(0.85)"><rect x="-24" y="-15" width="48" height="30" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-13" cy="5" r="3.5" fill="#333" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="5" r="3.5" fill="#333" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="-13" y1="5" x2="9" y2="-8" stroke="#E8833A" stroke-width="4" stroke-linecap="round"/></g>
+<line x1="180" y1="144" x2="180.0" y2="149.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="180,160 174.0,149.0 186.0,149.0" fill="#333"/>
+<rect x="16" y="160" width="328" height="92" rx="12" fill="#FFFFFF" stroke="#3A9D5D" stroke-width="2"/>
+<circle cx="44" cy="188" r="13" fill="#3A9D5D" stroke="#3A9D5D" stroke-width="1"/>
+<text x="44" y="193" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">2</text>
+<text x="66" y="194" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Le relais répond</text>
+<text x="36" y="218" font-size="14" text-anchor="start" fill="#222">Il passe en marche en moins</text>
+<text x="36" y="236" font-size="14" text-anchor="start" fill="#222">de 3 minutes</text>
+<g transform="translate(300 206) scale(1.0)"><circle r="18" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-10 V0 L8,5" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<line x1="180" y1="252" x2="180.0" y2="257.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="180,268 174.0,257.0 186.0,257.0" fill="#333"/>
+<rect x="16" y="268" width="328" height="92" rx="12" fill="#FFFFFF" stroke="#2F7FC1" stroke-width="2"/>
+<circle cx="44" cy="296" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="44" y="301" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">3</text>
+<text x="66" y="302" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Remise en l'état</text>
+<text x="36" y="326" font-size="14" text-anchor="start" fill="#222">Le relais retrouve</text>
+<text x="36" y="344" font-size="14" text-anchor="start" fill="#222">son état d'avant</text>
+<g transform="translate(300 314) scale(0.85)"><rect x="-24" y="-15" width="48" height="30" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-13" cy="5" r="3.5" fill="#333" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="5" r="3.5" fill="#333" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="-13" y1="5" x2="9" y2="-8" stroke="#E8833A" stroke-width="4" stroke-linecap="round"/></g>
+<rect x="16" y="384" width="328" height="56" rx="12" fill="#F7DDDA" stroke="#C8453B" stroke-width="2"/>
+<g transform="translate(56 412) scale(0.8)"><rect x="-24" y="-16" width="48" height="32" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="-14" y1="-9" x2="-14" y2="9" stroke="#E8833A" stroke-width="5" stroke-linecap="round"/><line x1="-5" y1="-9" x2="-5" y2="9" stroke="#E8833A" stroke-width="5" stroke-linecap="round"/><line x1="5" y1="-9" x2="5" y2="9" stroke="#E8833A" stroke-width="5" stroke-linecap="round"/><line x1="14" y1="-9" x2="14" y2="9" stroke="#E8833A" stroke-width="5" stroke-linecap="round"/></g>
+<text x="94" y="418" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Restez près des radiateurs</text>
+</svg>

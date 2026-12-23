@@ -1,0 +1,26 @@
+# Motifs génériques autorisés (un par ligne, « # » = commentaire).
+# Un résultat est ignoré quand le texte trouvé contient l'une de ces entrées (comparaison insensible à la casse).
+# Toute entrée ajoutée ici doit être relue : aucune exception en ligne n'existe dans le code.
+127.0.0.1
+192.0.2.
+203.0.113.
+noreply@anthropic.com
+@example.com
+sun.sun
+zone.home
+weather.forecast_home
+# Capteurs binaires génériques créés par le paquet de visualisation généré (lot 10) : mêmes noms chez tous.
+binary_sensor.chauffage_relais_souhaite
+binary_sensor.chauffage_verrou
+binary_sensor.chauffage_attente_solaire
+binary_sensor.chauffage_fenetre_detectee
+321542995+bf5v448m2b-lang@users.noreply.github.com
+https://github.com/bf5v448m2b-lang/redoux-ha
+com/bf5v448m2b-lang/redoux-ha
+# Produits du commerce recommandés à tous dans « Ce qu'il vous faut » : noms de produits seulement,
+# les identifiants d'entités restent contrôlés à part.
+sonoff zbminir2
+sonoff zbdongle
+tahoma
+# Intégration communautaire recommandée pour le suivi du gaz (nom de produit seulement, aucun identifiant d'entité).
+gazpar

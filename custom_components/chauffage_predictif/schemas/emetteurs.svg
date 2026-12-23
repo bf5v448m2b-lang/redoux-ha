@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" role="img" font-family="sans-serif">
+<title>Plancher ou radiateurs</title>
+<desc>Un plancher chauffant réagit lentement, après plusieurs heures. Un radiateur réagit en moins d'une heure.</desc>
+<rect x="0" y="0" width="360" height="480" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Plancher ou radiateurs ?</text>
+<rect x="16" y="52" width="328" height="196" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<g transform="translate(52 88) scale(0.9)"><rect x="-24" y="4" width="48" height="16" rx="3" fill="#D9D6CF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-19,-2 L-11,-14 L-3,-2 L5,-14 L13,-2 L21,-14" fill="none" stroke="#E8833A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="86" y="90" font-size="17" text-anchor="start" fill="#222" font-weight="bold">Plancher chauffant</text>
+<line x1="44" y1="108" x2="44" y2="196" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+<line x1="44" y1="196" x2="332" y2="196" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+<line x1="68" y1="108" x2="68" y2="202" stroke="#C8453B" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="72" y="216" font-size="13" text-anchor="start" fill="#C8453B" font-weight="bold">on allume</text>
+<path d="M44,192 L68,192 C134,192 164,126 294,124" fill="none" stroke="#E8833A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="330" y="216" font-size="13" text-anchor="end" fill="#222">temps</text>
+<text x="200" y="240" font-size="15" text-anchor="middle" fill="#A8470F" font-weight="bold">montée lente : des heures</text>
+<rect x="16" y="260" width="328" height="196" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<g transform="translate(52 296) scale(0.9)"><rect x="-24" y="-16" width="48" height="32" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="-14" y1="-9" x2="-14" y2="9" stroke="#E8833A" stroke-width="5" stroke-linecap="round"/><line x1="-5" y1="-9" x2="-5" y2="9" stroke="#E8833A" stroke-width="5" stroke-linecap="round"/><line x1="5" y1="-9" x2="5" y2="9" stroke="#E8833A" stroke-width="5" stroke-linecap="round"/><line x1="14" y1="-9" x2="14" y2="9" stroke="#E8833A" stroke-width="5" stroke-linecap="round"/></g>
+<text x="86" y="298" font-size="17" text-anchor="start" fill="#222" font-weight="bold">Radiateurs</text>
+<line x1="44" y1="316" x2="44" y2="404" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+<line x1="44" y1="404" x2="332" y2="404" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+<line x1="68" y1="316" x2="68" y2="410" stroke="#C8453B" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="72" y="424" font-size="13" text-anchor="start" fill="#C8453B" font-weight="bold">on allume</text>
+<path d="M44,400 L68,400 C78,400 82,334 100,332 L294,332" fill="none" stroke="#E8833A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="330" y="424" font-size="13" text-anchor="end" fill="#222">temps</text>
+<text x="200" y="448" font-size="15" text-anchor="middle" fill="#A8470F" font-weight="bold">montée rapide : moins de 1 h</text>
+</svg>

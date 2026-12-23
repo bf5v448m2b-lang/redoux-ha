@@ -1,0 +1,480 @@
+{
+ "areas": [
+  {
+   "area_id": "a_salon",
+   "name": "Salon test"
+  },
+  {
+   "area_id": "a_chambre",
+   "name": "Chambre test"
+  },
+  {
+   "area_id": "a_bureau",
+   "name": "Bureau test"
+  },
+  {
+   "area_id": "a_cave",
+   "name": "Cave test"
+  }
+ ],
+ "appareils": [
+  {
+   "id": "d_salon_th",
+   "area_id": "a_salon",
+   "name": "Thermomètre salon",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_THERMO_SALON"
+    ]
+   ]
+  },
+  {
+   "id": "d_salon_t1",
+   "area_id": "a_salon",
+   "name": "Tête salon 1",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_TETE_SALON_1"
+    ]
+   ]
+  },
+  {
+   "id": "d_salon_t2",
+   "area_id": "a_salon",
+   "name": "Tête salon 2",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_TETE_SALON_2"
+    ]
+   ]
+  },
+  {
+   "id": "d_ch_th",
+   "area_id": "a_chambre",
+   "name": "Thermomètre chambre",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_THERMO_CHAMBRE"
+    ]
+   ]
+  },
+  {
+   "id": "d_ch_t1",
+   "area_id": "a_chambre",
+   "name": "Tête chambre",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_TETE_CHAMBRE"
+    ]
+   ]
+  },
+  {
+   "id": "d_bu_t1",
+   "area_id": "a_bureau",
+   "name": "Tête bureau",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_TETE_BUREAU"
+    ]
+   ]
+  },
+  {
+   "id": "d_cave_th",
+   "area_id": "a_cave",
+   "name": "Thermomètre cave",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_THERMO_CAVE"
+    ]
+   ]
+  },
+  {
+   "id": "d_relais",
+   "area_id": null,
+   "name": "Relais chaudière",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_RELAIS"
+    ]
+   ]
+  },
+  {
+   "id": "d_relais_mqtt",
+   "area_id": null,
+   "name": "Relais autre",
+   "identifiers": [
+    [
+     "mqtt",
+     "abc"
+    ]
+   ]
+  },
+  {
+   "id": "d_relais_faux",
+   "area_id": null,
+   "name": "Relais sans IEEE",
+   "identifiers": [
+    [
+     "zha",
+     "pas_une_adresse"
+    ]
+   ]
+  }
+ ],
+ "entites": [
+  {
+   "entity_id": "sensor.exemple_salon_temperature",
+   "device_id": "d_salon_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.exemple_salon_humidite",
+   "device_id": "d_salon_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.exemple_salon_batterie",
+   "device_id": "d_salon_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.exemple_salon_signal",
+   "device_id": "d_salon_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "climate.test_tete_salon_1",
+   "device_id": "d_salon_t1",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.exemple_tete_salon_1_temperature",
+   "device_id": "d_salon_t1",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "number.exemple_t1_sonde",
+   "device_id": "d_salon_t1",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "switch.exemple_t1_choix",
+   "device_id": "d_salon_t1",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "number.exemple_t1_decalage",
+   "device_id": "d_salon_t1",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.exemple_tete_salon_1_batterie",
+   "device_id": "d_salon_t1",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.exemple_tete_salon_1_lqi",
+   "device_id": "d_salon_t1",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "binary_sensor.exemple_tete_salon_1_defaut",
+   "device_id": "d_salon_t1",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "climate.test_tete_salon_2",
+   "device_id": "d_salon_t2",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "select.exemple_tete_salon_2_sonde",
+   "device_id": "d_salon_t2",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "number.exemple_t2_sonde",
+   "device_id": "d_salon_t2",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.exemple_chambre_temperature",
+   "device_id": "d_ch_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "climate.test_tete_chambre",
+   "device_id": "d_ch_t1",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "climate.test_tete_bureau",
+   "device_id": "d_bu_t1",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.exemple_tete_bureau_temperature",
+   "device_id": "d_bu_t1",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.exemple_cave_temperature",
+   "device_id": "d_cave_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "switch.exemple_relais",
+   "device_id": "d_relais",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "switch.exemple_autre",
+   "device_id": "d_relais_mqtt",
+   "platform": "mqtt",
+   "area_id": null
+  },
+  {
+   "entity_id": "switch.exemple_faux",
+   "device_id": "d_relais_faux",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "switch.exemple_tete_salon_1_verrou",
+   "device_id": "d_salon_t1",
+   "platform": "zha",
+   "area_id": null
+  }
+ ],
+ "etats": [
+  {
+   "entity_id": "sensor.exemple_salon_temperature",
+   "state": "0",
+   "attributes": {
+    "device_class": "temperature",
+    "friendly_name": "Thermomètre salon"
+   }
+  },
+  {
+   "entity_id": "sensor.exemple_salon_humidite",
+   "state": "0",
+   "attributes": {
+    "device_class": "humidity"
+   }
+  },
+  {
+   "entity_id": "sensor.exemple_salon_batterie",
+   "state": "0",
+   "attributes": {
+    "device_class": "battery"
+   }
+  },
+  {
+   "entity_id": "sensor.exemple_salon_signal",
+   "state": "0",
+   "attributes": {
+    "device_class": "signal_strength"
+   }
+  },
+  {
+   "entity_id": "climate.test_tete_salon_1",
+   "state": "0",
+   "attributes": {
+    "hvac_action": "idle",
+    "friendly_name": "Tête salon 1"
+   }
+  },
+  {
+   "entity_id": "sensor.exemple_tete_salon_1_temperature",
+   "state": "0",
+   "attributes": {
+    "device_class": "temperature"
+   }
+  },
+  {
+   "entity_id": "number.exemple_t1_sonde",
+   "state": "0",
+   "attributes": {
+    "friendly_name": "External temperature"
+   }
+  },
+  {
+   "entity_id": "switch.exemple_t1_choix",
+   "state": "0",
+   "attributes": {
+    "friendly_name": "External temperature sensor"
+   }
+  },
+  {
+   "entity_id": "number.exemple_t1_decalage",
+   "state": "0",
+   "attributes": {
+    "friendly_name": "Local temperature calibration"
+   }
+  },
+  {
+   "entity_id": "sensor.exemple_tete_salon_1_batterie",
+   "state": "0",
+   "attributes": {
+    "device_class": "battery"
+   }
+  },
+  {
+   "entity_id": "sensor.exemple_tete_salon_1_lqi",
+   "state": "0",
+   "attributes": {}
+  },
+  {
+   "entity_id": "binary_sensor.exemple_tete_salon_1_defaut",
+   "state": "0",
+   "attributes": {
+    "device_class": "problem"
+   }
+  },
+  {
+   "entity_id": "climate.test_tete_salon_2",
+   "state": "0",
+   "attributes": {
+    "friendly_name": "Tête salon 2"
+   }
+  },
+  {
+   "entity_id": "select.exemple_tete_salon_2_sonde",
+   "state": "0",
+   "attributes": {
+    "options": [
+     "Internal",
+     "External",
+     "External_2"
+    ]
+   }
+  },
+  {
+   "entity_id": "number.exemple_t2_sonde",
+   "state": "0",
+   "attributes": {
+    "friendly_name": "External temperature"
+   }
+  },
+  {
+   "entity_id": "sensor.exemple_chambre_temperature",
+   "state": "0",
+   "attributes": {
+    "device_class": "temperature",
+    "friendly_name": "Thermomètre chambre"
+   }
+  },
+  {
+   "entity_id": "climate.test_tete_chambre",
+   "state": "0",
+   "attributes": {
+    "hvac_action": "heating",
+    "friendly_name": "Tête chambre"
+   }
+  },
+  {
+   "entity_id": "climate.test_tete_bureau",
+   "state": "0",
+   "attributes": {
+    "hvac_action": "idle",
+    "friendly_name": "Tête bureau"
+   }
+  },
+  {
+   "entity_id": "sensor.exemple_tete_bureau_temperature",
+   "state": "0",
+   "attributes": {
+    "device_class": "temperature"
+   }
+  },
+  {
+   "entity_id": "sensor.exemple_cave_temperature",
+   "state": "0",
+   "attributes": {
+    "device_class": "temperature",
+    "friendly_name": "Thermomètre cave"
+   }
+  },
+  {
+   "entity_id": "switch.exemple_relais",
+   "state": "0",
+   "attributes": {}
+  },
+  {
+   "entity_id": "switch.exemple_autre",
+   "state": "0",
+   "attributes": {}
+  },
+  {
+   "entity_id": "switch.exemple_faux",
+   "state": "0",
+   "attributes": {}
+  },
+  {
+   "entity_id": "switch.exemple_tete_salon_1_verrou",
+   "state": "0",
+   "attributes": {}
+  },
+  {
+   "entity_id": "weather.exemple_commune",
+   "state": "0",
+   "attributes": {}
+  },
+  {
+   "entity_id": "calendar.exemple_chauffage",
+   "state": "0",
+   "attributes": {}
+  },
+  {
+   "entity_id": "cover.exemple_volet",
+   "state": "0",
+   "attributes": {}
+  },
+  {
+   "entity_id": "zone.home",
+   "state": "0",
+   "attributes": {
+    "latitude": 1.0,
+    "longitude": 1.0
+   }
+  }
+ ],
+ "services": [
+  {
+   "domain": "notify",
+   "services": {
+    "mobile_app_exemple": {},
+    "persistent_notification": {}
+   }
+  }
+ ]
+}

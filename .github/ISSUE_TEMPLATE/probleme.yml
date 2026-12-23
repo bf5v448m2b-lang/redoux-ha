@@ -1,0 +1,36 @@
+name: Signaler un problème
+description: Le chauffage ne fait pas ce que vous attendez.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de décrire le problème simplement. **Ne collez aucun jeton, mot de passe ni adresse privée.**
+  - type: input
+    id: version
+    attributes:
+      label: Version de l'intégration
+      description: Visible dans Paramètres, Appareils et services, Redoux.
+    validations:
+      required: true
+  - type: dropdown
+    id: chauffage
+    attributes:
+      label: Type de chauffage
+      options:
+        - Eau chaude (chaudière et têtes de radiateurs)
+        - Radiateurs électriques
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Ce qui se passe
+      description: Ce que vous voyez, ce que vous attendiez, depuis quand.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Téléchargez les diagnostics de l'intégration (menu de l'appareil), relisez-les, puis joignez le fichier ou collez ici les passages utiles.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" role="img" font-family="sans-serif">
+<title>Ce qu'il vous faut</title>
+<desc>Pour tous : une clé Zigbee et un thermomètre par pièce. Les radiateurs électriques ont besoin d'un relais Zigbee par radiateur et d'un thermomètre dans la pièce.</desc>
+<rect x="0" y="0" width="360" height="380" rx="14" fill="#F7F7F5"/>
+<text x="180" y="32" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Ce qu'il vous faut</text>
+<rect x="16" y="46" width="328" height="52" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="68" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Pour tous : une clé Zigbee</text>
+<text x="180" y="88" font-size="14" text-anchor="middle" fill="#222">et un thermomètre par pièce</text>
+<rect x="16" y="112" width="328" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="138" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Radiateurs</text>
+<text x="180" y="157" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">électriques</text>
+<rect x="26" y="180" width="308" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="180" y="213" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Relais Zigbee</text>
+<text x="180" y="233" font-size="14" text-anchor="middle" fill="#222">par radiateur</text>
+<rect x="26" y="270" width="308" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="180" y="303" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Thermomètre</text>
+<text x="180" y="323" font-size="14" text-anchor="middle" fill="#222">dans la pièce</text>
+</svg>
