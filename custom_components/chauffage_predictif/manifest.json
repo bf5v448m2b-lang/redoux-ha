@@ -1,0 +1,15 @@
+{
+  "domain": "chauffage_predictif",
+  "name": "Chauffage prédictif",
+  "after_dependencies": ["calendar", "weather", "zha", "recorder"],
+  "codeowners": ["@bf5v448m2b-lang"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "lovelace", "file_upload"],
+  "documentation": "https://github.com/bf5v448m2b-lang/chauffage-predictif-ha",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/bf5v448m2b-lang/chauffage-predictif-ha/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.3.0"
+}

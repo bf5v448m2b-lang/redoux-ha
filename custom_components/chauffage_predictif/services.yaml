@@ -1,0 +1,174 @@
+essai_programmer:
+  fields:
+    zone:
+      required: true
+      example: "JOUR"
+      selector:
+        text:
+    mode:
+      required: true
+      default: confort
+      selector:
+        select:
+          options:
+            - confort
+            - eco
+    debut:
+      required: true
+      selector:
+        datetime:
+    fin:
+      required: true
+      selector:
+        datetime:
+    motif:
+      required: false
+      selector:
+        text:
+
+essai_annuler:
+  fields:
+    zone:
+      required: false
+      selector:
+        text:
+    identifiant:
+      required: false
+      selector:
+        text:
+
+apprentissage_reinitialiser:
+  fields:
+    zone:
+      required: false
+      selector:
+        text:
+    quoi:
+      required: false
+      default: tout
+      selector:
+        select:
+          translation_key: apprentissage_quoi
+          options:
+            - tout
+            - pertes
+            - solaire
+            - chauffe
+    confirmer:
+      required: true
+      default: false
+      selector:
+        boolean:
+
+apprentissage_amorcer_solaire:
+  fields:
+    zone:
+      required: true
+      selector:
+        text:
+    gain:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 20
+          step: 0.01
+          mode: box
+    poids:
+      required: false
+      default: 20
+      selector:
+        number:
+          min: 4
+          max: 200
+          step: 1
+          mode: box
+
+modele_dalle_ecarter:
+  fields:
+    depuis:
+      required: true
+      selector:
+        datetime:
+    raison:
+      required: false
+      default: defaut_chauffe
+      selector:
+        text:
+
+gaz_importer_heures:
+  fields:
+    heures:
+      required: true
+      selector:
+        object:
+
+piles_importer:
+  fields:
+    donnees:
+      required: true
+      selector:
+        object:
+    forcer:
+      required: false
+      default: false
+      selector:
+        boolean:
+
+recalculer:
+
+lire_etat:
+
+signaler_suivi:
+  fields:
+    etat:
+      required: true
+      selector:
+        select:
+          translation_key: suivi_etat
+          options:
+            - en_cours
+            - ok
+            - erreur
+            - termine
+
+programme_enregistrer:
+  fields:
+    zone:
+      required: true
+      example: "Z1"
+      selector:
+        text:
+    grille:
+      required: true
+      selector:
+        object:
+
+programme_lire:
+
+fonctions_lire:
+
+fonction_regler:
+  fields:
+    cle:
+      required: true
+      example: "gaz"
+      selector:
+        select:
+          options:
+            - gaz
+            - volets
+            - humidite
+            - piles
+            - essais
+            - exterieur
+            - notifications
+    active:
+      required: true
+      default: true
+      selector:
+        boolean:
+    reglages:
+      required: false
+      selector:
+        object:

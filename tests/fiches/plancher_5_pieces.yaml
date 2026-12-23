@@ -1,0 +1,112 @@
+# Fiche de test : plancher chauffant, 5 pièces (mêmes nombres que la maison d'origine, noms d'entités neutres).
+version_fiche: 1
+emetteur: plancher
+chaudiere:
+  relais: switch.test_chaudiere
+  piece_securite: piece_de_vie
+tetes:
+  consigne_ouverture: 30
+  consigne_fermeture: 5
+  decalage: -6
+  confirmation: hvac_action
+calendrier:
+  entite: calendar.test_chauffage
+  zones: [Z1, Z2, Z3]
+meteo:
+  previsions: weather.test_previsions
+  nebulosite: weather.test_nebulosite
+  nuages: sensor.test_nuages
+  uv: sensor.test_uv
+exterieur:
+  sonde: sensor.test_exterieur_temperature
+  batterie: sensor.test_exterieur_batterie
+  rssi: sensor.test_exterieur_rssi
+  lqi: sensor.test_exterieur_lqi
+notifications:
+  services: [notify.mobile_app_test]
+options:
+  humidite: true
+  volets: true
+  essais: true
+  piles: true
+  piece_reference_humidite: piece_de_vie
+  gaz:
+    gazpar: sensor.test_gazpar
+    prix_kwh: 0.11
+    debut_journee_h: 6
+pieces:
+  piece_de_vie:
+    nom: pièce de vie
+    calendrier: Z1
+    sonde: sensor.test_piece_de_vie_temperature
+    sonde_nom: Thermomètre séjour
+    humidite: sensor.test_piece_de_vie_humidite
+    sonde_batterie: sensor.test_piece_de_vie_batterie
+    sonde_rssi: sensor.test_piece_de_vie_rssi
+    sonde_lqi: sensor.test_piece_de_vie_lqi
+    tetes:
+      - {entite: climate.test_tete_piece_de_vie_1, nom: salon, decalage_entite: number.test_tete_piece_de_vie_1_decalage, rssi: sensor.test_tete_piece_de_vie_1_rssi, lqi: sensor.test_tete_piece_de_vie_1_lqi, defaut: binary_sensor.test_tete_piece_de_vie_1_defaut}
+      - {entite: climate.test_tete_piece_de_vie_2, nom: séjour, decalage_entite: number.test_tete_piece_de_vie_2_decalage, rssi: sensor.test_tete_piece_de_vie_2_rssi, lqi: sensor.test_tete_piece_de_vie_2_lqi, defaut: binary_sensor.test_tete_piece_de_vie_2_defaut}
+    fenetres:
+      - {surface: 2.8, orientation: 117, volet: cover.test_piece_de_vie_1}
+      - {surface: 4.6, orientation: 304, volet: cover.test_piece_de_vie_2}
+  cuisine:
+    nom: cuisine
+    calendrier: Z1
+    sonde: sensor.test_cuisine_temperature
+    sonde_nom: Thermomètre cuisine
+    humidite: sensor.test_cuisine_humidite
+    sonde_batterie: sensor.test_cuisine_batterie
+    sonde_rssi: sensor.test_cuisine_rssi
+    sonde_lqi: sensor.test_cuisine_lqi
+    tetes:
+      - {entite: climate.test_tete_cuisine_1, nom: cuisine, decalage_entite: number.test_tete_cuisine_1_decalage, rssi: sensor.test_tete_cuisine_1_rssi, lqi: sensor.test_tete_cuisine_1_lqi, defaut: binary_sensor.test_tete_cuisine_1_defaut}
+    fenetres:
+      - {surface: 1.33, orientation: 208, volet: cover.test_cuisine_1}
+      - {surface: 0.84, orientation: 293, volet: cover.test_cuisine_2}
+    chaudiere_seule_limitee: true
+    ouverte_sur: piece_de_vie
+    tolerance_ouverte: 1.5
+  chambre_1:
+    nom: chambre 1
+    calendrier: Z1
+    sonde: sensor.test_chambre_1_temperature
+    sonde_nom: Thermomètre chambre 1
+    humidite: sensor.test_chambre_1_humidite
+    sonde_batterie: sensor.test_chambre_1_batterie
+    sonde_rssi: sensor.test_chambre_1_rssi
+    sonde_lqi: sensor.test_chambre_1_lqi
+    tetes:
+      - {entite: climate.test_tete_chambre_1_1, nom: chambre 1, decalage_entite: number.test_tete_chambre_1_1_decalage, rssi: sensor.test_tete_chambre_1_1_rssi, lqi: sensor.test_tete_chambre_1_1_lqi, defaut: binary_sensor.test_tete_chambre_1_1_defaut}
+    fenetres:
+      - {surface: 0.66, orientation: 310, volet: cover.test_chambre_1_1}
+    occupation_nuit: true
+  chambre_2:
+    nom: chambre 2
+    calendrier: Z2
+    sonde: sensor.test_chambre_2_temperature
+    sonde_nom: Capteur chambre 2
+    humidite: sensor.test_chambre_2_humidite
+    sonde_batterie: sensor.test_chambre_2_batterie
+    sonde_rssi: sensor.test_chambre_2_rssi
+    sonde_lqi: sensor.test_chambre_2_lqi
+    tetes:
+      - {entite: climate.test_tete_chambre_2_1, nom: chambre 2, decalage_entite: number.test_tete_chambre_2_1_decalage, rssi: sensor.test_tete_chambre_2_1_rssi, lqi: sensor.test_tete_chambre_2_1_lqi, defaut: binary_sensor.test_tete_chambre_2_1_defaut}
+    fenetres:
+      - {surface: 0.66, orientation: 120, volet: cover.test_chambre_2_1}
+    chaudiere_seule_limitee: true
+  salle_de_bain:
+    nom: salle de bain
+    calendrier: Z3
+    sonde: sensor.test_salle_de_bain_temperature
+    sonde_nom: Thermomètre salle de bain
+    humidite: sensor.test_salle_de_bain_humidite
+    sonde_batterie: sensor.test_salle_de_bain_batterie
+    sonde_rssi: sensor.test_salle_de_bain_rssi
+    sonde_lqi: sensor.test_salle_de_bain_lqi
+    tetes:
+      - {entite: climate.test_tete_salle_de_bain_1, nom: salle de bain, decalage_entite: number.test_tete_salle_de_bain_1_decalage, rssi: sensor.test_tete_salle_de_bain_1_rssi, lqi: sensor.test_tete_salle_de_bain_1_lqi, defaut: binary_sensor.test_tete_salle_de_bain_1_defaut}
+    fenetres:
+      - {surface: 0.44, orientation: 310, volet: cover.test_salle_de_bain_1}
+    douche: true
+reglages: {}

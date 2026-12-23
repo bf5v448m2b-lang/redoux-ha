@@ -1,0 +1,2344 @@
+{
+  "title": "Chauffage prédictif",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bienvenue",
+        "description": "{schema}\nRéglons votre chauffage. Prévoyez 15 minutes.\n\n'<details><summary>'Facultatif : à ajouter si vous l'avez'</summary>'\n\n- Thermomètre extérieur : il mesure le froid réel.\n- Volets roulants : ils changent le soleil reçu.\n- Fenêtres (largeur, hauteur, orientation) : elles estiment le soleil reçu. Astuce : la boussole du téléphone, face à la vitre, donne l'angle.\n- Capteur d'humidité : douche et nuit.\n- Compteur de gaz et prix du kWh (chauffage au gaz) : il calcule le coût.\n- Capteur de nuages ou d'UV : il affine le soleil.\n- Suivi des piles : il prévient avant une panne.\n\n'</details>'{avertissement}{erreurs}",
+        "data": {
+          "observation": "Commencer en observation (recommandé)"
+        },
+        "data_description": {
+          "observation": "Rien n'est commandé : vous vérifiez les calculs avant de piloter le chauffage."
+        }
+      },
+      "chaudiere": {
+        "title": "Chaudière",
+        "description": "{schema}\nDites comment la chaudière démarre : par un relais, ou toute seule.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "commande": "Commande de la chaudière",
+          "relais": "Relais de la chaudière",
+          "marche": "Capteur de marche (facultatif)"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "commande": "« Un relais commande la chaudière » : l'intégration l'allume. « La chaudière fonctionne seule » : elle démarre d'elle-même.",
+          "relais": "L'interrupteur qui allume la chaudière. Exemple : Relais chaudière.",
+          "marche": "Facultatif, si la chaudière démarre seule : un capteur qui indique qu'elle chauffe."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Coupure de secours du relais",
+            "description": "Le relais s'ouvre seul si l'intégration cesse de lui envoyer des ordres.",
+            "data": {
+              "minuterie": "Activer la coupure de secours",
+              "minuterie_minutes": "Délai de coupure (minutes)"
+            },
+            "data_description": {
+              "minuterie": "Le relais s'éteint seul si Home Assistant ne répond plus ; l'appareil est reconnu automatiquement.",
+              "minuterie_minutes": "Entre 6 et 109 minutes ; l'ordre est renouvelé toutes les 5 minutes. Exemple : 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Têtes thermostatiques",
+        "description": "{schema}\n{constat}\n\nCes valeurs viennent de vos appareils : validez-les ou changez-les.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "consigne_ouverture": "Température d'ouverture (°C)",
+          "consigne_fermeture": "Température de fermeture (°C)",
+          "decalage": "Correction de température (°C)"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "role": "Vanne : la tête s'ouvre ou se ferme. Consigne : la tête règle elle-même sa vanne.",
+          "consigne_ouverture": "Température envoyée à une tête pour l'ouvrir en grand. Exemple : 30.",
+          "consigne_fermeture": "Température envoyée à une tête pour la fermer. Exemple : 5.",
+          "decalage": "Laissez vide pour ne pas toucher au réglage des têtes."
+        },
+        "sections": {
+          "avance": {
+            "name": "Avancé",
+            "description": "À changer seulement si la proposition ne convient pas.",
+            "data": {
+              "confirmation": "Comment savoir qu'une tête chauffe",
+              "role": "Fonctionnement des têtes"
+            },
+            "data_description": {
+              "confirmation": "Le choix normal : la tête indique elle-même si elle chauffe.",
+              "role": "Vanne : la tête s'ouvre ou se ferme. Consigne : la tête règle elle-même sa vanne."
+            }
+          }
+        }
+      },
+      "consignes": {
+        "title": "Températures de départ",
+        "description": "Choisissez les températures de départ ; vous les changerez ensuite depuis l'onglet Maison.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "confort": "Confort (°C)",
+          "eco": "Éco (°C)",
+          "absent": "Absent (°C)",
+          "hors_gel": "Hors-gel (°C)"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "confort": "Température visée aux heures de présence. Exemple : 20.",
+          "eco": "Température visée la nuit ou lors d'une courte absence. Exemple : 17.",
+          "absent": "Température visée quand la maison est vide. Exemple : 14.",
+          "hors_gel": "Température minimale qui protège la maison. Exemple : 10."
+        }
+      },
+      "pieces_trouvees": {
+        "title": "Pièces trouvées",
+        "description": "{schema}\nChaque pièce de Home Assistant qui a un thermomètre devient une pièce du chauffage : décochez celles à ajouter plus tard.{incompletes}\n\n{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "pieces": "Pièces"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "pieces": "Exemple : Séjour, Chambre."
+        }
+      },
+      "piece": {
+        "title": "Pièce {numero} sur {total}",
+        "description": "Nommez la pièce : {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "nom": "Nom de la pièce",
+          "zone_ha": "Pièce de Home Assistant",
+          "appareil_sonde": "Appareil du thermomètre",
+          "appareils_tetes": "Appareils des têtes thermostatiques",
+          "relais": "Relais des radiateurs de cette pièce"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "nom": "Le nom affiché dans l'application. Exemple : Séjour.",
+          "sonde": "Le thermomètre de la pièce, jamais celui d'une tête.",
+          "tetes": "Les têtes de cette pièce. Une tête n'appartient qu'à une pièce.",
+          "zone_ha": "Le thermomètre et les têtes de cette pièce de Home Assistant sont retrouvés automatiquement.",
+          "appareil_sonde": "Facultatif si la pièce de Home Assistant est choisie. Jamais l'appareil d'une tête.",
+          "appareils_tetes": "Facultatif si la pièce de Home Assistant est choisie. Un appareil n'appartient qu'à une pièce.",
+          "relais": "Un relais par radiateur : une pièce peut en avoir plusieurs, mais un relais n'appartient qu'à une pièce."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Fenêtres de la pièce (pour le soleil)",
+            "description": "Le soleil qui entre réchauffe la pièce. Donnez chaque fenêtre ou baie : largeur, hauteur, orientation, et son volet s'il y en a un.",
+            "data": {
+              "fenetres": "Fenêtres"
+            },
+            "data_description": {
+              "fenetres": "Un bouton Ajouter par fenêtre. Exemple : 120 × 140 cm, plein sud. Facultatif : vous pourrez les ajouter plus tard."
+            }
+          },
+          "options_piece": {
+            "name": "Options de la pièce",
+            "description": "Réglages rares, à ne changer qu'au besoin.",
+            "data": {
+              "douche": "Pièce avec douche",
+              "occupation_nuit": "Pièce occupée la nuit",
+              "chaudiere_seule_limitee": "Petite pièce : ne jamais allumer la chaudière pour elle seule",
+              "ouverte_sur": "Cette pièce suit une pièce voisine plus grande",
+              "tolerance_ouverte": "Écart accepté (°C)"
+            },
+            "data_description": {
+              "douche": "Demande un capteur d'humidité et l'option « Humidité ».",
+              "occupation_nuit": "Demande un capteur d'humidité et l'option « Humidité ».",
+              "chaudiere_seule_limitee": "Elle chauffe quand une autre pièce chauffe déjà, ou juste avant.",
+              "ouverte_sur": "À régler dans la petite pièce : pour une cuisine ouverte sur le salon, choisissez le salon. Elle n'allume pas la chaudière seule. « Aucune » : pièce indépendante.",
+              "tolerance_ouverte": "Écart de température accepté avec la pièce voisine plus grande."
+            }
+          },
+          "avance_piece": {
+            "name": "Avancé : choisir les capteurs à la main",
+            "description": "À n'utiliser que si la détection s'est trompée : ces choix remplacent la pièce de Home Assistant et les appareils.",
+            "data": {
+              "sonde": "Thermomètre de la pièce",
+              "tetes": "Têtes thermostatiques",
+              "humidite": "Capteur d'humidité (facultatif)"
+            },
+            "data_description": {
+              "sonde": "Le thermomètre de la pièce, jamais celui d'une tête.",
+              "tetes": "Les têtes de cette pièce.",
+              "humidite": "Nécessaire pour les options douche et occupation de nuit."
+            }
+          }
+        }
+      },
+      "zones_choix": {
+        "title": "Vos zones de chauffage",
+        "description": "{schema}\nUne zone = des pièces qui chauffent aux mêmes heures.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "mode": "Comment regrouper vos pièces ?"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "mode": "Chaque zone a sa propre semaine dans la grille."
+        }
+      },
+      "zone": {
+        "title": "Vos zones de chauffage",
+        "description": "{schema}\nUne zone = des pièces qui chauffent aux mêmes heures. Pièces sans zone : {restantes}.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "nom": "Nom de la zone",
+          "pieces": "Pièces de cette zone"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "nom": "Ex. : Zone jour, Étage nord.",
+          "pieces": "Cochez les pièces qui chauffent aux mêmes heures."
+        }
+      },
+      "options": {
+        "title": "Options",
+        "description": "Tout est facultatif. Vous pourrez activer ces fonctions plus tard depuis l'onglet Fonctions du panneau Chauffage.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "humidite": "Option humidité",
+          "volets": "Option volets",
+          "essais": "Essais pendant l'absence",
+          "piles": "Suivi des piles",
+          "notifications": "Notifications"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "humidite": "Utilise les capteurs d'humidité des pièces.",
+          "volets": "Tient compte des volets roulants des fenêtres. Proposée cochée quand une fenêtre a un volet.",
+          "essais": "Autorise de courts essais de chauffe quand la maison est vide.",
+          "piles": "Suit l'usure des piles de vos thermomètres et autres appareils sans fil.",
+          "notifications": "Où envoyer les alertes. Exemple : l'application mobile."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gaz",
+            "description": "Seulement si vous suivez votre gaz avec l'intégration GrDF Gazpar, à installer depuis le Marketplace de Home Assistant. Ses relevés arrivent 2 à 3 jours après la consommation.",
+            "data": {
+              "gazpar": "Capteur de consommation de gaz",
+              "prix_kwh": "Prix du kWh (€)",
+              "debut_journee_h": "Heure de début de journée du gaz (h)"
+            },
+            "data_description": {
+              "gazpar": "Le capteur de l'intégration GrDF Gazpar. Laissez vide sans suivi du gaz.",
+              "prix_kwh": "Sert à calculer le coût du gaz, hors abonnement.",
+              "debut_journee_h": "L'heure à laquelle votre fournisseur change de journée. Exemple : 6 pour GRDF."
+            }
+          }
+        }
+      },
+      "constat": {
+        "title": "Ce que l'intégration a trouvé",
+        "description": "{schema}\n{constat}\n\n« Prêt » : rien à faire. « À vérifier » : l'intégration fonctionne, mais un point mérite votre attention. Tout reste modifiable.",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci."
+        }
+      },
+      "meteo": {
+        "title": "Météo",
+        "description": "La météo sert à anticiper le froid et le soleil.\n\nFacultatif. Un thermomètre dehors, à l'ombre, mesure le froid réel chez vous ; sinon on utilise la météo, moins précise. Conseil : face nord, à l'abri de la pluie.{conseil}{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "previsions": "Prévisions météo",
+          "nebulosite": "Nébulosité (facultatif)",
+          "sonde_exterieure": "Thermomètre extérieur (facultatif)"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "previsions": "Servent à démarrer plus tôt quand le froid arrive.",
+          "nebulosite": "Le soleil chauffe gratuitement les pièces vitrées : par temps clair, le chauffage démarre plus tard. Choisissez la source la plus proche de chez vous ; sans elle, le soleil est ignoré.",
+          "sonde_exterieure": "Sert à mesurer le froid réel chez vous."
+        },
+        "sections": {
+          "avance": {
+            "name": "Autres capteurs météo",
+            "description": "Seulement si vous avez ces capteurs.",
+            "data": {
+              "nuages": "Capteur de nuages (facultatif)",
+              "uv": "Capteur d'ultraviolets (facultatif)"
+            },
+            "data_description": {
+              "nuages": "Mesure la couverture nuageuse, pour mieux estimer le soleil reçu.",
+              "uv": "Mesure le rayonnement du soleil, pour mieux estimer le soleil reçu."
+            }
+          }
+        }
+      },
+      "zone_code": {
+        "title": "Repère calendrier de la zone",
+        "description": "{schema}\nLe repère calendrier est le début du titre des événements du calendrier. Ex. : Z1 - Confort.\n\nZone : {zone}{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "code": "Repère calendrier"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "code": "Début du titre des événements du calendrier, ex. : Z1 - Confort."
+        }
+      },
+      "calendrier_choix": {
+        "title": "Calendrier des exceptions",
+        "description": "{schema}\nLa semaine se règle après l'installation, dans la grille. Ce calendrier note vos exceptions : vacances, jour férié, invités.\n\n'<details><summary>'Comment noter une exception ?'</summary>'\n\n- {regle}\n- Modes reconnus : Confort, Éco, Absent, Hors-gel.\n- Vacances : un événement Absent sur toute la durée.\n- Jour férié : un événement Confort aux heures voulues.\n- Mettez l'heure où vous voulez avoir chaud, pas l'heure d'allumage.\n\n'</details>'",
+        "data": {
+          "mode": "Votre choix",
+          "revenir": "← Revenir à l'écran précédent"
+        },
+        "data_description": {
+          "mode": "Vous pourrez le changer plus tard dans Configurer.",
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Votre calendrier",
+        "description": "Choisissez le calendrier que le chauffage lira. Rien n'y sera écrit.",
+        "data": {
+          "calendrier": "Calendrier",
+          "revenir": "← Revenir à l'écran précédent"
+        },
+        "data_description": {
+          "calendrier": "Votre calendrier reste tel quel : rien n'y est ajouté ni modifié.",
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci."
+        }
+      },
+      "calendrier_creation": {
+        "title": "Nouveau calendrier",
+        "description": "Un calendrier vide sera créé pour vos exceptions.",
+        "data": {
+          "nom": "Nom du calendrier",
+          "revenir": "← Revenir à l'écran précédent"
+        },
+        "data_description": {
+          "nom": "Sert à le retrouver dans Home Assistant. Ex. : Chauffage.",
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci."
+        }
+      },
+      "memoire_trouvee": {
+        "title": "Mémoire trouvée",
+        "description": "{schema}\nUne mémoire apprise par un ancien chauffage est enregistrée.\n\nDernier enregistrement : {date}.\n\nPièces connues : {pieces}.\n\nRepartir de zéro la garde en archive : rien n'est perdu.{reprise}{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "choix": "Que faire de cette mémoire ?"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "choix": "La reprendre est sans risque. Repartir de zéro archive la mémoire, puis le chauffage réapprend."
+        }
+      },
+      "tete_sans_thermometre": {
+        "title": "Tête sans thermomètre",
+        "description": "{question}\n\nTête(s) : {tetes}.\n\nUne pièce de Home Assistant sans thermomètre ne devient pas une pièce du chauffage : rattachez ses têtes à la pièce qu'elles chauffent, ou ignorez-les.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "piece": "Pièce de ces têtes"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "piece": "Exemple : des têtes rangées dans la pièce « Séjour » de Home Assistant, sans thermomètre, chauffent peut-être le salon."
+        }
+      },
+      "presentation": {
+        "title": "Ce que fait Chauffage prédictif",
+        "description": "{schema}\nVous dites quand vous voulez avoir chaud. Chauffage prédictif calcule quand allumer pour que chaque pièce soit à la bonne température à l'heure dite, sans chauffer plus tôt qu'il ne faut.\n\n- **Anticipation.** La chauffe démarre plus tôt par grand froid, plus tard quand le soleil va aider. Elle s'arrête avant la fin quand la chaleur déjà stockée suffit.\n- **Apprentissage.** Pour chaque pièce, l'intégration mesure la vitesse de montée, le temps de réaction du chauffage, les pertes selon la température extérieure et le soleil reçu. Elle part de valeurs moyennes, puis s'affine au fil des semaines.\n- **Calendrier.** Vous réglez la semaine de chaque zone (Confort ou Éco) dans une grille horaire, et les exceptions, comme les vacances, dans un calendrier de Home Assistant.\n- **Volets (facultatif).** L'intégration lit leur position pour savoir combien de soleil entre. Elle peut aussi les piloter : ouverture le matin, fermeture le soir. En période chaude, elle ferme les fenêtres au soleil pour garder la maison fraîche, puis les rouvre quand le soleil est passé.\n- **Surveillance.** Chaque chauffe doit faire monter la température. Sinon, l'intégration s'arrête et vous prévient.\n\nAu départ, rien n'est commandé : l'intégration observe et note ce qu'elle aurait fait. Vous activerez le pilotage réel plus tard, quand ses décisions vous paraîtront justes.",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci."
+        }
+      },
+      "besoins": {
+        "title": "Ce que vous voulez",
+        "description": "{schema}\nDeux questions pour adapter la suite. Le pilotage des volets se change plus tard dans Configurer ; pour changer de type de chauffage, il faudra réinstaller l'intégration.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "type_chauffage": "Votre chauffage",
+          "volets_pilotes": "Ouvrir et fermer les volets automatiquement"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "type_chauffage": "Ce choix règle toute l'anticipation du chauffage : choisissez-le avec soin.",
+          "volets_pilotes": "Matin, soir, et en période chaude contre le soleil. Sans cette case, les volets sont seulement lus pour calculer le soleil qui entre."
+        }
+      },
+      "prerequis": {
+        "title": "Ce qu'il vous faut",
+        "description": "{schema}\n{prerequis}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci."
+        }
+      },
+      "donnees": {
+        "title": "Ce qui vous sera demandé, et pourquoi",
+        "description": "{schema}\n{donnees}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci."
+        }
+      },
+      "securite": {
+        "title": "Sécurité : à lire avant de continuer",
+        "description": "{schema}\n{securite}{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "securite_lue": "J'ai lu ces consignes et je garde les sécurités de mon installation"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "securite_lue": "Cochez pour continuer."
+        }
+      },
+      "volets": {
+        "title": "Volets roulants",
+        "description": "{schema}\nL'intégration ouvre le matin, ferme le soir et protège de la chaleur les volets choisis. Tant que « Pilotage réel des volets » est éteint, elle note seulement ce qu'elle aurait fait.\n{texte}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "actif": "Piloter les volets",
+          "volets": "Volets pilotés",
+          "chambres": "Chambres (ouverture plus tardive)",
+          "heure_vie": "Ouverture des pièces de vie",
+          "heure_chambres": "Ouverture des chambres",
+          "soir_avant_min": "Fermeture avant coucher du soleil en cas d'absence",
+          "periode": "Période",
+          "plafond_chaud": "Température d'activation de la protection solaire",
+          "ouverts_absence": "Ouverts aussi pendant une absence",
+          "presence": "Capteur de présence (facultatif)"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "actif": "Cochez pour que l'intégration calcule les mouvements des volets.",
+          "volets": "Seuls ces volets sont concernés, aucun autre n'est touché.",
+          "chambres": "Ces pièces s'ouvrent plus tard le matin.",
+          "heure_vie": "Heure avant laquelle un volet de pièce de vie ne s'ouvre jamais. Exemple : 07:30.",
+          "heure_chambres": "Heure avant laquelle un volet de chambre ne s'ouvre jamais. Exemple : 09:00.",
+          "soir_avant_min": "Minutes avant le coucher du soleil où les volets se ferment, une fois par soir. Exemple : 30. Un nombre négatif ferme après le coucher.",
+          "periode": "Automatique : les prévisions des jours qui viennent décident. Vous pouvez imposer la période chaude ou froide.",
+          "plafond_chaud": "Température intérieure à partir de laquelle on ferme avant l'arrivée du soleil. Au moins 2 °C au-dessus de la température Confort. Exemple : 22,5 °C.",
+          "ouverts_absence": "Quand une zone est en Absent, seuls ces volets continuent de vivre normalement, les autres restent fermés.",
+          "presence": "Si vous en choisissez un, la fermeture du soir n'a lieu que si personne n'a été détecté de la journée."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Fonctions à activer",
+            "description": "Chaque fonction a aussi son interrupteur dans l'onglet Volets du panneau Chauffage.",
+            "data": {
+              "matin": "Ouverture du matin",
+              "soir": "Fermeture du soir",
+              "solaire": "Protection solaire",
+              "humain": "Respect du geste humain",
+              "absence": "Mode absence",
+              "presence": "Capteur de présence",
+              "chaine_matin": "Ouvrir tous les volets",
+              "chaine_soir": "Fermer le dernier volet"
+            },
+            "data_description": {
+              "matin": "Ouvre les volets le matin, après le lever du soleil et jamais avant l'heure choisie.",
+              "soir": "Ferme les volets une fois par soir, avant le coucher du soleil, si personne n'est passé de la journée ou si une zone est en Absent.",
+              "solaire": "En période chaude, ferme la fenêtre avant que le soleil n'arrive et la rouvre ensuite. En période froide, le soleil entre toujours.",
+              "humain": "Laisse un volet tranquille pendant 2 h après un geste de votre main. Décochée, l'intégration pourra annuler un mouvement fait à la main.",
+              "absence": "Quand une zone est en Absent, seuls les volets cochés « Ouverts aussi pendant une absence » vivent normalement, les autres restent fermés.",
+              "presence": "Si le capteur de présence a détecté quelqu'un dans la journée, les volets ne se ferment pas le soir.",
+              "chaine_matin": "Le matin, quand vous ouvrez un volet à la main, les autres s'ouvrent aussi. Les chambres ne bougent pas, sauf si vous les avez choisies. Les règles se règlent dans les sections ci-dessous.",
+              "chaine_soir": "Le soir, quand tous les autres volets sont fermés, le dernier se ferme. Les volets se règlent dans la section ci-dessous."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Ouvrir tous les volets, règle 1",
+            "description": "Quand vous ouvrez l'un des volets déclencheurs, les volets à ouvrir s'ouvrent.",
+            "data": {
+              "declencheurs": "Volets déclencheurs",
+              "cibles": "Volets à ouvrir",
+              "debut": "Heure de début",
+              "fin": "Heure de fin",
+              "jours": "Jours"
+            },
+            "data_description": {
+              "declencheurs": "Quand vous ouvrez l'un d'eux à la main, la règle s'applique.",
+              "cibles": "Ces volets s'ouvrent, sauf si vous les avez touchés dans les 2 dernières heures.",
+              "debut": "La règle ne s'applique qu'à partir de cette heure. Exemple : 07:00.",
+              "fin": "La règle ne s'applique plus à partir de cette heure. Exemple : 10:00.",
+              "jours": "Aucun jour coché : tous les jours. Exemple : du lundi au vendredi."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Ouvrir tous les volets, règle 2",
+            "description": "Quand vous ouvrez l'un des volets déclencheurs, les volets à ouvrir s'ouvrent.",
+            "data": {
+              "declencheurs": "Volets déclencheurs",
+              "cibles": "Volets à ouvrir",
+              "debut": "Heure de début",
+              "fin": "Heure de fin",
+              "jours": "Jours"
+            },
+            "data_description": {
+              "declencheurs": "Quand vous ouvrez l'un d'eux à la main, la règle s'applique.",
+              "cibles": "Ces volets s'ouvrent, sauf si vous les avez touchés dans les 2 dernières heures.",
+              "debut": "La règle ne s'applique qu'à partir de cette heure. Exemple : 07:00.",
+              "fin": "La règle ne s'applique plus à partir de cette heure. Exemple : 10:00.",
+              "jours": "Aucun jour coché : tous les jours. Exemple : du lundi au vendredi."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Ouvrir tous les volets, règle 3",
+            "description": "Quand vous ouvrez l'un des volets déclencheurs, les volets à ouvrir s'ouvrent.",
+            "data": {
+              "declencheurs": "Volets déclencheurs",
+              "cibles": "Volets à ouvrir",
+              "debut": "Heure de début",
+              "fin": "Heure de fin",
+              "jours": "Jours"
+            },
+            "data_description": {
+              "declencheurs": "Quand vous ouvrez l'un d'eux à la main, la règle s'applique.",
+              "cibles": "Ces volets s'ouvrent, sauf si vous les avez touchés dans les 2 dernières heures.",
+              "debut": "La règle ne s'applique qu'à partir de cette heure. Exemple : 07:00.",
+              "fin": "La règle ne s'applique plus à partir de cette heure. Exemple : 10:00.",
+              "jours": "Aucun jour coché : tous les jours. Exemple : du lundi au vendredi."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Ouvrir tous les volets, règle 4",
+            "description": "Quand vous ouvrez l'un des volets déclencheurs, les volets à ouvrir s'ouvrent.",
+            "data": {
+              "declencheurs": "Volets déclencheurs",
+              "cibles": "Volets à ouvrir",
+              "debut": "Heure de début",
+              "fin": "Heure de fin",
+              "jours": "Jours"
+            },
+            "data_description": {
+              "declencheurs": "Quand vous ouvrez l'un d'eux à la main, la règle s'applique.",
+              "cibles": "Ces volets s'ouvrent, sauf si vous les avez touchés dans les 2 dernières heures.",
+              "debut": "La règle ne s'applique qu'à partir de cette heure. Exemple : 07:00.",
+              "fin": "La règle ne s'applique plus à partir de cette heure. Exemple : 10:00.",
+              "jours": "Aucun jour coché : tous les jours. Exemple : du lundi au vendredi."
+            }
+          },
+          "chaine_soir": {
+            "name": "Fermer le dernier volet",
+            "description": "Quand vous avez fermé tous les volets surveillés, le dernier volet se ferme s'il est resté ouvert.",
+            "data": {
+              "surveilles": "Volets surveillés",
+              "dernier": "Volet à fermer en dernier",
+              "debut": "Début de la plage du soir",
+              "fin": "Fin de la plage du soir",
+              "verif_debut": "Début des vérifications",
+              "verif_fin": "Fin des vérifications",
+              "verif_pas_min": "Minutes entre deux vérifications"
+            },
+            "data_description": {
+              "surveilles": "Quand vous avez fermé tous ces volets, le dernier se ferme.",
+              "dernier": "Ce volet se ferme quand tous les volets surveillés sont fermés.",
+              "debut": "La fermeture suit un volet que vous fermez à partir de cette heure. Exemple : 19:00.",
+              "fin": "La plage peut passer minuit. Exemple : 05:00.",
+              "verif_debut": "Début de la plage où l'intégration revérifie, au cas où un état ne serait pas remonté. Exemple : 21:00.",
+              "verif_fin": "Fin de cette plage, qui peut passer minuit. Exemple : 01:00.",
+              "verif_pas_min": "0 : aucune vérification. Sinon, une vérification toutes les N minutes dans cette plage. Exemple : 30."
+            }
+          }
+        }
+      },
+      "piece_electrique": {
+        "title": "Pièce {numero} sur {total}",
+        "description": "Nommez la pièce : {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "nom": "Nom de la pièce",
+          "zone_ha": "Pièce de Home Assistant",
+          "appareil_sonde": "Appareil du thermomètre",
+          "relais": "Relais des radiateurs de cette pièce"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "nom": "Le nom affiché dans l'application. Exemple : Séjour.",
+          "zone_ha": "Son thermomètre est retrouvé automatiquement.",
+          "appareil_sonde": "Facultatif si la pièce de Home Assistant est choisie.",
+          "relais": "Un relais par radiateur : une pièce peut en avoir plusieurs, mais un relais n'appartient qu'à une pièce."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Fenêtres de la pièce (pour le soleil)",
+            "description": "Le soleil qui entre réchauffe la pièce. Donnez chaque fenêtre ou baie : largeur, hauteur, orientation, et son volet s'il y en a un.",
+            "data": {
+              "fenetres": "Fenêtres"
+            },
+            "data_description": {
+              "fenetres": "Un bouton Ajouter par fenêtre. Exemple : 120 × 140 cm, plein sud. Facultatif : vous pourrez les ajouter plus tard."
+            }
+          },
+          "options_piece": {
+            "name": "Options de la pièce",
+            "description": "Réglages rares, à ne changer qu'au besoin.",
+            "data": {
+              "douche": "Pièce avec douche",
+              "occupation_nuit": "Pièce occupée la nuit",
+              "ouverte_sur": "Cette pièce suit une pièce voisine plus grande",
+              "tolerance_ouverte": "Écart accepté (°C)"
+            },
+            "data_description": {
+              "douche": "Demande un capteur d'humidité et l'option « Humidité ».",
+              "occupation_nuit": "Demande un capteur d'humidité et l'option « Humidité ».",
+              "ouverte_sur": "À régler dans la petite pièce : pour une cuisine ouverte sur le salon, choisissez le salon. Elle ne chauffe pas seule. « Aucune » : pièce indépendante.",
+              "tolerance_ouverte": "Écart de température accepté avec la pièce voisine plus grande."
+            }
+          },
+          "avance_piece": {
+            "name": "Avancé : choisir les capteurs à la main",
+            "description": "À n'utiliser que si la détection s'est trompée : ces choix remplacent la pièce de Home Assistant et les appareils.",
+            "data": {
+              "sonde": "Thermomètre de la pièce",
+              "humidite": "Capteur d'humidité (facultatif)"
+            },
+            "data_description": {
+              "sonde": "Le thermomètre de la pièce.",
+              "humidite": "Nécessaire pour les options douche et occupation de nuit."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "champ_invalide": "Corrigez la valeur indiquée en haut du formulaire.",
+      "code_invalide": "Ce repère calendrier ne convient pas : majuscules, chiffres et _ seulement, 20 caractères au plus.",
+      "code_en_double": "Ce repère calendrier est déjà pris par une autre zone : choisissez-en un autre.",
+      "zone_sans_piece": "Cochez au moins une pièce.",
+      "liste_invalide": "Saisissez des nombres séparés par des virgules.",
+      "sonde_introuvable": "Aucun thermomètre trouvé : choisissez une pièce de Home Assistant ou l'appareil d'un thermomètre.",
+      "sonde_est_une_tete": "Cet appareil est une tête : choisissez un vrai thermomètre.",
+      "tetes_introuvables": "Aucune tête trouvée : choisissez une pièce de Home Assistant ou des appareils de têtes.",
+      "fenetre_invalide": "Une fenêtre est incomplète : orientation (ou angle de 0 à 360), largeur et hauteur (10 à 1000 cm).",
+      "nom_manquant": "Indiquez un nom.",
+      "calendrier_introuvable": "Ce calendrier est introuvable.",
+      "nom_vide": "Saisissez un nom.",
+      "creation_impossible": "Le calendrier n'a pas pu être créé. Vérifiez que l'intégration « Calendrier local » est disponible.",
+      "archivage_impossible": "L'ancienne mémoire n'a pas pu être archivée : elle n'a pas été retirée. Choisissez « La reprendre » ou réessayez.",
+      "securite_non_cochee": "Cochez la case pour continuer.",
+      "relais_manquants": "Choisissez au moins un relais : un par radiateur de la pièce.",
+      "relais_deja_utilise": "Un de ces relais sert déjà à une autre pièce : un relais n'appartient qu'à une pièce.",
+      "volets_plafond_trop_bas": "La température d'activation doit être d'au moins {minimum} °C : 2 °C au-dessus de la température Confort.",
+      "volets_aucun_choisi": "Choisissez au moins un volet, ou décochez « Piloter les volets ».",
+      "nom_reserve": "Ce nom est réservé au programme de la semaine : choisissez-en un autre.",
+      "volets_chaine_incomplete": "Une règle d'ouverture du matin a des volets déclencheurs sans volet à ouvrir, ou l'inverse.",
+      "volets_chaine_soir_incomplete": "« Fermer le dernier volet le soir » demande des volets surveillés et un volet à fermer en dernier.",
+      "volets_chaine_dernier_surveille": "Le volet à fermer en dernier ne peut pas faire partie des volets surveillés."
+    },
+    "abort": {
+      "already_configured": "L'intégration est déjà configurée."
+    },
+    "create_entry": {
+      "default": "{schema}\nL'intégration est installée. Dernière étape : ouvrez « Chauffage » dans la barre latérale, onglet Programme. Vérifiez la semaine proposée pour chaque zone, puis appuyez sur Enregistrer. Pour une exception, ajoutez un événement plus bas dans le même onglet Programme."
+    }
+  },
+  "config_subentries": {
+    "piece": {
+      "step": {
+        "user": {
+          "title": "Ajouter une pièce",
+          "description": "{schema}\nChoisissez une pièce déjà reconnue par Home Assistant, ou saisissez-la vous-même.{erreurs}",
+          "data": {
+            "choix": "Pièce à ajouter"
+          },
+          "data_description": {
+            "choix": "Les pièces proposées ont déjà un thermomètre."
+          }
+        },
+        "piece": {
+          "title": "Pièce",
+          "description": "Nommez la pièce : {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Nom de la pièce",
+            "zone_ha": "Pièce de Home Assistant",
+            "appareil_sonde": "Appareil du thermomètre",
+            "appareils_tetes": "Appareils des têtes thermostatiques",
+            "zone": "Zone de programmation",
+            "relais": "Relais des radiateurs de cette pièce"
+          },
+          "data_description": {
+            "nom": "Le nom affiché dans l'application. Exemple : Séjour.",
+            "sonde": "Le thermomètre de la pièce, jamais celui d'une tête.",
+            "tetes": "Les têtes de cette pièce. Une tête n'appartient qu'à une pièce.",
+            "zone_ha": "Le thermomètre et les têtes de cette pièce de Home Assistant sont retrouvés automatiquement.",
+            "appareil_sonde": "Facultatif si la pièce de Home Assistant est choisie. Jamais l'appareil d'une tête.",
+            "appareils_tetes": "Facultatif si la pièce de Home Assistant est choisie. Un appareil n'appartient qu'à une pièce.",
+            "zone": "La zone du calendrier qui pilote cette pièce. Exemple : Jour.",
+            "relais": "Un relais par radiateur : une pièce peut en avoir plusieurs, mais un relais n'appartient qu'à une pièce."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Fenêtres de la pièce (pour le soleil)",
+              "description": "Le soleil qui entre réchauffe la pièce. Donnez chaque fenêtre ou baie : largeur, hauteur, orientation, et son volet s'il y en a un.",
+              "data": {
+                "fenetres": "Fenêtres"
+              },
+              "data_description": {
+                "fenetres": "Un bouton Ajouter par fenêtre. Exemple : 120 × 140 cm, plein sud. Facultatif : vous pourrez les ajouter plus tard."
+              }
+            },
+            "options_piece": {
+              "name": "Options de la pièce",
+              "description": "Réglages rares, à ne changer qu'au besoin.",
+              "data": {
+                "douche": "Pièce avec douche",
+                "occupation_nuit": "Pièce occupée la nuit",
+                "chaudiere_seule_limitee": "Petite pièce : ne jamais allumer la chaudière pour elle seule",
+                "ouverte_sur": "Cette pièce suit une pièce voisine plus grande",
+                "tolerance_ouverte": "Écart accepté (°C)"
+              },
+              "data_description": {
+                "douche": "Demande un capteur d'humidité et l'option « Humidité ».",
+                "occupation_nuit": "Demande un capteur d'humidité et l'option « Humidité ».",
+                "chaudiere_seule_limitee": "Elle chauffe quand une autre pièce chauffe déjà, ou juste avant.",
+                "ouverte_sur": "À régler dans la petite pièce : pour une cuisine ouverte sur le salon, choisissez le salon. Elle n'allume pas la chaudière seule. « Aucune » : pièce indépendante.",
+                "tolerance_ouverte": "Écart de température accepté avec la pièce voisine plus grande."
+              }
+            },
+            "avance_piece": {
+              "name": "Avancé : choisir les capteurs à la main",
+              "description": "À n'utiliser que si la détection s'est trompée : ces choix remplacent la pièce de Home Assistant et les appareils.",
+              "data": {
+                "sonde": "Thermomètre de la pièce",
+                "tetes": "Têtes thermostatiques",
+                "humidite": "Capteur d'humidité (facultatif)"
+              },
+              "data_description": {
+                "sonde": "Le thermomètre de la pièce, jamais celui d'une tête.",
+                "tetes": "Les têtes de cette pièce.",
+                "humidite": "Nécessaire pour les options douche et occupation de nuit."
+              }
+            }
+          }
+        },
+        "tete": {
+          "title": "Tête {numero} sur {total}",
+          "description": "{schema}\nLes capteurs de batterie et de signal sont retrouvés tout seuls. N'ouvrez « Avancé » que pour corriger la détection.{erreurs}",
+          "data": {
+            "nom": "Nom de la tête"
+          },
+          "data_description": {
+            "nom": "Le nom affiché dans l'application. Exemple : Chambre.",
+            "sonde_deportee": "Sert à envoyer à la tête la température mesurée dans la pièce ; proposée d'après l'appareil.",
+            "sonde_deportee_choix": "L'interrupteur ou la liste qui active la sonde externe de la tête.",
+            "decalage_entite": "Le réglage de correction de la tête, s'il existe."
+          },
+          "sections": {
+            "avance": {
+              "name": "Avancé",
+              "description": "À changer seulement si la détection s'est trompée.",
+              "data": {
+                "choix_externe": "Option « sonde externe »",
+                "choix_interne": "Option « sonde interne »",
+                "sonde_deportee": "Température envoyée à la tête",
+                "sonde_deportee_choix": "Choix de la sonde",
+                "decalage_entite": "Correction de température de la tête"
+              },
+              "data_description": {
+                "choix_externe": "L'option de la liste de l'appareil qui active la sonde externe.",
+                "choix_interne": "L'option qui rend à la tête sa sonde interne.",
+                "sonde_deportee": "Sert à envoyer à la tête la température mesurée dans la pièce.",
+                "sonde_deportee_choix": "L'interrupteur ou la liste qui active la sonde externe de la tête.",
+                "decalage_entite": "Le réglage de correction de la tête, s'il existe."
+              }
+            }
+          }
+        },
+        "fenetres": {
+          "title": "Fenêtres de {piece}",
+          "description": "{schema}\nLaissez la surface vide pour passer. Décochez « Ajouter une autre fenêtre » pour terminer.{erreurs}",
+          "data": {
+            "surface": "Surface de la fenêtre (m²)",
+            "orientation": "Orientation",
+            "volet": "Volet roulant (facultatif)",
+            "autre": "Ajouter une autre fenêtre"
+          },
+          "data_description": {
+            "surface": "En m². Exemple : 1,5. Laissez vide pour passer.",
+            "orientation": "La direction vers laquelle la vitre est tournée. Exemple : Sud.",
+            "volet": "Facultatif : permet de tenir compte du volet fermé.",
+            "autre": "Cochez pour décrire une autre fenêtre de cette pièce."
+          }
+        },
+        "constat": {
+          "title": "Ce que l'intégration a trouvé",
+          "description": "{schema}\n{constat}\n\n« Prêt » : rien à faire. « À vérifier » : l'intégration fonctionne, mais un point mérite votre attention. Tout reste modifiable.",
+          "data": {}
+        },
+        "piece_electrique": {
+          "title": "Pièce",
+          "description": "Nommez la pièce : {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Nom de la pièce",
+            "zone_ha": "Pièce de Home Assistant",
+            "appareil_sonde": "Appareil du thermomètre",
+            "zone": "Zone de programmation",
+            "relais": "Relais des radiateurs de cette pièce"
+          },
+          "data_description": {
+            "nom": "Le nom affiché dans l'application. Exemple : Séjour.",
+            "zone_ha": "Son thermomètre est retrouvé automatiquement.",
+            "appareil_sonde": "Facultatif si la pièce de Home Assistant est choisie.",
+            "zone": "La zone du calendrier qui pilote cette pièce. Exemple : Jour.",
+            "relais": "Un relais par radiateur : une pièce peut en avoir plusieurs, mais un relais n'appartient qu'à une pièce."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Fenêtres de la pièce (pour le soleil)",
+              "description": "Le soleil qui entre réchauffe la pièce. Donnez chaque fenêtre ou baie : largeur, hauteur, orientation, et son volet s'il y en a un.",
+              "data": {
+                "fenetres": "Fenêtres"
+              },
+              "data_description": {
+                "fenetres": "Un bouton Ajouter par fenêtre. Exemple : 120 × 140 cm, plein sud. Facultatif : vous pourrez les ajouter plus tard."
+              }
+            },
+            "options_piece": {
+              "name": "Options de la pièce",
+              "description": "Réglages rares, à ne changer qu'au besoin.",
+              "data": {
+                "douche": "Pièce avec douche",
+                "occupation_nuit": "Pièce occupée la nuit",
+                "ouverte_sur": "Cette pièce suit une pièce voisine plus grande",
+                "tolerance_ouverte": "Écart accepté (°C)"
+              },
+              "data_description": {
+                "douche": "Demande un capteur d'humidité et l'option « Humidité ».",
+                "occupation_nuit": "Demande un capteur d'humidité et l'option « Humidité ».",
+                "ouverte_sur": "À régler dans la petite pièce : pour une cuisine ouverte sur le salon, choisissez le salon. Elle ne chauffe pas seule. « Aucune » : pièce indépendante.",
+                "tolerance_ouverte": "Écart de température accepté avec la pièce voisine plus grande."
+              }
+            },
+            "avance_piece": {
+              "name": "Avancé : choisir les capteurs à la main",
+              "description": "À n'utiliser que si la détection s'est trompée : ces choix remplacent la pièce de Home Assistant et les appareils.",
+              "data": {
+                "sonde": "Thermomètre de la pièce",
+                "humidite": "Capteur d'humidité (facultatif)"
+              },
+              "data_description": {
+                "sonde": "Le thermomètre de la pièce.",
+                "humidite": "Nécessaire pour les options douche et occupation de nuit."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Corrigez la valeur indiquée en haut du formulaire.",
+        "liste_invalide": "Saisissez des nombres séparés par des virgules.",
+        "sonde_introuvable": "Aucun thermomètre trouvé : choisissez une pièce de Home Assistant ou l'appareil d'un thermomètre.",
+        "sonde_est_une_tete": "Cet appareil est une tête : choisissez un vrai thermomètre.",
+        "tetes_introuvables": "Aucune tête trouvée : choisissez une pièce de Home Assistant ou des appareils de têtes.",
+        "fenetre_invalide": "Une fenêtre est incomplète : orientation (ou angle de 0 à 360), largeur et hauteur (10 à 1000 cm).",
+        "relais_manquants": "Choisissez au moins un relais : un par radiateur de la pièce.",
+        "relais_deja_utilise": "Un de ces relais sert déjà à une autre pièce : un relais n'appartient qu'à une pièce."
+      },
+      "abort": {},
+      "initiate_flow": {
+        "user": "Ajouter une pièce",
+        "reconfigure": "Reconfigurer"
+      },
+      "entry_type": "Pièce"
+    },
+    "zone": {
+      "step": {
+        "zone": {
+          "title": "Zone de chauffage",
+          "description": "{schema}\nUne zone = des pièces qui chauffent aux mêmes heures.{avertissement}\n\nTitres du calendrier : {titres}{erreurs}",
+          "data": {
+            "nom": "Nom de la zone",
+            "code": "Repère calendrier",
+            "pieces": "Pièces de cette zone"
+          },
+          "data_description": {
+            "nom": "Ex. : Zone jour, Étage nord.",
+            "code": "Début du titre des événements du calendrier, ex. : Z1 - Confort. Laissez vide : on prend les initiales du nom.",
+            "pieces": "Cocher une pièce d'une autre zone l'y retire automatiquement."
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Corrigez la valeur indiquée en haut du formulaire.",
+        "code_invalide": "Ce repère calendrier ne convient pas : majuscules, chiffres et _ seulement, 20 caractères au plus.",
+        "code_en_double": "Ce repère calendrier est déjà pris par une autre zone : choisissez-en un autre.",
+        "zone_sans_piece": "Cochez au moins une pièce."
+      },
+      "abort": {
+        "zone_modifiee": "{message}"
+      },
+      "initiate_flow": {
+        "user": "Ajouter une zone",
+        "reconfigure": "Reconfigurer"
+      },
+      "entry_type": "Zone"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Chauffage prédictif",
+        "description": "Que voulez-vous régler ?",
+        "menu_options": {
+          "constat": "Ce que l'intégration a trouvé",
+          "chaudiere": "Chaudière",
+          "tetes": "Têtes thermostatiques",
+          "meteo": "Météo et thermomètre extérieur",
+          "calendrier": "Calendrier à lire",
+          "options": "Options et notifications",
+          "avance": "Réglages avancés",
+          "mode": "Mode de marche",
+          "mise_en_service": "Mise en service",
+          "memoire": "Mémoire apprise",
+          "importer_fiche": "Importer une fiche (avancé)",
+          "essai_tetes": "Essai des têtes",
+          "volets": "Volets roulants",
+          "essai_radiateurs": "Essai des radiateurs"
+        }
+      },
+      "chaudiere": {
+        "title": "Chaudière",
+        "description": "{schema}\nChoisissez comment la chaudière est commandée.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "commande": "Commande de la chaudière",
+          "relais": "Relais de la chaudière",
+          "marche": "Capteur de marche (facultatif)",
+          "piece_securite": "Pièce de référence de la sécurité"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "commande": "« Un relais commande la chaudière » : l'intégration l'allume. « La chaudière fonctionne seule » : elle démarre d'elle-même.",
+          "relais": "L'interrupteur qui allume la chaudière. Exemple : Relais chaudière.",
+          "marche": "Facultatif, si la chaudière démarre seule : un capteur qui indique qu'elle chauffe.",
+          "piece_securite": "Pièce dont les têtes restent ouvertes si le relais est fermé à la main. « Automatique » : le salon ou le séjour, sinon la pièce la plus vitrée, sinon la première."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Coupure de secours du relais",
+            "description": "Le relais s'ouvre seul si l'intégration cesse de lui envoyer des ordres.",
+            "data": {
+              "minuterie": "Activer la coupure de secours",
+              "minuterie_minutes": "Délai de coupure (minutes)"
+            },
+            "data_description": {
+              "minuterie": "Le relais s'éteint seul si Home Assistant ne répond plus ; l'appareil est reconnu automatiquement.",
+              "minuterie_minutes": "Entre 6 et 109 minutes ; l'ordre est renouvelé toutes les 5 minutes. Exemple : 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Têtes thermostatiques",
+        "description": "{schema}\n{constat}{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "consigne_ouverture": "Température d'ouverture (°C)",
+          "consigne_fermeture": "Température de fermeture (°C)",
+          "decalage": "Correction de température (°C)",
+          "apprendre_decalage": "Apprendre le décalage des têtes"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "role": "Vanne : la tête s'ouvre ou se ferme. Consigne : la tête règle elle-même sa vanne.",
+          "consigne_ouverture": "Température envoyée à une tête pour l'ouvrir en grand. Exemple : 30.",
+          "consigne_fermeture": "Température envoyée à une tête pour la fermer. Exemple : 5.",
+          "decalage": "Laissez vide pour ne pas toucher au réglage des têtes.",
+          "apprendre_decalage": "À la fin d'une période Confort, compare la température lue par chaque tête à celle de sa pièce et en déduit son décalage. Cochée par défaut."
+        },
+        "sections": {
+          "avance": {
+            "name": "Avancé",
+            "description": "À changer seulement si la proposition ne convient pas.",
+            "data": {
+              "confirmation": "Comment savoir qu'une tête chauffe",
+              "role": "Fonctionnement des têtes"
+            },
+            "data_description": {
+              "confirmation": "Le choix normal : la tête indique elle-même si elle chauffe.",
+              "role": "Vanne : la tête s'ouvre ou se ferme. Consigne : la tête règle elle-même sa vanne."
+            }
+          }
+        }
+      },
+      "options": {
+        "title": "Options et notifications",
+        "description": "Vous pourrez activer ces fonctions plus tard depuis l'onglet Fonctions du panneau Chauffage.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "humidite": "Option humidité",
+          "volets": "Option volets",
+          "essais": "Essais pendant l'absence",
+          "piles": "Suivi des piles",
+          "notifications": "Notifications"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "humidite": "Utilise les capteurs d'humidité des pièces.",
+          "volets": "Tient compte des volets roulants des fenêtres.",
+          "essais": "Autorise de courts essais de chauffe quand la maison est vide.",
+          "piles": "Suit l'usure des piles de vos thermomètres et autres appareils sans fil.",
+          "notifications": "Où envoyer les alertes. Exemple : l'application mobile."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gaz",
+            "description": "Seulement si vous suivez votre gaz avec l'intégration GrDF Gazpar, à installer depuis le Marketplace de Home Assistant. Ses relevés arrivent 2 à 3 jours après la consommation.",
+            "data": {
+              "gazpar": "Capteur de consommation de gaz",
+              "prix_kwh": "Prix du kWh (€)",
+              "debut_journee_h": "Heure de début de journée du gaz (h)"
+            },
+            "data_description": {
+              "gazpar": "Le capteur de l'intégration GrDF Gazpar. Laissez vide sans suivi du gaz.",
+              "prix_kwh": "Sert à calculer le coût du gaz, hors abonnement.",
+              "debut_journee_h": "L'heure à laquelle votre fournisseur change de journée. Exemple : 6 pour GRDF."
+            }
+          }
+        }
+      },
+      "avance": {
+        "title": "Réglages avancés",
+        "description": "{schema}\nCes réglages affinent le calcul. Laissez un champ vide pour garder la valeur de votre type de chauffage : n'en changez un que si vous savez pourquoi.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "RETARD_REPONSE_DEFAUT_H": "Retard de réponse initial (h)",
+          "VITESSE_MONTEE_DEFAUT": "Vitesse de montée initiale (°C/h)",
+          "DALLE_FROIDE_MIN": "Durée d'arrêt d'un émetteur froid (min)",
+          "RESTITUTION_DALLE_MIN": "Durée de restitution après l'arrêt (min)",
+          "DERIVE_FENETRE_MIN": "Baisse due à une fenêtre : durée minimale (min)",
+          "DERIVE_FENETRE_MAX_MIN": "Baisse due à une fenêtre : durée maximale (min)",
+          "DERIVE_PLATEAU_MIN": "Plateau de température : durée minimale (min)",
+          "DERIVE_VITESSE_MAX": "Vitesse de dérive maximale (°C/h)",
+          "VITESSE_MAX": "Vitesse de montée maximale plausible (°C/h)",
+          "CHAUFFE_SANS_PROGRES_H": "Chauffe sans progrès avant alerte (h)",
+          "MARGE_PROGRES_APRES_RETARD_H": "Marge de progrès après le retard (h)",
+          "SAUT_BRUSQUE_C": "Saut brusque de température (°C)",
+          "PRECHAUFFE_MAX_H": "Préchauffe maximale (h)",
+          "DALLE_BORNE_H": "Borne de temps de l'émetteur (h)",
+          "GRILLE_Q": "Grille de puissance (liste)",
+          "GRILLE_TAU": "Grille de constante de temps (liste)",
+          "GRILLE_THETA": "Grille de retard (liste)",
+          "FENETRE_APRES_ARRET_MIN": "Fenêtre ouverte : détection après arrêt (min)",
+          "RELANCE_CLOT_APRES_MIN": "Relance après clôture (min)",
+          "INITIALISATION_MIN": "Durée d'initialisation (min)",
+          "DALLE_VIDE_H": "Durée pour considérer l'émetteur vide (h)",
+          "VITESSE_MAX_SANS_SOURCE": "Vitesse maximale sans source de chaleur (°C/h)",
+          "HORIZON_SIMULATION_H": "Horizon de simulation (h)",
+          "MARGE_ARRIVEE_MIN": "Marge d'arrivée (min)",
+          "ARRIVEE_ERREUR_MAX_MIN": "Erreur d'arrivée maximale (min)",
+          "MARCHE_CONTINUE_ALERTE_H": "Marche continue avant alerte (h)",
+          "OSCILLATION_DEMARRAGES": "Démarrages signalant une oscillation",
+          "DEMARRAGES_JOUR_ALERTE": "Démarrages par jour avant alerte",
+          "TOLERANCE_ARRIVEE": "Tolérance d'arrivée (°C)",
+          "MARCHE_JOUR_ALERTE_H": "Marche par jour avant alerte (h)",
+          "JOURS_APPRENTISSAGE_MIN": "Jours d'apprentissage avant que le modèle air + émetteur prenne la main"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "RETARD_REPONSE_DEFAUT_H": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "VITESSE_MONTEE_DEFAUT": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "DALLE_FROIDE_MIN": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "RESTITUTION_DALLE_MIN": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "DERIVE_FENETRE_MIN": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "DERIVE_FENETRE_MAX_MIN": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "DERIVE_PLATEAU_MIN": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "DERIVE_VITESSE_MAX": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "VITESSE_MAX": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "CHAUFFE_SANS_PROGRES_H": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "MARGE_PROGRES_APRES_RETARD_H": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "SAUT_BRUSQUE_C": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "PRECHAUFFE_MAX_H": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "DALLE_BORNE_H": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "GRILLE_Q": "Laissez vide pour garder la valeur de votre type de chauffage. Nombres séparés par des virgules.",
+          "GRILLE_TAU": "Laissez vide pour garder la valeur de votre type de chauffage. Nombres séparés par des virgules.",
+          "GRILLE_THETA": "Laissez vide pour garder la valeur de votre type de chauffage. Nombres séparés par des virgules.",
+          "FENETRE_APRES_ARRET_MIN": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "RELANCE_CLOT_APRES_MIN": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "INITIALISATION_MIN": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "DALLE_VIDE_H": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "VITESSE_MAX_SANS_SOURCE": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "HORIZON_SIMULATION_H": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "MARGE_ARRIVEE_MIN": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "ARRIVEE_ERREUR_MAX_MIN": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "MARCHE_CONTINUE_ALERTE_H": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "OSCILLATION_DEMARRAGES": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "DEMARRAGES_JOUR_ALERTE": "Laissez vide pour garder la valeur de votre type de chauffage.",
+          "TOLERANCE_ARRIVEE": "Écart toléré sous la température voulue à l'heure d'arrivée, de 0 à 1,5 °C. Vide : 0,5 °C. Plus l'écart est grand, plus le chauffage démarre tard et consomme peu.",
+          "MARCHE_JOUR_ALERTE_H": "Heures de chauffe par jour qui déclenchent une alerte (6 à 24). Vide : valeur par défaut.",
+          "JOURS_APPRENTISSAGE_MIN": "Nombre de jours d'apprentissage (1 à 60) avant que le modèle air + émetteur prenne la main. Vide : valeur par défaut."
+        }
+      },
+      "mode": {
+        "title": "Mode de marche",
+        "description": "{schema}\nEn observation, rien n'est commandé. Passez à la simulation pour lancer le compte des 3 jours avant le pilotage réel.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "actif": "Passer à la simulation"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "actif": "Cochée : l'intégration calcule sans rien commander. Un autre système peut continuer à piloter."
+        }
+      },
+      "importer_fiche": {
+        "title": "Importer une fiche",
+        "description": "Remplace la configuration par celle d'un fichier de fiche (.yaml). La mémoire apprise est conservée.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "fichier": "Fichier de fiche"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "fichier": "Un fichier de fiche (.yaml) à téléverser depuis votre appareil."
+        }
+      },
+      "importer_confirmer": {
+        "title": "Confirmer l'import",
+        "description": "La fiche contient {pieces} pièce(s) et {zones} zone(s).{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "confirmer": "Je confirme le remplacement"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "confirmer": "Les pièces et zones actuelles seront remplacées ; la mémoire apprise est conservée."
+        }
+      },
+      "memoire": {
+        "title": "{titre}",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "action": "Que voulez-vous faire ?",
+          "fichier": "Fichier de diagnostics (.json)",
+          "correspond": "Cette pièce correspond à",
+          "appareil_correspond": "Cet appareil correspond à",
+          "confirmer": "Oui, remplacer la mémoire",
+          "annuler": "Annuler et revenir au menu"
+        },
+        "data_description": {}
+      },
+      "mise_en_service": {
+        "title": "Mise en service",
+        "description": "{schema}\n**Avant le pilotage réel, il reste :**\n{reste}\n\nLes têtes et les 3 jours de simulation sont mesurés : rien à cocher pour eux.",
+        "data": {
+          "tetes_essayees": "Les têtes ont été essayées (elles s'ouvrent et se ferment)",
+          "relais_pose": "Le relais de la chaudière est posé et essayé par une personne compétente",
+          "simulation_3j": "Au moins 3 jours de simulation ont été relus et semblent justes",
+          "securite_plancher": "Plancher : départ limité (environ 35 °C) et thermostat de sécurité en série avec le relais, vérifiés par une personne compétente",
+          "tetes_acceptees": "Têtes échouées à l'essai"
+        },
+        "data_description": {
+          "relais_pose": "Cochez seulement quand le relais est posé et essayé, par exemple par votre chauffagiste ou un électricien.",
+          "securite_plancher": "Sans cette sécurité, un plancher peut devenir trop chaud : le pilotage réel reste impossible.",
+          "tetes_acceptees": "Cochez une tête pour continuer malgré son échec. Vous pouvez refaire l'essai à tout moment."
+        }
+      },
+      "essai_tetes": {
+        "title": "Essai des têtes",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Têtes à essayer",
+          "proche": "Je suis près des radiateurs et je peux les toucher"
+        },
+        "data_description": {
+          "tetes": "Cochez les têtes à ouvrir puis refermer.",
+          "proche": "L'essai ouvre vraiment les têtes : restez près des radiateurs."
+        }
+      },
+      "essai_tetes_en_cours": {
+        "title": "Essai des têtes en cours",
+        "data": {},
+        "data_description": {}
+      },
+      "essai_tetes_rapport": {
+        "title": "Résultat de l'essai des têtes",
+        "description": "{schema}\n{texte}\n\nValidez pour mémoriser ces résultats. Une tête échouée ne bloque rien : vous la confirmerez dans « Mise en service ».",
+        "data": {},
+        "data_description": {}
+      },
+      "constat": {
+        "title": "Ce que l'intégration a trouvé",
+        "description": "{schema}\n{constat}\n\nVoici les appareils actuels de chaque pièce. Rien n'est modifié ici.",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci."
+        }
+      },
+      "meteo": {
+        "title": "Météo",
+        "description": "La météo sert à anticiper le froid et le soleil.\n\nFacultatif. Un thermomètre dehors, à l'ombre, mesure le froid réel chez vous ; sinon on utilise la météo, moins précise. Conseil : face nord, à l'abri de la pluie.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "previsions": "Prévisions météo",
+          "nebulosite": "Nébulosité (facultatif)",
+          "sonde_exterieure": "Thermomètre extérieur (facultatif)"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "previsions": "Servent à démarrer plus tôt quand le froid arrive.",
+          "nebulosite": "Le soleil chauffe gratuitement les pièces vitrées : par temps clair, le chauffage démarre plus tard. Choisissez la source la plus proche de chez vous ; sans elle, le soleil est ignoré.",
+          "sonde_exterieure": "Sert à mesurer le froid réel chez vous."
+        },
+        "sections": {
+          "avance": {
+            "name": "Autres capteurs météo",
+            "description": "Seulement si vous avez ces capteurs.",
+            "data": {
+              "nuages": "Capteur de nuages (facultatif)",
+              "uv": "Capteur d'ultraviolets (facultatif)"
+            },
+            "data_description": {
+              "nuages": "Mesure la couverture nuageuse, pour mieux estimer le soleil reçu.",
+              "uv": "Mesure le rayonnement du soleil, pour mieux estimer le soleil reçu."
+            }
+          }
+        }
+      },
+      "calendrier_choix": {
+        "title": "Calendrier des exceptions",
+        "description": "{schema}\nLa semaine se règle après l'installation, dans la grille. Ce calendrier note vos exceptions : vacances, jour férié, invités.\n\n'<details><summary>'Comment noter une exception ?'</summary>'\n\n- {regle}\n- Modes reconnus : Confort, Éco, Absent, Hors-gel.\n- Vacances : un événement Absent sur toute la durée.\n- Jour férié : un événement Confort aux heures voulues.\n- Mettez l'heure où vous voulez avoir chaud, pas l'heure d'allumage.\n\n'</details>'",
+        "data": {
+          "mode": "Votre choix",
+          "revenir": "← Revenir à l'écran précédent"
+        },
+        "data_description": {
+          "mode": "Vous pourrez le changer plus tard dans Configurer.",
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Votre calendrier",
+        "description": "Choisissez le calendrier que le chauffage lira. Rien n'y sera écrit.",
+        "data": {
+          "calendrier": "Calendrier",
+          "revenir": "← Revenir à l'écran précédent"
+        },
+        "data_description": {
+          "calendrier": "Votre calendrier reste tel quel : rien n'y est ajouté ni modifié.",
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci."
+        }
+      },
+      "calendrier_creation": {
+        "title": "Nouveau calendrier",
+        "description": "Un calendrier vide sera créé pour vos exceptions.",
+        "data": {
+          "nom": "Nom du calendrier",
+          "revenir": "← Revenir à l'écran précédent"
+        },
+        "data_description": {
+          "nom": "Sert à le retrouver dans Home Assistant. Ex. : Chauffage.",
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci."
+        }
+      },
+      "volets": {
+        "title": "Volets roulants",
+        "description": "{schema}\nL'intégration ouvre le matin, ferme le soir et protège de la chaleur les volets choisis. Tant que « Pilotage réel des volets » est éteint, elle note seulement ce qu'elle aurait fait.\n{texte}",
+        "data": {
+          "actif": "Piloter les volets",
+          "volets": "Volets pilotés",
+          "chambres": "Chambres (ouverture plus tardive)",
+          "heure_vie": "Ouverture des pièces de vie",
+          "heure_chambres": "Ouverture des chambres",
+          "soir_avant_min": "Fermeture avant coucher du soleil en cas d'absence",
+          "periode": "Période",
+          "plafond_chaud": "Température d'activation de la protection solaire",
+          "ouverts_absence": "Ouverts aussi pendant une absence",
+          "presence": "Capteur de présence (facultatif)"
+        },
+        "data_description": {
+          "actif": "Cochez pour que l'intégration calcule les mouvements des volets.",
+          "volets": "Seuls ces volets sont concernés, aucun autre n'est touché.",
+          "chambres": "Ces pièces s'ouvrent plus tard le matin.",
+          "heure_vie": "Heure avant laquelle un volet de pièce de vie ne s'ouvre jamais. Exemple : 07:30.",
+          "heure_chambres": "Heure avant laquelle un volet de chambre ne s'ouvre jamais. Exemple : 09:00.",
+          "soir_avant_min": "Minutes avant le coucher du soleil où les volets se ferment, une fois par soir. Exemple : 30. Un nombre négatif ferme après le coucher.",
+          "periode": "Automatique : les prévisions des jours qui viennent décident. Vous pouvez imposer la période chaude ou froide.",
+          "plafond_chaud": "Température intérieure à partir de laquelle on ferme avant l'arrivée du soleil. Au moins 2 °C au-dessus de la température Confort. Exemple : 22,5 °C.",
+          "ouverts_absence": "Quand une zone est en Absent, seuls ces volets continuent de vivre normalement, les autres restent fermés.",
+          "presence": "Si vous en choisissez un, la fermeture du soir n'a lieu que si personne n'a été détecté de la journée."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Fonctions à activer",
+            "description": "Chaque fonction a aussi son interrupteur dans l'onglet Volets du panneau Chauffage.",
+            "data": {
+              "matin": "Ouverture du matin",
+              "soir": "Fermeture du soir",
+              "solaire": "Protection solaire",
+              "humain": "Respect du geste humain",
+              "absence": "Mode absence",
+              "presence": "Capteur de présence",
+              "chaine_matin": "Ouvrir tous les volets",
+              "chaine_soir": "Fermer le dernier volet"
+            },
+            "data_description": {
+              "matin": "Ouvre les volets le matin, après le lever du soleil et jamais avant l'heure choisie.",
+              "soir": "Ferme les volets une fois par soir, avant le coucher du soleil, si personne n'est passé de la journée ou si une zone est en Absent.",
+              "solaire": "En période chaude, ferme la fenêtre avant que le soleil n'arrive et la rouvre ensuite. En période froide, le soleil entre toujours.",
+              "humain": "Laisse un volet tranquille pendant 2 h après un geste de votre main. Décochée, l'intégration pourra annuler un mouvement fait à la main.",
+              "absence": "Quand une zone est en Absent, seuls les volets cochés « Ouverts aussi pendant une absence » vivent normalement, les autres restent fermés.",
+              "presence": "Si le capteur de présence a détecté quelqu'un dans la journée, les volets ne se ferment pas le soir.",
+              "chaine_matin": "Le matin, quand vous ouvrez un volet à la main, les autres s'ouvrent aussi. Les chambres ne bougent pas, sauf si vous les avez choisies. Les règles se règlent dans les sections ci-dessous.",
+              "chaine_soir": "Le soir, quand tous les autres volets sont fermés, le dernier se ferme. Les volets se règlent dans la section ci-dessous."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Ouvrir tous les volets, règle 1",
+            "description": "Quand vous ouvrez l'un des volets déclencheurs, les volets à ouvrir s'ouvrent.",
+            "data": {
+              "declencheurs": "Volets déclencheurs",
+              "cibles": "Volets à ouvrir",
+              "debut": "Heure de début",
+              "fin": "Heure de fin",
+              "jours": "Jours"
+            },
+            "data_description": {
+              "declencheurs": "Quand vous ouvrez l'un d'eux à la main, la règle s'applique.",
+              "cibles": "Ces volets s'ouvrent, sauf si vous les avez touchés dans les 2 dernières heures.",
+              "debut": "La règle ne s'applique qu'à partir de cette heure. Exemple : 07:00.",
+              "fin": "La règle ne s'applique plus à partir de cette heure. Exemple : 10:00.",
+              "jours": "Aucun jour coché : tous les jours. Exemple : du lundi au vendredi."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Ouvrir tous les volets, règle 2",
+            "description": "Quand vous ouvrez l'un des volets déclencheurs, les volets à ouvrir s'ouvrent.",
+            "data": {
+              "declencheurs": "Volets déclencheurs",
+              "cibles": "Volets à ouvrir",
+              "debut": "Heure de début",
+              "fin": "Heure de fin",
+              "jours": "Jours"
+            },
+            "data_description": {
+              "declencheurs": "Quand vous ouvrez l'un d'eux à la main, la règle s'applique.",
+              "cibles": "Ces volets s'ouvrent, sauf si vous les avez touchés dans les 2 dernières heures.",
+              "debut": "La règle ne s'applique qu'à partir de cette heure. Exemple : 07:00.",
+              "fin": "La règle ne s'applique plus à partir de cette heure. Exemple : 10:00.",
+              "jours": "Aucun jour coché : tous les jours. Exemple : du lundi au vendredi."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Ouvrir tous les volets, règle 3",
+            "description": "Quand vous ouvrez l'un des volets déclencheurs, les volets à ouvrir s'ouvrent.",
+            "data": {
+              "declencheurs": "Volets déclencheurs",
+              "cibles": "Volets à ouvrir",
+              "debut": "Heure de début",
+              "fin": "Heure de fin",
+              "jours": "Jours"
+            },
+            "data_description": {
+              "declencheurs": "Quand vous ouvrez l'un d'eux à la main, la règle s'applique.",
+              "cibles": "Ces volets s'ouvrent, sauf si vous les avez touchés dans les 2 dernières heures.",
+              "debut": "La règle ne s'applique qu'à partir de cette heure. Exemple : 07:00.",
+              "fin": "La règle ne s'applique plus à partir de cette heure. Exemple : 10:00.",
+              "jours": "Aucun jour coché : tous les jours. Exemple : du lundi au vendredi."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Ouvrir tous les volets, règle 4",
+            "description": "Quand vous ouvrez l'un des volets déclencheurs, les volets à ouvrir s'ouvrent.",
+            "data": {
+              "declencheurs": "Volets déclencheurs",
+              "cibles": "Volets à ouvrir",
+              "debut": "Heure de début",
+              "fin": "Heure de fin",
+              "jours": "Jours"
+            },
+            "data_description": {
+              "declencheurs": "Quand vous ouvrez l'un d'eux à la main, la règle s'applique.",
+              "cibles": "Ces volets s'ouvrent, sauf si vous les avez touchés dans les 2 dernières heures.",
+              "debut": "La règle ne s'applique qu'à partir de cette heure. Exemple : 07:00.",
+              "fin": "La règle ne s'applique plus à partir de cette heure. Exemple : 10:00.",
+              "jours": "Aucun jour coché : tous les jours. Exemple : du lundi au vendredi."
+            }
+          },
+          "chaine_soir": {
+            "name": "Fermer le dernier volet",
+            "description": "Quand vous avez fermé tous les volets surveillés, le dernier volet se ferme s'il est resté ouvert.",
+            "data": {
+              "surveilles": "Volets surveillés",
+              "dernier": "Volet à fermer en dernier",
+              "debut": "Début de la plage du soir",
+              "fin": "Fin de la plage du soir",
+              "verif_debut": "Début des vérifications",
+              "verif_fin": "Fin des vérifications",
+              "verif_pas_min": "Minutes entre deux vérifications"
+            },
+            "data_description": {
+              "surveilles": "Quand vous avez fermé tous ces volets, le dernier se ferme.",
+              "dernier": "Ce volet se ferme quand tous les volets surveillés sont fermés.",
+              "debut": "La fermeture suit un volet que vous fermez à partir de cette heure. Exemple : 19:00.",
+              "fin": "La plage peut passer minuit. Exemple : 05:00.",
+              "verif_debut": "Début de la plage où l'intégration revérifie, au cas où un état ne serait pas remonté. Exemple : 21:00.",
+              "verif_fin": "Fin de cette plage, qui peut passer minuit. Exemple : 01:00.",
+              "verif_pas_min": "0 : aucune vérification. Sinon, une vérification toutes les N minutes dans cette plage. Exemple : 30."
+            }
+          }
+        }
+      },
+      "essai_radiateurs": {
+        "title": "Essai des radiateurs",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Radiateurs à essayer",
+          "proche": "Je suis près des radiateurs et je peux les toucher"
+        },
+        "data_description": {
+          "tetes": "Cochez les radiateurs à allumer puis éteindre.",
+          "proche": "L'essai allume vraiment les radiateurs : restez à côté."
+        }
+      },
+      "essai_radiateurs_en_cours": {
+        "title": "Essai des radiateurs en cours",
+        "data": {},
+        "data_description": {}
+      },
+      "essai_radiateurs_rapport": {
+        "title": "Résultat de l'essai des radiateurs",
+        "description": "{schema}\n{texte}\n\nValidez pour mémoriser ces résultats. Un radiateur échoué ne bloque rien : vous le confirmerez dans « Mise en service ».",
+        "data": {},
+        "data_description": {}
+      },
+      "mise_en_service_electrique": {
+        "title": "Mise en service",
+        "description": "{schema}\n**Avant le pilotage réel, il reste :**\n{reste}\n\nLes radiateurs essayés et les 3 jours de simulation sont mesurés : rien à cocher pour eux.",
+        "data": {
+          "relais_radiateurs": "Les relais des radiateurs sont posés et essayés par une personne compétente",
+          "tetes_acceptees": "Radiateurs échoués à l'essai"
+        },
+        "data_description": {
+          "relais_radiateurs": "Cochez quand les essais de la page Sécurité sont faits. Radiateur froid relais ouvert, chaud relais fermé. Relais ouvert au retour du courant, tiède après une heure.",
+          "tetes_acceptees": "Cochez un radiateur pour continuer malgré son échec. Vous pouvez refaire l'essai à tout moment."
+        }
+      }
+    },
+    "error": {
+      "champ_invalide": "Corrigez la valeur indiquée en haut du formulaire.",
+      "fichier_illisible": "Ce fichier n'a pas pu être lu.",
+      "fiche_invalide": "La fiche contient des erreurs : voir en haut du formulaire.",
+      "liste_invalide": "Saisissez des nombres séparés par des virgules.",
+      "fichier_refuse": "Ce fichier ne peut pas être repris : voir le détail ci-dessus.",
+      "memoire_autre_maison": "Cette mémoire ne correspond à aucune pièce de votre configuration : elle ne peut pas être reprise.",
+      "confirmation_requise": "Cochez la case pour confirmer le remplacement.",
+      "pas_de_copie_veille": "Il n'y a pas encore de copie de la veille : elle apparaît après un jour de fonctionnement.",
+      "copie_veille_illisible": "La copie de la veille est illisible.",
+      "pas_de_moteur_pyscript": "Aucun autre chauffage n'a été trouvé.",
+      "moteur_pyscript_incompatible": "La mémoire de cet autre chauffage n'est pas compatible avec cette version.",
+      "essai_tetes_rien": "Choisissez au moins une tête à essayer.",
+      "essai_tetes_pas_pres": "Approchez-vous des radiateurs puis cochez la case : l'essai ouvre et ferme vraiment les têtes.",
+      "fenetre_invalide": "Une fenêtre est incomplète : orientation (ou angle de 0 à 360), largeur et hauteur (10 à 1000 cm).",
+      "nom_manquant": "Indiquez un nom.",
+      "calendrier_introuvable": "Ce calendrier est introuvable.",
+      "nom_vide": "Saisissez un nom.",
+      "creation_impossible": "Le calendrier n'a pas pu être créé. Vérifiez que l'intégration « Calendrier local » est disponible.",
+      "volets_plafond_trop_bas": "La température d'activation doit être d'au moins {minimum} °C : 2 °C au-dessus de la température Confort.",
+      "volets_aucun_choisi": "Choisissez au moins un volet, ou décochez « Piloter les volets ».",
+      "essai_radiateurs_rien": "Choisissez au moins un radiateur à essayer.",
+      "essai_radiateurs_pas_pres": "Approchez-vous des radiateurs puis cochez la case : l'essai allume vraiment les radiateurs.",
+      "nom_reserve": "Ce nom est réservé au programme de la semaine : choisissez-en un autre.",
+      "volets_chaine_incomplete": "Une règle d'ouverture du matin a des volets déclencheurs sans volet à ouvrir, ou l'inverse.",
+      "volets_chaine_soir_incomplete": "« Fermer le dernier volet le soir » demande des volets surveillés et un volet à fermer en dernier.",
+      "volets_chaine_dernier_surveille": "Le volet à fermer en dernier ne peut pas faire partie des volets surveillés."
+    },
+    "abort": {
+      "bientot_disponible": "Cet écran n'est pas encore disponible.",
+      "import_annule": "Import annulé.",
+      "moteur_non_charge": "Le chauffage n'est pas démarré : corrigez d'abord les réparations signalées, puis réessayez.",
+      "mise_en_service_observation": "La mise en service n'est utile qu'après le passage à la simulation : ouvrez d'abord « Mode de marche ».",
+      "essai_tetes_observation": "L'essai ouvre et ferme vraiment les têtes : passez d'abord à la simulation (« Mode de marche »).",
+      "essai_tetes_pilotage_actif": "Le pilotage réel est en marche : éteignez-le d'abord, sinon le chauffage et l'essai commanderaient les mêmes têtes.",
+      "essai_tetes_aucune": "Aucune tête n'est configurée.",
+      "essai_tetes_perdu": "L'essai n'est plus en cours. Relancez-le depuis le menu.",
+      "essai_tetes_vide": "Aucune tête n'a pu être essayée : rien n'a été mémorisé.",
+      "constat_fait": "Rien n'a été modifié.",
+      "volets_aucun_declare": "Aucune fenêtre n'a de volet. Ajoutez le volet d'une fenêtre dans l'écran de sa pièce, puis revenez ici.",
+      "essai_radiateurs_observation": "L'essai allume vraiment les radiateurs : passez d'abord à la simulation (« Mode de marche »).",
+      "essai_radiateurs_pilotage_actif": "Le pilotage réel est en marche : éteignez-le d'abord, sinon le chauffage et l'essai commanderaient les mêmes radiateurs.",
+      "essai_radiateurs_aucune": "Aucun radiateur n'est configuré.",
+      "essai_radiateurs_perdu": "L'essai n'est plus en cours. Relancez-le depuis le menu.",
+      "essai_radiateurs_vide": "Aucun radiateur n'a pu être essayé : rien n'a été mémorisé."
+    },
+    "progress": {
+      "essai": "{texte}\n\nNe quittez pas cet écran : si vous le fermez, les têtes retrouvent leur réglage d'avant.",
+      "essai_radiateurs": "{texte}\n\nNe quittez pas cet écran : si vous le fermez, les radiateurs retrouvent leur état d'avant."
+    }
+  },
+  "selector": {
+    "apprentissage_quoi": {
+      "options": {
+        "tout": "Tout",
+        "pertes": "Pertes",
+        "solaire": "Solaire",
+        "chauffe": "Chauffe"
+      }
+    },
+    "suivi_etat": {
+      "options": {
+        "en_cours": "En cours",
+        "ok": "Terminé sans problème",
+        "erreur": "Erreur",
+        "termine": "Suivi terminé"
+      }
+    },
+    "volets_periode": {
+      "options": {
+        "auto": "Automatique",
+        "chaude": "Toujours chaude",
+        "froide": "Toujours froide"
+      }
+    },
+    "volets_jours": {
+      "options": {
+        "mon": "Lundi",
+        "tue": "Mardi",
+        "wed": "Mercredi",
+        "thu": "Jeudi",
+        "fri": "Vendredi",
+        "sat": "Samedi",
+        "sun": "Dimanche"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "signal_zigbee": {
+        "name": "Signal des appareils"
+      },
+      "ordres_radio": {
+        "name": "Ordres radio (dernière heure)"
+      },
+      "etat": {
+        "name": "Chauffage",
+        "state": {
+          "simulation": "Simulation (aucune commande)",
+          "reel": "Pilotage réel",
+          "suspendu": "Suspendu (chauffage général coupé)",
+          "fiche_invalide": "Configuration invalide"
+        }
+      },
+      "zones_en_chauffe": {
+        "name": "Pièces en chauffe"
+      },
+      "temps_chauffe_jour": {
+        "name": "Temps de chauffe du jour"
+      },
+      "source_planning": {
+        "name": "Horaires suivis"
+      },
+      "source_exterieure": {
+        "name": "Source de la température extérieure"
+      },
+      "defauts": {
+        "name": "Chauffes sans effet"
+      },
+      "verrou": {
+        "name": "Chauffe verrouillée",
+        "state": {
+          "libre": "Libre",
+          "verrouillee": "Verrouillée"
+        }
+      },
+      "configuration": {
+        "name": "Configuration",
+        "state": {
+          "ok": "Valide",
+          "erreur": "Erreur"
+        }
+      },
+      "modele": {
+        "name": "Pièces avec modèle appris"
+      },
+      "modele_dalle": {
+        "name": "Jours d'apprentissage (modèle air + émetteur)"
+      },
+      "garde_fou": {
+        "name": "Garde-fou"
+      },
+      "essais_etat": {
+        "name": "Essais de chauffe"
+      },
+      "commandes_retenues": {
+        "name": "Commandes retenues"
+      },
+      "dernier_calcul": {
+        "name": "Dernier calcul"
+      },
+      "gaz_jour_kwh": {
+        "name": "Gaz du dernier jour connu"
+      },
+      "gaz_jour_euros": {
+        "name": "Coût du gaz du dernier jour connu"
+      },
+      "gaz_semaine_kwh": {
+        "name": "Gaz cette semaine"
+      },
+      "gaz_semaine_euros": {
+        "name": "Coût du gaz cette semaine"
+      },
+      "gaz_mois_kwh": {
+        "name": "Gaz ce mois-ci"
+      },
+      "gaz_mois_euros": {
+        "name": "Coût du gaz ce mois-ci"
+      },
+      "gaz_annee_kwh": {
+        "name": "Gaz cette année"
+      },
+      "gaz_annee_euros": {
+        "name": "Coût du gaz cette année"
+      },
+      "piles_prochaine": {
+        "name": "Prochain changement de piles"
+      },
+      "piles_minimum": {
+        "name": "Niveau de pile le plus bas"
+      },
+      "piles_appareil_bas": {
+        "name": "Appareil à la pile la plus basse"
+      },
+      "mode_zone": {
+        "name": "Mode de la zone {zone}",
+        "state": {
+          "confort": "Confort",
+          "eco": "Éco",
+          "absent": "Absent",
+          "hors_gel": "Hors-gel"
+        }
+      },
+      "consigne": {
+        "name": "Consigne"
+      },
+      "etat_piece": {
+        "name": "État"
+      },
+      "source_temperature": {
+        "name": "Source de la température"
+      },
+      "apport_solaire": {
+        "name": "Apport solaire"
+      },
+      "k": {
+        "name": "Pertes"
+      },
+      "tau": {
+        "name": "Constante de temps"
+      },
+      "gain_solaire": {
+        "name": "Gain solaire"
+      },
+      "confiance": {
+        "name": "Confiance du modèle"
+      },
+      "erreur_1h": {
+        "name": "Erreur de prévision à 1 h"
+      },
+      "vitesse_montee": {
+        "name": "Vitesse de montée"
+      },
+      "retard": {
+        "name": "Retard de la chauffe"
+      },
+      "arret_avant_cible": {
+        "name": "Coupure avant la cible"
+      },
+      "mise_en_service": {
+        "name": "Mise en service",
+        "state": {
+          "observation": "Observer",
+          "simulation": "Simuler",
+          "a_completer": "Simuler : points à régler",
+          "pret": "Prêt à piloter",
+          "reel": "Piloter"
+        }
+      },
+      "volets": {
+        "name": "Volets",
+        "state": {
+          "simulation": "Simulation (aucun ordre)",
+          "reel": "Pilotage réel"
+        }
+      },
+      "decalages_tetes": {
+        "name": "Têtes avec décalage appris"
+      }
+    },
+    "binary_sensor": {
+      "relais_souhaite": {
+        "name": "Chauffe demandée"
+      },
+      "fenetre_detectee": {
+        "name": "Fenêtre détectée"
+      },
+      "pile_a_remplacer": {
+        "name": "Pile à remplacer"
+      },
+      "observation": {
+        "name": "Observation seule"
+      },
+      "chauffe": {
+        "name": "Chauffe en cours"
+      },
+      "renommage_en_attente": {
+        "name": "Calendrier à mettre à jour"
+      },
+      "commande_volets": {
+        "name": "Volet en mouvement"
+      }
+    },
+    "number": {
+      "confort": {
+        "name": "Température Confort"
+      },
+      "eco": {
+        "name": "Température Éco"
+      },
+      "absent": {
+        "name": "Température Absent"
+      },
+      "hors_gel": {
+        "name": "Température Hors-gel"
+      },
+      "cycle_min": {
+        "name": "Durée minimale d'un cycle"
+      },
+      "fenetre_delta": {
+        "name": "Baisse fenêtre ouverte"
+      },
+      "fenetre_duree": {
+        "name": "Durée fenêtre ouverte"
+      },
+      "attente_solaire": {
+        "name": "Attente du soleil"
+      },
+      "essais_budget_h": {
+        "name": "Budget des essais de chauffe"
+      },
+      "prix_kwh": {
+        "name": "Prix du kWh"
+      },
+      "volets_soir_avant_min": {
+        "name": "Fermeture si absence (min)"
+      },
+      "volets_plafond_chaud": {
+        "name": "Température d'activation protection solaire"
+      }
+    },
+    "select": {
+      "volets_periode": {
+        "name": "Période des volets",
+        "state": {
+          "auto": "Automatique",
+          "chaude": "Toujours chaude",
+          "froide": "Toujours froide"
+        }
+      }
+    },
+    "time": {
+      "volets_heure_vie": {
+        "name": "Ouverture pièces de vie"
+      },
+      "volets_heure_chambres": {
+        "name": "Ouverture chambres"
+      }
+    },
+    "switch": {
+      "general": {
+        "name": "Chauffage général"
+      },
+      "pilotage_reel": {
+        "name": "Pilotage réel"
+      },
+      "apprentissage": {
+        "name": "Apprentissage thermique"
+      },
+      "mesures_perturbees": {
+        "name": "Mesures thermiques perturbées"
+      },
+      "essais": {
+        "name": "Essais de chauffe"
+      },
+      "suivi_piles": {
+        "name": "Suivi des piles"
+      },
+      "pilotage_reel_volets": {
+        "name": "Pilotage réel des volets"
+      },
+      "volets_fonction_matin": {
+        "name": "Ouverture du matin"
+      },
+      "volets_fonction_soir": {
+        "name": "Fermeture du soir"
+      },
+      "volets_fonction_solaire": {
+        "name": "Protection solaire"
+      },
+      "volets_fonction_humain": {
+        "name": "Respect du geste humain"
+      },
+      "volets_fonction_absence": {
+        "name": "Mode absence"
+      },
+      "volets_fonction_presence": {
+        "name": "Capteur de présence"
+      },
+      "volets_fonction_chaine_matin": {
+        "name": "Ouvrir tous les volets"
+      },
+      "volets_fonction_chaine_soir": {
+        "name": "Fermer le dernier volet"
+      },
+      "piloter_volets": {
+        "name": "Piloter les volets"
+      }
+    },
+    "calendar": {
+      "gaz_consommation": {
+        "name": "Consommation de gaz"
+      }
+    },
+    "button": {
+      "recalculer": {
+        "name": "Recalculer maintenant"
+      },
+      "piles_annuler": {
+        "name": "Annuler la dernière remise à zéro des piles"
+      },
+      "renommer_evenements": {
+        "name": "Renommer les événements"
+      }
+    }
+  },
+  "services": {
+    "essai_programmer": {
+      "name": "Programmer un essai de chauffe",
+      "description": "Programme un essai de chauffe pendant une absence : une zone du calendrier, un mode et une plage horaire. Refusé si les essais sont désactivés, si le budget est épuisé ou si le calendrier prévoit déjà du Confort ou de l'Éco.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Code de la zone du calendrier (par exemple JOUR)."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Mode essayé : Confort ou Éco."
+        },
+        "debut": {
+          "name": "Début",
+          "description": "Début de l'essai."
+        },
+        "fin": {
+          "name": "Fin",
+          "description": "Fin de l'essai."
+        },
+        "motif": {
+          "name": "Motif",
+          "description": "Ce que l'essai doit mesurer (facultatif)."
+        }
+      }
+    },
+    "essai_annuler": {
+      "name": "Annuler des essais de chauffe",
+      "description": "Annule les essais à venir ou en cours : tous, ceux d'une zone, ou un seul.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Limite l'annulation à cette zone (facultatif)."
+        },
+        "identifiant": {
+          "name": "Identifiant",
+          "description": "Annule un seul essai (facultatif)."
+        }
+      }
+    },
+    "apprentissage_reinitialiser": {
+      "name": "Réinitialiser l'apprentissage",
+      "description": "Efface les mesures apprises (toutes les zones ou une seule). À utiliser seulement si l'historique est devenu faux : sonde déplacée, travaux. Demande une confirmation.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Zone à réinitialiser ; vide pour toutes."
+        },
+        "quoi": {
+          "name": "Ce qu'on efface",
+          "description": "Tout, les pertes, le solaire ou la chauffe seulement."
+        },
+        "confirmer": {
+          "name": "Confirmer",
+          "description": "Doit être activé pour que l'effacement ait lieu."
+        }
+      }
+    },
+    "apprentissage_amorcer_solaire": {
+      "name": "Amorcer le gain solaire",
+      "description": "Réinjecte un gain solaire connu comme point de départ de l'apprentissage, avec un poids faible que les vraies mesures corrigent vite.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Zone concernée."
+        },
+        "gain": {
+          "name": "Gain",
+          "description": "Gain solaire connu, en degrés par heure à plein soleil."
+        },
+        "poids": {
+          "name": "Poids",
+          "description": "Nombre de mesures fictives (20 par défaut)."
+        }
+      }
+    },
+    "modele_dalle_ecarter": {
+      "name": "Écarter des cycles de l'apprentissage",
+      "description": "Écarte de l'apprentissage les cycles appris depuis une date, par exemple après une panne repérée après coup. À n'utiliser que sur demande explicite.",
+      "fields": {
+        "depuis": {
+          "name": "Depuis",
+          "description": "Date à partir de laquelle les cycles sont écartés."
+        },
+        "raison": {
+          "name": "Raison",
+          "description": "Raison notée dans la mémoire."
+        }
+      }
+    },
+    "gaz_importer_heures": {
+      "name": "Importer des heures de marche du gaz",
+      "description": "Reprise unique de l'historique des heures de marche : les jours donnés remplacent ceux déjà connus.",
+      "fields": {
+        "heures": {
+          "name": "Heures",
+          "description": "Heures de marche par jour, au format JSON : une date AAAA-MM-JJ et ses heures."
+        }
+      }
+    },
+    "piles_importer": {
+      "name": "Importer l'historique des piles",
+      "description": "Reprise unique d'un historique de piles : dates de pose, compteurs, vies passées.",
+      "fields": {
+        "donnees": {
+          "name": "Données",
+          "description": "Historique des piles."
+        },
+        "forcer": {
+          "name": "Forcer",
+          "description": "Recommence même si un historique a déjà été repris."
+        }
+      }
+    },
+    "recalculer": {
+      "name": "Recalculer maintenant",
+      "description": "Relance tout de suite le calcul du chauffage, sans attendre le prochain passage.",
+      "fields": {}
+    },
+    "lire_etat": {
+      "name": "Lire l'état de l'intégration",
+      "description": "Renvoie l'état interne complet de l'intégration (réponse seule, pour le suivi et le dépannage).",
+      "fields": {}
+    },
+    "signaler_suivi": {
+      "name": "Signaler l'état du suivi",
+      "description": "Indique l'état du contrôle automatique (en cours, ok, erreur, terminé).",
+      "fields": {
+        "etat": {
+          "name": "État",
+          "description": "État du contrôle."
+        }
+      }
+    },
+    "programme_enregistrer": {
+      "name": "Enregistrer le programme d'une zone",
+      "description": "Enregistre la grille horaire d'une zone et l'écrit dans le calendrier du programme. Vos propres calendriers ne sont jamais modifiés.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Repère de la zone du calendrier (par exemple Z1)."
+        },
+        "grille": {
+          "name": "Grille",
+          "description": "Les 48 demi-heures de chaque jour, la case cochée valant Confort."
+        }
+      }
+    },
+    "programme_lire": {
+      "name": "Lire le programme",
+      "description": "Renvoie les zones, leur grille horaire et l'état du calendrier du programme (réponse seule).",
+      "fields": {}
+    },
+    "fonctions_lire": {
+      "name": "Lire les fonctions facultatives",
+      "description": "Renvoie, pour chaque fonction facultative, son état, ce qu'il faut pour l'activer et ce qui a été trouvé (réponse seule).",
+      "fields": {}
+    },
+    "fonction_regler": {
+      "name": "Activer ou désactiver une fonction",
+      "description": "Active ou désactive une fonction facultative du chauffage. L'intégration se recharge ; la mémoire apprise et l'historique sont gardés.",
+      "fields": {
+        "cle": {
+          "name": "Fonction",
+          "description": "La fonction à régler : gaz, volets, humidité, piles, essais, thermomètre extérieur ou notifications."
+        },
+        "active": {
+          "name": "Activée",
+          "description": "Activez pour mettre la fonction en marche, désactivez pour l'arrêter."
+        },
+        "reglages": {
+          "name": "Réglages",
+          "description": "Choix à faire pour activer la fonction, par exemple le capteur de gaz et le prix du kWh."
+        }
+      }
+    }
+  },
+  "issues": {
+    "configuration_invalide": {
+      "title": "La configuration est incorrecte",
+      "description": "L'intégration ne peut pas calculer tant que la configuration n'est pas corrigée. Voici ce qui ne va pas :\n\n{erreurs}\n\n**À faire :** ouvrez l'intégration, choisissez « Configurer », puis l'écran concerné, et corrigez le champ."
+    },
+    "calendrier_absent": {
+      "title": "Aucun calendrier choisi",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Aucun calendrier choisi",
+            "description": "L'intégration a besoin d'un calendrier pour savoir quand chauffer. Choisissez-en un ci-dessous ; s'il n'en existe pas, [ajoutez d'abord un « Calendrier local »]({lien}), puis revenez ici.",
+            "data": {
+              "calendrier": "Calendrier"
+            }
+          }
+        },
+        "abort": {}
+      }
+    },
+    "calendrier_disparu": {
+      "title": "Le calendrier n'existe plus",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Le calendrier n'existe plus",
+            "description": "Le calendrier utilisé a été supprimé ou renommé : les changements de mode ne sont plus lus. Choisissez le calendrier à utiliser, ou [ajoutez un « Calendrier local »]({lien}) puis revenez ici.",
+            "data": {
+              "calendrier": "Calendrier"
+            }
+          }
+        },
+        "abort": {}
+      }
+    },
+    "entite_disparue": {
+      "title": "Un appareil a disparu",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Un appareil a disparu",
+            "description": "Home Assistant ne trouve plus {usage}. Si l'appareil est remplacé, choisissez le nouveau ci-dessous : la configuration est mise à jour partout. S'il doit revenir tout seul, patientez quelques minutes : cette réparation disparaîtra d'elle-même.",
+            "data": {
+              "remplacement": "Appareil de remplacement"
+            }
+          }
+        },
+        "abort": {}
+      }
+    },
+    "piece_sans_zone": {
+      "title": "Une pièce n'est dans aucune zone",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Une pièce n'est dans aucune zone",
+            "description": "La pièce « {piece} » n'est dans aucune zone : son mode ne sera jamais lu dans le calendrier. Rangez-la dans une zone existante, ou créez une zone pour elle seule.",
+            "data": {
+              "zone": "Zone"
+            }
+          }
+        },
+        "abort": {}
+      }
+    },
+    "zone_sans_piece": {
+      "title": "Une zone est vide",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Une zone est vide",
+            "description": "La zone « {zone} » ne contient aucune pièce : ses événements du calendrier ne servent à rien. Supprimez-la (les mesures apprises ne sont pas touchées), ou ajoutez-y une pièce depuis la configuration de la pièce.",
+            "submit": "Supprimer la zone"
+          }
+        },
+        "abort": {}
+      }
+    },
+    "zone_piece_inconnue": {
+      "title": "Une zone cite une pièce supprimée",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Une zone cite une pièce supprimée",
+            "description": "La zone « {zone} » contient une pièce qui n'existe plus. Retirez-la de la zone pour que la configuration redevienne valide.",
+            "submit": "Retirer de la zone"
+          }
+        },
+        "abort": {}
+      }
+    },
+    "piece_plusieurs_zones": {
+      "title": "Une pièce est dans plusieurs zones",
+      "description": "La pièce « {piece} » est dans plusieurs zones ({zones}) : elle ne peut suivre qu'un seul programme. **À faire :** ouvrez l'intégration et ne la laissez que dans une zone."
+    },
+    "code_zone_double": {
+      "title": "Deux zones ont le même repère calendrier",
+      "description": "Deux zones utilisent « {code} » dans le calendrier. **À faire :** changez le repère calendrier de l'une (reconfigurer la zone), puis adaptez les titres de vos événements."
+    },
+    "code_zone_invalide": {
+      "title": "Le repère calendrier d'une zone ne convient pas",
+      "description": "« {code} » ne convient pas : majuscules sans accent, chiffres ou « _ », 20 caractères au plus (par exemple JOUR). **À faire :** reconfigurez la zone."
+    },
+    "cle_piece_double": {
+      "title": "Une pièce apparaît deux fois",
+      "description": "La pièce « {piece} » apparaît deux fois. **À faire :** supprimez l'une des deux depuis l'intégration."
+    },
+    "moteur_pyscript_actif": {
+      "title": "Deux chauffages commandent en même temps",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Deux chauffages commandent en même temps",
+            "description": "Un autre chauffage est actif depuis moins d'une heure alors que le pilotage réel était allumé : deux chauffages commanderaient en même temps. Le pilotage réel a été éteint ; la simulation continue. **À faire :** arrêtez l'autre chauffage (ou remettez-le en simulation), puis rallumez le pilotage réel.",
+            "submit": "Compris"
+          }
+        },
+        "abort": {}
+      }
+    },
+    "memoire_protegee": {
+      "title": "La mémoire est illisible",
+      "description": "Ce que le chauffage a appris est illisible ({detail}). Le fichier est conservé tel quel et le chauffage repart sans mémoire. **À faire :** dans l'intégration, ouvrez Configurer, puis Mémoire apprise, et restaurez la copie de la veille ou un diagnostic sauvegardé."
+    },
+    "calendrier_exceptions_muet": {
+      "title": "Votre calendrier ne répond plus",
+      "description": "{nom} ne répond pas depuis quelques minutes. Le chauffage suit seulement le programme de la semaine, sans vos exceptions (vacances, jours fériés, invités). **À faire :** vérifiez que ce calendrier est de nouveau accessible dans Home Assistant. Cette alerte disparaît dès qu'il répond."
+    },
+    "calendrier_programme_muet": {
+      "title": "Le calendrier du programme ne répond plus",
+      "description": "{nom} ne répond pas depuis quelques minutes. Le chauffage suit seulement votre calendrier d'exceptions, sans le programme de la semaine. **À faire :** rechargez l'intégration ou vérifiez que le calendrier local du programme existe toujours. Cette alerte disparaît dès qu'il répond."
+    },
+    "reglage_sous_conseil": {
+      "title": "Un réglage est plus bas que conseillé",
+      "description": "Ces réglages sont plus bas que la valeur conseillée :\n\n{liste}\n\nCe n'est pas bloquant. **À faire :** si ce n'est pas voulu, remontez la valeur dans l'onglet Maison ou sur la page de l'intégration. Cette alerte disparaît dès que la valeur conseillée est atteinte."
+    },
+    "tableau_indisponible": {
+      "title": "Le panneau Chauffage n'a pas pu être créé",
+      "description": "Le panneau « Chauffage » n'a pas pu être ajouté (cela dépend de la version de Home Assistant). Tout fonctionne : placez les entités où vous voulez."
+    },
+    "redemarrage_necessaire": {
+      "title": "Redémarrage nécessaire",
+      "description": "Une mise à jour de l'intégration est installée. Redémarrez Home Assistant pour l'appliquer ; en attendant, l'ancienne version continue de fonctionner."
+    },
+    "ordres_radio_total": {
+      "title": "L'intégration envoie beaucoup d'ordres radio",
+      "description": "L'intégration a envoyé {nombre} ordres aux appareils dans la dernière heure, ce qui fatigue le réseau Zigbee.\n\n**À faire :** vérifiez que les appareils répondent (piles, signal). L'onglet « Piles et signal » du panneau Chauffage indique les appareils les plus sollicités et la qualité de leur signal."
+    },
+    "ordres_radio_appareil": {
+      "title": "Beaucoup d'ordres envoyés à un appareil",
+      "description": "L'intégration envoie beaucoup d'ordres à {appareil} : {nombre} dans la dernière heure. Vérifiez qu'il répond (pile, signal).\n\n**À faire :** consultez l'onglet « Piles et signal » du panneau Chauffage (niveau de pile et signal de cet appareil). L'avertissement disparaît tout seul quand les envois redeviennent normaux."
+    },
+    "chauffage_arrete": {
+      "title": "L'intégration ne tourne plus",
+      "description": "L'intégration ne tourne plus : la chaudière a été arrêtée par sécurité.\n\n**À faire :** réactivez l'intégration dans Paramètres, Appareils et services, ou commandez la chaudière vous-même."
+    },
+    "verrou_securite": {
+      "title": "Le chauffage est bloqué par sécurité",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Le chauffage est bloqué par sécurité",
+            "description": "{schema}\nLe chauffage a lancé {nombre} chauffes de suite sans que la température monte (la dernière {quand}) : la chaudière est arrêtée.\nVérifiez la chaudière, les vannes et les thermomètres.\nTout est en ordre ? Appuyez sur « Réarmer » : le chauffage général est coupé puis remis en marche.",
+            "submit": "Réarmer"
+          }
+        },
+        "abort": {
+          "observation": "Rien n'est bloqué en observation : il n'y a rien à réarmer.",
+          "moteur_arrete": "Le chauffage n'est pas démarré : essayez de nouveau dans une minute.",
+          "rearmement_echoue": "Le réarmement n'a pas abouti : le chauffage n'a pas répondu à temps ou reste bloqué. Vérifiez la chaudière, les vannes et les thermomètres, puis réessayez.",
+          "general_eteint": "Le chauffage général est éteint : le blocage sera levé quand vous le rallumerez."
+        }
+      }
+    },
+    "pause_securite": {
+      "title": "Le chauffage est en pause par précaution",
+      "description": "{schema}\nLa dernière chauffe n'a pas fait monter la température : la chaudière reste arrêtée encore {minutes} min.\nLe chauffage reprendra seul ; après trois échecs de suite, il se bloquera et il faudra le réarmer.\nVous pouvez déjà vérifier la chaudière, les vannes et les thermomètres."
+    },
+    "moteur_en_erreur": {
+      "title": "Une partie du calcul ne fonctionne plus",
+      "description": "Ce qui ne se calcule plus : {partie} ({nombre} erreurs en moins d'une heure).\nLe reste continue, mais les décisions concernées sont figées ; rien de ce qui a été appris n'est perdu.\nPour obtenir de l'aide, téléchargez les diagnostics depuis la page de l'intégration."
+    },
+    "moteur_muet": {
+      "title": "Le calcul ne tourne plus",
+      "description": "Rien n'a été calculé depuis {minutes} min, alors que c'est fait toutes les 5 minutes.\nLes commandes déjà envoyées restent en place, mais plus rien ne les ajuste.\nRechargez l'intégration depuis sa page ; si cela continue, téléchargez les diagnostics pour demander de l'aide."
+    },
+    "minuterie_refusee": {
+      "title": "Le relais refuse la coupure de secours",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Le relais refuse la coupure de secours",
+            "description": "{schema}\nLe relais a refusé plusieurs fois la coupure automatique de secours : son logiciel est probablement trop ancien.\nLe chauffage fonctionne, mais sans cette coupure si Home Assistant s'arrête.\nAppuyez sur « Désactiver » pour la retirer, ou mettez le relais à jour puis réactivez-la.",
+            "submit": "Désactiver"
+          }
+        },
+        "abort": {}
+      }
+    },
+    "apprentissage_en_pause": {
+      "title": "L'apprentissage est en pause depuis trop longtemps",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "L'apprentissage est en pause depuis trop longtemps",
+            "description": "{schema}\nL'interrupteur « Mesures thermiques perturbées » est activé depuis {depuis} : plus aucune mesure n'est retenue.\nRien ne chauffe ni ne va chauffer dans les 2 prochaines heures : c'est le bon moment pour reprendre.\nAppuyez sur « Reprendre ».",
+            "submit": "Reprendre"
+          }
+        },
+        "abort": {
+          "moteur_arrete": "Le chauffage n'est pas démarré : essayez de nouveau dans une minute.",
+          "chauffe_proche": "Une pièce chauffe ou va chauffer dans les 2 prochaines heures. Reprenez plus tard, quand plus rien ne chauffe."
+        }
+      }
+    },
+    "apprentissage_en_pause_chauffe": {
+      "title": "L'apprentissage est en pause depuis trop longtemps",
+      "description": "{schema}\nL'interrupteur « Mesures thermiques perturbées » est activé depuis {depuis} : plus aucune mesure n'est retenue.\nUne pièce chauffe ou va chauffer {quand} : reprendre maintenant fausserait l'apprentissage.\nDésactivez l'interrupteur plus tard, quand plus rien ne chauffe."
+    },
+    "commande_concurrente": {
+      "title": "Une automatisation touche à la chaudière ou aux têtes",
+      "description": "{schema}\nCes automatisations ou scripts utilisent la chaudière ou une tête :\n{liste}\nS'ils les commandent, ils contredisent l'intégration : désactivez-les ou retirez ces commandes. Rien n'est modifié automatiquement."
+    },
+    "fuseau_different": {
+      "title": "Le fuseau horaire du système n'est pas celui de Home Assistant",
+      "description": "L'heure du système ({systeme}) n'est pas celle de votre région dans Home Assistant ({ha}).\nL'intégration suit l'heure du système : les heures de chauffe seraient décalées.\nRéglez le fuseau horaire du système, puis redémarrez Home Assistant."
+    },
+    "tete_echouee": {
+      "title": "Une tête a échoué à l'essai",
+      "description": "{schema}\nLa tête « {tete} » a échoué à l'essai : {raison}\nLe pilotage réel reste impossible tant que vous ne l'avez pas confirmé.\n**À faire :** refaites l'essai, ou choisissez « Configurer » puis « Mise en service » pour continuer quand même."
+    },
+    "detection": {
+      "title": "Un appareil de la pièce « {piece} » a changé",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Un appareil de la pièce « {piece} » a changé",
+            "description": "L'intégration a repéré ce changement :\n{changements}\n\nAppuyez sur « Mettre à jour » pour l'appliquer à la pièce. Rien ne change tant que vous ne confirmez pas.",
+            "submit": "Mettre à jour"
+          }
+        },
+        "abort": {
+          "piece_absente": "Cette pièce n'existe plus.",
+          "mise_a_jour_invalide": "Ce changement rendrait la configuration invalide ou priverait une tête de sa sonde déportée : ouvrez la pièce dans l'intégration pour la reconfigurer."
+        }
+      }
+    },
+    "volets_autre_pilote": {
+      "title": "Un autre système pilote déjà vos volets",
+      "description": "{schema}\nUn autre système commande déjà les volets. L'intégration se contente d'observer : elle note ce qu'elle aurait fait, sans rien commander. Le pilotage réel des volets reste coupé."
+    },
+    "volets_commande_concurrente": {
+      "title": "Une automatisation commande aussi un volet piloté",
+      "description": "{schema}\nCes automatisations ou scripts utilisent un volet que l'intégration pilote :\n{liste}\nS'ils le commandent, ils peuvent contredire l'intégration. Rien n'est modifié automatiquement : vous pouvez les adapter, par exemple en ignorant leurs actions quand « Volet en mouvement » est allumé."
+    },
+    "tete_echouee_electrique": {
+      "title": "Un radiateur a échoué à l'essai",
+      "description": "{schema}\nLe radiateur « {tete} » a échoué à l'essai : {raison}\nLe pilotage réel reste impossible tant que vous ne l'avez pas confirmé.\n**À faire :** refaites l'essai, ou choisissez « Configurer » puis « Mise en service » pour continuer quand même."
+    },
+    "commande_concurrente_electrique": {
+      "title": "Une automatisation touche à un relais de radiateur",
+      "description": "Ces automatisations ou scripts utilisent un relais de radiateur :\n{liste}\nS'ils le commandent, ils contredisent l'intégration : désactivez-les ou retirez ces commandes. Rien n'est modifié automatiquement."
+    },
+    "chauffage_arrete_electrique": {
+      "title": "L'intégration ne tourne plus",
+      "description": "L'intégration ne tourne plus : les radiateurs ont été coupés par sécurité.\n\n**À faire :** réactivez l'intégration dans Paramètres, Appareils et services, ou commandez les radiateurs vous-même."
+    }
+  },
+  "exceptions": {
+    "moteur_absent": {
+      "message": "L'intégration n'est pas configurée ou n'est pas encore chargée."
+    },
+    "confirmation_requise": {
+      "message": "Cette opération efface des mesures apprises : activez « Confirmer » pour la lancer."
+    },
+    "programme_calendrier_absent": {
+      "message": "Le calendrier du programme n'existe pas encore. Appuyez de nouveau sur Enregistrer."
+    },
+    "programme_calendrier_refuse": {
+      "message": "Ce calendrier n'est pas celui du programme : pour protéger vos agendas, rien n'y est écrit."
+    },
+    "programme_calendrier_indisponible": {
+      "message": "Le calendrier du programme ne répond pas pour l'instant. Réessayez dans une minute ou rechargez l'intégration."
+    },
+    "programme_creation_impossible": {
+      "message": "Le calendrier n'a pas pu être créé. Vérifiez que l'intégration « Calendrier local » est disponible, puis réessayez."
+    },
+    "programme_zone_inconnue": {
+      "message": "La zone {zone} n'existe pas. Choisissez une zone de la liste."
+    },
+    "programme_grille_invalide": {
+      "message": "Le programme est incorrect : {detail} Rouvrez la page Programme et recommencez."
+    },
+    "volets_autre_pilote": {
+      "message": "Un autre système pilote déjà vos volets : le pilotage réel reste coupé."
+    },
+    "pilotage_reel_autre_moteur": {
+      "message": "Un autre chauffage est en service : arrêtez-le avant le pilotage réel."
+    },
+    "radiateur_observation": {
+      "message": "En observation, rien n'est commandé : passez à la simulation pour piloter ce radiateur."
+    },
+    "radiateur_indisponible": {
+      "message": "Le relais de ce radiateur ne répond pas : l'ordre n'est pas envoyé."
+    },
+    "fonction_inconnue": {
+      "message": "Cette fonction n'existe pas : {cle}."
+    },
+    "fonction_indisponible": {
+      "message": "{fonction} n'existe pas pour votre type de chauffage."
+    },
+    "fonction_gaz_sans_capteur": {
+      "message": "Aucun capteur GrDF Gazpar n'a été trouvé. Installez l'intégration GrDF Gazpar depuis le Marketplace de Home Assistant (Paramètres, Marketplace), ajoutez votre compte GRDF, puis recommencez."
+    },
+    "fonction_gaz_choix": {
+      "message": "Plusieurs capteurs de gaz sont possibles : choisissez le vôtre dans la liste, puis recommencez."
+    },
+    "fonction_gaz_prix": {
+      "message": "Indiquez le prix du kWh, entre {mini} et {maxi} euros, hors abonnement."
+    },
+    "fonction_gaz_debut": {
+      "message": "L'heure de début de journée du gaz doit être comprise entre 0 et 23."
+    },
+    "fonction_volets_sans_fenetre": {
+      "message": "Aucune fenêtre n'a de volet. Ouvrez la page de l'intégration, choisissez la pièce concernée, puis ses fenêtres, et indiquez le volet de chaque fenêtre."
+    },
+    "fonction_humidite_sans_capteur": {
+      "message": "Aucune pièce n'a de capteur d'humidité. Ouvrez la page de l'intégration, choisissez la pièce concernée et indiquez son capteur."
+    },
+    "fonction_exterieur_choix": {
+      "message": "Choisissez un thermomètre extérieur dans la liste. Ce ne peut pas être le thermomètre d'une pièce."
+    },
+    "fonction_notifications_choix": {
+      "message": "Choisissez au moins une destination dans la liste."
+    },
+    "fonction_configuration_invalide": {
+      "message": "{fonction} ne peut pas être activée avec la configuration actuelle. Vérifiez la configuration de l'intégration."
+    },
+    "volets_aucun_choisi_interrupteur": {
+      "message": "Choisissez d'abord les volets à piloter : Configurer, puis Volets roulants."
+    }
+  }
+}

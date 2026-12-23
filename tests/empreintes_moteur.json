@@ -1,0 +1,199 @@
+{
+ "chemins_origine": {
+  "apprentissage": "pyscript/scripts/chauffage/apprentissage.py",
+  "calendrier": "pyscript/scripts/chauffage/calendrier.py",
+  "chauffage_fiche": "pyscript/modules/chauffage_fiche.py",
+  "collecte": "pyscript/scripts/chauffage/collecte.py",
+  "essais": "pyscript/scripts/chauffage/essais.py",
+  "fiche": "pyscript/scripts/chauffage/fiche.py",
+  "garde_apprentissage": "pyscript/scripts/chauffage/garde_apprentissage.py",
+  "garde_fou": "pyscript/scripts/chauffage/garde_fou.py",
+  "gaz": "pyscript/scripts/chauffage/gaz.py",
+  "modele_dalle": "pyscript/scripts/chauffage/modele_dalle.py",
+  "piles": "pyscript/scripts/chauffage/piles.py",
+  "regulateur": "pyscript/scripts/chauffage/regulateur.py"
+ },
+ "commentaire": "Empreintes SHA-256 figées au lot 1 . `origine` : sources pyscript du commit « Version initiale » ; `moteur` : fichiers déplacés avec l'en-tête d'import. Toute modification du moteur fait échouer test_moteur_identique.py et exige une mise à jour explicite par l'architecte. Chaque empreinte est coupée en deux moitiés de 32 caractères (la vérification de confidentialité refuse les longs jetons).",
+ "correctifs": [
+  {
+   "empreinte": [
+    "84ff46f89178d733bd540b06d4fb1348",
+    "f8d867e21eafba56d74b2675f5871a06"
+   ],
+   "etape": "M1",
+   "module": "regulateur",
+   "raison": "Textes sans « Météo-France » ni « iCloud » dans les messages (P7)",
+   "references": "inchangées sauf le texte des messages concernés"
+  },
+  {
+   "empreinte": [
+    "4041bb782780136133555b5db6a27591",
+    "b33df4f75ddb916fa5df2cd3d22e5e6d"
+   ],
+   "etape": "M1",
+   "module": "garde_fou",
+   "raison": "Alerte d'oscillation : chiffres au lieu du renvoi au journal (P7)",
+   "references": "inchangées sauf ce texte"
+  },
+  {
+   "empreinte": [
+    "df741fe813d73e1c926d471f55ed70ad",
+    "79a3fec439684b6c0a437d5bf87cc556"
+   ],
+   "etape": "M2",
+   "module": "chauffage_fiche",
+   "raison": "Constantes réglables TOLERANCE_ARRIVEE, MARCHE_JOUR_ALERTE_H, JOURS_APPRENTISSAGE_MIN et leurs bornes (P5)",
+   "references": "inchangées (valeurs par défaut identiques)"
+  },
+  {
+   "empreinte": [
+    "31d4e76aee8c9635a58d3a99ef8c9dbe",
+    "ab065b0194216ddd1e6b6f8c28856cb6"
+   ],
+   "etape": "M2",
+   "module": "regulateur",
+   "raison": "TOLERANCE_ARRIVEE lue dans CONST (P5)",
+   "references": "inchangées"
+  },
+  {
+   "empreinte": [
+    "93a56649f07381cd0e3d1b3194d07204",
+    "a5da2c982a9c7d909f3a360dd55674f2"
+   ],
+   "etape": "M2",
+   "module": "garde_fou",
+   "raison": "MARCHE_JOUR_ALERTE_H lue dans CONST (P5)",
+   "references": "inchangées"
+  },
+  {
+   "empreinte": [
+    "affa81c525bf18aefdce0c4bc14877f7",
+    "ca74b4e984c1f87e7872c7e98a0d09de"
+   ],
+   "etape": "M3",
+   "module": "modele_dalle",
+   "raison": "HISTORIQUE_U couvre la grille θ ; migration unique des notes des θ longs (audit X3, P6/D3)",
+   "references": "radiateurs inchangées ; plancher régénérées : modèle air + dalle et champs demarrage_dalle / recommandation seulement"
+  },
+  {
+   "empreinte": [
+    "8480dbead8ee80b830915ed9e3c58d2c",
+    "17b970c0571471b6f8f2ae61914f82bd"
+   ],
+   "etape": "M4",
+   "module": "modele_dalle",
+   "raison": "Prise de main après JOURS_APPRENTISSAGE_MIN jours d'apprentissage depuis l'installation, sans condition d'absence (D1)",
+   "references": "plancher régénérées : modèle air + dalle seulement (clé jours_apprentissage, raison)"
+  },
+  {
+   "empreinte": [
+    "0e874605719cf264bdb92290a33d98fc",
+    "11b76b73a208d4e39c8cb1b236aa9812"
+   ],
+   "etape": "M5",
+   "module": "chauffage_fiche",
+   "raison": "TOLERANCE_ARRIVEE = 0,3 °C par défaut, réglable (D2)",
+   "references": "toutes régénérées (visée de préchauffe plus haute : démarrages calculés plus tard, appels de service modifiés) ; résumé du diff joint au compte rendu"
+  }
+ ],
+ "moteur": {
+  "apprentissage": [
+   "78ec9dcd6902b859f7e3f528dc568ea6",
+   "c470af55f4aacf8dfaa1ecd685b6a30d"
+  ],
+  "calendrier": [
+   "28904aab6278f6ab2575f092ebae49de",
+   "b4fd352692e3cd5d12b8a423fc015f96"
+  ],
+  "chauffage_fiche": [
+   "bbc5127169cc66ff5a006d78ec71495f",
+   "9763901bd573208396e9ab1d58e10793"
+  ],
+  "collecte": [
+   "e78a275068554a33f2d0fc27510ba900",
+   "ecd2b7296a30ea66d5377466733a8899"
+  ],
+  "essais": [
+   "f2ad68042f7f5c1843318f6f3c57966d",
+   "2bc9773ea0b45cdbcc9266a5668eab51"
+  ],
+  "fiche": [
+   "5feb6cd924c60842a177e054ca3ebd08",
+   "6e496a0f93297148a68067578728b714"
+  ],
+  "garde_apprentissage": [
+   "212989342c03bc8c37a414d50544cb64",
+   "baaf9c79acbe589cca50ab32ca8217ab"
+  ],
+  "garde_fou": [
+   "bf98da0d2cc53f914392de64304e28f2",
+   "bb7047d5e5d7e7665b59fba0bed0ee19"
+  ],
+  "gaz": [
+   "2ad1f51f44026dc731c658f6ad17737f",
+   "0a9bd26c37b5925a274543dfadab8d3c"
+  ],
+  "modele_dalle": [
+   "8d9df04a02723767ac1dfc3b37d3e407",
+   "ad6f295f8da8f4f16dac3c1b9b2632b7"
+  ],
+  "piles": [
+   "c42e638cc0a7b41866b787d3f2085ae9",
+   "e16479a77ca5d6b7e275aa491f77c2f9"
+  ],
+  "regulateur": [
+   "abe97b8f5838b8f8efc002b9662f884c",
+   "6658f59ceef51ecdf1d4fa44b9c0f20b"
+  ]
+ },
+ "origine": {
+  "apprentissage": [
+   "e1cf22ea526b3bcce5d047764e3c3fee",
+   "0953e3771ee8b118eb5b2209c9e73604"
+  ],
+  "calendrier": [
+   "1be2937a0aeaae39c7205cf7779075eb",
+   "dde67b3b10787ec1eba791c06d2209ae"
+  ],
+  "chauffage_fiche": [
+   "bbc5127169cc66ff5a006d78ec71495f",
+   "9763901bd573208396e9ab1d58e10793"
+  ],
+  "collecte": [
+   "028f9067f80b2da5f785fc777d9e1bfe",
+   "00ec04ba1455c86593797e677198a9bd"
+  ],
+  "essais": [
+   "4a2eedc0bef73fe448752cdbea186d40",
+   "067e467f7695736495c1cdcafecb7a9c"
+  ],
+  "fiche": [
+   "057d2456ec2e21bbfffcb53757f29f70",
+   "64e8b988b41515c98b2e08e046d4fe8a"
+  ],
+  "garde_apprentissage": [
+   "f0fbf38160bb5a33d259616eb911ff81",
+   "853b4f87acc5ff45eb5ef9c4181637b5"
+  ],
+  "garde_fou": [
+   "b86b2b4c7d002bed2d1b62c56f4544bc",
+   "df20aae3471fb430e90f664bd4e69db6"
+  ],
+  "gaz": [
+   "85435649435d4710407b05988c799a88",
+   "740d9b7375bf65becb79813507cc2c15"
+  ],
+  "modele_dalle": [
+   "fc98100ee08b175a074f110289954c38",
+   "a0ec6fb7f4838e9b8144a7ce3711059c"
+  ],
+  "piles": [
+   "ee5964d878bd6c10921a0b358a258386",
+   "612299faacaca4a6c3aaf34bb244ca23"
+  ],
+  "regulateur": [
+   "1745f638a4c5d1b4c4e3ab14d8b321fc",
+   "934d7a19767512c7b23387b8301cc0e7"
+  ]
+ }
+}

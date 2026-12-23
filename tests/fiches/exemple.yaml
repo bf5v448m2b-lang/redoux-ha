@@ -1,0 +1,116 @@
+# ===========================================================================================================
+# Fiche de la maison (EXEMPLE, jeu d'essai des bancs et fichier d'import avancé de l'écran Options).
+# Les identifiants ci-dessous sont inventés.
+# Les heures sont entre guillemets, pas de dates YAML, pas de !secret (HA relit ce fichier tel quel).
+# Les options commentées montrent la forme à utiliser ; leur valeur par défaut est indiquée.
+# ===========================================================================================================
+version_fiche: 1                   # version du format de cette fiche (obligatoire, vaut 1)
+emetteur: radiateurs               # plancher (chauffage par le sol, réponse lente) | radiateurs (réponse rapide) :
+                                   # choisit les constantes de départ du modèle (le modèle apprend ensuite)
+
+chaudiere:
+  # commande: relais               # relais (défaut) : un relais commande la chaudière ; aucune : la chaudière fonctionne seule
+                                   # (son thermostat ou sa régulation) et le chauffage ne commande que les têtes (alors pas de « relais »)
+  relais: switch.exemple_chaudiere # interrupteur qui commande la chaudière (obligatoire avec commande: relais)
+  # marche: binary_sensor.exemple_chaudiere_marche   # commande: aucune seulement, facultatif : capteur « chaudière ou brûleur en marche »
+  piece_securite: sejour           # pièce dont la température sert de sécurité du relais (défaut : 1re pièce)
+  minuterie_interne:               # minuterie de secours du relais (ZHA + relais compatible) : facultatif
+    actif: false                   # false (défaut) : désactivée
+    minutes: 10                    # durée de la minuterie, en minutes (de 6 à 109 conseillé : le régulateur la renvoie toutes les 5 min)
+    # ieee: "<adresse IEEE du relais>"   # obligatoire si actif ; garder cette fiche privée
+
+tetes:
+  # role: vanne                    # vanne (défaut) : le chauffage ouvre et ferme les têtes d'après le thermomètre de la pièce ;
+                                   # consigne : la tête règle elle-même, le chauffage lui envoie la consigne (exige hvac_action) ;
+                                   # surcharge possible pièce par pièce avec « role_tetes »
+  consigne_ouverture: 30           # consigne envoyée à une tête pour l'ouvrir (défaut 30)
+  consigne_fermeture: 5            # consigne envoyée à une tête pour la fermer (défaut 5)
+  decalage: null                   # décalage local imposé aux têtes (ex. -6 si elles sont sur la nourrice) ;
+                                   # null (défaut) : le régulateur n'y touche pas
+  confirmation: hvac_action        # hvac_action (défaut) : une tête est confirmée par son état rapporté ;
+                                   # aucune : pas de confirmation (têtes qui ne publient pas d'état) ; une tête est
+                                   # alors réputée ouverte 3 min après une commande dont la consigne est relue :
+                                   # sécurité réduite (le chauffage ne voit plus une tête restée fermée), alerte unique
+
+calendrier:
+  entite: calendar.exemple_chauffage   # calendrier HA où vous posez les événements « Z1 - Confort », « Z1 - Éco »… (obligatoire)
+  zones: [Z1, Z2]                  # noms des zones utilisées dans les titres d'événements (obligatoire)
+
+meteo:
+  previsions: weather.exemple_commune  # prévisions Météo-France (obligatoire)
+  nebulosite: weather.exemple_forecast # prévisions met.no : nébulosité heure par heure (facultatif, recommandé)
+  nuages: null                     # capteur de couverture nuageuse du moment (facultatif)
+  uv: null                         # capteur d'indice UV (facultatif)
+
+exterieur:
+  sonde: null                      # sonde de température extérieure (facultatif) ; sans elle : Météo-France seule
+  # batterie: sensor.exemple_exterieur_batterie   # facultatifs, lus seulement par le suivi des piles (options.piles) :
+  # rssi: sensor.exemple_exterieur_rssi           # signal radio (dBm) et qualité du lien ; sans eux, aucun effet du
+  # lqi: sensor.exemple_exterieur_lqi             # signal n'est supposé dans le calcul d'usure
+
+notifications:
+  services: [notify.mobile_app_exemple]   # services de notification vers un téléphone (facultatif, défaut : aucun) ;
+                                          # les notifications persistantes de HA restent toujours actives
+
+options:
+  humidite: true                   # utilise les capteurs d'humidité (cuisson, douche, aération, occupation) ; défaut false
+  volets: false                    # lit l'état des volets déclarés dans les fenêtres pour l'apport du soleil ; défaut false
+  essais: true                     # autorise les essais de chauffe pendant les absences ; défaut true
+  piles: false                     # active le suivi des piles (boutons « pile changée ») ; défaut false
+  piece_reference_humidite: null   # pièce de référence pour l'humidité (défaut : 1re pièce avec capteur d'humidité)
+  gaz: null                        # suivi du gaz ; exemple : {gazpar: sensor.exemple_gazpar, prix_kwh: 0.11, debut_journee_h: 6}
+                                   # (null : module gaz désactivé ; debut_journee_h : heure de début du jour de relevé)
+
+pieces:
+  sejour:                          # clé de la pièce : minuscules, chiffres et _ (commence par une lettre)
+    nom: séjour                    # nom d'usage dans les notifications (défaut : la clé)
+    calendrier: Z1                 # zone du calendrier qui commande cette pièce (l'une de calendrier.zones)
+    sonde: sensor.exemple_sejour_temperature     # thermomètre de la pièce (obligatoire)
+    sonde_nom: Thermomètre séjour  # nom d'usage du thermomètre (défaut : « Thermomètre » + nom)
+    humidite: sensor.exemple_sejour_humidite     # capteur d'humidité de la pièce (facultatif)
+    # sonde_batterie / sonde_rssi / sonde_lqi : capteurs de batterie et de signal du thermomètre (facultatifs, suivi des piles)
+    # role_tetes: consigne         # facultatif : rôle des têtes de cette pièce (vanne ou consigne), sinon « tetes.role »
+    tetes:                         # au moins une tête ; une tête n'appartient qu'à une pièce
+      - entite: climate.exemple_tete_sejour_1
+        nom: séjour gauche         # nom d'usage de la tête (défaut : nom de la pièce)
+        # Rôle consigne seulement, facultatif : sonde déportée (le chauffage envoie à la tête la température du thermomètre de la pièce)
+        # sonde_deportee: number.exemple_tete_sejour_1_sonde            # nombre qui reçoit la température
+        # sonde_deportee_choix: switch.exemple_tete_sejour_1_externe     # interrupteur (on = sonde externe) ou select.xxx
+        # choix_externe: external    # select seulement : option exacte « sonde externe » (à lire dans les options de l'entité)
+        # choix_interne: internal    # select seulement : option exacte « sonde interne »
+        decalage_entite: null      # entité « décalage de température locale » de la tête (facultatif)
+        # batterie / rssi / lqi / defaut : capteurs de la tête lus par le suivi des piles (facultatifs ; « defaut » :
+        # binary_sensor d'erreur ou de pile faible)
+      - entite: climate.exemple_tete_sejour_2
+        nom: séjour droite
+    fenetres:                      # facultatif : sert au calcul de l'apport du soleil
+      - surface: 2.0               # surface vitrée en m² (> 0)
+        orientation: 180           # direction vers laquelle regarde la vitre : 0 nord, 90 est, 180 sud, 270 ouest
+        volet: null                # volet (cover.xxx) de cette fenêtre, lu si options.volets est vrai
+        # transmission_volet_ferme: 0.15   # part de l'apport qui passe volet fermé, de 0 à 1 (défaut 0,15)
+    douche: false                  # pièce où l'on prend une douche : l'humidité de la douche est écartée (défaut false ;
+                                   # exige options.humidite et le capteur d'humidité)
+    occupation_nuit: false         # suit l'occupation nocturne par l'humidité (défaut false ; mêmes exigences)
+    g_transmis: auto               # auto (défaut : faux si vitrage total < 1 m²) | true | false : le soleil chauffe la pièce
+    chaudiere_seule_limitee: false # true : la chaudière ne démarre pas pour cette pièce seule, sauf juste avant une autre (défaut false)
+    ouverte_sur: null              # pièce voisine ouverte sur celle-ci (ex. sejour) : tolérance élargie tant que l'autre n'a pas besoin
+    tolerance_ouverte: 1.5         # tolérance en °C de cette pièce ouverte (défaut 1,5)
+  chambre:
+    nom: chambre
+    calendrier: Z2
+    sonde: sensor.exemple_chambre_temperature
+    tetes:
+      - entite: climate.exemple_tete_chambre_1
+    fenetres:
+      - {surface: 1.2, orientation: 90}
+  bureau:
+    nom: bureau
+    calendrier: Z2
+    sonde: sensor.exemple_bureau_temperature
+    tetes:
+      - entite: climate.exemple_tete_bureau_1
+    chaudiere_seule_limitee: true
+    ouverte_sur: sejour
+
+reglages: {}                       # avancé : surcharge d'une constante de l'émetteur par son nom exact,
+                                   # ex. {RETARD_REPONSE_DEFAUT_H: 0.5} ; les grilles prennent une liste

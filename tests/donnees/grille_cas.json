@@ -1,0 +1,31 @@
+{
+  "description": "Cas croisés Python/JS de la grille horaire. Une case = 30 min ; une plage [a, b] = cases a à b-1 (14 = 07:00, 18 = 09:00). Départ : grille vide. Un jour absent de « jours » est vide ; un jour absent de « suit » suit sa référence.",
+  "cas": [
+    {"nom": "lundi rempli : mardi à vendredi identiques",
+     "operations": [["appliquer", "lundi", [[14, 18], [36, 45]]]],
+     "attendu": {"jours": {"lundi": [[14, 18], [36, 45]], "mardi": [[14, 18], [36, 45]], "mercredi": [[14, 18], [36, 45]],
+                           "jeudi": [[14, 18], [36, 45]], "vendredi": [[14, 18], [36, 45]]}, "suit": {}}},
+    {"nom": "mercredi modifié puis lundi remodifié : mercredi inchangé",
+     "operations": [["appliquer", "lundi", [[14, 18]]], ["appliquer", "mercredi", [[16, 20]]], ["appliquer", "lundi", [[10, 12]]]],
+     "attendu": {"jours": {"lundi": [[10, 12]], "mardi": [[10, 12]], "mercredi": [[16, 20]], "jeudi": [[10, 12]], "vendredi": [[10, 12]]},
+                 "suit": {"mercredi": false}}},
+    {"nom": "samedi recopié le dimanche",
+     "operations": [["appliquer", "samedi", [[16, 44]]]],
+     "attendu": {"jours": {"samedi": [[16, 44]], "dimanche": [[16, 44]]}, "suit": {}}},
+    {"nom": "dimanche modifié puis samedi modifié : dimanche inchangé",
+     "operations": [["appliquer", "dimanche", [[20, 30]]], ["appliquer", "samedi", [[16, 44]]]],
+     "attendu": {"jours": {"samedi": [[16, 44]], "dimanche": [[20, 30]]}, "suit": {"dimanche": false}}},
+    {"nom": "resuivre remet le jour sur sa référence",
+     "operations": [["appliquer", "lundi", [[14, 18]]], ["appliquer", "jeudi", [[30, 34]]], ["resuivre", "jeudi"],
+                    ["appliquer", "lundi", [[12, 14]]]],
+     "attendu": {"jours": {"lundi": [[12, 14]], "mardi": [[12, 14]], "mercredi": [[12, 14]], "jeudi": [[12, 14]],
+                           "vendredi": [[12, 14]]}, "suit": {}}},
+    {"nom": "un jour qui suit remis à l'identique de sa référence continue de suivre",
+     "operations": [["appliquer", "lundi", [[14, 18]]], ["appliquer", "mardi", [[14, 18]]], ["appliquer", "lundi", [[20, 24]]]],
+     "attendu": {"jours": {"lundi": [[20, 24]], "mardi": [[20, 24]], "mercredi": [[20, 24]], "jeudi": [[20, 24]],
+                           "vendredi": [[20, 24]]}, "suit": {}}},
+    {"nom": "journée entière cochée puis vidée",
+     "operations": [["appliquer", "samedi", [[0, 48]]], ["appliquer", "samedi", []]],
+     "attendu": {"jours": {}, "suit": {}}}
+  ]
+}

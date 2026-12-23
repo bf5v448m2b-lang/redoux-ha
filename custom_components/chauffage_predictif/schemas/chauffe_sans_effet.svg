@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 470" width="360" height="470" role="img" font-family="sans-serif">
+<title>Chauffe sans effet</title>
+<desc>Si la chauffe ne fait pas monter la température, le chauffage fait une pause. Après trois fois, il est bloqué jusqu'à ce que vous appuyiez sur Réarmer.</desc>
+<rect x="0" y="0" width="360" height="470" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Chauffe sans effet</text>
+<rect x="16" y="52" width="328" height="60" rx="12" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<text x="32" y="78" font-size="15" text-anchor="start" fill="#222" font-weight="bold">On chauffe, mais la</text>
+<text x="32" y="97" font-size="15" text-anchor="start" fill="#222" font-weight="bold">température ne monte pas</text>
+<g transform="translate(310 82) scale(0.8)"><rect x="-5" y="-22" width="10" height="32" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cy="15" r="9" fill="#2F7FC1" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2" y="-8" width="4" height="22" fill="#2F7FC1"/></g>
+<line x1="180" y1="112" x2="180.0" y2="125.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="180,136 174.0,125.0 186.0,125.0" fill="#333"/>
+<rect x="16" y="136" width="328" height="60" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="32" y="172" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Pause de sécurité</text>
+<g transform="translate(310 166) scale(0.8)"><circle r="18" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-10 V0 L8,5" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<line x1="180" y1="196" x2="180.0" y2="209.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="180,220 174.0,209.0 186.0,209.0" fill="#333"/>
+<rect x="16" y="220" width="328" height="60" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="32" y="246" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Encore sans effet,</text>
+<text x="32" y="265" font-size="15" text-anchor="start" fill="#222" font-weight="bold">3 fois de suite ?</text>
+<line x1="180" y1="280" x2="180.0" y2="293.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="180,304 174.0,293.0 186.0,293.0" fill="#333"/>
+<rect x="16" y="304" width="328" height="60" rx="12" fill="#F7DDDA" stroke="#C8453B" stroke-width="2"/>
+<text x="32" y="340" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Chauffage bloqué</text>
+<g transform="translate(310 334) scale(0.8)"><path d="M-8,-4 V-10 a8,8 0 0 1 16,0 V-4" fill="none" stroke="#333" stroke-width="3.5"/><rect x="-13" y="-4" width="26" height="20" rx="4" fill="#C8453B" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<line x1="180" y1="364" x2="180.0" y2="377.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="180,388 174.0,377.0 186.0,377.0" fill="#333"/>
+<rect x="16" y="388" width="328" height="60" rx="12" fill="#DCF0E3" stroke="#3A9D5D" stroke-width="2"/>
+<text x="32" y="424" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Vous appuyez sur « Réarmer »</text>
+</svg>

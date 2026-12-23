@@ -1,0 +1,76 @@
+{
+  "exceptions": {
+    "moteur_absent": {
+      "message": "L'intégration n'est pas configurée ou n'est pas encore chargée."
+    },
+    "confirmation_requise": {
+      "message": "Cette opération efface des mesures apprises : activez « Confirmer » pour la lancer."
+    },
+    "programme_calendrier_absent": {
+      "message": "Le calendrier du programme n'existe pas encore. Appuyez de nouveau sur Enregistrer."
+    },
+    "programme_calendrier_refuse": {
+      "message": "Ce calendrier n'est pas celui du programme : pour protéger vos agendas, rien n'y est écrit."
+    },
+    "programme_calendrier_indisponible": {
+      "message": "Le calendrier du programme ne répond pas pour l'instant. Réessayez dans une minute ou rechargez l'intégration."
+    },
+    "programme_creation_impossible": {
+      "message": "Le calendrier n'a pas pu être créé. Vérifiez que l'intégration « Calendrier local » est disponible, puis réessayez."
+    },
+    "programme_zone_inconnue": {
+      "message": "La zone {zone} n'existe pas. Choisissez une zone de la liste."
+    },
+    "programme_grille_invalide": {
+      "message": "Le programme est incorrect : {detail} Rouvrez la page Programme et recommencez."
+    },
+    "volets_autre_pilote": {
+      "message": "Un autre système pilote déjà vos volets : le pilotage réel reste coupé."
+    },
+    "pilotage_reel_autre_moteur": {
+      "message": "Un autre chauffage est en service : arrêtez-le avant le pilotage réel."
+    },
+    "radiateur_observation": {
+      "message": "En observation, rien n'est commandé : passez à la simulation pour piloter ce radiateur."
+    },
+    "radiateur_indisponible": {
+      "message": "Le relais de ce radiateur ne répond pas : l'ordre n'est pas envoyé."
+    },
+    "fonction_inconnue": {
+      "message": "Cette fonction n'existe pas : {cle}."
+    },
+    "fonction_indisponible": {
+      "message": "{fonction} n'existe pas pour votre type de chauffage."
+    },
+    "fonction_gaz_sans_capteur": {
+      "message": "Aucun capteur GrDF Gazpar n'a été trouvé. Installez l'intégration GrDF Gazpar depuis le Marketplace de Home Assistant (Paramètres, Marketplace), ajoutez votre compte GRDF, puis recommencez."
+    },
+    "fonction_gaz_choix": {
+      "message": "Plusieurs capteurs de gaz sont possibles : choisissez le vôtre dans la liste, puis recommencez."
+    },
+    "fonction_gaz_prix": {
+      "message": "Indiquez le prix du kWh, entre {mini} et {maxi} euros, hors abonnement."
+    },
+    "fonction_gaz_debut": {
+      "message": "L'heure de début de journée du gaz doit être comprise entre 0 et 23."
+    },
+    "fonction_volets_sans_fenetre": {
+      "message": "Aucune fenêtre n'a de volet. Ouvrez la page de l'intégration, choisissez la pièce concernée, puis ses fenêtres, et indiquez le volet de chaque fenêtre."
+    },
+    "fonction_humidite_sans_capteur": {
+      "message": "Aucune pièce n'a de capteur d'humidité. Ouvrez la page de l'intégration, choisissez la pièce concernée et indiquez son capteur."
+    },
+    "fonction_exterieur_choix": {
+      "message": "Choisissez un thermomètre extérieur dans la liste. Ce ne peut pas être le thermomètre d'une pièce."
+    },
+    "fonction_notifications_choix": {
+      "message": "Choisissez au moins une destination dans la liste."
+    },
+    "fonction_configuration_invalide": {
+      "message": "{fonction} ne peut pas être activée avec la configuration actuelle. Vérifiez la configuration de l'intégration."
+    },
+    "volets_aucun_choisi_interrupteur": {
+      "message": "Choisissez d'abord les volets à piloter : Configurer, puis Volets roulants."
+    }
+  }
+}

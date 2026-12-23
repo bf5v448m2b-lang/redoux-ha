@@ -1,0 +1,122 @@
+# Utiliser Chauffage prédictif
+
+## Les onglets du panneau
+
+Ouvrez **Chauffage** dans la barre latérale.
+
+![Les onglets du panneau Chauffage et ce qu'on y fait](images/panneau.svg)
+
+Un onglet par fonction facultative active s'ajoute avant **Fonctions**.
+
+## La semaine habituelle
+
+Onglet **Programme**, en haut : la grille. Choisissez la zone avec les boutons du haut. Touchez ou glissez sur les demi-heures où vous voulez avoir chaud, puis appuyez sur **Enregistrer**. Une case orange est en Confort, le reste en Éco. **Annuler** abandonne vos changements.
+
+Au départ, une semaine type est proposée. Du mardi au vendredi, les jours suivent le lundi ; dimanche suit samedi. Un jour modifié affiche « modifié » et un lien « suivre lundi » (ou « suivre samedi »). Ce lien le remet identique à son modèle.
+
+Une zone sans semaine enregistrée reste en hors-gel, avec une alerte.
+
+## Les exceptions
+
+Sous la grille, le calendrier note ce qui sort de l'ordinaire. L'intégration le lit et n'y écrit jamais.
+
+![En haut la grille, au milieu le calendrier des exceptions, en bas le résultat](../custom_components/chauffage_predictif/schemas/semaine.svg)
+
+Créez un événement dont le titre est un mode : Confort, Éco, Absent ou Hors-gel.
+
+- **Vacances** : un événement Absent sur toute la durée.
+- **Jour férié** : un événement Confort aux heures voulues. Indiquez l'heure où vous voulez avoir chaud, pas l'heure d'allumage.
+- Plusieurs zones : le titre commence par le repère de la zone, par exemple « Jour - Absent ».
+
+Absent et Hors-gel passent avant la grille. Entre les deux, la consigne la plus basse gagne. Un titre non reconnu est ignoré et signalé une fois.
+
+Avec un calendrier en ligne (iCloud, Google, CalDAV), ajoutez ou modifiez l'événement dans l'application Calendrier de votre téléphone.
+
+## Régler les températures
+
+Onglet **Maison**, carte « Consignes » : Confort, Éco, Absent, Hors-gel. La carte « Réglages » porte **Chauffage général** (tout couper), **Pilotage réel** et **Apprentissage**, puis les réglages fins : **Durée minimale d'un cycle**, **Baisse fenêtre ouverte**, **Durée fenêtre ouverte** et **Attente du soleil**.
+
+## Les fonctions facultatives
+
+Onglet **Fonctions** : une carte par fonction, avec à quoi elle sert et ce qu'il faut. Appuyez sur **Activer**, **Enregistrer les choix** ou **Désactiver**. L'intégration se recharge en quelques secondes, sans redémarrer Home Assistant. Désactiver une fonction garde ce qu'elle a appris.
+
+- **Volets roulants** : voir [VOLETS.md](VOLETS.md).
+- **Humidité** : repère douches et nuits dans les pièces avec un capteur d'humidité.
+- **Suivi des piles et du signal** : prévient avant une panne. Après un changement de pile, appuyez sur le bouton de l'appareil dans l'onglet **Piles et signal**.
+- **Essais pendant l'absence** : de courts essais de chauffe quand la maison est vide, dans la limite d'un budget d'heures.
+- **Thermomètre extérieur** et **Notifications**.
+
+> **Chauffage à eau**
+>
+> **Suivi du gaz** : consommation et coût par jour, semaine et mois, hors abonnement. Les relevés de GRDF arrivent 2 à 3 jours après.
+
+## Alertes et que faire
+
+Les alertes apparaissent dans **Paramètres, Réparations**.
+
+| Alerte | Que faire |
+|---|---|
+| Aucun calendrier choisi, ou le calendrier n'existe plus | Choisissez-en un dans l'alerte. |
+| Votre calendrier ne répond plus | Rien : elle disparaît quand il répond. Le chauffage suit la grille seule. |
+| Une pièce n'est dans aucune zone | Rangez-la dans une zone. |
+| Un réglage est plus bas que conseillé | Remontez-le dans l'onglet **Maison**, ou ignorez : ce n'est pas bloquant. |
+| L'apprentissage est en pause depuis trop longtemps | Appuyez sur **Reprendre** quand l'alerte le propose. |
+| Beaucoup d'ordres radio | Vérifiez piles et signal dans l'onglet **Piles et signal**. |
+| Le calcul ne tourne plus | Rechargez l'intégration depuis sa page. |
+| Redémarrage nécessaire | Redémarrez Home Assistant. |
+
+> **Chauffage à eau**
+>
+> | Alerte | Que faire |
+> |---|---|
+> | Le chauffage est bloqué par sécurité | Vérifiez chaudière, vannes et thermomètres, puis **Réarmer**. |
+> | Le chauffage est en pause par précaution | Attendez : il reprend seul. Après trois échecs de suite, il se bloque. |
+> | Une tête a échoué à l'essai | Refaites l'essai, ou confirmez dans **Mise en service**. |
+> | Le relais refuse la coupure de secours | **Désactiver** la coupure, ou mettez le relais à jour. |
+> | Une automatisation touche à la chaudière ou aux têtes | Désactivez-la : elle contredit l'intégration. |
+
+> **Radiateurs électriques**
+>
+> | Alerte | Que faire |
+> |---|---|
+> | Un radiateur a échoué à l'essai | Refaites l'essai, ou confirmez dans **Mise en service**. |
+> | L'intégration ne tourne plus | Réactivez-la dans **Paramètres, Appareils et services**. |
+> | Une automatisation touche à un relais de radiateur | Désactivez-la : elle contredit l'intégration. |
+
+## Questions fréquentes
+
+### Pourquoi une pièce ne chauffe pas ?
+
+Onglet **Pièces** : la ligne « Pourquoi ? » donne la raison.
+
+### Une panne ou un essai à la main fausse l'apprentissage
+
+Allumez **Mesures perturbées** (onglet **Maison**). Éteignez-le seulement quand rien ne chauffe et qu'aucune chauffe n'est prévue dans les 2 heures.
+
+### Comment mesurer l'orientation d'une fenêtre ?
+
+Placez la boussole du téléphone face à la vitre et relevez l'angle.
+
+![Une rose des vents pour choisir l'orientation de la vitre](../custom_components/chauffage_predictif/schemas/orientation.svg)
+
+### Comment ajouter une pièce ou une fenêtre ?
+
+Depuis la page de l'intégration : ajoutez la pièce, ou **Reconfigurer** l'existante.
+
+### Comment revenir à la simulation ?
+
+Éteignez **Pilotage réel**.
+
+### Combien de temps pour apprendre ?
+
+L'intégration part de valeurs moyennes et s'affine pièce par pièce, au fil des semaines. Le modèle plus fin ne prend la main qu'après 7 jours d'apprentissage.
+
+### Puis-je garder la mémoire d'un ancien chauffage ?
+
+Oui : **Configurer**, **Mémoire apprise**. Rien n'est effacé, l'ancienne mémoire est archivée.
+
+### Un compte Claude est-il nécessaire ?
+
+Non. Une aide facultative existe : [VOLET_CLAUDE.md](VOLET_CLAUDE.md).
+
+Pour comprendre les décisions : [FONCTIONNEMENT.md](FONCTIONNEMENT.md).

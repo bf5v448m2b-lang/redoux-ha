@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" role="img" font-family="sans-serif">
+<title>Ce qu'il vous faut</title>
+<desc>Trois colonnes : le chauffage à eau a besoin d'une tête thermostatique par radiateur et d'un relais pour la chaudière ; le chauffage électrique, d'un relais Zigbee par radiateur et d'un thermomètre dans la pièce ; les volets, d'être des volets de Home Assistant qui indiquent leur position. Dans tous les cas : une clé Zigbee et un thermomètre par pièce.</desc>
+<rect x="0" y="0" width="360" height="380" rx="14" fill="#F7F7F5"/>
+<text x="180" y="32" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Ce qu'il vous faut</text>
+<rect x="16" y="46" width="328" height="52" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="68" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Pour tous : une clé Zigbee</text>
+<text x="180" y="88" font-size="14" text-anchor="middle" fill="#222">et un thermomètre par pièce</text>
+<rect x="16" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="68" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Chauffage</text>
+<text x="68" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">à eau</text>
+<rect x="24" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="68" y="210" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Tête</text>
+<text x="68" y="229" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">thermo-</text>
+<text x="68" y="248" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">statique</text>
+<rect x="24" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="68" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Relais</text>
+<text x="68" y="324" font-size="13" text-anchor="middle" fill="#222">chaudière</text>
+<rect x="128" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Radiateurs</text>
+<text x="180" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">électriques</text>
+<rect x="136" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="180" y="218" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Relais Zigbee</text>
+<text x="180" y="238" font-size="13" text-anchor="middle" fill="#222">par radiateur</text>
+<rect x="136" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="180" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Thermomètre</text>
+<text x="180" y="324" font-size="13" text-anchor="middle" fill="#222">dans la pièce</text>
+<rect x="240" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="292" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Volets</text>
+<text x="292" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">pilotés</text>
+<rect x="248" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="292" y="218" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Entité Volet</text>
+<text x="292" y="238" font-size="13" text-anchor="middle" fill="#222">ouvrir, fermer</text>
+<rect x="248" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="292" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Position</text>
+<text x="292" y="324" font-size="13" text-anchor="middle" fill="#222">connue</text>
+</svg>

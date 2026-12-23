@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" role="img" font-family="sans-serif">
+<title>Le chauffage part à l'avance</title>
+<desc>Une journée en frise : à 7 h on veut 19 degrés, la courbe de température arrive pile à cette heure, et le départ de la chauffe est calculé nettement avant. Quand le soleil aide, le départ est plus tard.</desc>
+<rect x="0" y="0" width="360" height="400" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Le chauffage part à l'avance</text>
+<text x="22" y="66" font-size="13" text-anchor="start" fill="#222" font-weight="bold">température</text>
+<line x1="40" y1="76" x2="40" y2="232" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+<line x1="40" y1="232" x2="344" y2="232" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+<text x="344" y="222" font-size="13" text-anchor="end" fill="#222">heure</text>
+<line x1="40" y1="130" x2="344" y2="130" stroke="#3A9D5D" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="48" y="122" font-size="13" text-anchor="start" fill="#2A7344" font-weight="bold">19 °C voulus</text>
+<line x1="300" y1="96" x2="300" y2="232" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="300" y="88" font-size="14" text-anchor="middle" fill="#A8470F" font-weight="bold">7 h : Confort</text>
+<path d="M40,206 L180,206 C220,206 262,140 300,130 L344,130" fill="none" stroke="#E8A23A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M40,206 L100,206 C150,206 250,138 300,130 L344,130" fill="none" stroke="#E8833A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="100" cy="232" r="7" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="100" y="262" font-size="14" text-anchor="middle" fill="#1F5F99" font-weight="bold">départ calculé</text>
+<circle cx="180" cy="232" r="7" fill="#FFFFFF" stroke="#E8A23A" stroke-width="3"/>
+<text x="226" y="262" font-size="14" text-anchor="middle" fill="#8A5A0F" font-weight="bold">avec soleil</text>
+<rect x="20" y="288" width="320" height="92" rx="12" fill="#FDF3D6" stroke="#E8A23A" stroke-width="2"/>
+<g transform="translate(52 336)"><circle r="10" fill="#F5C542" stroke="#333" stroke-width="2"/><line x1="14.0" y1="0.0" x2="21.0" y2="0.0" stroke="#E8A23A" stroke-width="3" stroke-linecap="round"/><line x1="9.9" y1="9.9" x2="14.8" y2="14.8" stroke="#E8A23A" stroke-width="3" stroke-linecap="round"/><line x1="0.0" y1="14.0" x2="0.0" y2="21.0" stroke="#E8A23A" stroke-width="3" stroke-linecap="round"/><line x1="-9.9" y1="9.9" x2="-14.8" y2="14.8" stroke="#E8A23A" stroke-width="3" stroke-linecap="round"/><line x1="-14.0" y1="0.0" x2="-21.0" y2="0.0" stroke="#E8A23A" stroke-width="3" stroke-linecap="round"/><line x1="-9.9" y1="-9.9" x2="-14.8" y2="-14.8" stroke="#E8A23A" stroke-width="3" stroke-linecap="round"/><line x1="-0.0" y1="-14.0" x2="-0.0" y2="-21.0" stroke="#E8A23A" stroke-width="3" stroke-linecap="round"/><line x1="9.9" y1="-9.9" x2="14.8" y2="-14.8" stroke="#E8A23A" stroke-width="3" stroke-linecap="round"/></g>
+<text x="92" y="330" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Le soleil aide :</text>
+<text x="92" y="352" font-size="15" text-anchor="start" fill="#222" font-weight="bold">départ plus tard</text>
+</svg>

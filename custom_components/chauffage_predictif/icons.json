@@ -1,0 +1,18 @@
+{
+  "services": {
+    "essai_programmer": {"service": "mdi:flask-outline"},
+    "essai_annuler": {"service": "mdi:flask-off-outline"},
+    "apprentissage_reinitialiser": {"service": "mdi:brain"},
+    "apprentissage_amorcer_solaire": {"service": "mdi:weather-sunny"},
+    "modele_dalle_ecarter": {"service": "mdi:filter-remove-outline"},
+    "gaz_importer_heures": {"service": "mdi:gas-burner"},
+    "piles_importer": {"service": "mdi:battery-sync"},
+    "recalculer": {"service": "mdi:calculator-variant"},
+    "lire_etat": {"service": "mdi:text-box-search-outline"},
+    "signaler_suivi": {"service": "mdi:clipboard-check-outline"},
+    "programme_enregistrer": {"service": "mdi:calendar-clock"},
+    "programme_lire": {"service": "mdi:calendar-search"},
+    "fonctions_lire": {"service": "mdi:puzzle-outline"},
+    "fonction_regler": {"service": "mdi:puzzle-check-outline"}
+  }
+}

@@ -1,0 +1,49 @@
+# Fiche de test : radiateurs, têtes en rôle « consigne », chaudière autonome (commande « aucune ») avec capteur de marche.
+# Trois pièces : une tête avec sonde déportée et choix par interrupteur, une avec sonde et choix par liste, une sans sonde.
+version_fiche: 1
+emetteur: radiateurs
+chaudiere:
+  commande: aucune
+  marche: binary_sensor.test_chaudiere_marche
+tetes:
+  role: consigne
+calendrier:
+  entite: calendar.test_chauffage
+  zones: [Z1]
+meteo:
+  previsions: weather.test_previsions
+options:
+  humidite: false
+  volets: false
+  essais: true
+  piles: false
+pieces:
+  sejour:
+    nom: séjour
+    calendrier: Z1
+    sonde: sensor.test_sejour_temperature
+    tetes:
+      - entite: climate.test_tete_sejour_1
+        nom: séjour
+        sonde_deportee: number.test_tete_sejour_1_sonde
+        sonde_deportee_choix: switch.test_tete_sejour_1_sonde_externe
+    fenetres:
+      - {surface: 3.0, orientation: 180}
+  chambre:
+    nom: chambre
+    calendrier: Z1
+    sonde: sensor.test_chambre_temperature
+    tetes:
+      - entite: climate.test_tete_chambre_1
+        sonde_deportee: number.test_tete_chambre_1_sonde
+        sonde_deportee_choix: select.test_tete_chambre_1_choix_sonde
+        choix_externe: external
+        choix_interne: internal
+    fenetres:
+      - {surface: 1.2, orientation: 90}
+  bureau:
+    nom: bureau
+    calendrier: Z1
+    sonde: sensor.test_bureau_temperature
+    tetes:
+      - entite: climate.test_tete_bureau_1

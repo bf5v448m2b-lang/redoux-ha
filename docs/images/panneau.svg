@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" font-family="sans-serif">
+<title>Les onglets du panneau Chauffage</title>
+<desc>Le panneau Chauffage a six onglets fixes : Maison, Programme, Pièces, Modèle, Fonctions, Aide. Les onglets Volets, Gaz (chauffage à eau seulement), Piles et signal et Essais apparaissent seulement quand leur fonction est active.</desc>
+<rect x="0" y="0" width="360" height="450" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Les onglets du panneau</text>
+<rect x="14" y="52" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="28" y="72" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Maison</text>
+<text x="28" y="89" font-size="13" text-anchor="start" fill="#222">état, températures, Pilotage réel</text>
+<rect x="14" y="102" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="28" y="122" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Programme</text>
+<text x="28" y="139" font-size="13" text-anchor="start" fill="#222">la semaine et les exceptions</text>
+<rect x="14" y="152" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="28" y="172" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Pièces</text>
+<text x="28" y="189" font-size="13" text-anchor="start" fill="#222">une carte par pièce, avec le pourquoi</text>
+<rect x="14" y="202" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="28" y="222" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Modèle</text>
+<text x="28" y="239" font-size="13" text-anchor="start" fill="#222">ce que l&#x27;intégration a appris</text>
+<rect x="14" y="252" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="28" y="272" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Fonctions</text>
+<text x="28" y="289" font-size="13" text-anchor="start" fill="#222">activer les fonctions facultatives</text>
+<rect x="14" y="302" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="28" y="322" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Aide</text>
+<text x="28" y="339" font-size="13" text-anchor="start" fill="#222">textes et schémas</text>
+<rect x="14" y="356" width="332" height="86" rx="12" fill="#FDF1E6" stroke="#E8833A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="28" y="378" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Seulement si la fonction est active</text>
+<text x="28" y="398" font-size="13" text-anchor="start" fill="#222">Volets  ·  Gaz (chauffage à eau)</text>
+<text x="28" y="416" font-size="13" text-anchor="start" fill="#222">Piles et signal  ·  Essais</text>
+<text x="28" y="434" font-size="13" text-anchor="start" fill="#222">Ils se placent avant Fonctions.</text>
+</svg>

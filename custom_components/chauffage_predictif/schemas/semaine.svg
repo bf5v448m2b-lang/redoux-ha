@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" font-family="sans-serif">
+<title>La semaine et ses exceptions</title>
+<desc>En haut, la semaine habituelle se règle dans la grille : Confort dans les cases cochées, Éco ailleurs. Au milieu, le calendrier note les exceptions, par exemple Absent pendant des vacances. En bas, le résultat : Absent passe avant la grille.</desc>
+<rect x="0" y="0" width="360" height="450" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">La semaine et ses exceptions</text>
+<rect x="10" y="50" width="340" height="118" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="24" y="72" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Semaine habituelle : la grille</text>
+<text x="42.0" y="92" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">L</text>
+<text x="86.0" y="92" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">M</text>
+<text x="130.0" y="92" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">M</text>
+<text x="174.0" y="92" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">J</text>
+<text x="218.0" y="92" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">V</text>
+<text x="262.0" y="92" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">S</text>
+<text x="306.0" y="92" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">D</text>
+<rect x="23" y="98" width="38" height="32" rx="4" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<rect x="27" y="102" width="30" height="8" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="27" y="118" width="30" height="8" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="67" y="98" width="38" height="32" rx="4" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<rect x="71" y="102" width="30" height="8" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="71" y="118" width="30" height="8" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="111" y="98" width="38" height="32" rx="4" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<rect x="115" y="102" width="30" height="8" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="115" y="118" width="30" height="8" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="155" y="98" width="38" height="32" rx="4" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<rect x="159" y="102" width="30" height="8" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="159" y="118" width="30" height="8" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="199" y="98" width="38" height="32" rx="4" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<rect x="203" y="102" width="30" height="8" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="203" y="118" width="30" height="8" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="243" y="98" width="38" height="32" rx="4" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<rect x="247" y="102" width="30" height="24" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="287" y="98" width="38" height="32" rx="4" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<rect x="291" y="102" width="30" height="24" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<text x="24" y="150" font-size="13" text-anchor="start" fill="#222">Confort dans les cases cochées,</text>
+<text x="24" y="164" font-size="13" text-anchor="start" fill="#222">Éco ailleurs.</text>
+<line x1="180" y1="168" x2="180" y2="173" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="180,182 174,171 186,171" fill="#333"/>
+<rect x="10" y="182" width="340" height="118" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="24" y="204" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Exceptions : le calendrier</text>
+<rect x="23" y="230" width="170" height="32" rx="4" fill="#E6E0F0" stroke="#7B61A8" stroke-width="2"/>
+<text x="108" y="251" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Absent</text>
+<text x="24" y="282" font-size="13" text-anchor="start" fill="#222">Quatre jours de vacances : Absent</text>
+<text x="24" y="296" font-size="13" text-anchor="start" fill="#222">du lundi au jeudi.</text>
+<line x1="180" y1="300" x2="180" y2="305" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="180,314 174,303 186,303" fill="#333"/>
+<rect x="10" y="314" width="340" height="128" rx="12" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="24" y="336" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Résultat</text>
+<rect x="23" y="362" width="38" height="32" rx="4" fill="#E6E0F0" stroke="#7B61A8" stroke-width="2"/>
+<rect x="67" y="362" width="38" height="32" rx="4" fill="#E6E0F0" stroke="#7B61A8" stroke-width="2"/>
+<rect x="111" y="362" width="38" height="32" rx="4" fill="#E6E0F0" stroke="#7B61A8" stroke-width="2"/>
+<rect x="155" y="362" width="38" height="32" rx="4" fill="#E6E0F0" stroke="#7B61A8" stroke-width="2"/>
+<rect x="199" y="362" width="38" height="32" rx="4" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<rect x="203" y="366" width="30" height="8" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="203" y="382" width="30" height="8" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="243" y="362" width="38" height="32" rx="4" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<rect x="247" y="366" width="30" height="24" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="287" y="362" width="38" height="32" rx="4" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<rect x="291" y="366" width="30" height="24" rx="4" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<text x="24" y="414" font-size="13" text-anchor="start" fill="#222">Absent passe avant la grille.</text>
+<text x="24" y="430" font-size="13" text-anchor="start" fill="#222">Grille jamais enregistrée : hors-gel.</text>
+</svg>

@@ -1,0 +1,348 @@
+{
+ "areas": [
+  {
+   "area_id": "a_sejour",
+   "name": "Séjour"
+  },
+  {
+   "area_id": "a_chambre",
+   "name": "Chambre"
+  },
+  {
+   "area_id": "a_bureau",
+   "name": "Bureau"
+  }
+ ],
+ "appareils": [
+  {
+   "id": "d_sej_th",
+   "area_id": "a_sejour",
+   "name": "Thermomètre séjour",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_TH_SEJOUR"
+    ]
+   ]
+  },
+  {
+   "id": "d_sej_tete",
+   "area_id": "a_sejour",
+   "name": "Tête séjour",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_TETE_SEJOUR"
+    ]
+   ]
+  },
+  {
+   "id": "d_cha_th",
+   "area_id": "a_chambre",
+   "name": "Thermomètre chambre",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_TH_CHAMBRE"
+    ]
+   ]
+  },
+  {
+   "id": "d_cha_tete",
+   "area_id": "a_chambre",
+   "name": "Tête chambre",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_TETE_CHAMBRE"
+    ]
+   ]
+  },
+  {
+   "id": "d_bur_th",
+   "area_id": "a_bureau",
+   "name": "Capteur multiple bureau",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_TH_BUREAU"
+    ]
+   ]
+  },
+  {
+   "id": "d_bur_tete",
+   "area_id": "a_bureau",
+   "name": "Tête bureau",
+   "identifiers": [
+    [
+     "zha",
+     "IEEE_TETE_BUREAU"
+    ]
+   ]
+  }
+ ],
+ "entites": [
+  {
+   "entity_id": "sensor.sejour_temperature",
+   "device_id": "d_sej_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.sejour_humidity",
+   "device_id": "d_sej_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.sejour_battery",
+   "device_id": "d_sej_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.sejour_signal_strength",
+   "device_id": "d_sej_th",
+   "platform": "zha",
+   "area_id": null,
+   "disabled_by": "user",
+   "device_class": "signal_strength"
+  },
+  {
+   "entity_id": "climate.sejour_trv",
+   "device_id": "d_sej_tete",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "number.sejour_trv_local_temperature_calibration",
+   "device_id": "d_sej_tete",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.sejour_trv_battery",
+   "device_id": "d_sej_tete",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.chambre_essai_temperature",
+   "device_id": "d_cha_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "climate.chambre_trv",
+   "device_id": "d_cha_tete",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "number.chambre_trv_local_temperature_calibration",
+   "device_id": "d_cha_tete",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "number.chambre_trv_external_temperature",
+   "device_id": "d_cha_tete",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "switch.chambre_trv_external_temperature_sensor",
+   "device_id": "d_cha_tete",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.chambre_trv_battery",
+   "device_id": "d_cha_tete",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.chambre_trv_linkquality",
+   "device_id": "d_cha_tete",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.bureau_temperature",
+   "device_id": "d_bur_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.bureau_humidity",
+   "device_id": "d_bur_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.bureau_pressure",
+   "device_id": "d_bur_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "sensor.bureau_battery",
+   "device_id": "d_bur_th",
+   "platform": "zha",
+   "area_id": null
+  },
+  {
+   "entity_id": "climate.bureau_trv",
+   "device_id": "d_bur_tete",
+   "platform": "zha",
+   "area_id": null
+  }
+ ],
+ "etats": [
+  {
+   "entity_id": "sensor.sejour_temperature",
+   "state": "19.5",
+   "attributes": {
+    "device_class": "temperature",
+    "friendly_name": "Thermomètre séjour température"
+   }
+  },
+  {
+   "entity_id": "sensor.sejour_humidity",
+   "state": "50",
+   "attributes": {
+    "device_class": "humidity",
+    "friendly_name": "Thermomètre séjour humidité"
+   }
+  },
+  {
+   "entity_id": "sensor.sejour_battery",
+   "state": "90",
+   "attributes": {
+    "device_class": "battery"
+   }
+  },
+  {
+   "entity_id": "climate.sejour_trv",
+   "state": "heat",
+   "attributes": {
+    "friendly_name": "Tête séjour",
+    "current_temperature": 19.0,
+    "min_temp": 5,
+    "max_temp": 30,
+    "target_temp_step": 0.5,
+    "hvac_action": "idle"
+   }
+  },
+  {
+   "entity_id": "number.sejour_trv_local_temperature_calibration",
+   "state": "0",
+   "attributes": {
+    "friendly_name": "Tête séjour calibration température locale"
+   }
+  },
+  {
+   "entity_id": "sensor.sejour_trv_battery",
+   "state": "80",
+   "attributes": {
+    "device_class": "battery"
+   }
+  },
+  {
+   "entity_id": "sensor.chambre_essai_temperature",
+   "state": "19.5",
+   "attributes": {
+    "device_class": "temperature",
+    "friendly_name": "Thermomètre chambre température"
+   }
+  },
+  {
+   "entity_id": "climate.chambre_trv",
+   "state": "heat",
+   "attributes": {
+    "friendly_name": "Tête chambre",
+    "current_temperature": 19.0,
+    "min_temp": 4,
+    "max_temp": 35,
+    "target_temp_step": 1,
+    "hvac_action": "idle"
+   }
+  },
+  {
+   "entity_id": "number.chambre_trv_local_temperature_calibration",
+   "state": "0",
+   "attributes": {
+    "friendly_name": "Tête chambre calibration température locale"
+   }
+  },
+  {
+   "entity_id": "number.chambre_trv_external_temperature",
+   "state": "20",
+   "attributes": {
+    "friendly_name": "Tête chambre external temperature"
+   }
+  },
+  {
+   "entity_id": "switch.chambre_trv_external_temperature_sensor",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Tête chambre external temperature sensor"
+   }
+  },
+  {
+   "entity_id": "sensor.chambre_trv_battery",
+   "state": "80",
+   "attributes": {
+    "device_class": "battery"
+   }
+  },
+  {
+   "entity_id": "sensor.chambre_trv_linkquality",
+   "state": "100",
+   "attributes": {}
+  },
+  {
+   "entity_id": "sensor.bureau_temperature",
+   "state": "19.5",
+   "attributes": {
+    "device_class": "temperature",
+    "friendly_name": "Capteur multiple bureau température"
+   }
+  },
+  {
+   "entity_id": "sensor.bureau_humidity",
+   "state": "50",
+   "attributes": {
+    "device_class": "humidity",
+    "friendly_name": "Capteur multiple bureau humidité"
+   }
+  },
+  {
+   "entity_id": "sensor.bureau_pressure",
+   "state": "1010",
+   "attributes": {
+    "device_class": "pressure"
+   }
+  },
+  {
+   "entity_id": "sensor.bureau_battery",
+   "state": "90",
+   "attributes": {
+    "device_class": "battery"
+   }
+  },
+  {
+   "entity_id": "climate.bureau_trv",
+   "state": "heat",
+   "attributes": {
+    "friendly_name": "Tête bureau",
+    "current_temperature": 19.0,
+    "min_temp": 5,
+    "max_temp": 30,
+    "target_temp_step": 0.5
+   }
+  }
+ ],
+ "services": []
+}

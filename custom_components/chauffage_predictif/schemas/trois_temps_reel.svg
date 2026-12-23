@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" font-family="sans-serif">
+<title>Les trois temps</title>
+<desc>Trois étapes : observer, simuler, piloter. Étape actuelle : piloter.</desc>
+<rect x="0" y="0" width="360" height="450" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Les trois temps</text>
+<rect x="16" y="56" width="328" height="112" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<circle cx="46" cy="86" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="46" y="91" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">1</text>
+<text x="72" y="92" font-size="19" text-anchor="start" fill="#222" font-weight="bold">Observer</text>
+<text x="36" y="118" font-size="14" text-anchor="start" fill="#222">Commande : rien</text>
+<text x="36" y="135" font-size="14" text-anchor="start" fill="#222">Pour la suite : les pièces</text>
+<text x="36" y="152" font-size="14" text-anchor="start" fill="#222">sont trouvées, les capteurs lus</text>
+<line x1="180" y1="168" x2="180.0" y2="173.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="180,184 174.0,173.0 186.0,173.0" fill="#333"/>
+<rect x="16" y="184" width="328" height="112" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<circle cx="46" cy="214" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="46" y="219" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">2</text>
+<text x="72" y="220" font-size="19" text-anchor="start" fill="#222" font-weight="bold">Simuler</text>
+<text x="36" y="246" font-size="14" text-anchor="start" fill="#222">Commande : rien,</text>
+<text x="36" y="263" font-size="14" text-anchor="start" fill="#222">seules les décisions sont calculées</text>
+<text x="36" y="280" font-size="14" text-anchor="start" fill="#222">Pour la suite : 3 jours de simulation</text>
+<line x1="180" y1="296" x2="180.0" y2="301.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="180,312 174.0,301.0 186.0,301.0" fill="#333"/>
+<rect x="16" y="312" width="328" height="112" rx="12" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<rect x="16" y="312" width="328" height="112" rx="12" fill="none" stroke="#E8833A" stroke-width="5"/>
+<circle cx="46" cy="342" r="13" fill="#E8833A" stroke="#E8833A" stroke-width="1"/>
+<text x="46" y="347" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">3</text>
+<text x="72" y="348" font-size="19" text-anchor="start" fill="#222" font-weight="bold">Piloter</text>
+<text x="328" y="348" font-size="13" text-anchor="end" fill="#A8470F" font-weight="bold">Vous êtes ici</text>
+<text x="36" y="374" font-size="14" text-anchor="start" fill="#222">Commande : le chauffage</text>
+<text x="36" y="391" font-size="14" text-anchor="start" fill="#222">Vous pouvez revenir en arrière</text>
+<text x="36" y="408" font-size="14" text-anchor="start" fill="#222">à tout moment</text>
+</svg>
