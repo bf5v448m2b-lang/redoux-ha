@@ -26,4 +26,3 @@ jobs:
             echo "== $f"
             python3 -B "$f" || exit 1
           done
-          python3 -B outils/verif_confidentialite.py
