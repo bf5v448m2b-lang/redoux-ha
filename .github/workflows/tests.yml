@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bancs:
+    name: Bancs sans Home Assistant
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Lancer les bancs
+        run: |
+          pip install -r requirements-outils.txt
+          for f in tests/test_*.py; do
+            echo "== $f"
+            python3 -B "$f" || exit 1
+          done
+          python3 -B outils/verif_confidentialite.py
