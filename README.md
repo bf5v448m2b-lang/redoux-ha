@@ -47,4 +47,4 @@ Avec un compte Claude, vous pouvez ajouter une aide au dépannage et un suivi de
 
 ## Licence
 
-[PolyForm Noncommercial 1.0.0](LICENSE) : usage personnel et non commercial.
+[MIT](LICENSE) : libre de l'utiliser, de le modifier et de le partager.

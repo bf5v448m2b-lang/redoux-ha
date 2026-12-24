@@ -24,5 +24,3 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # Licence PolyForm Noncommercial : GitHub ne la reconnaît pas. Bloquant pour le catalogue officiel seulement.
-          ignore: license
