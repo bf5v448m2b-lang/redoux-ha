@@ -1,12 +1,7 @@
-# Données locales du volet Claude (rapports, journal du suivi, jetons) : ne jamais publier
+# Données locales (rapports, journal du suivi, jetons) : ne jamais publier
 local/
 secrets.yaml
 .env
-
-# Réglages de Claude Code propres à la machine (seuls l'agent codeur et l'exemple de réglages sont suivis)
-.claude/*
-!.claude/agents/
-!.claude/settings.exemple.json
 
 # Fichiers générés
 __pycache__/

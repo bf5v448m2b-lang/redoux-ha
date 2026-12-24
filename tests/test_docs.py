@@ -100,7 +100,7 @@ for f, (mini, maxi) in {"docs/GUIDE_EAU.md": (3, 6), "docs/GUIDE_ELECTRIQUE.md":
 check(not os.path.exists(os.path.join(RACINE, "docs", "INSTALLATION.md")) and not os.path.exists(os.path.join(RACINE, "docs", "MATERIEL.md")),
       "INSTALLATION.md et MATERIEL.md supprimés")
 # Aucune mention des anciens fichiers.
-for f in tous + ["CLAUDE.md"]:
+for f in tous + [g for g in ("CLAUDE.md",) if os.path.exists(os.path.join(RACINE, g))]:      # absent du dépôt public
     check(not re.search(r"INSTALLATION\.md|[^_]MATERIEL\.md", lire(f)), "%s : aucun renvoi aux fichiers supprimés" % f)
 
 # Mots de l'interface : les noms cités en gras existent dans fr.json, tableau.py ou les scripts du panneau.

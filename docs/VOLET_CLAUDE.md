@@ -21,7 +21,7 @@ compte Claude et veut en plus :
 
 Redémarrer Home Assistant ; modifier la configuration, les consignes, le calendrier ou un réglage ; effacer ou
 remplacer la mémoire apprise ; passer en mode actif ou activer le pilotage réel ; commander les têtes ou le relais.
-Ces règles sont dans `CLAUDE.md` et dans `suivi/CONSIGNES.md`. Les corrections se décident avec vous, en session.
+Ces règles sont dans `suivi/CONSIGNES.md`. Les corrections se décident avec vous, en session.
 
 ## Installation
 
@@ -70,8 +70,8 @@ bash suivi/demarrer.sh                     # démarre la boucle (session tmux «
 ```
 
 Le contrôle tourne chaque jour à l'heure choisie (20 h par défaut, `local/suivi.json`). Sans `tmux` (PC), planifier
-`python3 suivi/controle.py --planifie` une fois par jour. Sous HAOS, pour qu'il démarre avec Claude, copier
-`.claude/settings.exemple.json` en `.claude/settings.local.json`. Le dernier jour, `local/DIAGNOSTIC.md` est écrit ;
+`python3 suivi/controle.py --planifie` une fois par jour. Sous HAOS, relancer
+`bash suivi/demarrer.sh` après un redémarrage. Le dernier jour, `local/DIAGNOSTIC.md` est écrit ;
 on le discute ensemble.
 
 État en direct, à tout moment : `python3 suivi/suivi_chauffe.py 4` (lecture seule).

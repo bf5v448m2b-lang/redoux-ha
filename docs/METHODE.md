@@ -7,8 +7,7 @@ Le projet se fait en deux rôles, sur deux modèles de Claude, pour tirer le mei
 - **Architecte (Opus)** : étudie, critique, décide, et écrit une **spécification autosuffisante** : le codeur n'a
   pas d'autre contexte que ce texte. Il relit ensuite le travail du codeur et **met à jour** l'installation de test (copie du dossier de l'intégration, rechargement de l'entrée ; les mises à jour des utilisateurs passent par le Marketplace de Home Assistant).
 - **Codeur (Sonnet)** : code, écrit les tests, fait passer tous les bancs et rend un compte rendu. Il **ne déploie
-  jamais** et ne touche ni aux réglages de la personne ni aux données apprises. Il est défini dans
-  `.claude/agents/codeur.md`.
+  jamais** et ne touche ni aux réglages de la personne ni aux données apprises.
 - **Contrôles quotidiens (Sonnet)** : le suivi des 30 premiers jours est en lecture seule et ne corrige rien.
 
 ## Boucle de travail
