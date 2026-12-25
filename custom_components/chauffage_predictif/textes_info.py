@@ -17,18 +17,20 @@ PRESENTATION = """Vous dites quand vous voulez avoir chaud. Redoux apprend comme
 - **Anticipation.** La chauffe démarre plus tôt par grand froid, plus tard quand le soleil va aider. Elle s'arrête avant la fin quand la chaleur déjà stockée suffit.
 - **Apprentissage.** Pour chaque pièce, l'intégration mesure la vitesse de montée, le temps de réaction du chauffage, les pertes selon la température extérieure et le soleil reçu. Elle part de valeurs moyennes, puis s'affine au fil des semaines.
 - **Calendrier.** Vous réglez la semaine de chaque zone (Confort ou Éco) dans une grille horaire, et les exceptions, comme les vacances, dans un calendrier de Home Assistant.
-- **Volets (facultatif).** L'intégration lit leur position pour savoir combien de soleil entre. Elle peut aussi les piloter : ouverture le matin, fermeture le soir. En période chaude, elle ferme les fenêtres au soleil pour garder la maison fraîche, puis les rouvre quand le soleil est passé.
+- **Volets (facultatif).** L'intégration lit leur position pour savoir combien de soleil entre. Elle peut aussi les piloter : ouverture le matin, fermeture le soir. Quand une pièce aurait trop chaud, elle ferme ses volets avant l'arrivée du soleil, puis les rouvre quand il est passé.
 - **Surveillance.** Chaque chauffe doit faire monter la température. Sinon, l'intégration s'arrête et vous prévient.
 
 Au départ, rien n'est commandé : l'intégration observe et note ce qu'elle aurait fait. Vous activerez le pilotage réel plus tard, quand ses décisions vous paraîtront justes."""
 
 LIGNE_TYPE = "- **Type de chauffage.** Un plancher chauffant réagit en plusieurs heures, un radiateur en moins d'une heure. Une erreur ici décale toutes les heures d'allumage."
 LIGNE_TYPE_ELEC = "- **Type de chauffage.** Un radiateur électrique réagit en moins d'une heure. Une erreur ici décale toutes les heures d'allumage."
+LIGNE_TYPE_PAC = "- **Type de chauffage.** Une unité de pompe à chaleur réchauffe l'air en moins d'une heure. Une erreur ici décale toutes les heures d'allumage."
 LIGNE_THERMOMETRE = "- **Thermomètre de chaque pièce.** Toutes les décisions partent de cette mesure. Placez-le vers 1,5 m de haut, loin du soleil direct, des fenêtres et du radiateur."
 LIGNE_TETES = "- **Têtes thermostatiques.** Elles ouvrent et ferment l'eau pièce par pièce. Une tête oubliée laisse une pièce chauffer sans contrôle."
 LIGNE_GAZ = "- **Suivi du gaz (facultatif).** Avec l'intégration GrDF Gazpar et le prix du kWh, vous suivez votre consommation et son coût, hors abonnement."
 LIGNE_RELAIS_CHAUDIERE = "- **Relais de la chaudière.** C'est lui qui allume et éteint le chauffage."
 LIGNE_RELAIS_RADIATEURS = "- **Relais des radiateurs.** Un par radiateur : c'est lui qui allume et éteint le chauffage de la pièce. Un radiateur sans relais n'est pas commandé."
+LIGNE_UNITES = "- **Unités de la pompe à chaleur.** Celles de chaque pièce. Une unité oubliée n'est pas commandée et peut imposer son mode aux autres."
 LIGNES_SUITE = """- **Météo.** Température extérieure et prévisions à l'heure : elles servent à prévoir les pertes et le soleil des heures qui viennent.
 - **Températures voulues.** Confort, Éco, Absent et Hors-gel : ce sont les cibles que le chauffage vise selon le calendrier.
 - **Zones.** Les pièces chauffées aux mêmes heures. Une zone a une seule semaine à régler.
@@ -42,9 +44,11 @@ LIGNE_PIECES_SUIVENT_ELEC = "- **Pièces qui se suivent.** Une cuisine ouverte s
 def donnees(type_chauffage=None):
     """Texte de la page « Ce qui vous sera demandé » : les lignes de la chaudière et des têtes sont remplacées par celles
     des relais de radiateurs pour un chauffage électrique."""
-    if type_chauffage == "electrique":
+    if type_chauffage in ("electrique", "pac"):
         suite = LIGNES_SUITE.replace(LIGNES_SUITE.split("\n")[-1], LIGNE_PIECES_SUIVENT_ELEC)
         lignes = [LIGNE_TYPE_ELEC, LIGNE_THERMOMETRE, LIGNE_RELAIS_RADIATEURS, suite]
+        if type_chauffage == "pac":
+            lignes = [LIGNE_TYPE_PAC, LIGNE_THERMOMETRE.replace("fenêtres et du radiateur", "fenêtres et du souffle de l'unité"), LIGNE_UNITES, suite]
     else:
         lignes = [LIGNE_TYPE, LIGNE_THERMOMETRE, LIGNE_TETES, LIGNE_RELAIS_CHAUDIERE, LIGNES_SUITE, LIGNE_GAZ]
     return INTRO_DONNEES + "\n\n" + "\n".join(lignes)
@@ -101,9 +105,35 @@ SECURITE_ESSAIS_ELEC = """1. Relais ouvert : le radiateur reste froid.
 4. Après une heure de chauffe, touchez le relais ou sa prise : ils doivent rester tièdes. S'ils sont chauds, coupez tout et prenez un relais plus puissant."""
 
 
+TITRE_REGLAGES_PAC = "Réglages conseillés de la pompe à chaleur"
+
+SECURITE_TEXTE_PAC = """Redoux envoie des ordres à vos unités par Home Assistant, comme le ferait une télécommande. Il ne remplace aucune sécurité de la pompe à chaleur : elles restent dans l'appareil et fonctionnent sans Home Assistant.
+
+**Si Home Assistant s'arrête, chaque unité garde son dernier réglage.** Gardez une télécommande à portée de main : elle fonctionne toujours, et Redoux garde ce que vous réglez avec elle, la température à 1 °C près.
+
+Ce type de chauffage a été testé en simulation, pas encore sur un vrai appareil. Commencez par l'observation, puis la simulation. Vous installez et utilisez cette intégration sous votre responsabilité, sans garantie. En cas de doute sur votre installation, demandez conseil à votre installateur."""
+
+SECURITE_REGLAGES_PAC = """- Éteignez toutes les programmations horaires : dans l'application du fabricant et sur chaque télécommande. Sinon elles contrediraient Redoux.
+- Éteignez l'œil intelligent et le mode vacances des unités Daikin : ils changent la température ou arrêtent l'unité sans que Redoux le décide.
+- Les unités d'un même groupe extérieur travaillent toutes dans le même mode. La première allumée l'impose ; une unité allumée dans l'autre mode attend, voyant clignotant : ce n'est pas une panne.
+- Demandez à votre installateur de laisser éteinte la fonction « local prioritaire » : elle donnerait à une seule unité le choix du mode.
+- Pendant le dégivrage, une unité ne souffle plus d'air chaud quelques minutes. C'est normal.
+- Après un arrêt, une unité attend 3 minutes avant de repartir. C'est normal.
+- Dans une maison sans autre chauffage, gardez un moyen de chauffer en cas de panne."""
+
+SECURITE_ESSAIS_PAC = """1. Réglez chaque unité à la télécommande : le changement doit apparaître dans Home Assistant (jusqu'à une demi-heure par le nuage du fabricant).
+2. Réglez chaque unité depuis Home Assistant : elle doit obéir.
+3. Vérifiez que chaque télécommande fonctionne : c'est elle qui reprend la main si Home Assistant, ou Internet pour une liaison par le nuage, tombe en panne."""
+SECURITE_ESSAIS_SUITE_PAC = "L'essai des unités se fait ensuite depuis Configurer, Essai des unités."
+
+
 def securite(protege=False, type_chauffage=None):
-    """Texte complet de la page « Sécurité » : consignes, puis les deux blocs repliés (version électrique pour des
-    radiateurs électriques)."""
+    """Texte complet de la page « Sécurité » : consignes, puis les deux blocs repliés (versions propres aux radiateurs
+    électriques et à la pompe à chaleur)."""
+    if type_chauffage == "pac":
+        return "\n\n".join([SECURITE_TEXTE_PAC,
+                            replie(TITRE_REGLAGES_PAC, SECURITE_REGLAGES_PAC, protege),
+                            replie(TITRE_ESSAIS, SECURITE_ESSAIS_PAC + "\n\n" + SECURITE_ESSAIS_SUITE_PAC, protege)])
     if type_chauffage == "electrique":
         return "\n\n".join([SECURITE_TEXTE_ELEC,
                             replie(TITRE_REGLAGES_ELEC, SECURITE_REGLAGES_ELEC, protege),
@@ -163,6 +193,16 @@ BLOC_ELECTRIQUE = (
 - Pas de multiprise, pas de rallonge.
 - Réglez le relais dans Home Assistant : comportement à la mise sous tension, éteint.""")
 
+BLOC_PAC = (
+    "Pompe à chaleur air/air",
+    """- **Vos unités doivent apparaître dans Home Assistant comme des thermostats** que vous pouvez allumer, éteindre et régler depuis Home Assistant.
+- **La liaison** dépend de la marque : par votre réseau, ou par le nuage du fabricant avec un compte et un nombre d'échanges limité par jour.
+- **Un thermomètre dans la pièce, en plus de celui de l'unité** : l'unité mesure l'air près du plafond.""",
+    """- Daikin récent : la liaison passe en général par l'application Onecta. Il faut l'intégration communautaire Daikin Onecta et un compte développeur Daikin. Daikin permet 200 échanges par jour, lecture comprise ; Redoux en utilise 60 au plus pour ses ordres.
+- Daikin plus ancien : l'intégration Daikin de Home Assistant fonctionne par votre réseau si le wifi de l'unité le permet. La version du wifi se lit dans l'application Onecta, dans les informations de l'unité.
+- Pour relier une unité au wifi : réseau 2,4 GHz, mot de passe sans caractère spécial.
+- Une autre marque convient si son intégration fournit des thermostats qui savent chauffer.""")
+
 BLOC_VOLETS = (
     "Volets",
     """- **Vos volets doivent apparaître dans Home Assistant comme des entités de type « Volet »**, que vous pouvez ouvrir et fermer depuis Home Assistant.
@@ -195,8 +235,10 @@ def prerequis(type_chauffage=None, volets_pilotes=False, volets_detectes=False, 
         blocs.append(BLOC_EAU)
     if type_chauffage in ("electrique", None):
         blocs.append(BLOC_ELECTRIQUE)
-    if type_chauffage != "electrique":
-        blocs.append(BLOC_GAZ)                       # suivi du gaz : chauffage à eau seulement (jamais en électrique)
+    if type_chauffage in ("pac", None):
+        blocs.append(BLOC_PAC)
+    if type_chauffage not in ("electrique", "pac"):
+        blocs.append(BLOC_GAZ)                       # suivi du gaz : chauffage à eau seulement
     if volets_pilotes:
         blocs.append(BLOC_VOLETS)
     textes = [bloc_texte(b, replier, protege, type_chauffage in ("plancher", None)) for b in blocs]
@@ -218,13 +260,27 @@ FONCTION_PILES = "piles"
 FONCTION_ESSAIS = "essais"
 FONCTION_EXTERIEUR = "exterieur"
 FONCTION_NOTIFICATIONS = "notifications"
+FONCTION_CLIM = "clim"
+FONCTION_PRESENCE = "presence"
+FONCTION_DELESTAGE = "delestage"
 
 LIGNES_PREREQUIS_HUMIDITE = """- **Un capteur d'humidité** dans au moins une pièce, par exemple la salle de bain.
 - Vous indiquez ensuite, pièce par pièce, si l'on y prend des douches ou si l'on y dort : l'humidité sert alors à repérer une douche ou une nuit."""
 LIGNES_PREREQUIS_PILES = """- **Rien à installer.** L'intégration suit l'usure des piles des thermomètres et des têtes de vos pièces.
 - Après un changement de pile, appuyez sur le bouton de l'appareil dans l'onglet Piles et signal."""
+LIGNES_PREREQUIS_PILES_PAC = """- **Rien à installer.** L'intégration suit l'usure des piles des thermomètres de vos pièces.
+- Après un changement de pile, appuyez sur le bouton de l'appareil dans l'onglet Piles et signal."""
 LIGNES_PREREQUIS_ESSAIS = """- **Rien à installer.** Quand la maison est vide, l'intégration peut faire de courts essais de chauffe pour mieux connaître vos pièces.
 - Un budget d'heures limite ces essais. Vous le réglez dans l'onglet Essais."""
+LIGNES_PREREQUIS_CLIM = """- **Des unités qui savent refroidir.** Rien d'autre à installer.
+- La climatisation suit la même semaine que le chauffage. Pendant une absence, elle reste éteinte.
+- Le chauffage et la climatisation ne se suivent jamais de près : Redoux attend 6 heures entre les deux."""
+LIGNES_PREREQUIS_PRESENCE = """- **Un volet déclaré dans une fenêtre suffit** : le manœuvrer sur place montre que quelqu'un est là. Vous pouvez ajouter des capteurs de présence et d'autres appareils dans Configurer, Présence.
+- Le matin, la zone passe en Confort jusqu'à 14 h. L'après-midi, jusqu'au Confort du soir. Rien ne se déclenche la nuit, ni dans la demi-heure qui suit un Confort.
+- Un ordre donné depuis un écran, une application ou une automatisation ne compte pas."""
+LIGNES_PREREQUIS_DELESTAGE = """- **Un compteur qui donne la puissance de toute la maison** à Home Assistant, en watts, au moins une fois par minute.
+- Choisissez-le dans Configurer, Délestage, avec la puissance à ne pas dépasser : un peu moins que celle de votre abonnement.
+- C'est un confort. Le disjoncteur reste la seule protection."""
 LIGNES_PREREQUIS_EXTERIEUR = """- **Un thermomètre placé dehors**, à l'ombre et à l'abri du vent, qui ne fait partie d'aucune pièce.
 - Sans lui, la température extérieure vient de la météo."""
 LIGNES_PREREQUIS_NOTIFICATIONS = """- **L'application Home Assistant** sur votre téléphone, ou un autre service de messages déjà réglé dans Home Assistant.
@@ -240,15 +296,18 @@ def _lignes_bloc(bloc, details=None):
     return visibles + "\n" + "\n".join(sup)
 
 
-def prerequis_fonction(cle):
+def prerequis_fonction(cle, type_chauffage=None):
     """Texte markdown court de ce qu'il faut pour une fonction facultative (page « Fonctions » du panneau). Gaz : les
     relevés arrivent 2 à 3 jours après la consommation ; le prix du kWh se saisit à l'activation."""
+    if cle == FONCTION_PILES and type_chauffage == "pac":
+        return LIGNES_PREREQUIS_PILES_PAC
     if cle == FONCTION_GAZ:
         return (_lignes_bloc(BLOC_GAZ, [0, 2])
                 + "\n- Le prix du kWh, hors abonnement, vous est demandé à l'activation.")
     if cle == FONCTION_VOLETS:
         return _lignes_bloc(BLOC_VOLETS) + "\n- **Au moins une fenêtre avec un volet déclarée** dans une pièce de l'intégration."
-    return {FONCTION_HUMIDITE: LIGNES_PREREQUIS_HUMIDITE, FONCTION_PILES: LIGNES_PREREQUIS_PILES,
+    return {FONCTION_HUMIDITE: LIGNES_PREREQUIS_HUMIDITE, FONCTION_PILES: LIGNES_PREREQUIS_PILES, FONCTION_CLIM: LIGNES_PREREQUIS_CLIM,
+            FONCTION_PRESENCE: LIGNES_PREREQUIS_PRESENCE, FONCTION_DELESTAGE: LIGNES_PREREQUIS_DELESTAGE,
             FONCTION_ESSAIS: LIGNES_PREREQUIS_ESSAIS, FONCTION_EXTERIEUR: LIGNES_PREREQUIS_EXTERIEUR,
             FONCTION_NOTIFICATIONS: LIGNES_PREREQUIS_NOTIFICATIONS}.get(cle, "")
 

@@ -186,6 +186,8 @@ for nom in ["plancher_5_pieces", "radiateurs_3_pieces", "mixte_relais"]:
             pieces.append({"cle": s["data"]["cle"], "nom": s["title"], "sonde": s["data"].get("sonde")})
         else:
             zones.append(s["data"]["code"])
+    existants |= {descriptions.entity_id("switch", "confort_temporaire_" + code.lower()) for code in zones} | {
+        descriptions.entity_id("number", "confort_temporaire_duree")}
     fiche, _e = chauffage_fiche.charger(brut(nom))
     conf = tableau.configuration_tableau({"options": options}, pieces, zones, chauffage_fiche.appareils_piles(fiche))
     types = tableau.types_de_cartes(conf)

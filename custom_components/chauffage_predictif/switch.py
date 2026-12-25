@@ -3,7 +3,7 @@ from homeassistant.components.switch import SwitchEntity
 from homeassistant.core import callback
 from homeassistant.exceptions import ServiceValidationError
 
-from . import descriptions, fonctions, mise_en_service, reglages, volets_pur
+from . import descriptions, fonctions, mise_en_service, pac, reglages, volets_pur
 from .const import DOMAIN, MODE_ACTIF
 from .entite import EntiteChauffage, EntiteReglage, appareil_principal, nettoyer_registre
 
@@ -94,6 +94,82 @@ class InterrupteurVolets(EntiteChauffage, SwitchEntity):
         self.async_write_ha_state()
 
 
+class InterrupteurPac(EntiteChauffage, SwitchEntity):
+    """Réglage de l'onglet « Pompe à chaleur » : rangé dans les options, changé sans recharger l'intégration."""
+
+    def __init__(self, entry, moteur, cle):
+        super().__init__(entry, moteur, "switch", "pac_" + cle, "pac_" + cle, appareil_principal(entry), None, ICONES_PAC[cle])
+        self._cle = cle
+
+    async def async_added_to_hass(self):
+        self.async_on_remove(self.moteur.pac.abonner(self.async_write_ha_state))
+
+    @property
+    def is_on(self):
+        return self.moteur.pac.reglage(self._cle)
+
+    async def async_turn_on(self, **kwargs):
+        await self.moteur.pac.async_regler(self._cle, True)
+
+    async def async_turn_off(self, **kwargs):
+        await self.moteur.pac.async_regler(self._cle, False)
+
+
+class ConfortTemporaire(EntiteChauffage, SwitchEntity):
+    """Confort tout de suite dans une zone, pour la durée réglée ; allumé aussi quand une présence l'a déclenché. L'éteindre rend la
+    zone à son programme."""
+
+    def __init__(self, entry, moteur, code, nom):
+        super().__init__(entry, moteur, "switch", "confort_temporaire_" + code.lower(), None, appareil_principal(entry), None, "mdi:sofa-single")
+        self._attr_translation_key = None
+        self._attr_name = "Confort temporaire : " + nom
+        self._code = code
+
+    async def async_added_to_hass(self):
+        self.async_on_remove(self.moteur.presence.abonner(self.async_write_ha_state))
+
+    @property
+    def is_on(self):
+        return self.moteur.presence.en_cours(self._code) is not None
+
+    @property
+    def extra_state_attributes(self):
+        periode = self.moteur.presence.en_cours(self._code)
+        return {"explication": self.moteur.presence.texte(self._code), "fin": None if periode is None else periode[1].isoformat()}
+
+    async def async_turn_on(self, **kwargs):
+        self.moteur.presence.demander(self._code)
+
+    async def async_turn_off(self, **kwargs):
+        self.moteur.presence.annuler(self._code)
+
+
+class InterrupteurUnite(EntiteChauffage, SwitchEntity):
+    """Pilotage d'une unité par Redoux ; éteint, elle est entièrement à la personne."""
+
+    def __init__(self, entry, moteur, unite, rang, appareil):
+        super().__init__(entry, moteur, "switch", "pac_piloter_%s_%d" % (unite.piece, rang), "pac_piloter", appareil, None, "mdi:air-conditioner")
+        self._attr_translation_key = None
+        self._attr_name = "Piloter l'" + unite.nom[:1].lower() + unite.nom[1:]
+        self._unite = unite.entite
+
+    async def async_added_to_hass(self):
+        self.async_on_remove(self.moteur.pac.abonner(self.async_write_ha_state))
+
+    @property
+    def is_on(self):
+        return pac.unite_pilotee(self.entry.options, self._unite)
+
+    async def async_turn_on(self, **kwargs):
+        await self.moteur.pac.async_piloter(self._unite, True)
+
+    async def async_turn_off(self, **kwargs):
+        await self.moteur.pac.async_piloter(self._unite, False)
+
+
+ICONES_PAC = {"clim_auto": "mdi:snowflake-check", "reprise_confort": "mdi:restart", "nuit_discrete": "mdi:fan-clock"}
+
+
 class InterrupteurFonctionVolets(EntiteChauffage, SwitchEntity):
     """Une fonction des volets (ouverture du matin, protection solaire, chaînes…) : valeur rangée dans les options des
     volets, changée sans recharger l'intégration et lue à chaque passage du pilotage."""
@@ -167,5 +243,14 @@ async def async_setup_entry(hass, entry, async_add_entities):
         if descriptions.option_active(descriptions.OPTION_DE_L_INTERRUPTEUR.get(ligne[0]), entry.options):
             entites.append(InterrupteurChauffage(entry, moteur, ligne))
     entites.append(InterrupteurOptionPiles(entry, moteur))
+    entites += [ConfortTemporaire(entry, moteur, code, nom) for code, nom in moteur.presence.zones]
+    if moteur.pac is not None:
+        entites += [InterrupteurPac(entry, moteur, cle) for cle in ("reprise_confort", "nuit_discrete")]
+        if moteur.pac.clim["active"]:
+            entites.append(InterrupteurPac(entry, moteur, "clim_auto"))
+        rangs = {}
+        for unite in moteur.pac.unites:
+            rangs[unite.piece] = rangs.get(unite.piece, 0) + 1
+            entites.append(InterrupteurUnite(entry, moteur, unite, rangs[unite.piece], appareil_principal(entry)))
     async_add_entities(entites)
     nettoyer_registre(hass, entry, "switch", set(e._attr_unique_id for e in entites))

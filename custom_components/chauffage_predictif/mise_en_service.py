@@ -15,7 +15,7 @@ Stockée dans `options["mise_en_service"]` : `{"relais_pose", "securite_plancher
 import datetime as dt
 import re
 
-from . import config_modele, essai_tetes, radiateurs_electriques, schemas
+from . import config_modele, essai_tetes, pac, radiateurs_electriques, schemas
 from .const import CLE_MODE, MODE_ACTIF
 from .controles import AVERTISSEMENT
 
@@ -23,7 +23,7 @@ CLE_MISE_EN_SERVICE = "mise_en_service"
 CLE_ACTIF_DEPUIS = "actif_depuis"
 CLE_ESSAI_TETES = "essai_tetes"
 # Cases DÉCLARÉES par la personne (les têtes et la simulation sont mesurées).
-CASES = ("relais_pose", "securite_plancher", "relais_radiateurs")
+CASES = ("relais_pose", "securite_plancher", "relais_radiateurs", "programmations_eteintes")
 # Durée minimale de la simulation (3 jours), mesurée depuis le passage en mode actif.
 SIMULATION_MIN_H = 72.0
 PREFIXE_REPARATION_TETE = "tete_echouee_"
@@ -58,7 +58,8 @@ def plancher_avec_relais(options):
 
 def cases_requises(options):
     """Cases déclarées : « relais posé » seulement avec un relais de chaudière ; « sécurité plancher » seulement pour un
-    plancher commandé par relais ; « relais des radiateurs » seulement pour des radiateurs électriques."""
+    plancher commandé par relais ; « relais des radiateurs » seulement pour des radiateurs électriques ; « programmations
+    éteintes » seulement pour une pompe à chaleur."""
     res = []
     for c in CASES:
         if c == "relais_pose" and not chaudiere_avec_relais(options):
@@ -66,6 +67,8 @@ def cases_requises(options):
         if c == "securite_plancher" and not plancher_avec_relais(options):
             continue
         if c == "relais_radiateurs" and not radiateurs_electriques.est_electrique(options):
+            continue
+        if c == "programmations_eteintes" and not pac.est_pac(options):
             continue
         res.append(c)
     return res
@@ -109,7 +112,7 @@ def tetes_de_entree(entry):
         sous.append({"subentry_type": s.subentry_type, "title": s.title, "unique_id": s.unique_id,
                      "data": dict(s.data)})
     return essai_tetes.tetes_de_fiche(config_modele.entree_vers_fiche({}, dict(entry.options), sous),
-                                      radiateurs_electriques.est_electrique(entry.options))
+                                      radiateurs_electriques.sans_eau(entry.options))
 
 
 def _resultats(options):
@@ -181,19 +184,22 @@ def _manques(options, maintenant, tetes):
     """Liste de `(code, phrase)` de ce qui manque (hors mode de marche). Chaque phrase dit quoi faire."""
     options = options or {}
     res = []
-    electrique = radiateurs_electriques.est_electrique(options)
+    electrique, est_pac = radiateurs_electriques.est_electrique(options), pac.est_pac(options)
     tetes_liste = _tetes_connues(options, tetes)
     statuts = etat_tetes(options, tetes)
     non_essayees = _noms(tetes_liste, statuts, (T_NON_ESSAYEE,))
     if non_essayees:
-        if electrique:
+        if est_pac:
+            res.append(("tetes_non_essayees", "Essayez les unités (menu « Essai des unités ») : %s." % non_essayees))
+        elif electrique:
             res.append(("tetes_non_essayees", "Essayez les radiateurs (menu « Essai des radiateurs ») : %s." % non_essayees))
         else:
             res.append(("tetes_non_essayees", "Essayez les têtes (menu « Essai des têtes ») : %s." % non_essayees))
     echouees = _noms(tetes_liste, statuts, (T_ECHOUE,))
     if echouees:
-        res.append(("tetes_echouees", "%s échoués à l'essai : refaites l'essai, ou confirmez que vous continuez "
-                                      "quand même (case de cet écran) : %s." % ("Radiateurs" if electrique else "Têtes", echouees)))
+        res.append(("tetes_echouees", "%s à l'essai : refaites l'essai, ou confirmez que vous continuez "
+                                      "quand même (case de cet écran) : %s." % (
+                                          "Unités qui ont échoué" if est_pac else "Radiateurs échoués" if electrique else "Têtes échoués", echouees)))
     declare = etat_cases(options)
     if "relais_pose" in cases_requises(options) and not declare["relais_pose"]:
         res.append(("relais_pose", "Cochez « relais posé » une fois le relais posé et essayé par une personne "
@@ -201,6 +207,8 @@ def _manques(options, maintenant, tetes):
     if "relais_radiateurs" in cases_requises(options) and not declare["relais_radiateurs"]:
         res.append(("relais_radiateurs", "Cochez « relais des radiateurs » une fois les relais posés et essayés par une "
                                          "personne compétente (essais de la page Sécurité)."))
+    if "programmations_eteintes" in cases_requises(options) and not declare["programmations_eteintes"]:
+        res.append(("programmations_eteintes", "Éteignez les programmations de l'application et des télécommandes, puis cochez la case."))
     if "securite_plancher" in cases_requises(options) and not declare["securite_plancher"]:
         res.append(("securite_plancher", "Plancher : cochez la sécurité (départ limité et thermostat de sécurité) "
                                          "une fois vérifiée par une personne compétente."))
@@ -311,10 +319,10 @@ def problemes(options, tetes=None):
             continue
         r = resultats.get(t["entite"]) or {}
         raison = str(r.get("raison") or "raison inconnue")
-        electrique = radiateurs_electriques.est_electrique(options)
+        type_ = radiateurs_electriques.type_chauffage(options)
         res.append({"id": PREFIXE_REPARATION_TETE + _slug(t["entite"]),
-                    "cle": "tete_echouee_electrique" if electrique else "tete_echouee", "corrigeable": False,
+                    "cle": {"electrique": "tete_echouee_electrique", "pac": "tete_echouee_pac"}.get(type_, "tete_echouee"), "corrigeable": False,
                     "gravite": AVERTISSEMENT, "data": {},
-                    "marqueurs": {"schema": schemas.image(schemas.pour_type("essai_tetes", "electrique" if electrique else None)),
+                    "marqueurs": {"schema": schemas.image(schemas.pour_type("essai_tetes", type_)),
                                   "tete": libelle_tete(t), "raison": raison}})
     return res

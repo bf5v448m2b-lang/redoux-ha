@@ -43,7 +43,7 @@ def tetes_a_decalage(options, pieces):
     `pieces` : {clé: dictionnaire de la pièce}. Sont écartées : les têtes de rôle « consigne » (le moteur ne leur envoie
     jamais de décalage) et toute tête d'un chauffage électrique (têtes virtuelles)."""
     options = options if hasattr(options, "get") else {}
-    if options.get("type_chauffage") == "electrique":
+    if options.get("type_chauffage") in ("electrique", "pac"):
         return []
     role_commun = (options.get("tetes") or {}).get("role") or "vanne"
     res = []

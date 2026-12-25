@@ -81,11 +81,18 @@ USAGES = {
     "sonde_lqi": "la qualité du signal du thermomètre",
     "tetes": "une tête de radiateur",
     "relais_radiateurs": "le relais d'un radiateur",
+    "unites_pac": "une unité de la pompe à chaleur",
+    "contacts_fenetre": "un contact de fenêtre",
+    "capteurs": "un capteur de présence",
+    "appareils": "un appareil suivi pour la présence",
+    "personnes": "une personne suivie",
+    "compteur": "le compteur de puissance",
     "volet": "un volet",
     "gazpar": "le compteur de gaz",
 }
 # Radiateurs électriques : les « têtes » sont des têtes virtuelles, une par relais (voir `climate.py`).
 USAGES_ELECTRIQUE = {"tetes": "un radiateur"}
+USAGES_PAC = {"tetes": "une unité de la pompe à chaleur"}
 
 
 def _slug(texte):
@@ -274,7 +281,7 @@ def references_entites(options, sous_entrees):
     Le calendrier est traité à part (`problemes_calendrier`) ; les doublons sont fusionnés (premier usage gardé)."""
     refs = []
     vus = []
-    electrique = (options or {}).get("type_chauffage") == "electrique"
+    propres = {"electrique": USAGES_ELECTRIQUE, "pac": USAGES_PAC}.get((options or {}).get("type_chauffage"), {})
 
     def parcourir(valeur, chemin, nom_piece):
         if isinstance(valeur, dict):
@@ -290,13 +297,14 @@ def references_entites(options, sous_entrees):
             usage = "un appareil de la configuration"
             for mot in reversed(chemin):
                 if mot in USAGES:
-                    usage = USAGES_ELECTRIQUE.get(mot, USAGES[mot]) if electrique else USAGES[mot]
+                    usage = propres.get(mot, USAGES[mot])
                     break
             if nom_piece is not None:
                 usage = "%s de la pièce « %s »" % (usage, nom_piece)
             refs.append((valeur, usage))
 
-    parcourir(options or {}, [], None)
+    # Les groupes extérieurs d'une pompe à chaleur ne citent que des unités déjà rangées dans leur pièce (`unites_pac`).
+    parcourir({k: v for k, v in (options or {}).items() if k != "pac"}, [], None)
     for s in _liste_sous_entrees(sous_entrees):
         if _champ(s, "subentry_type") == TYPE_PIECE:
             d = _donnees(s)

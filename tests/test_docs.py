@@ -32,7 +32,7 @@ def sans_encadres(texte):
 
 
 # Longueurs maximales (mots).
-LIMITES = {"docs/GUIDE_EAU.md": 1100, "docs/GUIDE_ELECTRIQUE.md": 900, "docs/UTILISATION.md": 1000, "docs/VOLETS.md": 900,
+LIMITES = {"docs/GUIDE_EAU.md": 1100, "docs/GUIDE_ELECTRIQUE.md": 900, "docs/GUIDE_PAC.md": 1550, "docs/UTILISATION.md": 1000, "docs/VOLETS.md": 900, "docs/PRESENCE.md": 700,
            "docs/MATERIEL_EAU.md": 1100, "docs/FONCTIONNEMENT.md": 2200, "docs/POURQUOI.md": 900, "README.md": 450}
 for f, m in LIMITES.items():
     texte = lire(f)
@@ -94,7 +94,7 @@ for f in tous:
     interdits = re.findall(r"\b(simplement|crucial|afin de|il est important de|Voici|Voyons)\b", texte)
     check(not interdits, "%s : aucun mot interdit du style %s" % (f, interdits))
 
-for f, (mini, maxi) in {"docs/GUIDE_EAU.md": (3, 6), "docs/GUIDE_ELECTRIQUE.md": (3, 6)}.items():
+for f, (mini, maxi) in {"docs/GUIDE_EAU.md": (3, 6), "docs/GUIDE_ELECTRIQUE.md": (3, 6), "docs/GUIDE_PAC.md": (3, 6)}.items():
     n = len(re.findall(r"!\[", lire(f)))
     check(mini <= n <= maxi, "%s : %d images (3 à 6)" % (f, n))
 check(not os.path.exists(os.path.join(RACINE, "docs", "INSTALLATION.md")) and not os.path.exists(os.path.join(RACINE, "docs", "MATERIEL.md")),
@@ -113,7 +113,7 @@ sources = lire("custom_components/chauffage_predictif/translations/fr.json") + l
 EXTERNES = {"Paramètres, Marketplace", "Paramètres, Appareils et services, Ajouter une intégration", "Paramètres, Réparations",
             "Paramètres, Appareils et services", "Reconfigurer", "Reprendre", "Réarmer", "Désactiver", "Mettre à jour",
             "Marketplace", "Radiateurs électriques", "Chauffage à eau"}
-for f in ("docs/GUIDE_EAU.md", "docs/GUIDE_ELECTRIQUE.md", "docs/UTILISATION.md", "docs/VOLETS.md"):
+for f in ("docs/GUIDE_EAU.md", "docs/GUIDE_ELECTRIQUE.md", "docs/GUIDE_PAC.md", "docs/UTILISATION.md", "docs/VOLETS.md"):
     inconnus = []
     for nom in set(re.findall(r"\*\*([^*]+)\*\*", lire(f))):
         if nom in EXTERNES or nom in sources:

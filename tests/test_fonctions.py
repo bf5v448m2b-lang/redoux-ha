@@ -37,8 +37,8 @@ OPTIONS = {"emetteur": "radiateurs", "options": {"essais": True}, "exterieur": {
            "notifications": {"services": []}}
 
 print("--- Fonctions selon le type de chauffage ---")
-check(fonctions.pertinentes("plancher") == list(fonctions.ORDRE) and len(fonctions.ORDRE) == 7, "chauffage à eau : sept fonctions")
-check("gaz" not in fonctions.pertinentes("electrique") and len(fonctions.pertinentes("electrique")) == 6, "électrique : pas de gaz")
+check(fonctions.pertinentes("plancher") == list(fonctions.ORDRE) and len(fonctions.ORDRE) == 8, "chauffage à eau : huit fonctions, sans climatisation ni délestage")
+check("gaz" not in fonctions.pertinentes("electrique") and len(fonctions.pertinentes("electrique")) == 8 and "delestage" in fonctions.pertinentes("electrique"), "électrique : pas de gaz, le délestage en plus")
 check(all(fonctions.INFOS[c][0] and fonctions.INFOS[c][1].endswith(".") for c in fonctions.ORDRE), "un titre et une phrase par fonction")
 
 print("--- Détection ---")
@@ -198,7 +198,7 @@ fr = json.load(open(os.path.join(INTEGRATION, "translations", "fr.json"), encodi
 en = json.load(open(os.path.join(INTEGRATION, "translations", "en.json"), encoding="utf-8"))
 cles_refus = ("fonction_inconnue", "fonction_indisponible", "fonction_gaz_sans_capteur", "fonction_gaz_choix", "fonction_gaz_prix",
               "fonction_gaz_debut", "fonction_volets_sans_fenetre", "fonction_humidite_sans_capteur", "fonction_exterieur_choix",
-              "fonction_notifications_choix", "fonction_configuration_invalide")
+              "fonction_notifications_choix", "fonction_configuration_invalide", "fonction_presence_sans_appareil", "fonction_delestage_a_regler")
 check(all(fr["exceptions"].get(c, {}).get("message") for c in cles_refus), "un message pour chaque refus")
 check(en == {"exceptions": fr["exceptions"], "selector": fr["selector"]}, "en.json : les mêmes messages")
 source = open(os.path.join(INTEGRATION, "fonctions.py"), encoding="utf-8").read() + open(os.path.join(INTEGRATION, "fonctions_ha.py"), encoding="utf-8").read()

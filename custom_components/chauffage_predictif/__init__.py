@@ -6,7 +6,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
-from . import carte_grille, descriptions, file_radio_ha, moteur_ha, programme, radiateurs_electriques, reparations, schemas, services_ha, signal_ha, tableau, version_code, volets_ha
+from . import carte_grille, delestage_ha, descriptions, file_radio_ha, moteur_ha, pac_ha, presence_ha, programme, radiateurs_electriques, reparations, schemas, services_ha, signal_ha, tableau, version_code, volets_ha
 from .const import (ANCIEN_TITRE, CLE_CHANGEMENT_FONCTION, CLE_RECHARGEMENT, CLE_SANS_RECHARGEMENT, DOMAIN, PLATEFORMES,
                     TITRE)
 from .moteur_ha import MoteurConfigEntry, MoteurHA
@@ -21,11 +21,11 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 def plateformes_de(entry):
-    """Plateformes de l'entrée : « climate » (têtes virtuelles des radiateurs électriques) seulement pour un chauffage
-    électrique, « calendar » (consommation de gaz) seulement avec l'option gaz, pour ne pas charger les plateformes
-    inutiles des autres installations."""
+    """Plateformes de l'entrée : « climate » (têtes virtuelles) seulement pour des radiateurs électriques ou une pompe à
+    chaleur, « calendar » (consommation de gaz) seulement avec l'option gaz, pour ne pas charger les plateformes inutiles des
+    autres installations."""
     plateformes = list(PLATEFORMES)
-    if not radiateurs_electriques.est_electrique(entry.options):
+    if not radiateurs_electriques.sans_eau(entry.options):
         plateformes.remove("climate")
     if not descriptions.option_active(descriptions.OPTION_GAZ, dict(entry.options)):
         plateformes.remove("calendar")
@@ -66,10 +66,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoteurConfigEntry) -> bo
 
 
 async def _installer(hass: HomeAssistant, entry: MoteurConfigEntry, moteur: MoteurHA) -> bool:
+    moteur.presence = presence_ha.PilotePresence(hass, entry, moteur)      # Confort temporaire : complète le programme lu par le moteur
+    await moteur.presence.async_charger()
     await moteur.async_demarrer()
     entry.runtime_data = moteur
+    await moteur.presence.async_demarrer()
     moteur.volets = volets_ha.creer(hass, entry, moteur)     # pilotage des volets (entités créées si l'option est cochée)
     await moteur.volets.async_demarrer()                     # mémoire lue avant les entités ; déclencheurs si actif
+    moteur.pac = pac_ha.creer(hass, entry, moteur)           # pilote de la pompe à chaleur air/air (None pour les autres types)
+    if moteur.pac is not None:
+        await moteur.pac.async_demarrer()
+    moteur.delestage = delestage_ha.creer(hass, entry, moteur)      # avant les têtes virtuelles, qui s'y inscrivent
     moteur.file_radio = file_radio_ha.obtenir(hass)          # file des ordres radio : compteur et réparations
     moteur.file_radio.brancher(entry, lambda: [e for a in appareils_piles(moteur).values() for e in a["entites"]])
     moteur.signal = signal_ha.creer(hass, entry, moteur)     # suivi du signal Zigbee (avec le suivi des piles)
@@ -79,6 +86,8 @@ async def _installer(hass: HomeAssistant, entry: MoteurConfigEntry, moteur: Mote
     await hass.config_entries.async_forward_entry_setups(entry, moteur.plateformes_chargees)
     if "calendar" not in moteur.plateformes_chargees:        # option gaz retirée : le calendrier de consommation disparaît
         nettoyer_registre(hass, entry, "calendar", set())
+    if moteur.delestage is not None:
+        moteur.delestage.brancher()
     await tableau.async_inscrire(hass, entry)         # panneau « Chauffage » (échec = réparation, entités intactes)
     # Tout changement d'options ou de sous-entrées (pièces, zones) recharge l'entrée : le moteur est relu.
     entry.async_on_unload(entry.add_update_listener(_recharger))
@@ -111,6 +120,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: MoteurConfigEntry) -> b
     if not await hass.config_entries.async_unload_platforms(
             entry, getattr(entry.runtime_data, "plateformes_chargees", None) or plateformes_de(entry)):
         return False
+    if getattr(entry.runtime_data, "pac", None) is not None:      # plus aucun ordre avant l'arrêt du moteur ; les unités restent comme elles sont
+        await entry.runtime_data.pac.async_arreter()
     await entry.runtime_data.async_decharger()
     if entry.disabled_by is not None:                 # désactivation (et non rechargement) : relais coupé (P11)
         # Le tableau de bord n'est retiré qu'ici et à la suppression : lors d'un rechargement il reste en place

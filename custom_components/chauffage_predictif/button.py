@@ -41,6 +41,16 @@ class BoutonRenommerEvenements(EntiteChauffage, ButtonEntity):
         await reglages.renommer_evenements(self.hass, self.entry)
 
 
+class BoutonRendreMain(EntiteChauffage, ButtonEntity):
+    """Pompe à chaleur : oublie ce qui a été choisi à la main sur les unités (arrêt, mode, température)."""
+
+    def __init__(self, entry, moteur):
+        super().__init__(entry, moteur, "button", "pac_rendre_main", "pac_rendre_main", appareil_principal(entry), None, "mdi:hand-back-left-off")
+
+    async def async_press(self):
+        await self.moteur.pac.async_rendre_main()
+
+
 class BoutonChauffage(EntiteChauffage, ButtonEntity):
     def __init__(self, entry, moteur, suffixe, cle_trad, nom_moteur, icone, libelle=None, categorie=None, appareil=None):
         super().__init__(entry, moteur, "button", suffixe, cle_trad, appareil or appareil_principal(entry), categorie, icone)
@@ -62,6 +72,8 @@ async def async_setup_entry(hass, entry, async_add_entities):
     if descriptions.option_active(descriptions.OPTION_PILES, entry.options):
         entites.append(BoutonChauffage(entry, moteur, "piles_annuler", "piles_annuler", NOM_ANNULER, "mdi:undo-variant"))
     entites.append(BoutonRenommerEvenements(entry, moteur))
+    if moteur.pac is not None:
+        entites.append(BoutonRendreMain(entry, moteur))
     boutons = descriptions.boutons_piles(appareils_piles(moteur))
     async_add_entities(entites)
     voulus = set(e._attr_unique_id for e in entites)

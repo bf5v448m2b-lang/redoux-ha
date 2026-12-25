@@ -1,6 +1,6 @@
 # Guide des radiateurs électriques
 
-Un relais par radiateur, de l'achat au pilotage réel. Chauffage à eau (plancher, chaudière) : [GUIDE_EAU.md](GUIDE_EAU.md).
+Un relais par radiateur, de l'achat au pilotage réel. Chauffage à eau (plancher, chaudière) : [GUIDE_EAU.md](GUIDE_EAU.md). Pompe à chaleur air/air : [GUIDE_PAC.md](GUIDE_PAC.md).
 
 ## 1. Ce qu'il vous faut
 

@@ -22,7 +22,7 @@ from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from . import config_modele, const, decisions, descriptions, file_radio, file_radio_ha, fil_ha, flux_pur, reparations, volets_pur
+from . import config_modele, const, decisions, descriptions, file_radio, file_radio_ha, fil_ha, flux_pur, pac, protection_solaire, reparations, volets_pur
 from .const import CLE_MODE, CLE_SANS_RECHARGEMENT, DOMAIN, MODE_ACTIF
 
 _LOGGER = logging.getLogger(__name__)
@@ -40,10 +40,13 @@ PERIODE_CONTROLE_CONCURRENTES = dt.timedelta(hours=1)
 
 # Réglages que le panneau change sans recharger l'intégration (mêmes valeurs que l'écran de Configurer).
 REGLAGES_PANNEAU = ("heure_vie", "heure_chambres", "soir_avant_min", "periode", "plafond_chaud")
-# Prévisions journalières de la météo (choix de la période) : relues au plus toutes les 3 h.
+# Prévisions journalières de la météo (détection de période en secours) : relues au plus toutes les 3 h.
 RELECTURE_PREVISIONS_JOUR = dt.timedelta(hours=3)
 RETENTATIVE_PREVISIONS_JOUR = dt.timedelta(minutes=15)
 DELAI_LECTURE_S = 30
+
+# Partagé avec l'intégration « Protection thermique » : {"ordres": {entité: {h, etat, par}}, "soleil": {par, reel, pilotes, fermes}}.
+CLE_COORDINATION = "volets_coordination"
 
 ID_AUTRE_PILOTE = "volets_autre_pilote"
 ID_CONCURRENTE = "volets_commande_concurrente"
@@ -65,6 +68,19 @@ def autre_pilote(hass):
     doit alors seulement observer. En simulation ou absent, les volets de l'intégration peuvent commander."""
     etat = hass.states.get(descriptions.interne("volets"))
     return etat is not None and flux_pur.etat_reel(etat.state)
+
+
+def ordres_partages(hass):
+    """{entité: {"h", "etat", "par"}} : derniers ordres envoyés aux volets, écrits par chaque intégration avant l'envoi."""
+    return hass.data.setdefault(CLE_COORDINATION, {}).setdefault("ordres", {})
+
+
+def soleil_autre(hass):
+    """{pilotes, fermes} si une autre intégration protège des volets du soleil pour de vrai, sinon {}."""
+    soleil = volets_pur.as_dict(hass.data.get(CLE_COORDINATION, {}).get("soleil"))
+    if not soleil.get("reel") or soleil.get("par") == DOMAIN:
+        return {}
+    return {"pilotes": list(soleil.get("pilotes") or []), "fermes": list(soleil.get("fermes") or [])}
 
 
 def pieces_de_entree(entry):
@@ -92,8 +108,10 @@ class PilotageVolets:
         self.moteur = moteur
         self.reglages = options_volets(entry.options)
         self.declares = volets_declares_entree(entry)
+        self.vitrages_sans_volet = volets_pur.vitrages_sans_volet(pieces_de_entree(entry))
         self.memoire = {}
         self.publication = {}
+        self._plan_en_erreur = False
         self.sans_commande = []            # raisons pour lesquelles aucun ordre ne part (langage courant)
         self._store = Store(hass, VERSION_VOLETS, CLE_VOLETS)
         self._abonnes = []
@@ -356,14 +374,17 @@ class PilotageVolets:
                               "vitrages": d["vitrages"],
                               "chambre": d["piece"] in chambres, "pilote": entite in pilotes,
                               "ouvert_absence": entite in ouverts}
+        # Climatisation active (pompe à chaleur) : les volets se ferment avant elle. Le réglage affiché, lui, reste celui de la personne.
+        plafond, limite_clim = volets_pur.plafond_chaud(self.reglages, self.confort()), pac.limite_volets(self.entry.options, self.confort())
         return {"latitude": self.hass.config.latitude, "longitude": self.hass.config.longitude,
                 "heure_vie": self.reglages.get("heure_vie") or volets_pur.HEURE_VIE_DEFAUT,
                 "heure_chambres": self.reglages.get("heure_chambres") or volets_pur.HEURE_CHAMBRES_DEFAUT,
                 "soir_avant_min": self.reglages.get("soir_avant_min", volets_pur.SOIR_AVANT_DEFAUT_MIN),
-                "plafond_chaud": volets_pur.plafond_chaud(self.reglages, self.confort()),
+                "plafond_chaud": plafond if limite_clim is None else min(plafond, limite_clim), "limite_clim": limite_clim,
                 "confort": self.confort(),
                 "periode": volets_pur.periode_choisie(self.reglages),
                 "presence_choisie": bool(self.reglages.get("presence")), "volets": volets,
+                "vitrages_sans_volet": self.vitrages_sans_volet,
                 "fonctions": self.fonctions(),
                 "chaine_matin": list(self.reglages.get("chaine_matin") or []),
                 "chaine_soir": dict(self.reglages.get("chaine_soir") or {})}
@@ -393,7 +414,8 @@ class PilotageVolets:
                     absentes.append(nom)
         absentes.sort()
         meteo = self.moteur.attributs(descriptions.interne("weather_forecast")) or {}
-        liste = volets_pur.as_dict(meteo).get("forecast")
+        # Nébulosité absente (Météo-France) : déduite du temps annoncé, sinon le soleil serait ignoré.
+        liste = protection_solaire.completer_nebulosite(volets_pur.as_dict(meteo).get("forecast"))
         secours = self.moteur.attributs(descriptions.interne("learning_snapshot")) or {}
         nuages = None
         capteur_nuages = ((self.entry.options.get("meteo") or {}).get("nuages"))
@@ -404,11 +426,16 @@ class PilotageVolets:
         if self.reglages.get("presence"):
             etat = self.hass.states.get(self.reglages["presence"])
             presence = etat is not None and etat.state == "on"
+        ordres = {e: o for e, o in ordres_partages(self.hass).items()
+                  if isinstance(o, dict) and o.get("par") != DOMAIN and e in self.declares}
+        changements = {e: self.hass.states.get(e).last_changed for e in ordres if self.hass.states.get(e) is not None}
         return {"maintenant": maintenant, "etats": {e: self._etat_entite(e) for e in self.declares},
                 "pieces": pieces, "exterieur": volets_pur.safe_float(regulateur.get("temperature_exterieure")),
                 "previsions": volets_pur.previsions_horaires(liste, maintenant, secours=volets_pur.as_dict(secours)),
                 "serie_nuages": volets_pur.nebulosite_horaire(liste, maintenant), "nuages": nuages,
                 "previsions_jour": list(self._previsions_jour),
+                "points_meteo": protection_solaire.points_meteo(liste, maintenant, secours=secours),
+                "soleil_autre": soleil_autre(self.hass), "ordres_autres": ordres, "changements": changements,
                 "presence": presence, "absence": absentes}
 
     async def _lire_previsions_jour(self, maintenant):
@@ -460,8 +487,10 @@ class PilotageVolets:
             await self._lire_previsions_jour(maintenant)
             ent = self._lire_entrees(maintenant)
             ent["reel"] = not self.sans_commande
+            configuration = self._configuration()
+            ent["protection"] = await self._protection(configuration, ent)
             try:
-                commandes, publication = volets_pur.cycle(self._configuration(), ent, self.memoire)
+                commandes, publication = volets_pur.cycle(configuration, ent, self.memoire)
             except Exception:
                 _LOGGER.exception("décision des volets impossible")
                 return
@@ -470,14 +499,32 @@ class PilotageVolets:
                 # peuvent s'en servir pour ignorer nos mouvements.
                 self._debuter_commande()
                 for entite, service in commandes:
+                    ordres_partages(self.hass)[entite] = {
+                        "h": dt_util.as_local(self.moteur.horloge()), "par": DOMAIN,
+                        "etat": "closed" if service == "close_cover" else "open"}
                     try:
                         await file_radio_ha.obtenir(self.hass).appeler("cover", service, {"entity_id": entite}, blocking=False,
                                                                        ecart_s=file_radio.ECART_VOLETS_S)
                     except Exception as erreur:
+                        ordres_partages(self.hass).pop(entite, None)       # rien n'est parti : ce n'est pas notre mouvement
                         _LOGGER.error("ordre au volet impossible (%s) : %s", service, erreur)
             self.publication = decisions.serialisable(publication)
             self._store.async_delay_save(lambda: self.memoire, DELAI_SAUVEGARDE_S)
             self._notifier()
+
+    async def _protection(self, configuration, ent):
+        """Plan de protection solaire (période « Automatique »), ou None : l'ancienne détection de période décide alors."""
+        if configuration["periode"] != "auto":
+            return None
+        try:
+            plan = await self.hass.async_add_executor_job(protection_solaire.calculer, configuration, ent, self.memoire)
+        except Exception:
+            if not self._plan_en_erreur:                       # une seule trace, pas une à chaque passage
+                _LOGGER.exception("plan de protection solaire impossible, ancienne détection de période utilisée")
+            self._plan_en_erreur = True
+            return None
+        self._plan_en_erreur = False
+        return plan
 
     def _debuter_commande(self):
         self._fin_commande = self.moteur.horloge() + dt.timedelta(seconds=volets_pur.COMMANDE_EN_COURS_S)

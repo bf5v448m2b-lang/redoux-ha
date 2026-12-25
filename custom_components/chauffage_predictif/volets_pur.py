@@ -8,10 +8,13 @@ Règles :
 - commandes tout ou rien seulement (une position intermédiaire peut être arrachée par le vent) ;
 - la fermeture suit l'apport réel (nébulosité comprise), la réouverture suit la géométrie : un nuage qui passe ne fait
   pas rouvrir un volet ;
-- période froide ou chaude (et non saison du calendrier) pour toute la maison : en période froide, le soleil entre
-  toujours, quelle que soit la consigne ou la température de la pièce, et aucun volet n'est fermé pour lui ; en
-  période chaude, on limite le stockage de chaleur (fermeture avant l'arrivée du soleil, réouverture quand il est passé,
-  plafond de période chaude). Le choix automatique lit les prévisions de plusieurs jours et les mesures ;
+- période « auto » : `protection_solaire` prévoit chaque pièce sur deux jours et dit, volet par volet, s'il faut fermer
+  (`ent["protection"]`). La période affichée en est la conséquence : chaude si une protection est au plan, froide sinon.
+  Sans prévisions exploitables, l'ancienne détection de période prend le relais ;
+- période imposée ou détectée en secours, pour toute la maison : en période froide, le soleil entre toujours ; en période
+  chaude, fermeture avant l'arrivée du soleil, réouverture quand il est passé ;
+- un volet dont l'intégration « Protection thermique » s'occupe (`ent["soleil_autre"]`) n'est ni fermé ni rouvert pour le
+  soleil ici, et n'est pas ouvert tant qu'elle le garde fermé. Ses ordres ne sont jamais pris pour un geste ;
 - une action manuelle sur un volet interdit toute reprise pendant `RESPECT_MANUEL_H` ;
 - véto du matin : pendant la montée générale des volets, celui qui ferait surchauffer est refermé une fois ; si la
   personne le rouvre, on lui rend la main ;
@@ -37,7 +40,9 @@ Entrées d'un passage `ent` :
   g_solaire, apports_internes}}, exterieur, previsions [(heures, °C)], previsions_jour [{datetime, temperature,
   templow}] (prévisions journalières de la météo, jusqu'à 14 jours), serie_nuages [[heures, %]],
   nuages (% observé ou None), presence (bool), absence [noms de zones en Absent], secours {échéance de la collecte :
-  valeur} (prévisions à 6 échéances, si la météo heure par heure manque).
+  valeur} (prévisions à 6 échéances, si la météo heure par heure manque), protection (résultat de
+  `protection_solaire.calculer`, ou None), soleil_autre {pilotes, fermes} (volets dont un autre système gère le soleil),
+  ordres_autres {entité: {h, etat}} (ses derniers ordres), changements {entité: moment du dernier changement d'état}.
 `memoire` : dictionnaire sérialisable, conservé d'un passage à l'autre par la colle (Store).
 """
 import math
@@ -93,10 +98,13 @@ ATTENTE_ENTRE_MOUVEMENTS_MIN = 20.0
 MOUVEMENTS_MAX_JOUR = 12
 JOURNAL_TAILLE = 40
 DEBUT_JOURNEE_H = 5            # la « journée » pour savoir si quelqu'un est passé commence à cette heure
+SANS_BESOIN_MIN = 60.0              # soleil en face : on rouvre si le plan ne demande plus la fermeture depuis ce délai ...
+SOLEIL_RESTANT_MIN_H = 1.0          # ... et s'il reste au moins autant de soleil à laisser entrer
 COMMANDE_EN_COURS_S = 90       # durée pendant laquelle « commande de volets en cours » reste vrai
 BALAYAGE_COUCHER_PAS_MIN = 5
 
 ETATS_OUVRABLES = ("open", "closed")
+GARDE_PAR_AUTRE = "gardé fermé contre le soleil par « Protection thermique »"
 
 # --- Fonctions activables (clé, nom d'usage, une phrase d'aide) ----------------------------------------------------
 FONCTIONS = (
@@ -105,7 +113,7 @@ FONCTIONS = (
     ("soir", "Fermeture du soir",
      "Ferme les volets une fois par soir, avant le coucher du soleil, si personne n'est passé de la journée ou si une zone est en Absent."),
     ("solaire", "Protection solaire",
-     "En période chaude, ferme le volet d'une fenêtre avant que le soleil n'arrive et le rouvre quand il est passé. En période froide, le soleil entre toujours."),
+     "Ferme le volet d'une fenêtre avant l'arrivée du soleil si la pièce risque d'avoir trop chaud, et le rouvre quand il est passé. Par temps froid, le soleil entre toujours."),
     ("humain", "Respect du geste humain",
      "Laisse un volet tranquille pendant 2 h après un geste de votre main. Éteinte, l'intégration pourra annuler un mouvement que vous avez fait à la main."),
     ("absence", "Mode absence",
@@ -285,6 +293,12 @@ def exposition(vitrages, moment, nuages, latitude, longitude, parts=None):
     """Apport solaire potentiel des vitrages, en kW. `parts` : part laissée découverte de chaque vitrage (1 = volet
     ouvert) ; par défaut tout est découvert."""
     hauteur, azimut = position_soleil(moment, latitude, longitude)
+    return exposition_a(vitrages, hauteur, azimut, nuages, parts)
+
+
+def exposition_a(vitrages, hauteur, azimut, nuages, parts=None):
+    """Même apport pour un soleil déjà placé (hauteur et azimut en degrés). Formule du moteur, qui a servi à apprendre
+    `g_solaire`."""
     if hauteur < ELEVATION_MIN:
         return 0.0
     masse = 1.0 / max(0.05, math.sin(math.radians(hauteur)))
@@ -615,6 +629,66 @@ def determiner_periode(cfg, ent, memoire, maintenant):
     return FROIDE, "aucune forte chaleur annoncée dans les %d prochains jours" % len(jours)
 
 
+def periode_du_plan(protection, ent, cfg, memoire, maintenant):
+    """(« chaude » ou « froide », raison) d'après les protections prévues : la période est ici une conséquence, elle ne décide
+    de rien. L'ancienne détection continue en silence, pour être prête si les prévisions viennent à manquer."""
+    memoire.setdefault("periode", {})
+    memoire.setdefault("maxi_exterieur", {})
+    determiner_periode(cfg, ent, dict(memoire, journal=[]), maintenant)
+    pieces = list(as_dict(protection.get("pieces")).values())
+
+    def limite(p):
+        return "%s °C%s" % (texte_degres(p["limite"]), " (%s)" % p["precision"] if p.get("precision") else "")
+    protegees = sorted([p for p in pieces if p["protege"]], key=lambda p: p["limite"] - p["sans"])
+    if protegees:
+        p = protegees[0]
+        valeur = CHAUDE
+        raison = "%s atteindrait %s °C au soleil, pour une limite de %s" % (p["nom"], nombre(p["sans"]), limite(p))
+        if len(protegees) > 1:
+            raison += " (à protéger aussi : %s)" % ", ".join([q["nom"] for q in protegees[1:]])
+    else:
+        valeur = FROIDE
+        pilotes = [e for e, v in cfg["volets"].items() if v.get("pilote")]
+        delegues = volets_delegues(ent)[0]
+        chaud = max(pieces, key=lambda p: p["sans"] - p["limite"]) if pieces else None
+        if pilotes and not [e for e in pilotes if e not in delegues]:
+            raison = "l'intégration « Protection thermique » s'occupe du soleil"
+        elif chaud is None:
+            raison = "aucune fenêtre à protéger"
+        elif chaud["raison"] == "froid":
+            raison = "temps froid, chaque rayon de soleil est utile"
+        elif chaud["sans"] <= chaud["limite"]:
+            raison = "aucune pièce ne dépassera sa limite ; au plus chaud, %s : %s °C pour %s" % (
+                chaud["nom"], nombre(chaud["sans"]), limite(chaud))
+        else:
+            raison = "%s atteindra %s °C, mais fermer les volets n'y changerait presque rien" % (chaud["nom"], nombre(chaud["sans"]))
+    etat = as_dict(memoire.get("periode_plan"))
+    if etat.get("valeur") != valeur:
+        memoire["periode_plan"] = {"valeur": valeur, "depuis": iso(maintenant)}
+    return valeur, raison
+
+
+# ============================================================
+# AUTRE SYSTÈME QUI GÈRE LE SOLEIL
+# ============================================================
+
+def volets_delegues(ent):
+    """(volets dont un autre système gère le soleil, volets qu'il garde fermés en ce moment)."""
+    autre = as_dict(ent.get("soleil_autre"))
+    return set(autre.get("pilotes") or []), set(autre.get("fermes") or [])
+
+
+def ordre_d_un_autre(ent, entite, etat, maintenant):
+    """Vrai si cet état suit de moins de 3 min un ordre de l'autre système vers ce même état : ce n'est pas un geste."""
+    ordre = as_dict(as_dict(ent.get("ordres_autres")).get(entite))
+    if ordre.get("etat") != etat:
+        return False
+    moment = parse_time(as_dict(ent.get("changements")).get(entite), maintenant.tzinfo) or maintenant
+    # L'heure du changement compte, pas celle où on le voit : un geste fait après un ordre resté sans effet reste un geste.
+    attentes = [minutes_depuis(ordre.get("h"), moment)]
+    return any([a is not None and 0 <= a <= RECONNAISSANCE_COMMANDE_MIN for a in attentes])
+
+
 # ============================================================
 # PRÉVISION THERMIQUE D'UNE PIÈCE
 # ============================================================
@@ -784,22 +858,43 @@ def decider_volet(entite, cfg, ent, ctx, mv, maintenant):
 
     fct = ctx.get("fonctions") or {}
     solaire_actif = fct.get("solaire", True)
+    delegues, gardes = volets_delegues(ent)
+    delegue = entite in delegues
+    garde_ferme = entite in gardes
+    prevu = as_dict(ctx.get("protections")).get(entite)
+    if delegue:
+        solaire_actif, gains_voulus, prevu = False, True, None
+        raison = "le soleil est géré par « Protection thermique »"
+    elif prevu is not None:
+        expose, gains_voulus, raison = prevu["en_face"], not prevu["fermer"], prevu["raison"]
+    if prevu is None and ctx.get("protections_actives"):
+        a_fermer = False                 # pas de plan pour ce volet : la limite d'une autre pièce ne le ferme pas
+    else:
+        a_fermer = prevu["fermer"] if prevu is not None else gains_voulus is False and expose and apport_significatif
     souhait = etat
     motif = "aucun changement"
     ferme_par_nous = bool(mv.get("ferme_par_nous"))
     if gains_voulus is None:
         motif = "température de la pièce inconnue : aucune action"
+    elif delegue:
+        motif = raison
     elif not solaire_actif:
         # Protection solaire éteinte : plus aucune fermeture pour le soleil ; un volet que nous avions fermé est rouvert.
         if ferme_par_nous:
             souhait, motif = "open", "protection solaire désactivée : volet rouvert"
-    elif expose and apport_significatif and not gains_voulus:
+    elif a_fermer:
         souhait, motif = "closed", "soleil sur la vitre, " + raison
         if etat == "open" and mv.get("veto_actif"):
             motif = "ouverture du matin refermée : soleil sur la vitre, " + raison
     elif not expose and ferme_par_nous:
         # Réouverture seulement quand le soleil a quitté la façade : un nuage de passage ne fait pas bouger le volet.
         souhait, motif = "open", "le soleil a quitté la vitre"
+    elif prevu is not None and expose and ferme_par_nous:
+        libre = minutes_depuis(mv.get("sans_besoin_depuis"), maintenant)
+        if libre is not None and libre >= SANS_BESOIN_MIN and prevu["reste_h"] >= SOLEIL_RESTANT_MIN_H:
+            souhait, motif = "open", "le soleil peut entrer : " + raison
+        else:
+            motif = "soleil encore en face : on reste fermé pour l'instant"
     elif expose and gains_voulus and ferme_par_nous:
         souhait, motif = "open", "apport solaire souhaité : " + raison
     elif expose and not apport_significatif and ferme_par_nous:
@@ -807,14 +902,17 @@ def decider_volet(entite, cfg, ent, ctx, mv, maintenant):
 
     ouverture_min = heure_min_ouverture(v, cfg, maintenant)
     deja_ouvert = mv.get("ouvert_le") == maintenant.date().isoformat()
-    protection = solaire_actif and gains_voulus is False and expose and apport_significatif
+    protection = solaire_actif and a_fermer
     # Ne pas ouvrir un volet qu'il faudrait refermer dans les deux heures : au lever du soleil, une façade pas encore
     # « exposée » (soleil trop bas) le sera peu après.
     bientot_expose = False
     for decalage in (30, 60, 90, 120):
         if exposition_geometrique(vitrages, maintenant + timedelta(minutes=decalage), lat, lon):
             bientot_expose = True
-    protection_prochaine = solaire_actif and gains_voulus is False and bientot_expose
+    if prevu is not None:
+        protection_prochaine = solaire_actif and prevu["bientot"]
+    else:
+        protection_prochaine = solaire_actif and gains_voulus is False and bientot_expose
     if (gains_voulus is not None and etat == "closed" and souhait == "closed"
             and not deja_ouvert and protection_prochaine and not ferme_par_nous):
         motif = "reste fermé : le soleil arrivera sur cette façade dans les 2 h"
@@ -822,6 +920,8 @@ def decider_volet(entite, cfg, ent, ctx, mv, maintenant):
             and not deja_ouvert and not protection and not protection_prochaine and not ferme_par_nous):
         if not fct.get("matin", True):
             motif = "ouverture du matin désactivée"
+        elif delegue:
+            souhait, motif = "open", "ouverture du matin"
         elif gains_voulus and expose:
             souhait, motif = "open", "ouverture du matin : le soleil est le bienvenu"
         else:
@@ -839,6 +939,8 @@ def decider_volet(entite, cfg, ent, ctx, mv, maintenant):
         blocage = "action manuelle il y a %d min (on n'y touche pas pendant %d h)" % (int(manuel), int(RESPECT_MANUEL_H))
     if blocage is None and ctx["hauteur_soleil"] < ELEVATION_NUIT and souhait == "open":
         blocage = "nuit : pas de réouverture automatique"
+    if blocage is None and garde_ferme and souhait == "open":
+        blocage = GARDE_PAR_AUTRE
     if blocage is None and ctx.get("soir_ferme") and souhait == "open" and etat == "closed":
         blocage = "fermeture du soir faite : pas de réouverture avant demain"
     if blocage is None and souhait == "open" and etat == "closed" and maintenant < ouverture_min:
@@ -860,7 +962,7 @@ def decider_volet(entite, cfg, ent, ctx, mv, maintenant):
     if souhait == "closed":
         if maintien_absence:
             ferme_pour = "absence"
-        elif protection or protection_prochaine:
+        elif protection or protection_prochaine or garde_ferme:
             ferme_pour = "soleil"
         else:
             ferme_pour = "nuit_soir"
@@ -929,6 +1031,9 @@ def analyser_changement(entite, v, mv, memoire, ent, maintenant):
     attente = minutes_depuis(mv.get("derniere_commande"), maintenant)
     de_nous = attente is not None and attente <= RECONNAISSANCE_COMMANDE_MIN and mv.get("etat_commande") == etat
     if de_nous:
+        return
+    if ordre_d_un_autre(ent, entite, etat, maintenant):
+        mv.update({"etat_commande": None, "ferme_par_nous": False, "veto_actif": False})
         return
     memoire["derniere_action_manuelle"] = iso(maintenant)
     heures = int(RESPECT_MANUEL_H)
@@ -1138,7 +1243,11 @@ def detecter_gestes(cfg, ent, memoire, maintenant):
         attente = minutes_depuis(ordre.get("h"), maintenant)
         de_nous = (ent["reel"] and attente is not None and attente <= RECONNAISSANCE_COMMANDE_MIN
                    and ordre.get("etat") == etat)
-        if recent and avant in ETATS_OUVRABLES and avant != etat and not de_nous:
+        change = recent and avant in ETATS_OUVRABLES and avant != etat
+        if change and ordre_d_un_autre(ent, entite, etat, maintenant):
+            if not pilote and not ent["reel"]:
+                mv["etat_simule"] = etat
+        elif change and not de_nous:
             gestes.append((entite, etat))
             memoire.setdefault("gestes", {})[entite] = iso(maintenant)
             if not pilote:
@@ -1212,6 +1321,8 @@ def chainer(entite, souhait, motif, cfg, ent, memoire, maintenant, commandes, de
         recents = [m for m in recents if m is not None and 0 <= m < RESPECT_MANUEL_H * 60]
         if recents:
             refus = "geste de la main il y a %d min (on n'y touche pas pendant %d h)" % (int(min(recents)), int(RESPECT_MANUEL_H))
+    if refus is None and souhait == "open" and entite in volets_delegues(ent)[1]:
+        refus = GARDE_PAR_AUTRE
     attente = minutes_depuis(mv.get("derniere_commande"), maintenant)
     if refus is None and attente is not None and 0 <= attente < ATTENTE_ENTRE_MOUVEMENTS_MIN:
         refus = "délai entre mouvements (encore %d min)" % int(ATTENTE_ENTRE_MOUVEMENTS_MIN - attente)
@@ -1343,6 +1454,8 @@ def cycle(cfg, ent, memoire):
     fct = fonctions_effectives(cfg.get("fonctions"))
     volets_memoire = memoire.setdefault("volets", {})
     remise_a_zero_du_jour(memoire, maintenant, cfg)
+    noter_temperatures(ent, memoire, maintenant)
+    noter_pieces(ent, memoire)
     commandes = []
     gestes = detecter_gestes(cfg, ent, memoire, maintenant)
 
@@ -1350,10 +1463,20 @@ def cycle(cfg, ent, memoire):
     exterieur = ent.get("exterieur")
     serie_nuages = ent.get("serie_nuages") or []
     pieces = pieces_concernees(cfg)
-    periode, raison_periode = determiner_periode(cfg, ent, memoire, maintenant)
-    plafond, durci = plafond_confort(periode, previsions, cfg)
+    protection = ent.get("protection") if periode_choisie(cfg) == "auto" else None
     maximums = {}
-    if periode == CHAUDE:
+    if protection:
+        periode, raison_periode = periode_du_plan(protection, ent, cfg, memoire, maintenant)
+        depuis = memoire["periode_plan"]["depuis"]
+        limites = [p["limite"] for p in protection["pieces"].values() if p["protege"]]
+        plafond, durci = (min(limites) if limites else None), False
+        for piece, p in protection["pieces"].items():
+            maximums[piece] = (p["sans"], p["heure"])
+    else:
+        periode, raison_periode = determiner_periode(cfg, ent, memoire, maintenant)
+        depuis = as_dict(memoire.get("periode")).get("depuis")
+        plafond, durci = plafond_confort(periode, previsions, cfg)
+    if not protection and periode == CHAUDE:
         for piece in pieces:
             infos = as_dict(ent["pieces"].get(piece))
             vitrages, parts = vitrages_de_piece(cfg, piece, ent)
@@ -1371,7 +1494,7 @@ def cycle(cfg, ent, memoire):
         journaliser(memoire, maintenant, "Fin de l'absence : pilotage habituel")
 
     ctx = {"periode": periode, "maximums": maximums, "plafond": plafond,
-           "hauteur_soleil": hauteur, "fonctions": fct, "absence": absence,
+           "protections": protection["volets"] if protection else {}, "protections_actives": bool(protection), "hauteur_soleil": hauteur, "fonctions": fct, "absence": absence,
            "soir_ferme": memoire.get("fermeture_soir_faite") == maintenant.date().isoformat()}
     premiere_ouverture_faite(cfg, ent, memoire, maintenant)
 
@@ -1393,9 +1516,17 @@ def cycle(cfg, ent, memoire):
             if physique in ETATS_OUVRABLES and precedent in ETATS_OUVRABLES and physique != precedent:
                 mv["etat_simule"] = physique
                 mv["ferme_par_nous"] = False
-                memoire["derniere_action_manuelle"] = iso(maintenant)
+                if not ordre_d_un_autre(ent, entite, physique, maintenant):
+                    memoire["derniere_action_manuelle"] = iso(maintenant)
             if physique in ETATS_OUVRABLES:
                 mv["etat_observe"] = physique
+        prevu = ctx["protections"].get(entite)
+        if prevu is None or prevu["fermer"]:
+            mv["sans_besoin_depuis"] = None
+        elif not mv.get("sans_besoin_depuis"):
+            mv["sans_besoin_depuis"] = iso(maintenant)
+        if entite in volets_delegues(ent)[0]:
+            mv["ferme_par_nous"] = False        # un autre système gère le soleil : ce volet suit les règles du matin et du soir
         decision = decider_volet(entite, cfg, ent, ctx, mv, maintenant)
         if decision["souhait"] is not None and decision["souhait"] != decision["etat"]:
             commander(entite, decision["souhait"], mv, v, ent, memoire, maintenant, decision["motif"], commandes)
@@ -1421,7 +1552,7 @@ def cycle(cfg, ent, memoire):
         "periode": periode,
         "periode_raison": raison_periode,
         "periode_choisie": periode_choisie(cfg),
-        "periode_depuis": as_dict(memoire.get("periode")).get("depuis"),
+        "periode_depuis": depuis,
         "fonctions": fct,
         "plafond_confort": plafond,
         "plafond_durci_nuit_chaude": durci,
@@ -1447,6 +1578,23 @@ def cycle(cfg, ent, memoire):
     return commandes, publication
 
 
+def noter_temperatures(ent, memoire, maintenant):
+    """Garde la dernière température connue de chaque pièce : elle sert quand son thermomètre ne répond plus."""
+    connues = as_dict(memoire.get("temperatures"))
+    for piece, infos in as_dict(ent.get("pieces")).items():
+        valeur = safe_float(as_dict(infos).get("temperature"))
+        if valeur is not None:
+            connues[piece] = {"h": iso(maintenant), "t": valeur}
+    memoire["temperatures"] = connues
+
+
+def noter_pieces(ent, memoire):
+    """Garde les pertes de chaleur de chaque pièce vues par temps froid : elles servent au plan le reste de l'année."""
+    for piece, p in as_dict(as_dict(ent.get("protection")).get("pieces")).items():
+        if as_dict(p).get("k_froid") is not None:
+            memoire.setdefault("k_froid", {})[piece] = p["k_froid"]
+
+
 def journal_indisponible(memoire, mv, v, maintenant):
     """Un volet indisponible est ignoré ; la ligne n'est écrite qu'une fois par jour pour ne pas remplir le journal."""
     jour = maintenant.date().isoformat()
@@ -1464,6 +1612,19 @@ def commande_en_cours(memoire, maintenant):
 # ============================================================
 # VOLETS DÉCLARÉS DANS LES PIÈCES
 # ============================================================
+
+def vitrages_sans_volet(pieces):
+    """{pièce: [(surface m², orientation °)]} des fenêtres sans volet déclaré : leur soleil réchauffe aussi la pièce."""
+    res = {}
+    for cle, _nom, donnees in pieces:
+        for fenetre in as_dict(donnees).get("fenetres") or []:
+            fenetre = as_dict(fenetre)
+            surface = safe_float(fenetre.get("surface"))
+            orientation = safe_float(fenetre.get("orientation"))
+            if not fenetre.get("volet") and surface is not None and orientation is not None:
+                res.setdefault(cle, []).append((surface, orientation))
+    return res
+
 
 def volets_declares(pieces):
     """Volets déclarés dans les fenêtres : {entité: {piece, nom_piece, vitrages}}.

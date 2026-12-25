@@ -13,6 +13,7 @@ from .const import PREFIXE_ENTITE
 from .moteur import chauffage_fiche
 
 TYPE_ELECTRIQUE = "electrique"
+TYPE_PAC = "pac"             # pompe à chaleur air/air (voir `pac.py`)
 CLE_TYPE = "type_chauffage"
 CLE_RELAIS = "relais_radiateurs"
 
@@ -31,16 +32,21 @@ MOTS_FEMININS = ("cuisine", "chambre", "salle", "entrée", "entree", "buanderie"
 
 
 def type_chauffage(options):
-    """Type de chauffage d'une entrée : `electrique`, `plancher` ou `radiateurs` (déduit de l'émetteur si non noté)."""
+    """Type de chauffage d'une entrée : `electrique`, `pac`, `plancher` ou `radiateurs` (déduit de l'émetteur si non noté)."""
     options = options if hasattr(options, "get") else {}
     type_ = options.get(CLE_TYPE)
-    if type_ in ("plancher", "radiateurs", TYPE_ELECTRIQUE):
+    if type_ in ("plancher", "radiateurs", TYPE_ELECTRIQUE, TYPE_PAC):
         return type_
     return "plancher" if options.get("emetteur", "plancher") == "plancher" else "radiateurs"
 
 
 def est_electrique(options):
     return type_chauffage(options) == TYPE_ELECTRIQUE
+
+
+def sans_eau(options):
+    """Chauffage sans chaudière, sans gaz et sans tête réelle : radiateurs électriques ou pompe à chaleur air/air."""
+    return type_chauffage(options) in (TYPE_ELECTRIQUE, TYPE_PAC)
 
 
 MARGE_ORDRE_C = 0.5          # consigne à 0,5 °C près de l'ouverture ou de la fermeture : ordre du moteur (vanne)

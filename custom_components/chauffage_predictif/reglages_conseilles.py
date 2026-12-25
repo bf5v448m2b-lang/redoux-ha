@@ -28,6 +28,15 @@ SURVEILLES = (
 AVERTISSEMENT_ELECTRIQUE = {"cycle_min": "Un cycle court fait commuter les relais des radiateurs plus souvent."}
 
 
+# Réglages sans effet pour une pompe à chaleur : elle module, et le pilote de ses unités a ses propres durées.
+SANS_PAC = ("cycle_min",)
+
+
+def utiles(valeurs, type_chauffage=None):
+    """Les réglages qui ont un effet pour ce type de chauffage."""
+    return {s: v for s, v in (valeurs or {}).items() if not (type_chauffage == "pac" and s in SANS_PAC)}
+
+
 def valeur_depart(suffixe, minimum):
     """Valeur d'un réglage à sa première création : la valeur conseillée si elle existe, sinon le minimum."""
     return float(DEPART.get(suffixe, minimum))

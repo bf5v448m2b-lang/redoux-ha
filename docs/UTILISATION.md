@@ -41,6 +41,7 @@ Onglet **Maison**, carte « Consignes » : Confort, Éco, Absent, Hors-gel. La c
 Onglet **Fonctions** : une carte par fonction, avec à quoi elle sert et ce qu'il faut. Appuyez sur **Activer**, **Enregistrer les choix** ou **Désactiver**. L'intégration se recharge en quelques secondes, sans redémarrer Home Assistant. Désactiver une fonction garde ce qu'elle a appris.
 
 - **Volets roulants** : voir [VOLETS.md](VOLETS.md).
+- **Présence**, et **Délestage** des radiateurs électriques : voir [PRESENCE.md](PRESENCE.md), avec le Confort temporaire.
 - **Humidité** : repère douches et nuits dans les pièces avec un capteur d'humidité.
 - **Suivi des piles et du signal** : prévient avant une panne. Après un changement de pile, appuyez sur le bouton de l'appareil dans l'onglet **Piles et signal**.
 - **Essais pendant l'absence** : de courts essais de chauffe quand la maison est vide, dans la limite d'un budget d'heures.

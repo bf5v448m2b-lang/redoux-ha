@@ -15,7 +15,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 
-from . import config_modele, decouverte, flux_outils, flux_pur, fonctions, programme, radiateurs_electriques, volets_ha
+from . import config_modele, decouverte, delestage_ha, flux_outils, flux_pur, fonctions, pac, presence_ha, programme, radiateurs_electriques, volets_ha
 from .const import CLE_CHANGEMENT_FONCTION, CLE_RECHARGEMENT, DOMAIN, DUREE_CHANGEMENT_FONCTION_S
 from .entite import pieces_de
 from .moteur import chauffage_fiche
@@ -49,6 +49,8 @@ def contexte(hass: HomeAssistant, entry):
                 fenetres_volets += 1
         if donnees.get("humidite"):
             humidites += 1
+    etats_unites = [hass.states.get(u) for _s, _c, _t, donnees in pieces for u in pac.unites_de_piece(donnees)]
+    unites_froid = sum(1 for etat in etats_unites if etat is not None and pac.sait_refroidir(etat.attributes))
     reg = flux_outils.collecter_registres(hass)
     analyse = decouverte.analyser(reg["etats"], reg["entites"], reg["appareils"], reg["areas"], reg["services"])
     thermometres = [{"entite": t["entite"], "nom": t["nom"]} for t in analyse["thermometres"]]
@@ -56,8 +58,11 @@ def contexte(hass: HomeAssistant, entry):
     if actuel and actuel not in [t["entite"] for t in thermometres]:
         etat = hass.states.get(actuel)
         thermometres.append({"entite": actuel, "nom": etat.name if etat is not None else actuel})
+    presence, delestage = presence_ha.section(options), delestage_ha.section(options)
     return {"gazpar": fonctions.candidats_gazpar(etats, plateformes),
-            "fenetres_volets": fenetres_volets, "humidites": humidites,
+            "temoins": len(presence_ha.volets_des_pieces(entry)) + len(presence.get("capteurs") or []) + len(presence.get("appareils") or []),
+            "delestage_regle": bool(delestage.get("compteur") and delestage.get("limite_w")),
+            "unites_froid": unites_froid, "fenetres_volets": fenetres_volets, "humidites": humidites,
             "thermometres": fonctions.candidats_thermometres(thermometres, sondes, actuel),
             "notifications": fonctions.candidats_notifications(flux_pur.services_notification(reg["services"]))}
 
@@ -95,7 +100,7 @@ async def async_regler(hass: HomeAssistant, cle, active, reglages=None):
     entry = programme.entree_chargee(hass)
     options = dict(entry.options)
     type_ = radiateurs_electriques.type_chauffage(options)
-    if cle not in fonctions.ORDRE:
+    if cle not in fonctions.TOUTES:
         _refuser("fonction_inconnue", cle=str(cle))
     if cle not in fonctions.pertinentes(type_):
         _refuser("fonction_indisponible", fonction=fonctions.titre(cle))

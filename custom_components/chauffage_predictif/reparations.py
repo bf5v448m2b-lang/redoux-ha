@@ -17,7 +17,7 @@ from homeassistant.helpers.event import async_call_later, async_track_time_inter
 from homeassistant.helpers.start import async_at_started
 from homeassistant.util import dt as dt_util
 
-from . import config_modele, controles, descriptions, exploitation, flux_pur, mise_en_service, radiateurs_electriques, reglages_conseilles
+from . import config_modele, controles, descriptions, exploitation, flux_pur, mise_en_service, pac, radiateurs_electriques, reglages_conseilles
 from .const import CLE_MODE, DOMAIN, MODE_ACTIF
 from .moteur import chauffage_fiche, correspondance
 
@@ -116,6 +116,9 @@ def _entites_commandees(options, sous):
         for relais in (s.get("data") or {}).get("relais_radiateurs") or []:       # radiateurs électriques
             if isinstance(relais, str) and relais not in entites:
                 entites.append(relais)
+        for unite in pac.unites_de_piece(s.get("data")):                          # pompe à chaleur
+            if unite not in entites:
+                entites.append(unite)
     return entites
 
 
@@ -128,14 +131,16 @@ def etat_exploitation(hass: HomeAssistant, entry, options=None, sous=None):
     etat = {"actif": entry.options.get(CLE_MODE) == MODE_ACTIF, "demarre": False, "regulateur": None, "erreurs": [],
             "debut": hass.data.get(CLE_DEBUTS, {}).get(entry.entry_id), "fuseau": dt_util.get_default_time_zone(),
             "perturbation": {"on": False, "depuis": None}, "concurrentes": [],
-            "electrique": radiateurs_electriques.est_electrique(options),
+            "electrique": radiateurs_electriques.est_electrique(options), "pac": pac.est_pac(options),
             "decalage_systeme": dt.datetime.now().astimezone().utcoffset(), "decalage_ha": dt_util.now().utcoffset()}
     if moteur is not None:
         etat["demarre"] = bool(moteur.demarre)
         etat["regulateur"] = moteur.attributs(NOM_REGULATEUR)
         etat["erreurs"] = moteur.erreurs.liste()
         valeur = moteur.bus.lire_reglage(NOM_PERTURBATION)
-        if valeur is not None and str(valeur) == "on":
+        pilote = getattr(moteur, "pac", None)
+        # Pompe à chaleur : une pause posée par le pilote (climatisation, consigne tenue) est normale et se lève seule.
+        if valeur is not None and str(valeur) == "on" and not (pilote is not None and pilote.pause_apprentissage):
             etat["perturbation"] = {"on": True, "depuis": getattr(valeur, "last_changed", None)}
     if etat["actif"]:
         etat["concurrentes"] = _noms_commandes_concurrentes(hass, _entites_commandees(options, sous))
@@ -159,14 +164,15 @@ def valeurs_reglages_surveilles(moteur):
     return valeurs
 
 
-def problemes_reglages(moteur, electrique=False):
+def problemes_reglages(moteur, type_chauffage=None):
     """Réparation « réglage plus bas que conseillé » (avertissement, non bloquante)."""
-    return reglages_conseilles.probleme(valeurs_reglages_surveilles(moteur), electrique)
+    return reglages_conseilles.probleme(reglages_conseilles.utiles(valeurs_reglages_surveilles(moteur), type_chauffage),
+                                        type_chauffage in (True, "electrique"))
 
 
 def async_controler_reglages(hass: HomeAssistant, entry):
     """Recalcule seulement la réparation des réglages sous leur valeur conseillée (appelé quand une valeur change)."""
-    problemes = problemes_reglages(getattr(entry, "runtime_data", None), radiateurs_electriques.est_electrique(entry.options))
+    problemes = problemes_reglages(getattr(entry, "runtime_data", None), radiateurs_electriques.type_chauffage(entry.options))
     if problemes:
         for p in problemes:
             _signaler_probleme(hass, entry, p)
@@ -211,7 +217,7 @@ def calculer_problemes(hass: HomeAssistant, entry, avec_entites=True):
     moteur = getattr(entry, "runtime_data", None)
     if moteur is not None:
         problemes += controles.probleme_memoire(moteur.memoire.protegee, moteur.memoire.erreur)
-        problemes += problemes_reglages(moteur, radiateurs_electriques.est_electrique(options))
+        problemes += problemes_reglages(moteur, radiateurs_electriques.type_chauffage(options))
         problemes += problemes_exploitation(hass, entry, options, sous)
     # Mise en service : têtes actuelles passées, pour ne jamais signaler une tête retirée de la configuration.
     problemes += mise_en_service.problemes(options, mise_en_service.tetes_de_entree(entry))

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 476" width="360" height="476" role="img" font-family="sans-serif">
+<title>La liaison par Onecta</title>
+<desc>Les ordres vont de Redoux à Home Assistant, puis au nuage de Daikin, puis aux unités par le wifi. L'état des unités revient par le même chemin. Daikin permet 200 échanges par jour ; Redoux en utilise 60 au plus pour ses ordres.</desc>
+<rect x="0" y="0" width="360" height="476" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">La liaison par Onecta</text>
+<rect x="30" y="54" width="300" height="50" rx="12" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+<text x="180" y="85" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Redoux</text>
+<rect x="30" y="138" width="300" height="50" rx="12" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+<g transform="translate(66 163) scale(0.95)"><polygon points="-24,-2 0,-23 24,-2" fill="#E8833A" stroke="#333" stroke-width="2" stroke-linejoin="round"/><rect x="-17" y="-2" width="34" height="23" fill="#FFFFFF" stroke="#333" stroke-width="2"/><rect x="-4" y="7" width="8" height="14" fill="#2F7FC1"/></g>
+<text x="110" y="169" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Home Assistant</text>
+<rect x="30" y="222" width="300" height="62" rx="12" fill="#E4EFF8" stroke="#2F7FC1" stroke-width="2"/>
+<path d="M48,266 a11,11 0 0 1 2,-22 a16,16 0 0 1 30,-3 a12,12 0 0 1 6,25 z" fill="#FFFFFF" stroke="#2F7FC1" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="110" y="248" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Nuage de Daikin</text>
+<text x="110" y="269" font-size="14" text-anchor="start" fill="#222">par Internet (Onecta)</text>
+<rect x="30" y="318" width="300" height="62" rx="12" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<g transform="translate(72 347) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/><line x1="-12" y1="13" x2="-15" y2="22" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="13" x2="-3" y2="22" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="13" x2="9" y2="22" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/></g>
+<text x="110" y="355" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Vos unités, par le wifi</text>
+<line x1="150" y1="106" x2="150" y2="125" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><polygon points="150,136 144,125 156,125" fill="#E8833A"/>
+<line x1="210" y1="136" x2="210" y2="117" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/><polygon points="210,106 204,117 216,117" fill="#2F7FC1"/>
+<line x1="150" y1="190" x2="150" y2="209" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><polygon points="150,220 144,209 156,209" fill="#E8833A"/>
+<line x1="210" y1="220" x2="210" y2="201" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/><polygon points="210,190 204,201 216,201" fill="#2F7FC1"/>
+<line x1="150" y1="286" x2="150" y2="305" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><polygon points="150,316 144,305 156,305" fill="#E8833A"/>
+<line x1="210" y1="316" x2="210" y2="297" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/><polygon points="210,286 204,297 216,297" fill="#2F7FC1"/>
+<text x="140" y="126" font-size="14" text-anchor="end" fill="#A8470F" font-weight="bold">ordres</text>
+<text x="222" y="126" font-size="14" text-anchor="start" fill="#1F5F99" font-weight="bold">état</text>
+<rect x="16" y="396" width="328" height="66" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="422" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">200 échanges par jour en tout</text>
+<text x="180" y="444" font-size="14" text-anchor="middle" fill="#222">60 au plus pour les ordres de Redoux</text>
+</svg>

@@ -24,6 +24,26 @@ PREFIXE_NOTIFICATION = PREFIXE_ENTITE
 DOMAINES_PROPRES = {"input_boolean": "switch", "input_number": "number", "input_button": "button"}
 
 
+# Avertissements du moteur écrits pour une chaudière à gaz. Un banc vérifie que ces textes existent toujours dans le moteur.
+TITRE_RESUME = "Chauffage - résumé du jour"
+GAZ_TROP_TOT, ENERGIE_TROP_TOT = "gaz dépensé trop tôt", "énergie dépensée trop tôt"
+
+
+def adapter_avertissement(domaine, donnees, options):
+    """Avertissement du moteur avant son envoi, ou None s'il n'a pas d'objet. Le résumé du soir ne parle que de la marche de la
+    chaudière : sans relais ni capteur de marche (radiateurs électriques, pompe à chaleur, chaudière autonome), il annoncerait
+    « 0 h 00 de marche » tous les jours. Et sans gaz, une préchauffe trop précoce dépense de l'énergie, pas du gaz."""
+    if domaine not in ("persistent_notification", "notify") or not (donnees or {}).get("message"):
+        return donnees
+    options = options or {}
+    chaudiere = options.get("chaudiere") or {}
+    if donnees.get("title") == TITRE_RESUME and chaudiere.get("commande") == "aucune" and not chaudiere.get("marche"):
+        return None
+    if options.get("type_chauffage") in ("electrique", "pac") and GAZ_TROP_TOT in str(donnees["message"]):
+        return dict(donnees, message=str(donnees["message"]).replace(GAZ_TROP_TOT, ENERGIE_TROP_TOT))
+    return donnees
+
+
 def est_lecture(domaine, service):
     return (domaine, service) in LECTURES_PERMISES
 

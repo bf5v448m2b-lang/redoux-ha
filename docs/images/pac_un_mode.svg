@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="360" height="460" role="img" font-family="sans-serif">
+<title>Un seul mode à la fois</title>
+<desc>Pour passer du froid au chaud, Redoux arrête d'abord toutes les unités du même groupe extérieur, puis allume en chauffage celles dont la pièce en a besoin. Une unité allumée dans l'autre mode attend, voyant clignotant.</desc>
+<rect x="0" y="0" width="360" height="460" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Un seul mode à la fois</text>
+<rect x="16" y="52" width="328" height="104" rx="12" fill="#FFFFFF" stroke="#2F7FC1" stroke-width="2"/>
+<circle cx="44" cy="79" r="13" fill="#2F7FC1"/>
+<text x="44" y="84" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">1</text>
+<text x="66" y="85" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Toutes en froid</text>
+<g transform="translate(66 118) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/><line x1="-12" y1="13" x2="-15" y2="22" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="13" x2="-3" y2="22" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="13" x2="9" y2="22" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(142 118) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/><line x1="-12" y1="13" x2="-15" y2="22" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="13" x2="-3" y2="22" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="13" x2="9" y2="22" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(218 118) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/><line x1="-12" y1="13" x2="-15" y2="22" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="13" x2="-3" y2="22" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="13" x2="9" y2="22" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(294 118) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/><line x1="-12" y1="13" x2="-15" y2="22" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="13" x2="-3" y2="22" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="13" x2="9" y2="22" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/></g>
+<line x1="180" y1="156" x2="180" y2="161" stroke="#333" stroke-width="3" stroke-linecap="round"/><polygon points="180,172 174,161 186,161" fill="#333"/>
+<rect x="16" y="172" width="328" height="104" rx="12" fill="#FFFFFF" stroke="#666" stroke-width="2"/>
+<circle cx="44" cy="199" r="13" fill="#666"/>
+<text x="44" y="204" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">2</text>
+<text x="66" y="205" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Toutes à l'arrêt</text>
+<g transform="translate(66 238) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/></g>
+<g transform="translate(142 238) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/></g>
+<g transform="translate(218 238) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/></g>
+<g transform="translate(294 238) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/></g>
+<line x1="180" y1="276" x2="180" y2="281" stroke="#333" stroke-width="3" stroke-linecap="round"/><polygon points="180,292 174,281 186,281" fill="#333"/>
+<rect x="16" y="292" width="328" height="104" rx="12" fill="#FFFFFF" stroke="#E8833A" stroke-width="2"/>
+<circle cx="44" cy="319" r="13" fill="#E8833A"/>
+<text x="44" y="324" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">3</text>
+<text x="66" y="325" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Celles qu'il faut, en chaud</text>
+<g transform="translate(66 358) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/><line x1="-12" y1="13" x2="-15" y2="22" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="13" x2="-3" y2="22" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="13" x2="9" y2="22" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(142 358) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/><line x1="-12" y1="13" x2="-15" y2="22" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="13" x2="-3" y2="22" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="13" x2="9" y2="22" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(218 358) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/></g>
+<g transform="translate(294 358) scale(0.9)"><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2"/><line x1="-18" y1="3" x2="18" y2="3" stroke="#333" stroke-width="2"/><line x1="-12" y1="13" x2="-15" y2="22" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="13" x2="-3" y2="22" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="13" x2="9" y2="22" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/></g>
+<text x="180" y="422" font-size="14" text-anchor="middle" fill="#222">Une unité allumée dans l'autre mode</text>
+<text x="180" y="442" font-size="14" text-anchor="middle" fill="#222">attend, voyant clignotant.</text>
+</svg>

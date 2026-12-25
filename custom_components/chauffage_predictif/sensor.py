@@ -1,9 +1,15 @@
 """Capteurs : appareil principal, zones de programmation et pièces (descriptions dans `descriptions.py`)."""
+import copy
+from datetime import timedelta
+
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-
 from homeassistant.core import callback
+from homeassistant.helpers.event import async_track_time_interval
+from homeassistant.helpers.storage import Store
+from homeassistant.util import dt as dt_util
 
-from . import config_modele, decisions, descriptions, fil_ha
+from . import bilan_pieces, config_modele, decisions, descriptions, fil_ha, pac
+from .const import DOMAIN
 from .entite import (EntiteCalculee, EntiteChauffage, appareil_piece, appareil_principal, codes_zones, nettoyer_registre, pieces_de)
 
 
@@ -83,6 +89,121 @@ class CapteurVolets(EntiteChauffage, SensorEntity):
         attributs["journal"] = volets.journal
         attributs["aucune_commande_car"] = list(volets.sans_commande)
         return attributs
+
+
+class CapteurPac(EntiteChauffage, SensorEntity):
+    """Pompe à chaleur : mode voulu du groupe extérieur ; les lignes de chaque unité, la raison du mode, les ordres du jour et le
+    journal sont en attributs (onglet « Pompe à chaleur »)."""
+
+    _unrecorded_attributes = frozenset({"journal", "unites", "pieces"})
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = ["arret", "chauffage", "climatisation", "mixte"]
+
+    def __init__(self, entry, moteur):
+        super().__init__(entry, moteur, "sensor", "pac", "pac", appareil_principal(entry), None, "mdi:heat-pump")
+        self._desabonner = None
+
+    async def async_added_to_hass(self):
+        self._desabonner = self.moteur.pac.abonner(self.async_write_ha_state)
+
+    async def async_will_remove_from_hass(self):
+        if self._desabonner is not None:
+            self._desabonner()
+            self._desabonner = None
+
+    @property
+    def native_value(self):
+        return pac.mode_affiche(self.moteur.pac.publication)
+
+    @property
+    def extra_state_attributes(self):
+        return self.moteur.pac.attributs_publies()
+
+
+class CapteurBilan(EntiteChauffage, SensorEntity):
+    """Bilan des pièces sur 24 heures : l'état est l'écart habituel moyen en Confort ; les phrases sont en attribut."""
+
+    _attr_native_unit_of_measurement = "°C"
+    _attr_suggested_display_precision = 1
+
+    def __init__(self, entry, moteur):
+        super().__init__(entry, moteur, "sensor", "bilan", "bilan", appareil_principal(entry), None, "mdi:clipboard-check-outline")
+        self._memoire, self._bilans, self._attente = {}, {}, False
+        self._store = Store(moteur.hass, 1, DOMAIN + ".bilan_pieces")
+
+    async def async_added_to_hass(self):
+        lu = await self._store.async_load()
+        self._memoire = lu if isinstance(lu, dict) else {}
+        self.async_on_remove(async_track_time_interval(self.hass, self._noter, timedelta(minutes=bilan_pieces.PAS_MIN)))
+        self._calculer()
+
+    @callback
+    def _noter(self, _maintenant):
+        zones = (self.moteur.attributs(descriptions.interne("regulateur")) or {}).get("zones")
+        if isinstance(zones, dict) and bilan_pieces.noter(self._memoire, dt_util.utcnow(), {c: z for c, z in zones.items() if isinstance(z, dict)}):
+            if not self._attente:                    # une minuterie déjà lancée n'est pas repoussée : sinon rien ne s'écrirait
+                self._attente = True
+                self._store.async_delay_save(self._copie, 900)
+            self._calculer()
+            self.async_write_ha_state()
+
+    def _copie(self):
+        self._attente = False
+        return copy.deepcopy(self._memoire)
+
+    async def async_will_remove_from_hass(self):
+        await self._store.async_save(copy.deepcopy(self._memoire))
+
+    def _calculer(self):
+        self._bilans = {cle: bilan_pieces.bilan(r) for cle, r in (self._memoire.get("pieces") or {}).items()}
+
+    @property
+    def native_value(self):
+        ecarts = [b["ecart"] for b in self._bilans.values() if b]
+        return round(sum(ecarts) / len(ecarts), 2) if ecarts else None
+
+    @property
+    def extra_state_attributes(self):
+        return {"pieces": {cle: bilan_pieces.phrase(b) for cle, b in self._bilans.items()}}
+
+
+class CapteurPresence(EntiteChauffage, SensorEntity):
+    """Nombre de zones en Confort temporaire ou en présence, et journal."""
+
+    def __init__(self, entry, moteur):
+        super().__init__(entry, moteur, "sensor", "presence", "presence", appareil_principal(entry), None, "mdi:home-account")
+
+    async def async_added_to_hass(self):
+        self.async_on_remove(self.moteur.presence.abonner(self.async_write_ha_state))
+
+    @property
+    def native_value(self):
+        return len([c for c, _n in self.moteur.presence.zones if self.moteur.presence.en_cours(c)])
+
+    @property
+    def extra_state_attributes(self):
+        return {"zones": {nom: self.moteur.presence.texte(code) for code, nom in self.moteur.presence.zones},
+                "journal": list(self.moteur.presence.memoire.get("journal") or [])}
+
+
+class CapteurDelestage(EntiteChauffage, SensorEntity):
+    """Radiateurs électriques mis en attente parce que la maison consomme trop."""
+
+    _attr_native_unit_of_measurement = "radiateurs"
+
+    def __init__(self, entry, moteur):
+        super().__init__(entry, moteur, "sensor", "delestage", "delestage", appareil_principal(entry), None, "mdi:transmission-tower-off")
+
+    async def async_added_to_hass(self):
+        self.async_on_remove(self.moteur.delestage.abonner(self.async_write_ha_state))
+
+    @property
+    def native_value(self):
+        return len(self.moteur.delestage.etat()["en_attente"])
+
+    @property
+    def extra_state_attributes(self):
+        return self.moteur.delestage.etat()
 
 
 class CapteurDecalages(EntiteChauffage, SensorEntity):
@@ -191,6 +312,13 @@ async def async_setup_entry(hass, entry, async_add_entities):
         principales.append(CapteurSignal(entry, moteur))
     if moteur.volets.actif:
         principales.append(CapteurVolets(entry, moteur))
+    if moteur.pac is not None:
+        principales.append(CapteurPac(entry, moteur))
+    principales.append(CapteurBilan(entry, moteur))
+    if moteur.presence.active:
+        principales.append(CapteurPresence(entry, moteur))
+    if moteur.delestage is not None:
+        principales.append(CapteurDelestage(entry, moteur))
     if moteur.decalages.actif:
         principales.append(CapteurDecalages(entry, moteur))
     for d in descriptions.descriptions_principales():

@@ -12,7 +12,7 @@ import copy
 import math
 import unicodedata
 
-from . import capacites, config_modele, radiateurs_electriques
+from . import capacites, config_modele, pac, radiateurs_electriques
 from .moteur import chauffage_fiche
 
 # Âge (secondes) en dessous duquel un moteur pyscript du chauffage est jugé encore en service (spécification, § 2 D).
@@ -26,8 +26,12 @@ ORIENTATIONS = [("N", 0, "Nord"), ("NE", 45, "Nord-est"), ("E", 90, "Est"), ("SE
 # suivi du gaz (l'électrique n'en a ni l'un ni l'autre).
 TYPES_CHAUFFAGE = [("plancher", "Plancher chauffant à eau, avec chaudière gaz (sol tiède, chaleur lente)"),
                    ("radiateurs", "Radiateurs à eau, avec chaudière gaz (chaleur rapide)"),
-                   ("electrique", "Radiateurs électriques (un relais par radiateur)")]
+                   ("electrique", "Radiateurs électriques (un relais par radiateur)"),
+                   ("pac", "Pompe à chaleur air/air (splits)")]
 EMETTEUR_DU_TYPE = {"plancher": "plancher", "radiateurs": "radiateurs", "electrique": "radiateurs"}
+EMETTEUR_SANS_EAU = "radiateurs"        # tout autre type (pompe à chaleur) : chaleur rapide, comme un radiateur
+# Section « têtes » d'une pompe à chaleur : ses têtes virtuelles reçoivent une température cible et disent si l'unité chauffe.
+TETES_PAC = {"role": "consigne", "confirmation": "hvac_action"}
 COMMANDES = [("relais", "Un relais commande la chaudière"), ("aucune", "La chaudière fonctionne seule")]
 ROLES = [("vanne", "Vanne : la tête s'ouvre ou se ferme"), ("consigne", "Consigne : la tête reçoit une température cible")]
 CONFIRMATIONS = [("hvac_action", "La tête indique si elle chauffe"), ("aucune", "Aucune confirmation")]
@@ -352,12 +356,13 @@ def f_constat():
 SECTION_FENETRES = "fenetres_section"
 
 
-def f_piece(prop=None, valeurs=None, autres_pieces=None, zones=None, volets=None, electrique=False):
+def f_piece(prop=None, valeurs=None, autres_pieces=None, zones=None, volets=None, electrique=False, unites=None):
     """Formulaire d'une pièce : un nom, puis la zone de Home Assistant OU les appareils (jamais une entité). Les
     surcharges par entités filtrées sont dans la section repliée « Avancé ».
     `autres_pieces` : [(clé, nom)] pour « ouverte sur » ; `zones` : [(code, nom)] ; `volets` : proposer le volet de
     chaque fenêtre (par défaut : des volets ont été détectés). Les fenêtres sont une liste dans cet écran .
-    `electrique` : le champ des têtes est remplacé par les relais des radiateurs de la pièce."""
+    `electrique` : le champ des têtes est remplacé par les relais des radiateurs de la pièce. `unites` (pompe à chaleur) :
+    unités possibles ; le champ des têtes est remplacé par les unités de la pièce."""
     prop = prop or proposition_vide()
     if volets is None:
         volets = bool(prop.get("volets"))
@@ -369,6 +374,11 @@ def f_piece(prop=None, valeurs=None, autres_pieces=None, zones=None, volets=None
         c = [champ("nom", "texte", True), champ("zone_ha", "zone_ha"),
              champ("appareil_sonde", "appareil", domaine="sensor", classe="temperature"),
              champ("relais", "entite", True, domaines=["switch"], multiple=True)]
+    if unites is not None:               # une unité déjà choisie reste proposée, même si elle ne répond pas en ce moment
+        electrique = True                # mêmes champs que l'électrique : ni têtes, ni petite pièce à regrouper
+        possibles = list(dict.fromkeys(list(unites) + list((valeurs or {}).get("unites") or [])))
+        c[-1] = champ("unites", "entite", True, domaines=["climate"], multiple=True, inclure=possibles or None)
+        c.append(champ("contacts", "entite", domaines=["binary_sensor"], classes=["window", "door", "opening"], multiple=True))
     if zones:
         c.append(champ("zone", "choix", True, zones[0][0], options=zones))
     existantes = [w.get("orientation") for w in (valeurs or {}).get("fenetres") or []]
@@ -413,8 +423,23 @@ def f_tete(role_consigne, valeurs=None, options_choix=None, entites_appareil=Non
     return avec_valeurs(c, valeurs)
 
 
-def texte_trouve(electrique):
+def f_pac_groupes(plusieurs=False):
+    """Pompe à chaleur : les unités dépendent-elles de plusieurs groupes extérieurs ? (un seul par défaut)"""
+    return [champ("plusieurs_groupes", "booleen", valeur=bool(plusieurs))]
+
+
+def f_pac_regroupement(unites, groupes=None):
+    """Pompe à chaleur : unités branchées sur le 2e groupe extérieur et les suivants ; les autres sont sur le premier.
+    `unites` : [(entité, nom d'usage)] ; `groupes` : {"2": [entités]}."""
+    connues = [u for u, _n in unites]
+    return [champ("groupe_" + g, "choix", g == "2", [u for u in (groupes or {}).get(g) or [] if u in connues], multiple=True,
+                  options=list(unites)) for g in pac.GROUPES_CHOIX]
+
+
+def texte_trouve(electrique, unites=False):
     """Phrase de l'écran d'une pièce : ce que l'intégration retrouve seule."""
+    if unites:
+        return "son thermomètre est retrouvé seul. Vérifiez les unités de la pièce."
     if electrique:
         return "son thermomètre est retrouvé seul. Indiquez les relais de ses radiateurs."
     return "son thermomètre et ses têtes sont retrouvés seuls."
@@ -824,8 +849,13 @@ def saisie_piece(piece, zone=None, registres=None):
            "chaudiere_seule_limitee": piece.get("chaudiere_seule_limitee"), "ouverte_sur": piece.get("ouverte_sur"),
            "tolerance_ouverte": piece.get("tolerance_ouverte"), "fenetres": saisie_fenetres(piece.get("fenetres"))}
     dev_sonde = capacites.appareil_de(piece.get("sonde"), registres) if registres and piece.get("sonde") else None
-    if radiateurs_electriques.CLE_RELAIS in piece:          # radiateurs électriques : des relais, jamais de têtes à choisir
-        res["relais"] = radiateurs_electriques.relais_de_piece(piece)
+    if radiateurs_electriques.CLE_RELAIS in piece or pac.CLE_UNITES in piece:   # des relais ou des unités, jamais de têtes à choisir
+        if pac.CLE_UNITES in piece:
+            res["unites"] = pac.unites_de_piece(piece)
+            if pac.contacts_de_piece(piece):
+                res["contacts"] = pac.contacts_de_piece(piece)
+        else:
+            res["relais"] = radiateurs_electriques.relais_de_piece(piece)
         if dev_sonde:
             res["appareil_sonde"] = dev_sonde
             if piece.get("humidite"):
@@ -890,6 +920,20 @@ def erreurs_relais(relais, pieces, cle):
         return {"relais": "relais_manquants"}
     if radiateurs_electriques.relais_pris_ailleurs(relais, pieces, cle):
         return {"relais": "relais_deja_utilise"}
+    return {}
+
+
+def erreurs_unites(unites, pieces, cle, registres):
+    """Erreur du champ `unites` d'une pièce : aucune unité, une unité d'une autre pièce, ou un appareil qui ne sait pas chauffer. Le
+    choix de la personne est respecté : une unité qui n'annonce que l'arrêt et le chauffage convient, comme un appareil dont Home
+    Assistant ne connaît pas les modes en ce moment."""
+    if not unites:
+        return {"unites": "unites_manquantes"}
+    if pac.unites_prises_ailleurs(unites, pieces, cle):
+        return {"unites": "unite_deja_utilisee"}
+    attributs = {e["entity_id"]: e.get("attributes") or {} for e in (registres or {}).get("etats") or []}
+    if any(attributs.get(u, {}).get("hvac_modes") and not pac.sait_chauffer(attributs[u]) for u in unites):
+        return {"unites": "unite_sans_chauffage"}
     return {}
 
 
@@ -1188,7 +1232,7 @@ class Brouillon:
         self.sections = {}          # emetteur, chaudiere, tetes, calendrier, meteo, exterieur, notifications, options
         self.pieces = {}            # clé -> dictionnaire de la pièce (sans calendrier)
         self.zones = []             # [{"nom", "code", "pieces"}]
-        self.type_chauffage = None  # plancher | radiateurs | electrique (écran « Ce que vous voulez »)
+        self.type_chauffage = None  # plancher | radiateurs | electrique | pac (écran « Ce que vous voulez »)
 
     def brut(self):
         b = {"version_fiche": chauffage_fiche.VERSION_FICHE}
@@ -1200,7 +1244,8 @@ class Brouillon:
         for cle, p in self.pieces.items():
             d = copy.deepcopy(p)
             d.pop("cle", None)
-            d.pop(config_modele.CLE_RELAIS_RADIATEURS, None)
+            for hors_fiche in config_modele.CLES_HORS_FICHE:
+                d.pop(hors_fiche, None)
             for z in self.zones:
                 if cle in z["pieces"]:
                     d["calendrier"] = z["code"]
@@ -1226,7 +1271,8 @@ class Brouillon:
         if piece is not None:
             d = copy.deepcopy(piece)
             cle = d.pop("cle")
-            d.pop(config_modele.CLE_RELAIS_RADIATEURS, None)
+            for hors_fiche in config_modele.CLES_HORS_FICHE:
+                d.pop(hors_fiche, None)
             d.setdefault("calendrier", zone)
             b["pieces"][cle] = d
         for cle in cles_prevues:
@@ -1257,10 +1303,11 @@ class Brouillon:
             if s["subentry_type"] == config_modele.TYPE_ZONE and s["unique_id"] in noms:
                 s["title"] = noms[s["unique_id"]]
                 s["data"]["nom"] = noms[s["unique_id"]]
-            elif s["subentry_type"] == config_modele.TYPE_PIECE:      # relais des radiateurs : hors fiche, gardés dans la pièce
-                relais = (self.pieces.get(s["unique_id"]) or {}).get(config_modele.CLE_RELAIS_RADIATEURS)
-                if relais:
-                    s["data"][config_modele.CLE_RELAIS_RADIATEURS] = list(relais)
+            elif s["subentry_type"] == config_modele.TYPE_PIECE:      # relais ou unités : hors fiche, gardés dans la pièce
+                for hors_fiche in config_modele.CLES_HORS_FICHE:
+                    liste = (self.pieces.get(s["unique_id"]) or {}).get(hors_fiche)
+                    if liste:
+                        s["data"][hors_fiche] = list(liste)
         return data, options, sous
 
 

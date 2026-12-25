@@ -1,6 +1,7 @@
 """Fonctions facultatives activables depuis le panneau « Chauffage » (module PUR : aucune importation de Home Assistant).
 
-Sept fonctions : suivi du gaz, volets, humidité, piles, essais pendant l'absence, thermomètre extérieur, notifications.
+Sept fonctions : suivi du gaz, volets, humidité, piles, essais pendant l'absence, thermomètre extérieur, notifications ; une
+huitième, la climatisation, pour une pompe à chaleur seulement (ses réglages sont dans l'onglet « Pompe à chaleur »).
 Quatre ont leur propre onglet dans le panneau tant qu'elles sont actives (gaz, volets, piles, essais) ; l'humidité, le
 thermomètre extérieur et les notifications se règlent seulement dans la carte « Fonctions ». Ce module décide ce qui se teste sans Home Assistant : fonctions utiles selon le type de chauffage,
 lignes « trouvé / manquant », refus d'activation, options à écrire. La colle (`fonctions_ha.py`) rassemble ce que HA
@@ -9,7 +10,7 @@ sait (capteurs Gazpar, thermomètres, services de messages, volets déclarés) e
 Désactiver une fonction retire son option et rien d'autre : la mémoire apprise, les relevés et l'historique sont gardés."""
 import copy
 
-from . import descriptions, radiateurs_electriques, reglages_pur, textes_info
+from . import descriptions, pac, radiateurs_electriques, reglages_pur, textes_info
 from .moteur import chauffage_fiche
 
 GAZ = textes_info.FONCTION_GAZ
@@ -19,19 +20,31 @@ PILES = textes_info.FONCTION_PILES
 ESSAIS = textes_info.FONCTION_ESSAIS
 EXTERIEUR = textes_info.FONCTION_EXTERIEUR
 NOTIFICATIONS = textes_info.FONCTION_NOTIFICATIONS
+CLIM = textes_info.FONCTION_CLIM
+PRESENCE = textes_info.FONCTION_PRESENCE
+DELESTAGE = textes_info.FONCTION_DELESTAGE
 
-ORDRE = (GAZ, VOLETS, HUMIDITE, PILES, ESSAIS, EXTERIEUR, NOTIFICATIONS)
+ORDRE = (GAZ, VOLETS, PRESENCE, HUMIDITE, PILES, ESSAIS, EXTERIEUR, NOTIFICATIONS)
 # Fonctions qui ont leur onglet dans le panneau (dans l'ordre des onglets) : clé -> (adresse de l'onglet, titre de l'onglet).
 # L'humidité n'en a pas (comme le thermomètre extérieur et les notifications) : elle se règle seulement dans l'onglet Fonctions.
 # L'onglet des piles porte aussi le suivi du signal Zigbee.
-ONGLETS = {GAZ: ("gaz", "Gaz"), VOLETS: ("volets", "Volets"), PILES: ("piles", "Piles et signal"), ESSAIS: ("essais", "Essais")}
-# Fonctions qui n'existent pas pour un chauffage électrique (pas de chaudière à gaz).
+ONGLETS = {GAZ: ("gaz", "Gaz"), VOLETS: ("volets", "Volets"), PILES: ("piles", "Piles et signal"), ESSAIS: ("essais", "Essais"),
+           PRESENCE: ("presence", "Présence"), DELESTAGE: ("delestage", "Délestage")}
+# Fonctions qui n'existent pas sans chaudière à gaz (radiateurs électriques, pompe à chaleur).
 SANS_ELECTRIQUE = (GAZ,)
+# Fonctions d'une pompe à chaleur seulement ; toutes les fonctions connues.
+SEULEMENT_PAC = (CLIM,)
+SEULEMENT_ELECTRIQUE = (DELESTAGE,)
+TOUTES = SEULEMENT_PAC + SEULEMENT_ELECTRIQUE + ORDRE
+SECTIONS_PROPRES = {PRESENCE: "presence", DELESTAGE: "delestage"}      # réglées dans leur propre section des options
 
 # clé -> (titre, une phrase qui dit à quoi elle sert)
 INFOS = {
     GAZ: ("Suivi du gaz", "Suit votre consommation de gaz et son coût, jour par jour."),
+    CLIM: ("Climatisation", "Rafraîchit vos pièces avec la même semaine : Confort veut dire frais l'été. Éteinte tant que vous ne l'activez pas."),
     VOLETS: ("Volets roulants", "Lit la position de vos volets pour calculer le soleil, et peut aussi les piloter."),
+    PRESENCE: ("Présence", "Passe une zone en Confort quand quelqu'un est là en dehors des heures prévues."),
+    DELESTAGE: ("Délestage", "Met des radiateurs en attente quand la maison consomme trop, la pièce la moins froide d'abord."),
     HUMIDITE: ("Humidité", "Repère les douches et les nuits dans les pièces qui ont un capteur d'humidité."),
     PILES: ("Suivi des piles et du signal", "Suit l'usure des piles et la qualité du signal Zigbee de vos appareils, et vous dit quand intervenir."),
     ESSAIS: ("Essais pendant l'absence",
@@ -45,8 +58,11 @@ CHAMPS_BOOLEENS = (VOLETS, HUMIDITE, PILES, ESSAIS)
 
 
 def pertinentes(type_chauffage):
-    """Fonctions utiles pour ce type de chauffage (le gaz n'existe pas en électrique)."""
-    return [c for c in ORDRE if not (type_chauffage == radiateurs_electriques.TYPE_ELECTRIQUE and c in SANS_ELECTRIQUE)]
+    """Fonctions utiles pour ce type de chauffage : pas de gaz sans chaudière, la climatisation avec une pompe à chaleur seulement."""
+    est_pac = type_chauffage == radiateurs_electriques.TYPE_PAC
+    sans_gaz = est_pac or type_chauffage == radiateurs_electriques.TYPE_ELECTRIQUE
+    return [c for c in TOUTES if not (sans_gaz and c in SANS_ELECTRIQUE) and (est_pac or c not in SEULEMENT_PAC)
+            and (type_chauffage == radiateurs_electriques.TYPE_ELECTRIQUE or c not in SEULEMENT_ELECTRIQUE)]
 
 
 def titre(cle):
@@ -56,6 +72,11 @@ def titre(cle):
 def est_active(cle, options):
     """La fonction est activée dans les options de l'entrée (les mêmes critères que les entités et les onglets)."""
     o = options if hasattr(options, "get") else {}
+    if cle == CLIM:
+        return pac.est_pac(o) and pac.clim(o)["active"]
+    if cle in SECTIONS_PROPRES:
+        section = o.get(SECTIONS_PROPRES[cle])
+        return hasattr(section, "get") and bool(section.get("active")) and (cle != DELESTAGE or radiateurs_electriques.est_electrique(o))
     if cle == EXTERIEUR:
         return bool((o.get("exterieur") or {}).get("sonde"))
     if cle == NOTIFICATIONS:
@@ -135,6 +156,20 @@ def etat_prerequis(cle, ctx):
         if n == 1:
             return ["✓ Capteur Gazpar trouvé : %s." % ctx["gazpar"][0]["nom"]]
         return ["✓ %d capteurs Gazpar trouvés : choisissez le vôtre." % n]
+    if cle == CLIM:
+        n = int(ctx.get("unites_froid") or 0)
+        if n == 0:
+            return ["✗ Aucune de vos unités n'annonce la climatisation à Home Assistant pour l'instant."]
+        return ["✓ %d unité%s qui sa%s refroidir." % (n, "s" if n > 1 else "", "vent" if n > 1 else "it"),
+                "✓ Températures : Confort et Éco se règlent dans l'onglet Pompe à chaleur."]
+    if cle == PRESENCE:
+        n = int(ctx.get("temoins") or 0)
+        if n == 0:
+            return ["✗ Aucun volet, capteur ou appareil à suivre : choisissez-en dans Configurer, Présence."]
+        return ["✓ %d appareil%s ou capteur%s suivi%s." % (n, "s" if n > 1 else "", "s" if n > 1 else "", "s" if n > 1 else "")]
+    if cle == DELESTAGE:
+        return ["✓ Compteur et puissance à ne pas dépasser : c'est réglé."] if ctx.get("delestage_regle") else [
+            "✗ Choisissez d'abord le compteur et la puissance dans Configurer, Délestage."]
     if cle == VOLETS:
         n = int(ctx.get("fenetres_volets") or 0)
         if n == 0:
@@ -222,6 +257,12 @@ def refus(cle, ctx, options, reglages):
         except (TypeError, ValueError):
             return "fonction_gaz_debut", {}
         return None
+    if cle == CLIM:
+        return None if int(ctx.get("unites_froid") or 0) > 0 else ("clim_sans_unite", {})
+    if cle == PRESENCE:
+        return None if int(ctx.get("temoins") or 0) > 0 else ("fonction_presence_sans_appareil", {})
+    if cle == DELESTAGE:
+        return None if ctx.get("delestage_regle") else ("fonction_delestage_a_regler", {})
     if cle == VOLETS:
         return None if int(ctx.get("fenetres_volets") or 0) > 0 else ("fonction_volets_sans_fenetre", {})
     if cle == HUMIDITE:
@@ -255,6 +296,12 @@ def options_apres(cle, active, options, ctx, reglages=None):
             prix = reglages.get("prix_kwh") if reglages.get("prix_kwh") not in (None, "") else actuels.get("prix_kwh")
             debut = reglages.get("debut_journee_h", actuels.get("debut_journee_h"))
             sec["gaz"] = {"gazpar": capteur, "prix_kwh": reglages_pur.prix_valide(prix)[0], "debut_journee_h": int(debut)}
+    elif cle == CLIM:                    # les températures réglées sont gardées à la désactivation
+        reglage = dict(pac.reglages(o))
+        reglage["clim"] = dict(reglage.get("clim") or {}, active=bool(active))
+        o[pac.CLE_OPTIONS] = reglage
+    elif cle in SECTIONS_PROPRES:        # capteurs, compteur et réglages sont gardés à la désactivation
+        o[SECTIONS_PROPRES[cle]] = dict(o.get(SECTIONS_PROPRES[cle]) or {}, active=bool(active))
     elif cle in CHAMPS_BOOLEENS:
         sec[cle] = bool(active)
         if cle == VOLETS and not active:
@@ -284,7 +331,11 @@ def options_apres(cle, active, options, ctx, reglages=None):
 def description(cle, options, ctx):
     """Ligne de `fonctions_lire` pour une fonction."""
     titre_, phrase = INFOS[cle]
-    return {"cle": cle, "titre": titre_, "phrase": phrase, "prerequis": textes_info.prerequis_fonction(cle),
-            "active": est_active(cle, options), "etat_prerequis": etat_prerequis(cle, ctx),
+    trouve = etat_prerequis(cle, ctx)
+    if cle == PILES and pac.est_pac(options):          # les unités sont branchées sur le secteur
+        trouve = ["✓ Rien à installer : vos thermomètres sont suivis."]
+    return {"cle": cle, "titre": titre_, "phrase": phrase,
+            "prerequis": textes_info.prerequis_fonction(cle, radiateurs_electriques.type_chauffage(options)),
+            "active": est_active(cle, options), "etat_prerequis": trouve,
             "reglages": reglages_actuels(cle, options), "choix": choix(cle, ctx), "onglet": adresse_onglet(cle),
             "onglet_titre": ONGLETS[cle][1] if cle in ONGLETS else None}

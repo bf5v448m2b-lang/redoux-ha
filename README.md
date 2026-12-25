@@ -11,7 +11,7 @@ Vous dites quand vous voulez avoir chaud. Redoux apprend comment chaque pièce c
 - **Anticipation.** La chauffe démarre plus tôt par grand froid, plus tard quand le soleil va aider. Elle s'arrête avant la fin quand la chaleur déjà stockée suffit.
 - **Apprentissage.** Pour chaque pièce, l'intégration mesure la vitesse de montée, le temps de réaction du chauffage, les pertes selon la température extérieure et le soleil reçu. Elle part de valeurs moyennes, puis s'affine au fil des semaines.
 - **Calendrier.** Vous réglez la semaine de chaque zone (Confort ou Éco) dans une grille horaire, et les exceptions, comme les vacances, dans un calendrier de Home Assistant.
-- **Volets (facultatif).** L'intégration lit leur position pour savoir combien de soleil entre. Elle peut aussi les piloter : ouverture le matin, fermeture le soir. En période chaude, elle ferme les fenêtres au soleil pour garder la maison fraîche, puis les rouvre quand le soleil est passé.
+- **Volets (facultatif).** L'intégration lit leur position pour savoir combien de soleil entre. Elle peut aussi les piloter : ouverture le matin, fermeture le soir. Quand une pièce aurait trop chaud, elle ferme ses volets avant l'arrivée du soleil, puis les rouvre quand il est passé.
 - **Surveillance.** Chaque chauffe doit faire monter la température. Sinon, l'intégration s'arrête et vous prévient.
 
 Au départ, rien n'est commandé : l'intégration observe et note ce qu'elle aurait fait. Vous activerez le pilotage réel plus tard, quand ses décisions vous paraîtront justes.
@@ -28,6 +28,7 @@ Il faut Home Assistant 2026.12 ou plus récent, une clé Zigbee et un thermomèt
 |---|---|
 | Plancher chauffant ou radiateurs à eau, avec chaudière | [GUIDE_EAU.md](docs/GUIDE_EAU.md) |
 | Radiateurs électriques | [GUIDE_ELECTRIQUE.md](docs/GUIDE_ELECTRIQUE.md) |
+| Pompe à chaleur air/air (splits), testée en simulation seulement | [GUIDE_PAC.md](docs/GUIDE_PAC.md) |
 
 Ensuite : [UTILISATION.md](docs/UTILISATION.md) au quotidien, [VOLETS.md](docs/VOLETS.md) pour les volets, [MATERIEL_EAU.md](docs/MATERIEL_EAU.md) pour les détails du matériel à eau, [FONCTIONNEMENT.md](docs/FONCTIONNEMENT.md) et [POURQUOI.md](docs/POURQUOI.md) pour comprendre.
 
@@ -35,7 +36,7 @@ Ensuite : [UTILISATION.md](docs/UTILISATION.md) au quotidien, [VOLETS.md](docs/V
 
 L'intégration commande votre chauffage. Un ordinateur peut planter, un relais peut rester collé, une liaison radio peut tomber : les sécurités de votre installation doivent rester en place et fonctionner sans Home Assistant.
 
-Avant le pilotage réel, lisez la partie « Sécurité » de votre guide et faites les essais : [chauffage à eau](docs/GUIDE_EAU.md#sécurité) ou [radiateurs électriques](docs/GUIDE_ELECTRIQUE.md#sécurité). Vous installez et utilisez cette intégration sous votre responsabilité, sans garantie.
+Avant le pilotage réel, lisez la partie « Sécurité » de votre guide et faites les essais : [chauffage à eau](docs/GUIDE_EAU.md#sécurité), [radiateurs électriques](docs/GUIDE_ELECTRIQUE.md#sécurité) ou [pompe à chaleur](docs/GUIDE_PAC.md#sécurité). Vous installez et utilisez cette intégration sous votre responsabilité, sans garantie.
 
 ## Aide de Claude (facultative)
 

@@ -84,6 +84,15 @@ def sans_attente_radio():
         yield
 
 
+@pytest.fixture(autouse=True)
+def minuteries_a_l_heure(request):
+    """Horloge figée : une minuterie échue à l'instant exact doit se déclencher. Sans cela, la boucle tourne à vide jusqu'à la minute
+    suivante et ralentit dix fois le moteur : en 2043, un flottant ne distingue plus une nanoseconde."""
+    if {"hass", "freezer"} <= set(request.fixturenames):
+        request.getfixturevalue("hass").loop._clock_resolution = 0.001
+    yield
+
+
 @pytest.fixture
 def services_simules(hass):
     """Services de commande et de lecture simulés ; renvoie le dictionnaire des appels enregistrés par service."""

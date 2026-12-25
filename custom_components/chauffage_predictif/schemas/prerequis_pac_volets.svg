@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" role="img" font-family="sans-serif">
+<title>Ce qu'il vous faut</title>
+<desc>Pour tous : une clé Zigbee et un thermomètre par pièce. La pompe à chaleur air/air a besoin d'unités reliées à Home Assistant et d'un thermomètre dans chaque pièce, en plus de celui de l'unité. Les volets pilotés doivent être des volets de Home Assistant qui indiquent leur position.</desc>
+<rect x="0" y="0" width="360" height="380" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Ce qu'il vous faut</text>
+<rect x="16" y="46" width="328" height="52" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="68" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Pour tous : une clé Zigbee</text>
+<text x="180" y="88" font-size="14" text-anchor="middle" fill="#222">et un thermomètre par pièce</text>
+<rect x="16" y="112" width="158" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="95" y="138" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Pompe à</text>
+<text x="95" y="157" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">chaleur</text>
+<rect x="26" y="180" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="95.0" y="214.0" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Unités reliées</text>
+<text x="95.0" y="234.0" font-size="14" text-anchor="middle" fill="#222">Home Assistant</text>
+<rect x="26" y="270" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="95.0" y="304.0" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Thermomètre</text>
+<text x="95.0" y="324.0" font-size="14" text-anchor="middle" fill="#222">dans la pièce</text>
+<rect x="186" y="112" width="158" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="265" y="138" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Volets</text>
+<text x="265" y="157" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">pilotés</text>
+<rect x="196" y="180" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="265.0" y="214.0" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Volets dans</text>
+<text x="265.0" y="234.0" font-size="14" text-anchor="middle" fill="#222">Home Assistant</text>
+<rect x="196" y="270" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="265.0" y="304.0" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Position</text>
+<text x="265.0" y="324.0" font-size="14" text-anchor="middle" fill="#222">indiquée</text>
+</svg>

@@ -155,8 +155,9 @@ def _duree(secondes):
     return "%d min %02d s" % (s // 60, s % 60) if s >= 60 else "%d s" % s
 
 
-def rapport_texte(tetes, resultats, electrique=False):
-    """Rapport en clair, une ligne par tête essayée (jamais d'identifiant d'entité)."""
+def rapport_texte(tetes, resultats, electrique=False, appareil=None):
+    """Rapport en clair, une ligne par tête essayée (jamais d'identifiant d'entité). `appareil` : nom de l'appareil dans la dernière
+    phrase (« cette unité »), sinon radiateur ou tête."""
     lignes = []
     for t in tetes:
         r = (resultats or {}).get(t["entite"])
@@ -167,7 +168,7 @@ def rapport_texte(tetes, resultats, electrique=False):
         else:
             lignes.append("Échoué : %s. %s Réglez le problème puis refaites l'essai ; sinon, le pilotage réel vous demandera "
                           "de confirmer que vous continuez quand même avec %s." % (
-                              t["nom"], r.get("raison") or "", "ce radiateur" if electrique else "cette tête"))
+                              t["nom"], r.get("raison") or "", appareil or ("ce radiateur" if electrique else "cette tête")))
     return "\n\n".join(lignes)
 
 

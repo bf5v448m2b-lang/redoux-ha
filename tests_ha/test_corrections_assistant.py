@@ -95,7 +95,8 @@ async def test_type_de_chauffage_sans_preselection(hass):
     libelles = [o["label"] for o in champ_valeur(r, "type_chauffage").config["options"]]
     assert libelles == ["Plancher chauffant à eau, avec chaudière gaz (sol tiède, chaleur lente)",
                         "Radiateurs à eau, avec chaudière gaz (chaleur rapide)",
-                        "Radiateurs électriques (un relais par radiateur)"]
+                        "Radiateurs électriques (un relais par radiateur)",
+                        "Pompe à chaleur air/air (splits)"]
     assert proposees(r, "volets_pilotes") in (None, False)
     with pytest.raises(Exception):        # sans choix, l'écran est refusé
         await hass.config_entries.flow.async_configure(r["flow_id"], {})

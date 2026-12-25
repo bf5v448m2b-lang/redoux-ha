@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="360" height="460" role="img" font-family="sans-serif">
+<title>Essai des unités</title>
+<desc>On demande à l'unité de chauffer un peu plus que la pièce. Elle doit montrer l'ordre reçu, chauffe quelques minutes, puis retrouve son état d'avant. Aucune unité ne doit être en climatisation pendant l'essai.</desc>
+<rect x="0" y="0" width="360" height="460" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Essai des unités</text>
+<rect x="16" y="52" width="328" height="92" rx="12" fill="#FFFFFF" stroke="#E8833A" stroke-width="2"/>
+<circle cx="44" cy="80" r="13" fill="#E8833A"/>
+<text x="44" y="85" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">1</text>
+<text x="66" y="86" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Demander du chaud</text>
+<text x="36" y="110" font-size="14" text-anchor="start" fill="#222">Un peu au-dessus de la</text>
+<text x="36" y="128" font-size="14" text-anchor="start" fill="#222">température de la pièce</text>
+<g transform="translate(300 100) scale(0.9)"><rect x="-27" y="-18" width="54" height="20" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="-19" y1="-4" x2="19" y2="-4" stroke="#333" stroke-width="2" stroke-linecap="round"/><path d="M-14,7 q4,5 0,9 q-4,5 0,9" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><path d="M0,7 q4,5 0,9 q-4,5 0,9" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><path d="M14,7 q4,5 0,9 q-4,5 0,9" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/></g>
+<line x1="180" y1="144" x2="180" y2="149" stroke="#333" stroke-width="3" stroke-linecap="round"/><polygon points="180,160 174,149 186,149" fill="#333"/>
+<rect x="16" y="160" width="328" height="92" rx="12" fill="#FFFFFF" stroke="#3A9D5D" stroke-width="2"/>
+<circle cx="44" cy="188" r="13" fill="#3A9D5D"/>
+<text x="44" y="193" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">2</text>
+<text x="66" y="194" font-size="16" text-anchor="start" fill="#222" font-weight="bold">L'unité montre l'ordre</text>
+<text x="36" y="218" font-size="14" text-anchor="start" fill="#222">Puis elle chauffe</text>
+<text x="36" y="236" font-size="14" text-anchor="start" fill="#222">quelques minutes</text>
+<g transform="translate(300 208) scale(0.9)"><circle r="18" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-10 V0 L8,5" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<line x1="180" y1="252" x2="180" y2="257" stroke="#333" stroke-width="3" stroke-linecap="round"/><polygon points="180,268 174,257 186,257" fill="#333"/>
+<rect x="16" y="268" width="328" height="92" rx="12" fill="#FFFFFF" stroke="#2F7FC1" stroke-width="2"/>
+<circle cx="44" cy="296" r="13" fill="#2F7FC1"/>
+<text x="44" y="301" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">3</text>
+<text x="66" y="302" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Remise en l'état</text>
+<text x="36" y="326" font-size="14" text-anchor="start" fill="#222">L'unité retrouve</text>
+<text x="36" y="344" font-size="14" text-anchor="start" fill="#222">son réglage d'avant</text>
+<g transform="translate(300 316) scale(0.9)"><circle r="15" fill="#3A9D5D"/><path d="M-7,0 L-2,6 L8,-6" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="16" y="384" width="328" height="56" rx="12" fill="#F7DDDA" stroke="#C8453B" stroke-width="2"/>
+<text x="180" y="408" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Aucune unité en climatisation</text>
+<text x="180" y="428" font-size="14" text-anchor="middle" fill="#222">pendant l'essai</text>
+</svg>

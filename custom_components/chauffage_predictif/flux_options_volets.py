@@ -1,5 +1,5 @@
-"""Écran d'options « Volets » : pilotage de l'ouverture, de la fermeture et de la protection contre la chaleur (période
-chaude ou froide, plafond de période chaude). Une valeur déjà enregistrée sous un ancien nom (saison, plafond d'été) est lue ;
+"""Écran d'options « Volets » : pilotage de l'ouverture, de la fermeture et de la protection contre la chaleur (période,
+température d'activation). Une valeur déjà enregistrée sous un ancien nom (saison, plafond d'été) est lue ;
 l'ancien plafond d'hiver et les pièces qui suivent la maison sont ignorés, sans erreur, et disparaissent à l'enregistrement.
 
 Contrat avec le flux d'options : `await etape_volets(flux, user_input)`. Les réglages sont rangés dans

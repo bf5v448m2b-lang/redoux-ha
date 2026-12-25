@@ -75,6 +75,8 @@ async def async_couper_relais(hass, entry):
     """P11 : coupe le relais de la chaudière (ou les relais des radiateurs électriques) s'il est allumé (entrée désactivée,
     supprimée ou qui ne démarre pas) et lève la réparation « le chauffage ne tourne plus ». Jamais appelée lors d'un simple
     rechargement. Renvoie True si un relais a été coupé."""
+    from . import pac_ha
+    pac_ha.prevenir_arret(hass, entry)           # pompe à chaleur : les unités restent dans leur état, la personne est prévenue
     cibles = [r for r in [relais_a_couper(entry)] + relais_radiateurs_a_couper(entry) if r]
     if not cibles or hass.is_stopping:
         return False
@@ -165,6 +167,9 @@ class MoteurHA:
         self.modules = {}
         self.memoire = Memoire(hass)
         self.decalages = decalage_tetes_ha.creer(hass, entry, self)     # décalage des têtes appris (Store dédié)
+        self.pac = None                             # pilote de la pompe à chaleur air/air (posé par `__init__._installer`)
+        self.presence = None                        # présence et Confort temporaire (posé par `__init__._installer`)
+        self.delestage = None                       # délestage des radiateurs électriques (idem ; None pour les autres types)
         self.commandes_retenues = decisions.Anneau()
         self.pilotage_reel_coupe_autre_moteur = False   # pilotage réel éteint car un autre moteur est réapparu
         self.erreurs = decisions.Anneau(TAILLE_JOURNAL_ERREURS)
@@ -496,6 +501,13 @@ class MoteurHA:
                                                    self.decalages.appris(), self.decalages.fixe_voulu, actuelle)
             if donnees is None:
                 return None
+        donnees = decisions.adapter_avertissement(domaine, donnees, self.entry.options)      # installations sans chaudière
+        if donnees is not None and self.pac is not None:             # pompe à chaleur : ni têtes, ni vannes (voir `pac_ha.py`)
+            donnees = self.pac.adapter_appel(domaine, donnees)
+        if donnees is not None and self.delestage is not None:       # radiateur mis en attente : ses alertes n'ont pas d'objet
+            donnees = self.delestage.adapter_appel(domaine, donnees)
+        if donnees is None:
+            return None
         action, domaine, service, donnees = decisions.decider(self.mode, domaine, service, donnees)
         if action == decisions.RETENIR:
             self.commandes_retenues.ajouter(decisions.entree_commande(self.horloge(), domaine, service, donnees))
@@ -511,16 +523,25 @@ class MoteurHA:
             appel = programme.async_get_events_fusionnes(self.hass, donnees, programme_cal)
         elif (domaine, service) == ("calendar", "get_events") and reponse:
             appel = self._lire_evenements(domaine, service, donnees)
+        elif self.pac is not None and domaine == "climate":
+            # Têtes virtuelles d'une pompe à chaleur : rien ne part par radio, les ordres aux unités viennent de `pac_ha.py`.
+            appel = self.hass.services.async_call(domaine, service, donnees, blocking=True)
         else:
             # Les ordres aux appareils passent par la file radio (écart minimal, coupure prioritaire, doublons, compteur).
             appel = file_radio_ha.obtenir(self.hass).appeler(domaine, service, donnees, blocking=True,
                                                              return_response=bool(reponse))
+        if self.presence is not None and (domaine, service) == ("calendar", "get_events") and reponse:
+            appel = self._completer(appel)
         futur = asyncio.run_coroutine_threadsafe(appel, self.hass.loop)
         try:
             return futur.result(DELAI_APPEL_S)
         except concurrent.futures.TimeoutError:
             futur.cancel()
             raise
+
+    async def _completer(self, lecture):
+        """Programme lu, plus les périodes de Confort temporaire et de présence (voir `presence_ha.py`)."""
+        return self.presence.completer(await lecture)
 
     async def _lire_evenements(self, domaine, service, donnees):
         """Lecture d'un calendrier sans programme local : une seule zone, les titres « mode seul » sont complétés."""

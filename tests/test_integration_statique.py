@@ -56,7 +56,7 @@ manifest = charger_json(os.path.join(INTEGRATION, "manifest.json"))
 for cle in ["domain", "name", "version", "codeowners", "config_flow", "single_config_entry", "integration_type", "iot_class",
             "requirements", "dependencies", "after_dependencies", "documentation", "issue_tracker"]:
     check(cle in manifest, "manifest : clé " + cle)
-check(manifest["domain"] == "chauffage_predictif" and manifest["name"] == "Redoux" and manifest["version"] == "0.3.1",
+check(manifest["domain"] == "chauffage_predictif" and manifest["name"] == "Redoux" and manifest["version"] == "0.4.0",
       "manifest : domaine, titre, version")
 check(manifest["requirements"] == [] and manifest["single_config_entry"] is True and manifest["iot_class"] == "calculated",
       "manifest : sans bibliothèque externe, une seule entrée, calculé")

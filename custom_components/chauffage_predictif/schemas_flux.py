@@ -108,7 +108,8 @@ CLES_ERREURS = ("code_invalide", "code_en_double", "zone_sans_piece",
                 "liste_invalide", "fichier_illisible", "fiche_invalide", "sonde_introuvable", "sonde_est_une_tete",
                 "tetes_introuvables", "fenetre_invalide", "nom_manquant", "calendrier_introuvable", "nom_vide", "nom_reserve",
                 "creation_impossible", "archivage_impossible", "securite_non_cochee",
-                "relais_manquants", "relais_deja_utilise")
+                "relais_manquants", "relais_deja_utilise",
+                "unites_manquantes", "unite_deja_utilisee", "unite_sans_chauffage", "unite_deux_groupes")
 
 
 def erreurs_vers_formulaire(erreurs):

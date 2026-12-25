@@ -71,6 +71,18 @@
     },
     "volets_aucun_choisi_interrupteur": {
       "message": "Choisissez d'abord les volets à piloter : Configurer, puis Volets roulants."
+    },
+    "unite_observation": {
+      "message": "En observation, rien n'est commandé : passez à la simulation."
+    },
+    "clim_sans_unite": {
+      "message": "Aucune de vos unités n'annonce la climatisation à Home Assistant. Vérifiez qu'elles répondent, puis réessayez."
+    },
+    "fonction_presence_sans_appareil": {
+      "message": "Choisissez d'abord un capteur ou un appareil : Configurer, puis Présence."
+    },
+    "fonction_delestage_a_regler": {
+      "message": "Choisissez d'abord le compteur et la puissance à ne pas dépasser : Configurer, puis Délestage."
     }
   },
   "selector": {

@@ -198,8 +198,8 @@ check(len(sans["views"][-1]["cards"]) == len(tableau.AIDE) - len(tableau.AIDE_FA
 check(all(len(c["content"].split("\n\n", 1)[1]) < 260 for c in aide), "Aide : deux lignes par carte")
 piece = [v for v in conf["views"] if v["title"] == "Pièces"][0]["cards"][0]["cards"]
 pourquoi = [c for c in piece if c["type"] == "markdown"]
-check(len(pourquoi) == 1 and "Pourquoi ?" in pourquoi[0]["content"] and "sensor.chauffage_predictif_sejour_etat" in pourquoi[0]["content"],
-      "ligne « Pourquoi ? » par pièce")
+check(len(pourquoi) == 2 and "Dernières 24 heures" in pourquoi[1]["content"] and "Pourquoi ?" in pourquoi[0]["content"] and "sensor.chauffage_predictif_sejour_etat" in pourquoi[0]["content"],
+      "ligne « Pourquoi ? » par pièce, puis le bilan des dernières 24 heures")
 check("Jours d'apprentissage" in json.dumps(conf, ensure_ascii=False), "libellé du tableau : jours d'apprentissage")
 try:
     import jinja2

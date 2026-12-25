@@ -209,7 +209,7 @@ async def test_ecran_piece_liste_de_fenetres_avec_volet(hass, services_simules):
 # ---------------------------------------------------------------------------------------------------------------
 
 async def test_zone_nouvelle_initiales_et_deplacement_de_piece(hass, hass_storage, services_simules):
-    stocker_memoire(hass_storage, "0.3.1")["cles"]["pyscript.chauffage_appris_test"] = {"v": {"bureau": 7.5}, "a": {}, "maj": "x"}
+    stocker_memoire(hass_storage, "0.4.0")["cles"]["pyscript.chauffage_appris_test"] = {"v": {"bureau": 7.5}, "a": {}, "maj": "x"}
     entree, moteur = await installer(hass)
     manager = hass.config_entries.subentries
     avant = {s.unique_id: copy.deepcopy(dict(s.data)) for s in entree.subentries.values()}

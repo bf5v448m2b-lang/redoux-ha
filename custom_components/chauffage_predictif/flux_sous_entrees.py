@@ -3,7 +3,7 @@ import copy
 
 from homeassistant.config_entries import ConfigSubentryFlow, SubentryFlowResult
 
-from . import config_modele, decouverte, flux_pur, radiateurs_electriques, reglages, schemas
+from . import config_modele, decouverte, flux_pur, pac, radiateurs_electriques, reglages, schemas
 from . import capacites
 from .flux_outils import FormulaireMixin, collecter_registres, proposer, texte_constat
 
@@ -51,13 +51,21 @@ class FluxPiece(_Base):
     def _electrique(self):
         return radiateurs_electriques.est_electrique(self._options())
 
+    @property
+    def _pac(self):
+        return pac.est_pac(self._options())
+
+    @property
+    def _sans_eau(self):
+        return radiateurs_electriques.sans_eau(self._options())
+
     def _type_chauffage(self):
         return radiateurs_electriques.type_chauffage(self._options())
 
     def _charger_registres(self):
         if self._reg is None:
             self._reg = collecter_registres(self.hass)
-            self._prop = proposer(self._reg, self._electrique)
+            self._prop = proposer(self._reg, self._sans_eau)
 
     # ---------------------------------------------------------------- ajout
     async def async_step_user(self, user_input=None) -> SubentryFlowResult:
@@ -71,7 +79,7 @@ class FluxPiece(_Base):
         for p in self._prop["pieces"]:
             if p["cle"] == choix:
                 self._proposee = p
-        if self._proposee is not None and not self._electrique:
+        if self._proposee is not None and not self._sans_eau:
             return await self.async_step_constat()
         return await self._aller_piece()
 
@@ -81,7 +89,7 @@ class FluxPiece(_Base):
         sous = self._get_reconfigure_subentry()
         self._existant = copy.deepcopy(dict(sous.data))
         self._cle = self._existant.get("cle") or sous.unique_id
-        if self._electrique:             # aucune tête à constater : on passe à la pièce
+        if self._sans_eau:               # aucune tête à constater : on passe à la pièce
             return await self._aller_piece()
         return await self.async_step_constat()
 
@@ -107,7 +115,9 @@ class FluxPiece(_Base):
 
     # ---------------------------------------------------------------- pièce
     async def _aller_piece(self):
-        """Écran de la pièce : la version « radiateurs électriques » (sans mot sur les têtes) ou celle de l'eau."""
+        """Écran de la pièce : version « pompe à chaleur », « radiateurs électriques » (sans mot sur les têtes) ou eau."""
+        if self._pac:
+            return await self.async_step_piece_pac()
         if self._electrique:
             return await self.async_step_piece_electrique()
         return await self.async_step_piece()
@@ -119,8 +129,12 @@ class FluxPiece(_Base):
         """Même écran que `piece` pour des radiateurs électriques : ses textes ne parlent pas de têtes."""
         return await self._corps_piece(user_input)
 
+    async def async_step_piece_pac(self, user_input=None):
+        """Même écran que `piece` pour une pompe à chaleur : les unités de la pièce à la place des têtes."""
+        return await self._corps_piece(user_input)
+
     async def _corps_piece(self, user_input=None):
-        etape = "piece_electrique" if self._electrique else "piece"
+        etape = "piece_pac" if self._pac else "piece_electrique" if self._electrique else "piece"
         options = self._options()
         zones = [(z["code"], "%s (%s)" % (z["nom"], z["code"])) for z in self._zones()]
         # Les pièces qui suivent déjà celle-ci ne sont pas proposées (un seul sens possible) : la page le dit.
@@ -139,19 +153,24 @@ class FluxPiece(_Base):
         # Champ « volet » proposé si l'option est active OU si une fenêtre en a déjà un : sinon la valeur existante
         # serait refusée à l'enregistrement (« Field volet is not allowed »).
         a_volet = any((w or {}).get("volet") for w in (valeurs or {}).get("fenetres") or [])
-        electrique = self._electrique
+        electrique, est_pac, unites = self._electrique, self._pac, None
+        if est_pac:
+            unites = pac.unites_possibles(self._reg)
+            if self._proposee is not None:
+                valeurs["unites"] = pac.unites_proposees(self._reg, self._proposee.get("zone_ha_id"), self._pieces(), None)
         champs = flux_pur.f_piece(self._prop, valeurs, autres, zones,
-                                  bool((options.get("options") or {}).get("volets")) or a_volet, electrique)
+                                  bool((options.get("options") or {}).get("volets")) or a_volet, electrique, unites)
         pl = {"suivie_par": flux_pur.texte_suivie_par(suivantes),
               "fenetres_nb": flux_pur.texte_fenetres_enregistrees(len((self._existant or {}).get("fenetres") or [])),
-              "trouve": flux_pur.texte_trouve(electrique)}
+              "trouve": flux_pur.texte_trouve(electrique, est_pac)}
         if user_input is None:
             return self._montrer(etape, champs, placeholders=pl)
         s = flux_pur.nettoyer(user_input)
-        plat, detectee, err_app = flux_pur.saisie_resolue(user_input, self._reg, None, electrique)
-        if electrique:
+        plat, detectee, err_app = flux_pur.saisie_resolue(user_input, self._reg, None, electrique or est_pac)
+        if electrique or est_pac:
             autres_pieces = {c: p for c, p in self._pieces().items() if c != (self._cle or (self._proposee or {}).get("cle"))}
-            err_app.update(flux_pur.erreurs_relais(plat.get("relais"), autres_pieces, None))
+            err_app.update(flux_pur.erreurs_unites(plat.get("unites"), autres_pieces, None, self._reg) if est_pac
+                           else flux_pur.erreurs_relais(plat.get("relais"), autres_pieces, None))
         if err_app:
             return self._montrer(etape, flux_pur.avec_valeurs(champs, s), err_app, pl)
         _fenetres, err_fenetres = flux_pur.fenetres_depuis_saisie(plat.get("fenetres"))
@@ -166,8 +185,10 @@ class FluxPiece(_Base):
         piece = flux_pur.piece_depuis_saisie(plat, role, cle, detectee, self._existant, associees)
         if electrique:             # une tête virtuelle par relais (voir `climate.py`)
             piece = radiateurs_electriques.piece_electrique(piece, plat.get("relais"), cle, piece.get("nom"))
+        elif est_pac:              # une tête virtuelle par unité
+            piece = pac.piece_pac(piece, plat.get("unites"), cle, piece.get("nom"), plat.get("contacts"))
         # Rôle commun « consigne » mais têtes sans sonde déportée utilisable : cette pièce reste en « vanne ».
-        if self._existant is None and role == "consigne" and detectee["details"] \
+        if self._existant is None and role == "consigne" and detectee["details"] and not est_pac \
                 and capacites.proposer_reglages(options.get("emetteur"), detectee["details"])["role"] == "vanne":
             piece["role_tetes"] = "vanne"
         zone = s.get("zone")
@@ -182,7 +203,7 @@ class FluxPiece(_Base):
             return self._montrer(etape, flux_pur.avec_valeurs(champs, s), err, pl)
         self._cle, self._piece, self._zone = cle, piece, zone
         self._tete_i = 0
-        if self._existant is not None and piece["tetes"] and not electrique:
+        if self._existant is not None and piece["tetes"] and not (electrique or est_pac):
             return await self.async_step_tete()
         return self._terminer()
 

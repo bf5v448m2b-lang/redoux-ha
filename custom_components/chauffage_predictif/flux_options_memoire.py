@@ -332,7 +332,7 @@ async def etape_mise_en_service(flux, user_input=None):
     if user_input is not None:
         return flux.async_create_entry(title="", data=mise_en_service.appliquer(
             options, user_input, dt_util.utcnow(), tetes))
-    electrique = radiateurs_electriques.est_electrique(options)
+    type_ = radiateurs_electriques.type_chauffage(options)
     cases = mise_en_service.etat_cases(options)
     etat = mise_en_service.etat(options, dt_util.utcnow(), tetes, _pilotage_reel_en_marche(flux),
                                 programme.zones_sans_grille(flux.hass, flux.config_entry),
@@ -349,7 +349,7 @@ async def etape_mise_en_service(flux, user_input=None):
         raison = str((resultats.get(t["entite"]) or {}).get("raison") or "raison inconnue").rstrip(".")
         libelles.append(selector.SelectOptionDict(
             value=t["entite"], label="%s « %s » a échoué à l'essai (%s). Je continue quand même." % (
-                "Le radiateur" if electrique else "La tête", mise_en_service.libelle_tete(t), raison)))
+                {"electrique": "Le radiateur", "pac": "L'unité"}.get(type_, "La tête"), mise_en_service.libelle_tete(t), raison)))
         if etat["tetes"][t["entite"]] == mise_en_service.T_ACCEPTEE:
             acceptees.append(t["entite"])
     if libelles:
@@ -359,7 +359,7 @@ async def etape_mise_en_service(flux, user_input=None):
         reste = "\n".join("- " + p for p in etat["reste_a_faire"])
     else:
         reste = "Tout est en ordre : le pilotage réel peut être activé."
-    return flux.async_show_form(step_id="mise_en_service_electrique" if electrique else "mise_en_service",
+    return flux.async_show_form(step_id="mise_en_service_" + type_ if radiateurs_electriques.sans_eau(options) else "mise_en_service",
                                 data_schema=vol.Schema(champs),
-                                description_placeholders={"schema": schemas.image(schemas.pour_type(SCHEMA_ETAPE[etat["etape"]], radiateurs_electriques.type_chauffage(options))),
+                                description_placeholders={"schema": schemas.image(schemas.pour_type(SCHEMA_ETAPE[etat["etape"]], type_)),
                                                           "reste": reste})

@@ -33,7 +33,7 @@ SCHEMAS = {
     "pause_apprentissage": "On met l'apprentissage en pause en cas de panne du chauffage ou d'essai manuel. On le reprend quand rien ne chauffe et qu'aucune préchauffe n'est prévue dans les 2 heures.",
     "piles": "Après un changement de pile, appuyez sur Pile changée : les mesures de la période sont mises de côté et la tête est reprogrammée.",
     "memoire": "On peut sauvegarder la mémoire dans un fichier et la restaurer. L'ancienne mémoire est archivée, jamais effacée.",
-    "volets": "Période chaude : la fenêtre est fermée avant l'arrivée du soleil, puis rouverte quand le soleil est passé. Période froide : le soleil entre toujours et le volet ne se ferme jamais pour lui.",
+    "volets": "Période chaude, quand une pièce risque d'avoir trop chaud : sa fenêtre est fermée avant l'arrivée du soleil, puis rouverte quand il est passé. Période froide : le soleil entre et aucun volet ne se ferme pour lui.",
     "essais_absence": "Pendant une absence, le système peut faire de courts essais Confort ou Éco, dans la limite d'un budget d'heures.",
     "presentation": "Une journée en frise : à 7 h on veut 19 degrés, la courbe de température arrive pile à cette heure, et le départ de la chauffe est calculé nettement avant. Quand le soleil aide, le départ est plus tard.",
     "prerequis": "Trois colonnes : le chauffage à eau a besoin d'une tête thermostatique par radiateur et d'un relais pour la chaudière ; le chauffage électrique, d'un relais Zigbee par radiateur et d'un thermomètre dans la pièce ; les volets, d'être des volets de Home Assistant qui indiquent leur position. Dans tous les cas : une clé Zigbee et un thermomètre par pièce.",
@@ -49,6 +49,12 @@ SCHEMAS = {
     "mise_en_service_electrique": "Trois conditions avant le pilotage réel : l'essai des radiateurs et trois jours de simulation sont mesurés, les relais des radiateurs posés et essayés sont à cocher.",
     "essai_radiateurs": "On allume le radiateur : Home Assistant ferme le relais. Le relais doit répondre en moins de 3 minutes, puis on le remet dans son état d'origine. Restez près des radiateurs.",
     "piles_electrique": "Après un changement de pile, appuyez sur Pile changée : les mesures de la période sont mises de côté.",
+    "prerequis_pac": "Pour tous : une clé Zigbee et un thermomètre par pièce. La pompe à chaleur air/air a besoin d'unités reliées à Home Assistant et d'un thermomètre dans chaque pièce, en plus de celui de l'unité.",
+    "prerequis_pac_volets": "Pour tous : une clé Zigbee et un thermomètre par pièce. La pompe à chaleur air/air a besoin d'unités reliées à Home Assistant et d'un thermomètre dans chaque pièce, en plus de celui de l'unité. Les volets pilotés doivent être des volets de Home Assistant qui indiquent leur position.",
+    "principe_pac": "La mesure de température va de la pièce à Home Assistant puis à Redoux, qui envoie ses ordres à chaque unité. Toutes les unités d'un même groupe extérieur chauffent ou rafraîchissent ensemble, jamais l'un et l'autre.",
+    "securite_pac": "Home Assistant envoie des ordres aux unités, comme une télécommande. Les sécurités restent dans la pompe à chaleur. Si Home Assistant s'arrête, chaque unité garde son dernier réglage et la télécommande fonctionne toujours.",
+    "essai_pac": "On demande à l'unité de chauffer un peu plus que la pièce. Elle doit montrer l'ordre reçu, chauffe quelques minutes, puis retrouve son état d'avant. Aucune unité ne doit être en climatisation pendant l'essai.",
+    "mise_en_service_pac": "Trois conditions avant le pilotage réel : l'essai des unités et trois jours de simulation sont mesurés ; les programmations de l'application et des télécommandes éteintes sont à cocher.",
     "securite": "La chaudière garde sa sécurité interne. Le thermostat de sécurité du plancher est en série avec le relais, que Home Assistant commande. Si Home Assistant s'arrête, les sécurités de la chaudière restent.",
 }
 
@@ -75,6 +81,8 @@ SCHEMA_ECRAN = {
     "zone_code": "zones",
     "avance": "prechauffe",
     "essai_tetes": "essai_tetes",
+    "pac_groupes": "principe",
+    "pac_regroupement": "principe",
 }
 
 # Réparation (clé) -> schéma. Les autres réparations n'ont pas d'image.
@@ -87,6 +95,7 @@ SCHEMA_REPARATION = {
     "commande_concurrente": "securite_relais",
     "tete_echouee": "essai_tetes",
     "tete_echouee_electrique": "essai_radiateurs",
+    "tete_echouee_pac": "essai_pac",
 }
 
 # Étape de la mise en service (`mise_en_service.etat()["etape"]`) -> frise « observer, simuler, piloter ».
@@ -98,12 +107,16 @@ FRISE_ETAPE = {"observation": "trois_temps_observation", "simulation": "trois_te
 VARIANTE_ELECTRIQUE = {"essai_tetes": "essai_radiateurs", "decouverte": "decouverte_simple"}
 
 
+# Variantes pour une pompe à chaleur air/air : `<nom>_pac`, sauf les noms listés ici.
+VARIANTE_PAC = {"essai_tetes": "essai_pac", "decouverte": "decouverte_simple", "piles": "piles_electrique"}
+
+
 def pour_type(nom, type_chauffage=None):
     """Nom du schéma à montrer pour ce type de chauffage : la variante électrique (`<nom>_electrique`, ou celle de
-    `VARIANTE_ELECTRIQUE`) si elle existe et que le type est « electrique », sinon `nom`. Pur."""
-    if type_chauffage != "electrique":
+    `VARIANTE_ELECTRIQUE`) si elle existe et que le type est « electrique », de même pour « pac », sinon `nom`. Pur."""
+    if type_chauffage not in ("electrique", "pac"):
         return nom
-    variante = VARIANTE_ELECTRIQUE.get(nom, nom + "_electrique")
+    variante = (VARIANTE_PAC if type_chauffage == "pac" else VARIANTE_ELECTRIQUE).get(nom, "%s_%s" % (nom, type_chauffage))
     return variante if variante in SCHEMAS else nom
 
 
@@ -118,7 +131,7 @@ def pour_ecran(etape, table=None, type_chauffage=None):
 def nom_prerequis(type_chauffage=None, volets_pilotes=False):
     """Schéma « Ce qu'il vous faut » du type de chauffage choisi (colonne des volets seulement s'ils sont pilotés) ;
     le schéma général à trois colonnes si le type est inconnu. Pur."""
-    if type_chauffage not in ("plancher", "radiateurs", "electrique"):
+    if type_chauffage not in ("plancher", "radiateurs", "electrique", "pac"):
         return "prerequis"
     return "prerequis_%s%s" % (type_chauffage, "_volets" if volets_pilotes else "")
 
@@ -126,7 +139,7 @@ def nom_prerequis(type_chauffage=None, volets_pilotes=False):
 def pour_reparation(cle, type_chauffage=None):
     """Marqueur d'image d'une réparation (clé de traduction), ou texte vide. Pur."""
     nom = SCHEMA_REPARATION.get(cle)
-    if nom == "securite_relais" and type_chauffage == "electrique":
+    if nom == "securite_relais" and type_chauffage in ("electrique", "pac"):
         return ""                      # les sécurités du relais de la chaudière ne concernent pas des radiateurs électriques
     return image(pour_type(nom, type_chauffage)) if nom else ""
 

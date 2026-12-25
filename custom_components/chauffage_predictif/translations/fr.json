@@ -345,7 +345,7 @@
       },
       "presentation": {
         "title": "Ce que fait Redoux",
-        "description": "{schema}\nVous dites quand vous voulez avoir chaud. Redoux apprend comment chaque pièce chauffe et refroidit, suit la météo, puis allume juste au bon moment. Il évite de chauffer plus tôt qu'il ne faut, pour la planète comme pour la facture.\n\n- **Anticipation.** La chauffe démarre plus tôt par grand froid, plus tard quand le soleil va aider. Elle s'arrête avant la fin quand la chaleur déjà stockée suffit.\n- **Apprentissage.** Pour chaque pièce, l'intégration mesure la vitesse de montée, le temps de réaction du chauffage, les pertes selon la température extérieure et le soleil reçu. Elle part de valeurs moyennes, puis s'affine au fil des semaines.\n- **Calendrier.** Vous réglez la semaine de chaque zone (Confort ou Éco) dans une grille horaire, et les exceptions, comme les vacances, dans un calendrier de Home Assistant.\n- **Volets (facultatif).** L'intégration lit leur position pour savoir combien de soleil entre. Elle peut aussi les piloter : ouverture le matin, fermeture le soir. En période chaude, elle ferme les fenêtres au soleil pour garder la maison fraîche, puis les rouvre quand le soleil est passé.\n- **Surveillance.** Chaque chauffe doit faire monter la température. Sinon, l'intégration s'arrête et vous prévient.\n\nAu départ, rien n'est commandé : l'intégration observe et note ce qu'elle aurait fait. Vous activerez le pilotage réel plus tard, quand ses décisions vous paraîtront justes.",
+        "description": "{schema}\nVous dites quand vous voulez avoir chaud. Redoux apprend comment chaque pièce chauffe et refroidit, suit la météo, puis allume juste au bon moment. Il évite de chauffer plus tôt qu'il ne faut, pour la planète comme pour la facture.\n\n- **Anticipation.** La chauffe démarre plus tôt par grand froid, plus tard quand le soleil va aider. Elle s'arrête avant la fin quand la chaleur déjà stockée suffit.\n- **Apprentissage.** Pour chaque pièce, l'intégration mesure la vitesse de montée, le temps de réaction du chauffage, les pertes selon la température extérieure et le soleil reçu. Elle part de valeurs moyennes, puis s'affine au fil des semaines.\n- **Calendrier.** Vous réglez la semaine de chaque zone (Confort ou Éco) dans une grille horaire, et les exceptions, comme les vacances, dans un calendrier de Home Assistant.\n- **Volets (facultatif).** L'intégration lit leur position pour savoir combien de soleil entre. Elle peut aussi les piloter : ouverture le matin, fermeture le soir. Quand une pièce aurait trop chaud, elle ferme ses volets avant l'arrivée du soleil, puis les rouvre quand il est passé.\n- **Surveillance.** Chaque chauffe doit faire monter la température. Sinon, l'intégration s'arrête et vous prévient.\n\nAu départ, rien n'est commandé : l'intégration observe et note ce qu'elle aurait fait. Vous activerez le pilotage réel plus tard, quand ses décisions vous paraîtront justes.",
         "data": {
           "revenir": "← Revenir à l'écran précédent"
         },
@@ -423,8 +423,8 @@
           "heure_vie": "Heure avant laquelle un volet de pièce de vie ne s'ouvre jamais. Exemple : 07:30.",
           "heure_chambres": "Heure avant laquelle un volet de chambre ne s'ouvre jamais. Exemple : 09:00.",
           "soir_avant_min": "Minutes avant le coucher du soleil où les volets se ferment, une fois par soir. Exemple : 30. Un nombre négatif ferme après le coucher.",
-          "periode": "Automatique : les prévisions des jours qui viennent décident. Vous pouvez imposer la période chaude ou froide.",
-          "plafond_chaud": "Température intérieure à partir de laquelle on ferme avant l'arrivée du soleil. Au moins 2 °C au-dessus de la température Confort. Exemple : 22,5 °C.",
+          "periode": "Automatique : chaque pièce est prévue sur deux jours, et seuls les volets utiles se ferment. Vous pouvez imposer la période chaude ou froide.",
+          "plafond_chaud": "Température à ne pas dépasser dans chaque pièce en été. Si la prévision la dépasse, on ferme avant l'arrivée du soleil. Au moins 2 °C au-dessus de la température Confort. Exemple : 22,5 °C.",
           "ouverts_absence": "Quand une zone est en Absent, seuls ces volets continuent de vivre normalement, les autres restent fermés.",
           "presence": "Si vous en choisissez un, la fermeture du soir n'a lieu que si personne n'a été détecté de la journée."
         },
@@ -445,7 +445,7 @@
             "data_description": {
               "matin": "Ouvre les volets le matin, après le lever du soleil et jamais avant l'heure choisie.",
               "soir": "Ferme les volets une fois par soir, avant le coucher du soleil, si personne n'est passé de la journée ou si une zone est en Absent.",
-              "solaire": "En période chaude, ferme la fenêtre avant que le soleil n'arrive et la rouvre ensuite. En période froide, le soleil entre toujours.",
+              "solaire": "Ferme avant l'arrivée du soleil si la pièce risque d'avoir trop chaud, et rouvre ensuite. Par temps froid, le soleil entre toujours.",
               "humain": "Laisse un volet tranquille pendant 2 h après un geste de votre main. Décochée, l'intégration pourra annuler un mouvement fait à la main.",
               "absence": "Quand une zone est en Absent, seuls les volets cochés « Ouverts aussi pendant une absence » vivent normalement, les autres restent fermés.",
               "presence": "Si le capteur de présence a détecté quelqu'un dans la journée, les volets ne se ferment pas le soir.",
@@ -606,6 +606,94 @@
             }
           }
         }
+      },
+      "piece_pac": {
+        "title": "Pièce {numero} sur {total}",
+        "description": "Nommez la pièce : {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "nom": "Nom de la pièce",
+          "zone_ha": "Pièce de Home Assistant",
+          "appareil_sonde": "Appareil du thermomètre",
+          "unites": "Unités de cette pièce",
+          "contacts": "Contacts de fenêtre (facultatif)"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "nom": "Le nom affiché dans l'application. Exemple : Séjour.",
+          "zone_ha": "Son thermomètre est retrouvé automatiquement.",
+          "appareil_sonde": "Facultatif si la pièce de Home Assistant est choisie.",
+          "unites": "Les unités murales ou consoles de cette pièce. Une unité n'appartient qu'à une pièce.",
+          "contacts": "L'unité s'arrête 2 minutes après l'ouverture d'une fenêtre, et repart quand tout est refermé."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Fenêtres de la pièce (pour le soleil)",
+            "description": "Le soleil qui entre réchauffe la pièce. Donnez chaque fenêtre ou baie : largeur, hauteur, orientation, et son volet s'il y en a un.",
+            "data": {
+              "fenetres": "Fenêtres"
+            },
+            "data_description": {
+              "fenetres": "Un bouton Ajouter par fenêtre. Exemple : 120 × 140 cm, plein sud. Facultatif : vous pourrez les ajouter plus tard."
+            }
+          },
+          "options_piece": {
+            "name": "Options de la pièce",
+            "description": "Réglages rares, à ne changer qu'au besoin.",
+            "data": {
+              "douche": "Pièce avec douche",
+              "occupation_nuit": "Pièce occupée la nuit",
+              "ouverte_sur": "Cette pièce suit une pièce voisine plus grande",
+              "tolerance_ouverte": "Écart accepté (°C)"
+            },
+            "data_description": {
+              "douche": "Demande un capteur d'humidité et l'option « Humidité ».",
+              "occupation_nuit": "Demande un capteur d'humidité et l'option « Humidité ».",
+              "ouverte_sur": "À régler dans la petite pièce : pour une cuisine ouverte sur le salon, choisissez le salon. Elle ne chauffe pas seule. « Aucune » : pièce indépendante.",
+              "tolerance_ouverte": "Écart de température accepté avec la pièce voisine plus grande."
+            }
+          },
+          "avance_piece": {
+            "name": "Avancé : choisir les capteurs à la main",
+            "description": "À n'utiliser que si la détection s'est trompée : ces choix remplacent la pièce de Home Assistant et les appareils.",
+            "data": {
+              "sonde": "Thermomètre de la pièce",
+              "humidite": "Capteur d'humidité (facultatif)"
+            },
+            "data_description": {
+              "sonde": "Le thermomètre de la pièce.",
+              "humidite": "Nécessaire pour les options douche et occupation de nuit."
+            }
+          }
+        }
+      },
+      "pac_groupes": {
+        "title": "Groupe extérieur",
+        "description": "{schema}\nToutes vos unités sont branchées sur le même groupe extérieur ? Laissez la case décochée.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "plusieurs_groupes": "J'ai plusieurs groupes extérieurs"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "plusieurs_groupes": "Les unités d'un même groupe chauffent ou rafraîchissent ensemble : Redoux doit savoir lesquelles vont ensemble."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Unités de chaque groupe extérieur",
+        "description": "{schema}\nLes unités que vous ne citez pas ici sont sur le premier groupe extérieur.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "groupe_2": "Unités du deuxième groupe",
+          "groupe_3": "Unités du troisième groupe",
+          "groupe_4": "Unités du quatrième groupe"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "groupe_2": "Suivez les tuyaux, ou demandez à votre installateur.",
+          "groupe_3": "Laissez vide si vous n'en avez que deux.",
+          "groupe_4": "Laissez vide si vous n'en avez pas."
+        }
       }
     },
     "error": {
@@ -631,7 +719,11 @@
       "nom_reserve": "Ce nom est réservé au programme de la semaine : choisissez-en un autre.",
       "volets_chaine_incomplete": "Une règle d'ouverture du matin a des volets déclencheurs sans volet à ouvrir, ou l'inverse.",
       "volets_chaine_soir_incomplete": "« Fermer le dernier volet le soir » demande des volets surveillés et un volet à fermer en dernier.",
-      "volets_chaine_dernier_surveille": "Le volet à fermer en dernier ne peut pas faire partie des volets surveillés."
+      "volets_chaine_dernier_surveille": "Le volet à fermer en dernier ne peut pas faire partie des volets surveillés.",
+      "unite_deux_groupes": "Une unité est citée dans deux groupes : elle n'est branchée que sur un seul.",
+      "unites_manquantes": "Choisissez au moins une unité de cette pièce.",
+      "unite_deja_utilisee": "Une de ces unités sert déjà à une autre pièce : une unité n'appartient qu'à une pièce.",
+      "unite_sans_chauffage": "Un de ces appareils ne propose pas le chauffage à Home Assistant : choisissez une unité qui sait chauffer."
     },
     "abort": {
       "already_configured": "L'intégration est déjà configurée."
@@ -830,6 +922,66 @@
               }
             }
           }
+        },
+        "piece_pac": {
+          "title": "Pièce",
+          "description": "Nommez la pièce : {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Nom de la pièce",
+            "zone_ha": "Pièce de Home Assistant",
+            "appareil_sonde": "Appareil du thermomètre",
+            "zone": "Zone de programmation",
+            "unites": "Unités de cette pièce",
+            "contacts": "Contacts de fenêtre (facultatif)"
+          },
+          "data_description": {
+            "nom": "Le nom affiché dans l'application. Exemple : Séjour.",
+            "zone_ha": "Son thermomètre est retrouvé automatiquement.",
+            "appareil_sonde": "Facultatif si la pièce de Home Assistant est choisie.",
+            "zone": "La zone du calendrier qui pilote cette pièce. Exemple : Jour.",
+            "unites": "Les unités murales ou consoles de cette pièce. Une unité n'appartient qu'à une pièce.",
+            "contacts": "L'unité s'arrête 2 minutes après l'ouverture d'une fenêtre, et repart quand tout est refermé."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Fenêtres de la pièce (pour le soleil)",
+              "description": "Le soleil qui entre réchauffe la pièce. Donnez chaque fenêtre ou baie : largeur, hauteur, orientation, et son volet s'il y en a un.",
+              "data": {
+                "fenetres": "Fenêtres"
+              },
+              "data_description": {
+                "fenetres": "Un bouton Ajouter par fenêtre. Exemple : 120 × 140 cm, plein sud. Facultatif : vous pourrez les ajouter plus tard."
+              }
+            },
+            "options_piece": {
+              "name": "Options de la pièce",
+              "description": "Réglages rares, à ne changer qu'au besoin.",
+              "data": {
+                "douche": "Pièce avec douche",
+                "occupation_nuit": "Pièce occupée la nuit",
+                "ouverte_sur": "Cette pièce suit une pièce voisine plus grande",
+                "tolerance_ouverte": "Écart accepté (°C)"
+              },
+              "data_description": {
+                "douche": "Demande un capteur d'humidité et l'option « Humidité ».",
+                "occupation_nuit": "Demande un capteur d'humidité et l'option « Humidité ».",
+                "ouverte_sur": "À régler dans la petite pièce : pour une cuisine ouverte sur le salon, choisissez le salon. Elle ne chauffe pas seule. « Aucune » : pièce indépendante.",
+                "tolerance_ouverte": "Écart de température accepté avec la pièce voisine plus grande."
+              }
+            },
+            "avance_piece": {
+              "name": "Avancé : choisir les capteurs à la main",
+              "description": "À n'utiliser que si la détection s'est trompée : ces choix remplacent la pièce de Home Assistant et les appareils.",
+              "data": {
+                "sonde": "Thermomètre de la pièce",
+                "humidite": "Capteur d'humidité (facultatif)"
+              },
+              "data_description": {
+                "sonde": "Le thermomètre de la pièce.",
+                "humidite": "Nécessaire pour les options douche et occupation de nuit."
+              }
+            }
+          }
         }
       },
       "error": {
@@ -840,7 +992,10 @@
         "tetes_introuvables": "Aucune tête trouvée : choisissez une pièce de Home Assistant ou des appareils de têtes.",
         "fenetre_invalide": "Une fenêtre est incomplète : orientation (ou angle de 0 à 360), largeur et hauteur (10 à 1000 cm).",
         "relais_manquants": "Choisissez au moins un relais : un par radiateur de la pièce.",
-        "relais_deja_utilise": "Un de ces relais sert déjà à une autre pièce : un relais n'appartient qu'à une pièce."
+        "relais_deja_utilise": "Un de ces relais sert déjà à une autre pièce : un relais n'appartient qu'à une pièce.",
+        "unites_manquantes": "Choisissez au moins une unité de cette pièce.",
+        "unite_deja_utilisee": "Une de ces unités sert déjà à une autre pièce : une unité n'appartient qu'à une pièce.",
+        "unite_sans_chauffage": "Un de ces appareils ne propose pas le chauffage à Home Assistant : choisissez une unité qui sait chauffer."
       },
       "abort": {},
       "initiate_flow": {
@@ -901,7 +1056,11 @@
           "importer_fiche": "Importer une fiche (avancé)",
           "essai_tetes": "Essai des têtes",
           "volets": "Volets roulants",
-          "essai_radiateurs": "Essai des radiateurs"
+          "essai_radiateurs": "Essai des radiateurs",
+          "pac_groupes": "Groupes extérieurs",
+          "essai_pac": "Essai des unités",
+          "presence": "Présence",
+          "delestage": "Délestage"
         }
       },
       "chaudiere": {
@@ -1263,8 +1422,8 @@
           "heure_vie": "Heure avant laquelle un volet de pièce de vie ne s'ouvre jamais. Exemple : 07:30.",
           "heure_chambres": "Heure avant laquelle un volet de chambre ne s'ouvre jamais. Exemple : 09:00.",
           "soir_avant_min": "Minutes avant le coucher du soleil où les volets se ferment, une fois par soir. Exemple : 30. Un nombre négatif ferme après le coucher.",
-          "periode": "Automatique : les prévisions des jours qui viennent décident. Vous pouvez imposer la période chaude ou froide.",
-          "plafond_chaud": "Température intérieure à partir de laquelle on ferme avant l'arrivée du soleil. Au moins 2 °C au-dessus de la température Confort. Exemple : 22,5 °C.",
+          "periode": "Automatique : chaque pièce est prévue sur deux jours, et seuls les volets utiles se ferment. Vous pouvez imposer la période chaude ou froide.",
+          "plafond_chaud": "Température à ne pas dépasser dans chaque pièce en été. Si la prévision la dépasse, on ferme avant l'arrivée du soleil. Au moins 2 °C au-dessus de la température Confort. Exemple : 22,5 °C.",
           "ouverts_absence": "Quand une zone est en Absent, seuls ces volets continuent de vivre normalement, les autres restent fermés.",
           "presence": "Si vous en choisissez un, la fermeture du soir n'a lieu que si personne n'a été détecté de la journée."
         },
@@ -1285,7 +1444,7 @@
             "data_description": {
               "matin": "Ouvre les volets le matin, après le lever du soleil et jamais avant l'heure choisie.",
               "soir": "Ferme les volets une fois par soir, avant le coucher du soleil, si personne n'est passé de la journée ou si une zone est en Absent.",
-              "solaire": "En période chaude, ferme la fenêtre avant que le soleil n'arrive et la rouvre ensuite. En période froide, le soleil entre toujours.",
+              "solaire": "Ferme avant l'arrivée du soleil si la pièce risque d'avoir trop chaud, et rouvre ensuite. Par temps froid, le soleil entre toujours.",
               "humain": "Laisse un volet tranquille pendant 2 h après un geste de votre main. Décochée, l'intégration pourra annuler un mouvement fait à la main.",
               "absence": "Quand une zone est en Absent, seuls les volets cochés « Ouverts aussi pendant une absence » vivent normalement, les autres restent fermés.",
               "presence": "Si le capteur de présence a détecté quelqu'un dans la journée, les volets ne se ferment pas le soir.",
@@ -1423,6 +1582,103 @@
           "relais_radiateurs": "Cochez quand les essais de la page Sécurité sont faits. Radiateur froid relais ouvert, chaud relais fermé. Relais ouvert au retour du courant, tiède après une heure.",
           "tetes_acceptees": "Cochez un radiateur pour continuer malgré son échec. Vous pouvez refaire l'essai à tout moment."
         }
+      },
+      "pac_groupes": {
+        "title": "Groupe extérieur",
+        "description": "{schema}\nToutes vos unités sont branchées sur le même groupe extérieur ? Laissez la case décochée.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "plusieurs_groupes": "J'ai plusieurs groupes extérieurs"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "plusieurs_groupes": "Les unités d'un même groupe chauffent ou rafraîchissent ensemble : Redoux doit savoir lesquelles vont ensemble."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Unités de chaque groupe extérieur",
+        "description": "{schema}\nLes unités que vous ne citez pas ici sont sur le premier groupe extérieur.{erreurs}",
+        "data": {
+          "revenir": "← Revenir à l'écran précédent",
+          "groupe_2": "Unités du deuxième groupe",
+          "groupe_3": "Unités du troisième groupe",
+          "groupe_4": "Unités du quatrième groupe"
+        },
+        "data_description": {
+          "revenir": "Cochez pour revoir l'écran d'avant, sans valider celui-ci.",
+          "groupe_2": "Suivez les tuyaux, ou demandez à votre installateur.",
+          "groupe_3": "Laissez vide si vous n'en avez que deux.",
+          "groupe_4": "Laissez vide si vous n'en avez pas."
+        }
+      },
+      "essai_pac": {
+        "title": "Essai des unités",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Unités à essayer",
+          "proche": "Je suis près des unités"
+        },
+        "data_description": {
+          "tetes": "Cochez les unités à faire chauffer quelques minutes.",
+          "proche": "L'essai fait vraiment chauffer les unités : restez à côté pour sentir l'air."
+        }
+      },
+      "essai_pac_en_cours": {
+        "title": "Essai des unités en cours"
+      },
+      "essai_pac_rapport": {
+        "title": "Résultat de l'essai des unités",
+        "description": "{schema}\n{texte}\n\nValidez pour mémoriser ces résultats. Une unité qui a échoué ne bloque rien : vous le confirmerez dans « Mise en service »."
+      },
+      "mise_en_service_pac": {
+        "title": "Mise en service",
+        "description": "{schema}\n**Avant le pilotage réel, il reste :**\n{reste}\n\nLes unités essayées et les 3 jours de simulation sont mesurés : rien à cocher pour eux.",
+        "data": {
+          "programmations_eteintes": "Les programmations sont éteintes et aucune unité n'est prioritaire",
+          "tetes_acceptees": "Unités qui ont échoué à l'essai"
+        },
+        "data_description": {
+          "programmations_eteintes": "Application du fabricant, télécommandes, et fonction « local prioritaire » (demandez à votre installateur) : tout doit être éteint.",
+          "tetes_acceptees": "Cochez une unité pour continuer malgré son échec. Vous pouvez refaire l'essai à tout moment."
+        }
+      },
+      "presence": {
+        "title": "Présence",
+        "description": "Quelqu'un est là hors Confort ? Sa zone passe en Confort jusqu'à l'heure de partage, puis jusqu'au soir. Les volets de vos fenêtres sont déjà suivis : les manœuvrer sur place suffit.",
+        "data": {
+          "active": "Détecter la présence",
+          "capteurs": "Capteurs de présence (facultatif)",
+          "appareils": "Autres appareils actionnés sur place (facultatif)",
+          "personnes": "Personnes de la maison (facultatif)",
+          "pivot": "Heure de partage de la journée",
+          "marge_min": "Attente après un Confort",
+          "meme_absent": "Aussi pendant une absence au programme"
+        },
+        "data_description": {
+          "active": "Éteinte, le Confort temporaire de l'onglet Maison fonctionne toujours.",
+          "capteurs": "Présence, occupation ou mouvement. Un passage bref ne compte pas : il faut 5 minutes, ou deux détections en une demi-heure.",
+          "appareils": "Interrupteurs, lumières, boutons ou ouvertures, chacun pour la zone de sa pièce dans Home Assistant. Un ordre venu d'une application ou d'une automatisation ne compte pas.",
+          "personnes": "Quand toutes sont sorties depuis un quart d'heure, le programme reprend et plus rien ne se déclenche.",
+          "pivot": "Entre 11 h et 17 h. Dans l'heure qui précède, une présence compte pour l'après-midi.",
+          "marge_min": "Les gestes du départ, juste après le Confort du matin, ne comptent pas.",
+          "meme_absent": "Laissez éteint si quelqu'un passe arroser vos plantes."
+        }
+      },
+      "delestage": {
+        "title": "Délestage",
+        "description": "Quand la maison dépasse cette puissance, Redoux met des radiateurs en attente, puis les rallume un par un. C'est un confort : le disjoncteur reste la seule protection.",
+        "data": {
+          "active": "Activer le délestage",
+          "compteur": "Puissance de toute la maison",
+          "limite_w": "Puissance à ne pas dépasser",
+          "puissance_w": "Puissance d'un radiateur"
+        },
+        "data_description": {
+          "active": "Éteint, les radiateurs suivent seulement le programme.",
+          "compteur": "Le capteur de votre compteur, mis à jour au moins une fois par minute.",
+          "limite_w": "Un peu moins que votre abonnement. Exemple : 8000 W pour 9 kVA.",
+          "puissance_w": "Une valeur moyenne pour commencer. Redoux apprend ensuite celle de chaque radiateur."
+        }
       }
     },
     "error": {
@@ -1451,7 +1707,14 @@
       "nom_reserve": "Ce nom est réservé au programme de la semaine : choisissez-en un autre.",
       "volets_chaine_incomplete": "Une règle d'ouverture du matin a des volets déclencheurs sans volet à ouvrir, ou l'inverse.",
       "volets_chaine_soir_incomplete": "« Fermer le dernier volet le soir » demande des volets surveillés et un volet à fermer en dernier.",
-      "volets_chaine_dernier_surveille": "Le volet à fermer en dernier ne peut pas faire partie des volets surveillés."
+      "volets_chaine_dernier_surveille": "Le volet à fermer en dernier ne peut pas faire partie des volets surveillés.",
+      "unite_deux_groupes": "Une unité est citée dans deux groupes : elle n'est branchée que sur un seul.",
+      "essai_pac_rien": "Choisissez au moins une unité à essayer.",
+      "essai_pac_pas_pres": "Approchez-vous des unités puis cochez la case : l'essai fait vraiment chauffer les unités.",
+      "presence_sans_piece": "Rangez d'abord ces appareils dans une pièce de Home Assistant connue de Redoux : {appareils}.",
+      "presence_pivot": "Choisissez une heure entre 11 h et 17 h.",
+      "presence_sans_appareil": "Choisissez au moins un capteur ou un appareil : aucun volet n'est déclaré dans vos fenêtres.",
+      "delestage_compteur": "Ce capteur ne donne pas de puissance en ce moment. Choisissez-en un autre, ou réessayez."
     },
     "abort": {
       "bientot_disponible": "Cet écran n'est pas encore disponible.",
@@ -1469,11 +1732,19 @@
       "essai_radiateurs_pilotage_actif": "Le pilotage réel est en marche : éteignez-le d'abord, sinon le chauffage et l'essai commanderaient les mêmes radiateurs.",
       "essai_radiateurs_aucune": "Aucun radiateur n'est configuré.",
       "essai_radiateurs_perdu": "L'essai n'est plus en cours. Relancez-le depuis le menu.",
-      "essai_radiateurs_vide": "Aucun radiateur n'a pu être essayé : rien n'a été mémorisé."
+      "essai_radiateurs_vide": "Aucun radiateur n'a pu être essayé : rien n'a été mémorisé.",
+      "essai_pac_observation": "L'essai fait vraiment chauffer les unités : passez d'abord à la simulation (« Mode de marche »).",
+      "essai_pac_pilotage_actif": "Le pilotage réel est en marche : éteignez-le d'abord, sinon Redoux et l'essai commanderaient les mêmes unités.",
+      "essai_pac_aucune": "Aucune unité n'est configurée.",
+      "essai_pac_perdu": "L'essai n'est plus en cours. Relancez-le depuis le menu.",
+      "essai_pac_vide": "Aucune unité n'a pu être essayée : rien n'a été mémorisé.",
+      "essai_pac_mode_oppose": "Une unité tourne en climatisation, en déshumidification ou en mode automatique. Arrêtez-la, puis relancez l'essai : toutes les unités partagent le même mode.",
+      "essai_pac_trop_chaud": "Il fait plus de 24 °C dehors : la pompe à chaleur ne peut pas chauffer. Refaites l'essai tôt le matin, ou un jour plus frais."
     },
     "progress": {
       "essai": "{texte}\n\nNe quittez pas cet écran : si vous le fermez, les têtes retrouvent leur réglage d'avant.",
-      "essai_radiateurs": "{texte}\n\nNe quittez pas cet écran : si vous le fermez, les radiateurs retrouvent leur état d'avant."
+      "essai_radiateurs": "{texte}\n\nNe quittez pas cet écran : si vous le fermez, les radiateurs retrouvent leur état d'avant.",
+      "essai_pac": "{texte}\n\nNe quittez pas cet écran : si vous le fermez, l'unité retrouve son état d'avant."
     }
   },
   "selector": {
@@ -1673,6 +1944,24 @@
       },
       "decalages_tetes": {
         "name": "Têtes avec décalage appris"
+      },
+      "pac": {
+        "name": "Pompe à chaleur",
+        "state": {
+          "arret": "À l'arrêt",
+          "chauffage": "Chauffage",
+          "climatisation": "Climatisation",
+          "mixte": "Un mode par groupe"
+        }
+      },
+      "bilan": {
+        "name": "Bilan des pièces sur 24 heures"
+      },
+      "presence": {
+        "name": "Zones en Confort temporaire"
+      },
+      "delestage": {
+        "name": "Délestage"
       }
     },
     "binary_sensor": {
@@ -1734,6 +2023,15 @@
       },
       "volets_plafond_chaud": {
         "name": "Température d'activation protection solaire"
+      },
+      "clim_confort": {
+        "name": "Climatisation Confort"
+      },
+      "clim_eco": {
+        "name": "Climatisation Éco"
+      },
+      "confort_temporaire_duree": {
+        "name": "Durée du Confort temporaire"
       }
     },
     "select": {
@@ -1802,6 +2100,15 @@
       },
       "piloter_volets": {
         "name": "Piloter les volets"
+      },
+      "pac_clim_auto": {
+        "name": "Départ automatique de la climatisation"
+      },
+      "pac_reprise_confort": {
+        "name": "Reprise au prochain Confort après un arrêt à la main"
+      },
+      "pac_nuit_discrete": {
+        "name": "Ventilation discrète la nuit"
       }
     },
     "calendar": {
@@ -1818,6 +2125,9 @@
       },
       "renommer_evenements": {
         "name": "Renommer les événements"
+      },
+      "pac_rendre_main": {
+        "name": "Rendre la main à Redoux"
       }
     }
   },
@@ -2265,6 +2575,54 @@
     "chauffage_arrete_electrique": {
       "title": "L'intégration ne tourne plus",
       "description": "L'intégration ne tourne plus : les radiateurs ont été coupés par sécurité.\n\n**À faire :** réactivez l'intégration dans Paramètres, Appareils et services, ou commandez les radiateurs vous-même."
+    },
+    "tete_echouee_pac": {
+      "title": "Une unité a échoué à l'essai",
+      "description": "{schema}\nL'unité « {tete} » a échoué à l'essai : {raison}\nLe pilotage réel reste impossible tant que vous ne l'avez pas confirmé.\n**À faire :** refaites l'essai, ou choisissez « Configurer » puis « Mise en service » pour continuer quand même."
+    },
+    "commande_concurrente_pac": {
+      "title": "Une automatisation touche à une unité de la pompe à chaleur",
+      "description": "Ces automatisations ou scripts utilisent une unité :\n{liste}\nS'ils la commandent, ils contredisent Redoux : désactivez-les ou retirez ces commandes. Rien n'est modifié automatiquement."
+    },
+    "chauffage_arrete_pac": {
+      "title": "Redoux ne pilote plus vos unités",
+      "description": "L'intégration ne tourne plus. Vos unités gardent leur dernier réglage : elles continuent à chauffer ou à rafraîchir.\n\n**À faire :** réactivez l'intégration dans Paramètres, Appareils et services, ou réglez les unités vous-même."
+    },
+    "pac_ne_suit_pas": {
+      "title": "Une unité ne suit pas les ordres",
+      "description": "L'ordre a été envoyé deux fois sans effet : {unites}.\nRedoux réessaie chaque heure.\n\n**À faire :** essayez la télécommande. Si l'unité obéit, vérifiez sa liaison avec Home Assistant et sa connexion à Internet. Vérifiez aussi qu'aucune programmation n'est active dans l'application du fabricant."
+    },
+    "pac_injoignable": {
+      "title": "Une unité est injoignable depuis plus d'une heure",
+      "description": "Home Assistant ne voit plus : {unites}.\nElle garde son dernier réglage. Redoux reprendra dès son retour.\n\n**À faire :** vérifiez le wifi et le courant de l'unité. Si toutes les unités ont disparu, la liaison du fabricant est sans doute en cause : regardez son intégration dans Home Assistant."
+    },
+    "pac_modes_opposes": {
+      "title": "Deux unités sont réglées dans des modes opposés",
+      "description": "Une unité a été réglée en chauffage et une autre en climatisation, à la main. Elles partagent le même groupe extérieur : l'une des deux attend, voyant clignotant.\n\n**À faire :** mettez-les dans le même mode, ou éteignez l'une des deux. Redoux attend."
+    },
+    "pac_limite_ordres": {
+      "title": "Nombre d'ordres du jour atteint",
+      "description": "{nombre} ordres sont déjà partis aujourd'hui vers vos unités. Redoux garde les derniers pour les arrêts et la protection contre le gel. Tout reprend à minuit.\n\n**À faire :** rien aujourd'hui. Si cela se répète, vérifiez qu'aucune programmation ni automatisation ne règle les mêmes unités."
+    },
+    "pac_arret_oublie": {
+      "title": "Une unité tenue à la main laisse une pièce froide",
+      "description": "Depuis plus de 24 heures, la pièce a besoin de chauffage et vous avez réglé vous-même : {unites}.\nRedoux respecte ce choix.\n\n**À faire :** remettez l'unité en chauffage, ou appuyez sur **Rendre la main à Redoux** dans l'onglet Pompe à chaleur. Si personne n'y a touché, cherchez une minuterie sur la télécommande : son voyant orange est allumé."
+    },
+    "pac_vacances": {
+      "title": "Le mode vacances du fabricant est allumé",
+      "description": "Redoux n'envoie plus d'ordre à : {unites}.\n\n**À faire :** éteignez le mode vacances dans l'application du fabricant. Pour vos absences, utilisez **Absent** dans votre programme."
+    },
+    "pac_froid_sans_effet": {
+      "title": "La climatisation tourne sans rafraîchir la pièce",
+      "description": "Depuis plus d'une heure et demie, la température ne baisse plus : {unites}.\n\n**À faire :** fermez les fenêtres et les portes. Vérifiez ensuite la ventilation, et que la fonction Econo et l'œil intelligent sont éteints."
+    },
+    "pac_programmation": {
+      "title": "Une programmation du fabricant est allumée",
+      "description": "Elle commande les mêmes unités que Redoux : {unites}. Redoux prendrait ses changements pour les vôtres.\n\n**À faire :** éteignez-la dans l'application du fabricant. Votre programme se règle dans Redoux."
+    },
+    "delestage_compteur_muet": {
+      "title": "Le délestage ne voit plus la consommation",
+      "description": "Le compteur ne donne plus de puissance depuis plus de 10 minutes. Les radiateurs suivent votre programme, sans délestage.\n\n**À faire :** vérifiez le compteur dans Home Assistant. Le délestage reprend dès son retour."
     }
   },
   "exceptions": {
@@ -2339,6 +2697,18 @@
     },
     "volets_aucun_choisi_interrupteur": {
       "message": "Choisissez d'abord les volets à piloter : Configurer, puis Volets roulants."
+    },
+    "unite_observation": {
+      "message": "En observation, rien n'est commandé : passez à la simulation."
+    },
+    "clim_sans_unite": {
+      "message": "Aucune de vos unités n'annonce la climatisation à Home Assistant. Vérifiez qu'elles répondent, puis réessayez."
+    },
+    "fonction_presence_sans_appareil": {
+      "message": "Choisissez d'abord un capteur ou un appareil : Configurer, puis Présence."
+    },
+    "fonction_delestage_a_regler": {
+      "message": "Choisissez d'abord le compteur et la puissance à ne pas dépasser : Configurer, puis Délestage."
     }
   }
 }

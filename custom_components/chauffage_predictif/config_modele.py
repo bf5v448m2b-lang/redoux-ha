@@ -42,6 +42,11 @@ MODES_TITRES = ["Confort", "Éco", "Absent", "Hors-gel"]
 
 # Clé d'une pièce qui porte les relais de ses radiateurs électriques (voir `radiateurs_electriques.py`) ; jamais dans la fiche.
 CLE_RELAIS_RADIATEURS = "relais_radiateurs"
+# Idem pour les unités d'une pompe à chaleur air/air (voir `pac.py`).
+CLE_UNITES_PAC = "unites_pac"
+CLE_CONTACTS_PAC = "contacts_fenetre"          # contacts de ses fenêtres (facultatif) : la pompe à chaleur s'arrête s'ils s'ouvrent
+# Clés d'une pièce propres à l'adaptateur : retirées de la fiche du moteur, gardées dans la sous-entrée.
+CLES_HORS_FICHE = (CLE_RELAIS_RADIATEURS, CLE_UNITES_PAC, CLE_CONTACTS_PAC)
 
 # Tolérance d'arrivée (°C sous la consigne visés à l'arrivée de la préchauffe) écrite dans la fiche quand la personne n'a rien
 # saisi. Le moteur figé garde 0,3 par défaut ; la colle pose 0,5 (valeur retenue pour la maison de référence). Réglable de 0 à 1,5.
@@ -296,7 +301,8 @@ def entree_vers_fiche(data, options, sous_entrees):
             continue
         d = copy.deepcopy(_donnees(s))
         cle = d.pop("cle", None)
-        d.pop(CLE_RELAIS_RADIATEURS, None)       # relais des radiateurs électriques : propre à l'adaptateur, inconnu de la fiche
+        for hors_fiche in CLES_HORS_FICHE:       # relais ou unités : propres à l'adaptateur, inconnus de la fiche
+            d.pop(hors_fiche, None)
         if cle is None:
             cle = _champ(s, "unique_id")
         if cle in zone_de:

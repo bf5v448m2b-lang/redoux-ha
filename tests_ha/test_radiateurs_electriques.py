@@ -162,6 +162,20 @@ async def test_aucune_reparation_de_chaudiere_a_tort(hass, services_simules):
     await hass.config_entries.async_unload(entree.entry_id)
 
 
+async def test_pas_de_resume_de_chaudiere_le_soir(hass, services_simules):
+    """Le résumé du soir du moteur ne parle que de la chaudière : il n'est pas envoyé à une installation qui n'en a pas."""
+    entree, _appels = await installer(hass, services_simules)
+    recus = []
+
+    async def noter(appel):
+        recus.append(appel.data["title"])
+    hass.services.async_register("notify", "telephone_test", noter)
+    for titre in ("Chauffage - résumé du jour", "Chauffage - sonde"):
+        await hass.async_add_executor_job(entree.runtime_data.appeler_service, "notify", "telephone_test", {"title": titre, "message": "essai"}, False)
+    assert recus == ["Chauffage - sonde"]
+    await hass.config_entries.async_unload(entree.entry_id)
+
+
 async def test_desactivation_coupe_les_relais_allumes(hass, services_simules):
     entree, appels = await installer(hass, services_simules, mode="actif", etat="off")
     hass.states.async_set(R_SEJOUR_2, "on")

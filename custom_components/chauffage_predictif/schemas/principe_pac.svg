@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" role="img" font-family="sans-serif">
+<title>Comment ça marche</title>
+<desc>La mesure de température va de la pièce à Home Assistant puis à Redoux, qui envoie ses ordres à chaque unité. Toutes les unités d'un même groupe extérieur chauffent ou rafraîchissent ensemble, jamais l'un et l'autre.</desc>
+<rect x="0" y="0" width="360" height="480" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Comment ça marche</text>
+<rect x="30" y="50" width="300" height="62" rx="12" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+<g transform="translate(72 81) scale(0.95)"><rect x="-5" y="-22" width="10" height="32" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cy="15" r="9" fill="#2F7FC1" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2" y="-8" width="4" height="22" fill="#2F7FC1"/></g>
+<text x="110" y="88" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Thermomètre</text>
+<line x1="180" y1="114" x2="180" y2="125" stroke="#2F7FC1" stroke-width="3" stroke-linecap="round"/><polygon points="180,136 174,125 186,125" fill="#2F7FC1"/>
+<text x="196" y="130" font-size="14" text-anchor="start" fill="#1F5F99" font-weight="bold">mesure</text>
+<rect x="30" y="138" width="300" height="62" rx="12" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+<g transform="translate(72 169) scale(0.95)"><rect x="-24" y="-20" width="48" height="40" rx="7" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-17,12 C-8,12 -6,-10 4,-10 C10,-10 12,-10 17,-10" fill="none" stroke="#E8833A" stroke-width="3.5" stroke-linecap="round"/><line x1="-17" y1="-10" x2="17" y2="-10" stroke="#2F7FC1" stroke-width="2" stroke-dasharray="4 3"/></g>
+<text x="110" y="176" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Redoux</text>
+<line x1="180" y1="202" x2="180" y2="213" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><polygon points="180,224 174,213 186,213" fill="#E8833A"/>
+<text x="196" y="218" font-size="14" text-anchor="start" fill="#A8470F" font-weight="bold">ordres</text>
+<rect x="30" y="226" width="300" height="104" rx="12" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<g transform="translate(80 268) scale(1.0)"><rect x="-27" y="-18" width="54" height="20" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="-19" y1="-4" x2="19" y2="-4" stroke="#333" stroke-width="2" stroke-linecap="round"/><path d="M-14,7 q4,5 0,9 q-4,5 0,9" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><path d="M0,7 q4,5 0,9 q-4,5 0,9" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><path d="M14,7 q4,5 0,9 q-4,5 0,9" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(180 268) scale(1.0)"><rect x="-27" y="-18" width="54" height="20" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="-19" y1="-4" x2="19" y2="-4" stroke="#333" stroke-width="2" stroke-linecap="round"/><path d="M-14,7 q4,5 0,9 q-4,5 0,9" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><path d="M0,7 q4,5 0,9 q-4,5 0,9" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><path d="M14,7 q4,5 0,9 q-4,5 0,9" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(280 268) scale(1.0)"><rect x="-27" y="-18" width="54" height="20" rx="6" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="-19" y1="-4" x2="19" y2="-4" stroke="#333" stroke-width="2" stroke-linecap="round"/><path d="M-14,7 q4,5 0,9 q-4,5 0,9" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><path d="M0,7 q4,5 0,9 q-4,5 0,9" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/><path d="M14,7 q4,5 0,9 q-4,5 0,9" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round"/></g>
+<text x="180" y="318" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Unités des pièces</text>
+<line x1="180" y1="332" x2="180" y2="343" stroke="#333" stroke-width="3" stroke-linecap="round"/><polygon points="180,354 174,343 186,343" fill="#333"/>
+<rect x="30" y="356" width="300" height="104" rx="12" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+<g transform="translate(74 408) scale(1.0)"><rect x="-24" y="-18" width="48" height="36" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-6" cy="0" r="12" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6,-9 V9 M-15,0 H3" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="13" y1="-9" x2="13" y2="9" stroke="#333" stroke-width="2"/></g>
+<text x="110" y="386" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Groupe extérieur</text>
+<text x="110" y="410" font-size="14" text-anchor="start" fill="#222">un seul mode à la fois :</text>
+<text x="110" y="430" font-size="14" text-anchor="start" fill="#222">tout en chaud ou tout en froid</text>
+</svg>

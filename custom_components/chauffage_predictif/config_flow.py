@@ -11,7 +11,7 @@ from homeassistant.core import callback
 from homeassistant.helpers import selector as sel
 from homeassistant.util import dt as dt_util
 
-from . import (config_modele, decalage_tetes, decouverte, descriptions, flux_options_volets, flux_pur, mise_en_service, radiateurs_electriques, schemas,
+from . import (config_modele, decalage_tetes, decouverte, descriptions, flux_options_volets, flux_pur, mise_en_service, pac, pac_ha, radiateurs_electriques, schemas,
                textes_info, volets_ha, volets_pur)
 from .const import CLE_MODE, DOMAIN, MODE_ACTIF, MODE_OBSERVATION, TITRE
 from .flux_outils import FormulaireMixin, activer_retour, collecter_registres, lire_fichier_importe, proposer, texte_constat
@@ -20,9 +20,10 @@ from .flux_sous_entrees import FluxPiece, FluxZone
 from .memoire import ArchivageImpossible, Memoire
 
 from .flux_calendrier import FluxCalendrierMixin           # écrans « calendrier des exceptions : créer ou choisir »
+from .flux_options_presence import OptionsPresenceMixin
 
-# Écran d'une pièce : version à eau, et version « radiateurs électriques » (mêmes champs, textes sans tête).
-ETAPES_PIECE = ("piece", "piece_electrique")
+# Écran d'une pièce : version à eau, version « radiateurs électriques » et version « pompe à chaleur » (textes sans tête).
+ETAPES_PIECE = ("piece", "piece_electrique", "piece_pac")
 
 
 class _AdaptateurCalendrier:
@@ -90,7 +91,8 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
         self._memoire_apercu = None   # mémoire d'une installation précédente (écran « Mémoire trouvée »)
         self._memoire_retiree = False  # vrai : « repartir de zéro » fait (archivée puis retirée)
         self._securite_acceptee_le = None   # date ISO d'acceptation des consignes de sécurité (écran « securite »)
-        self._type = None          # plancher | radiateurs | electrique (écran « besoins »)
+        self._type = None          # plancher | radiateurs | electrique | pac (écran « besoins »)
+        self._pac_groupes = {}         # pompe à chaleur : unités des groupes extérieurs 2, 3 et 4
         self._volets_pilotes = False   # « Piloter les volets » cochée à l'écran « besoins »
         self._volets_reglages = None   # réglages de l'écran des volets (fin de l'assistant)
         self._i = 0
@@ -114,6 +116,15 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
     @property
     def _electrique(self):
         return self._type == radiateurs_electriques.TYPE_ELECTRIQUE
+
+    @property
+    def _pac(self):
+        return self._type == radiateurs_electriques.TYPE_PAC
+
+    @property
+    def _sans_eau(self):
+        """Ni chaudière, ni gaz, ni tête réelle : radiateurs électriques ou pompe à chaleur."""
+        return self._electrique or self._pac
 
     def _type_chauffage(self):
         return self._type
@@ -213,16 +224,20 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
         self._type = user_input["type_chauffage"]
         self._volets_pilotes = bool(user_input.get("volets_pilotes"))
         self._b.type_chauffage = self._type
-        self._b.sections["emetteur"] = flux_pur.EMETTEUR_DU_TYPE[self._type]
-        if self._electrique:
-            # Radiateurs électriques : aucune chaudière commandée, aucune tête réelle (têtes virtuelles par relais).
+        self._b.sections["emetteur"] = flux_pur.EMETTEUR_DU_TYPE.get(self._type, flux_pur.EMETTEUR_SANS_EAU)
+        if self._sans_eau:
+            # Aucune chaudière commandée, aucune tête réelle (une tête virtuelle par relais ou par unité).
             self._b.sections["chaudiere"] = {"commande": "aucune"}
             self._b.sections.pop("tetes", None)
+            if self._pac:
+                self._b.sections["tetes"] = dict(flux_pur.TETES_PAC)
             self._reglages = None
         else:
             self._b.sections.pop("chaudiere", None)
+            if self._b.sections.get("tetes") == flux_pur.TETES_PAC:      # retour en arrière depuis une pompe à chaleur
+                self._b.sections.pop("tetes")
         # Les pièces proposées dépendent du type : des têtes à eau, ou seulement un thermomètre par pièce.
-        self._prop = proposer(self._reg, self._electrique)
+        self._prop = proposer(self._reg, self._sans_eau)
         self._initial = flux_pur.valeurs_initiales(self._prop)
         return await self.async_step_prerequis()
 
@@ -254,8 +269,8 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
         return self._montrer("donnees", [], placeholders={"donnees": textes_info.donnees(self._type)})
 
     async def _apres_donnees(self):
-        """Eau : la chaudière puis les têtes. Électrique : ni l'une ni les autres, on passe à la météo."""
-        if self._electrique:
+        """Eau : la chaudière puis les têtes. Électrique et pompe à chaleur : ni l'une ni les autres, on passe à la météo."""
+        if self._sans_eau:
             return await self.async_step_meteo()
         return await self.async_step_chaudiere()
 
@@ -364,7 +379,7 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
         self._b.pieces = {}
         if not self._file:
             return await self._piece_suivante()
-        if self._electrique:             # aucune tête à constater : on passe aux pièces
+        if self._sans_eau:               # aucune tête à constater : on passe aux pièces
             self._j = 0
             return await self._zone_suivante()
         return await self.async_step_constat()
@@ -399,7 +414,11 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
     async def _piece_suivante(self):
         if self._i >= len(self._file):
             return await self._apres_pieces()
-        return await (self.async_step_piece_electrique() if self._electrique else self.async_step_piece())
+        return await getattr(self, "async_step_" + self._etape_piece)()
+
+    @property
+    def _etape_piece(self):
+        return "piece_pac" if self._pac else "piece_electrique" if self._electrique else "piece"
 
     # ------------------------------------------------------------ 8. pièce n / N (avec ses fenêtres)
     async def async_step_piece(self, user_input=None):
@@ -409,23 +428,34 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
         """Même écran que `piece` pour des radiateurs électriques : ses textes ne parlent pas de têtes."""
         return await self._corps_piece(user_input)
 
+    async def async_step_piece_pac(self, user_input=None):
+        """Même écran que `piece` pour une pompe à chaleur : les unités de la pièce à la place des têtes."""
+        return await self._corps_piece(user_input)
+
     async def _corps_piece(self, user_input=None):
-        etape = "piece_electrique" if self._electrique else "piece"
+        etape = self._etape_piece
         proposee = self._file[self._i]
         # Les pièces déjà vues qui suivent celle-ci ne sont pas proposées (un seul sens possible) : la page le dit.
         suivantes = flux_pur.pieces_qui_suivent(proposee["cle"], self._b.pieces)
         exclues = [c for c, _n in suivantes] + [proposee["cle"]]
         autres = [(p["cle"], p["nom"]) for p in self._file if p["cle"] not in exclues]
-        champs = flux_pur.f_piece(self._prop, flux_pur.saisie_piece_proposee(proposee), autres,
-                                  volets=self._volets_pilotes or self._volets_detectes(), electrique=self._electrique)
+        proposees = flux_pur.saisie_piece_proposee(proposee)
+        unites = None
+        if self._pac:                    # les unités rangées dans la même pièce de Home Assistant sont déjà choisies
+            unites = pac.unites_possibles(self._reg)
+            proposees["unites"] = pac.unites_proposees(self._reg, proposee.get("zone_ha_id"), self._b.pieces, proposee["cle"])
+        champs = flux_pur.f_piece(self._prop, proposees, autres,
+                                  volets=self._volets_pilotes or self._volets_detectes(), electrique=self._electrique, unites=unites)
         pl = {"numero": str(self._i + 1), "total": str(len(self._file)), "zone_ha": proposee.get("zone_ha") or "",
               "suivie_par": flux_pur.texte_suivie_par(suivantes), "fenetres_nb": "",
-              "trouve": flux_pur.texte_trouve(self._electrique)}
+              "trouve": flux_pur.texte_trouve(self._electrique, self._pac)}
         if user_input is None:
             return self._montrer(etape, champs, placeholders=pl)
-        plat, detectee, err = flux_pur.saisie_resolue(user_input, self._reg, None, self._electrique)
+        plat, detectee, err = flux_pur.saisie_resolue(user_input, self._reg, None, self._sans_eau)
         if self._electrique:
             err.update(flux_pur.erreurs_relais(plat.get("relais"), self._b.pieces, proposee["cle"]))
+        if self._pac:
+            err.update(flux_pur.erreurs_unites(plat.get("unites"), self._b.pieces, proposee["cle"], self._reg))
         if err:
             return self._montrer(etape, flux_pur.avec_valeurs(champs, flux_pur.nettoyer(user_input)), err, pl)
         _fenetres, err_f = flux_pur.fenetres_depuis_saisie(plat.get("fenetres"))
@@ -442,6 +472,8 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
             piece["role_tetes"] = role
         if self._electrique:             # une tête virtuelle par relais (voir `climate.py`)
             piece = radiateurs_electriques.piece_electrique(piece, plat.get("relais"), proposee["cle"], piece.get("nom"))
+        elif self._pac:                  # une tête virtuelle par unité
+            piece = pac.piece_pac(piece, plat.get("unites"), proposee["cle"], piece.get("nom"), plat.get("contacts"))
         prevues = [p["cle"] for p in self._file]
         brut = self._b.brut_provisoire(piece, prevues)
         err = flux_pur.erreurs_vers_appareils(flux_pur.erreurs_etape(brut, "piece", proposee["cle"]))
@@ -459,6 +491,33 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
         if not self._b.pieces:
             self._b.zones = [{"nom": "Toute la maison", "code": flux_pur.CODE_ZONE_DEFAUT, "pieces": []}]
             return await self.async_step_calendrier_choix()
+        if self._pac and len(self._unites_choisies()) > 1:
+            return await self.async_step_pac_groupes()
+        return await self.async_step_zones_choix()
+
+    # ------------------------------------------------------------ 8 bis. pompe à chaleur : groupes extérieurs
+    def _unites_choisies(self):
+        """[(unité, nom d'usage)] des pièces déjà saisies."""
+        return [(u, pac.nom_unite(p.get("nom") or c, i)) for c, p in self._b.pieces.items()
+                for i, u in enumerate(pac.unites_de_piece(p), start=1)]
+
+    async def async_step_pac_groupes(self, user_input=None):
+        """Un seul groupe extérieur (cas ordinaire), ou plusieurs ?"""
+        if user_input is None:
+            return self._montrer("pac_groupes", flux_pur.f_pac_groupes())
+        if user_input.get("plusieurs_groupes"):
+            return await self.async_step_pac_regroupement()
+        self._pac_groupes = {}
+        return await self.async_step_zones_choix()
+
+    async def async_step_pac_regroupement(self, user_input=None):
+        champs = flux_pur.f_pac_regroupement(self._unites_choisies())
+        if user_input is None:
+            return self._montrer("pac_regroupement", champs)
+        err = pac.erreurs_groupes(user_input)
+        if err:
+            return self._montrer("pac_regroupement", flux_pur.avec_valeurs(champs, flux_pur.nettoyer(user_input)), err)
+        self._pac_groupes = {g: list(user_input["groupe_" + g]) for g in pac.GROUPES_CHOIX if user_input.get("groupe_" + g)}
         return await self.async_step_zones_choix()
 
     async def async_step_zones_choix(self, user_input=None):
@@ -527,7 +586,7 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
                     volets = True
         services = flux_pur.services_notification((self._reg or {}).get("services"))
         volets = volets or self._volets_pilotes
-        champs = flux_pur.f_options(services, None, humidite, volets, self._electrique)
+        champs = flux_pur.f_options(services, None, humidite, volets, self._sans_eau)
         if user_input is None:
             return self._montrer("options", champs)
         opt, notif = flux_pur.sections_options(user_input)
@@ -579,6 +638,11 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
         data, options, sous = self._b.entree()
         if self._volets_reglages is not None:
             options[volets_ha.CLE_OPTIONS] = self._volets_reglages
+        if self._pac:
+            # Après un retour en arrière, une unité citée dans un groupe a pu être retirée de sa pièce.
+            choisies = [u for u, _nom in self._unites_choisies()]
+            groupes = {g: [u for u in unites if u in choisies] for g, unites in self._pac_groupes.items()}
+            options[pac.CLE_OPTIONS] = {"groupes": {g: unites for g, unites in groupes.items() if unites}, "clim": {"active": False}}
         if getattr(self, "_securite_acceptee_le", None):
             data[flux_pur.CLE_SECURITE_ACCEPTEE] = self._securite_acceptee_le
         if getattr(self, "_actif_depuis", None):
@@ -590,7 +654,7 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
 
 
 @activer_retour
-class OptionsChauffage(_AdaptateurCalendrier, FluxCalendrierMixin, FormulaireMixin, OptionsFlow):
+class OptionsChauffage(_AdaptateurCalendrier, FluxCalendrierMixin, OptionsPresenceMixin, FormulaireMixin, OptionsFlow):
     """Options : menu de réglages, mode de marche, import de fiche ; mise en service et mémoire (lot 6)."""
 
     def __init__(self):
@@ -610,6 +674,10 @@ class OptionsChauffage(_AdaptateurCalendrier, FluxCalendrierMixin, FormulaireMix
         return self.async_create_entry(data=opts)
 
     # ---------------------------------------------------------------- outils
+    def _type_chauffage(self):
+        """Seule la pompe à chaleur a des images propres dans ces écrans (celles de l'électrique sont choisies par leurs flux)."""
+        return radiateurs_electriques.TYPE_PAC if pac.est_pac(self._opts()) else None
+
     def _opts(self):
         return copy.deepcopy(dict(self.config_entry.options))
 
@@ -646,12 +714,16 @@ class OptionsChauffage(_AdaptateurCalendrier, FluxCalendrierMixin, FormulaireMix
     # ---------------------------------------------------------------- menu
     async def async_step_init(self, user_input=None):
         self._calendrier_entite = (self._opts().get("calendrier") or {}).get("entite")      # proposé au choix « existant »
-        if radiateurs_electriques.est_electrique(self._opts()):
-            entrees = ["meteo", "calendrier"]          # radiateurs électriques : ni chaudière ni têtes à régler
+        opts = self._opts()
+        essai = "essai_tetes"
+        if radiateurs_electriques.sans_eau(opts):
+            entrees = ["meteo", "calendrier"]          # radiateurs électriques et pompe à chaleur : ni chaudière ni têtes à régler
+            essai = "essai_pac" if pac.est_pac(opts) else "essai_radiateurs"
+            if pac.est_pac(opts) and len(self._unites()) > 1:
+                entrees.append("pac_groupes")
         else:
             entrees = ["constat", "chaudiere", "tetes", "meteo", "calendrier"]
-        essai = "essai_radiateurs" if radiateurs_electriques.est_electrique(self._opts()) else "essai_tetes"
-        entrees += ["options", "volets", "avance", "mode", "mise_en_service", essai, "memoire", "importer_fiche"]
+        entrees += ["options", "volets"] + self._entrees_presence() + ["avance", "mode", "mise_en_service", essai, "memoire", "importer_fiche"]
         return self._montrer_menu("init", entrees)
 
     # ---------------------------------------------------------------- ce que l'intégration a trouvé
@@ -698,6 +770,31 @@ class OptionsChauffage(_AdaptateurCalendrier, FluxCalendrierMixin, FormulaireMix
                 o[decalage_tetes.CLE_OPTION] = {"actif": choix}
         return await self._etape("tetes", champs, appliquer, user_input, "tetes", pl)
 
+    # ---------------------------------------------------------------- pompe à chaleur : groupes extérieurs
+    def _unites(self):
+        return [(u.entite, u.nom) for u in pac_ha.unites_de_entree(self.config_entry)]
+
+    def _enregistrer_groupes(self, groupes):
+        opts = self._opts()
+        opts[pac.CLE_OPTIONS] = dict(pac.reglages(opts), groupes=groupes)
+        return self.async_create_entry(data=opts)
+
+    async def async_step_pac_groupes(self, user_input=None):
+        if user_input is None:
+            return self._montrer("pac_groupes", flux_pur.f_pac_groupes(pac.groupes_saisis(self._opts())))
+        if user_input.get("plusieurs_groupes"):
+            return await self.async_step_pac_regroupement()
+        return self._enregistrer_groupes({})
+
+    async def async_step_pac_regroupement(self, user_input=None):
+        champs = flux_pur.f_pac_regroupement(self._unites(), pac.groupes_saisis(self._opts()))
+        if user_input is None:
+            return self._montrer("pac_regroupement", champs)
+        err = pac.erreurs_groupes(user_input)
+        if err:
+            return self._montrer("pac_regroupement", flux_pur.avec_valeurs(champs, flux_pur.nettoyer(user_input)), err)
+        return self._enregistrer_groupes({g: list(user_input["groupe_" + g]) for g in pac.GROUPES_CHOIX if user_input.get("groupe_" + g)})
+
     # ---------------------------------------------------------------- météo
     async def async_step_meteo(self, user_input=None):
         opts = self._opts()
@@ -726,7 +823,7 @@ class OptionsChauffage(_AdaptateurCalendrier, FluxCalendrierMixin, FormulaireMix
         for s in courantes["notifications"]:
             if s not in services:
                 services.append(s)
-        champs = flux_pur.f_options(services, courantes, electrique=radiateurs_electriques.est_electrique(opts))
+        champs = flux_pur.f_options(services, courantes, electrique=radiateurs_electriques.sans_eau(opts))
 
         def appliquer(o, saisie):
             o["options"], o["notifications"] = flux_pur.sections_options(saisie, o.get("options"))
@@ -781,6 +878,10 @@ class OptionsChauffage(_AdaptateurCalendrier, FluxCalendrierMixin, FormulaireMix
         """Même écran que `mise_en_service` pour des radiateurs électriques (textes sans têtes ni chaudière)."""
         return await self._deleguer("mise_en_service", user_input)
 
+    async def async_step_mise_en_service_pac(self, user_input=None):
+        """Même écran que `mise_en_service` pour une pompe à chaleur."""
+        return await self._deleguer("mise_en_service", user_input)
+
     # ---------------------------------------------------------------- essai des têtes (lot 8)
     async def async_step_essai_tetes(self, user_input=None):
         return await self._deleguer("essai_tetes", user_input, ".flux_essai_tetes")
@@ -799,6 +900,16 @@ class OptionsChauffage(_AdaptateurCalendrier, FluxCalendrierMixin, FormulaireMix
         return await self._deleguer("essai_tetes_en_cours", user_input, ".flux_essai_tetes")
 
     async def async_step_essai_radiateurs_rapport(self, user_input=None):
+        return await self._deleguer("essai_tetes_rapport", user_input, ".flux_essai_tetes")
+
+    # Mêmes écrans pour une pompe à chaleur : essai court du chauffage de chaque unité.
+    async def async_step_essai_pac(self, user_input=None):
+        return await self._deleguer("essai_tetes", user_input, ".flux_essai_tetes")
+
+    async def async_step_essai_pac_en_cours(self, user_input=None):
+        return await self._deleguer("essai_tetes_en_cours", user_input, ".flux_essai_tetes")
+
+    async def async_step_essai_pac_rapport(self, user_input=None):
         return await self._deleguer("essai_tetes_rapport", user_input, ".flux_essai_tetes")
 
     @callback

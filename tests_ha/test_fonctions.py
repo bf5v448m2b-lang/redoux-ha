@@ -67,7 +67,8 @@ async def test_lire_les_fonctions_chauffage_a_eau(hass, services_simules):
     entree = await installer(hass)
     lecture = await appeler(hass, "fonctions_lire")
     assert lecture["type_chauffage"] == "plancher" and lecture["rechargement"] is False
-    assert [f["cle"] for f in lecture["fonctions"]] == ["gaz", "volets", "humidite", "piles", "essais", "exterieur", "notifications"]
+    assert [f["cle"] for f in lecture["fonctions"]] == [        # pas de délestage sans radiateur électrique
+        "gaz", "volets", "presence", "humidite", "piles", "essais", "exterieur", "notifications"]
     for f in lecture["fonctions"]:
         assert f["titre"] and f["phrase"] and f["prerequis"] and f["etat_prerequis"]
         texte = " ".join([f["titre"], f["phrase"], f["prerequis"]] + f["etat_prerequis"] + [c["nom"] for c in f["choix"]])
@@ -93,7 +94,8 @@ async def test_lire_electrique_sans_gaz(hass, services_simules):
     await hass.async_block_till_done()
     lecture = await appeler(hass, "fonctions_lire")
     assert lecture["type_chauffage"] == "electrique"
-    assert [f["cle"] for f in lecture["fonctions"]] == ["volets", "humidite", "piles", "essais", "exterieur", "notifications"]
+    assert [f["cle"] for f in lecture["fonctions"]] == [
+        "delestage", "volets", "presence", "humidite", "piles", "essais", "exterieur", "notifications"]
     with pytest.raises(ServiceValidationError) as err:
         await regler(hass, "gaz", True, {"prix_kwh": 0.1})
     assert err.value.translation_key == "fonction_indisponible"

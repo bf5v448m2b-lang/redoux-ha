@@ -12,7 +12,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo, Entity
 from homeassistant.helpers.event import async_call_later
 
-from . import config_modele, decouverte, descriptions
+from . import config_modele, decouverte, descriptions, pac
 from .const import DOMAIN, TITRE
 from .moteur import chauffage_fiche
 from .moteur_ha import fiche_depuis_entree
@@ -94,7 +94,10 @@ def appareils_piles(moteur):
         fiche, erreurs = chauffage_fiche.charger(fiche_depuis_entree(moteur.entry))
         if erreurs:
             return {}
-        return chauffage_fiche.appareils_piles(fiche)
+        appareils = chauffage_fiche.appareils_piles(fiche)
+        if pac.est_pac(moteur.entry.options):      # unités branchées sur le secteur : seuls les thermomètres ont une pile
+            appareils = {cle: a for cle, a in appareils.items() if a["famille"] != "tete"}
+        return appareils
     except Exception:
         _LOGGER.exception("appareils des piles illisibles")
         return {}

@@ -153,6 +153,22 @@ etat.attributes["suite"].append(2)
 check(v.suite == [1], "les attributs sont copiés (pas de partage avec HA)")
 check(decisions.valeur_depuis_etat(runtime, None) is None, "état absent : None")
 
+print("--- Avertissements écrits pour une chaudière ---")
+source = open(os.path.join(moteur_importable.DOSSIER_INTEGRATION, "moteur", "garde_fou.py"), encoding="utf-8").read()
+check('"%s"' % decisions.TITRE_RESUME in source and decisions.GAZ_TROP_TOT in source, "ces textes sont toujours dans le moteur")
+RESUME = {"title": decisions.TITRE_RESUME, "message": "Chaudière aujourd'hui : 0 h 00 de marche, 0 démarrage(s)."}
+AVANCE = {"title": "Préchauffe trop tôt : séjour", "message": "séjour a atteint 21 °C 70 min avant le CONFORT de 07:00 : gaz dépensé trop tôt."}
+SANS = {"chaudiere": {"commande": "aucune"}}
+for options, garde, texte in ((SANS, False, "chaudière autonome sans capteur de marche"), (dict(SANS, type_chauffage="electrique"), False, "radiateurs électriques"),
+                              (dict(SANS, type_chauffage="pac"), False, "pompe à chaleur"),
+                              ({"chaudiere": {"commande": "aucune", "marche": "binary_sensor.marche"}}, True, "chaudière autonome suivie"),
+                              ({"chaudiere": {"commande": "relais", "relais": "switch.relais"}}, True, "chaudière commandée"), ({}, True, "options vides")):
+    check((decisions.adapter_avertissement("notify", RESUME, options) == RESUME) == garde, "résumé du soir, %s : %s" % (texte, "envoyé" if garde else "sans objet"))
+check(decisions.adapter_avertissement("notify", AVANCE, dict(SANS, type_chauffage="electrique"))["message"].endswith("énergie dépensée trop tôt.")
+      and decisions.adapter_avertissement("notify", AVANCE, SANS) == AVANCE and "gaz" in AVANCE["message"], "préchauffe trop tôt : pas de gaz sans chaudière à gaz")
+check(decisions.adapter_avertissement("climate", {"entity_id": "climate.x"}, SANS) == {"entity_id": "climate.x"}
+      and decisions.adapter_avertissement("persistent_notification", {"notification_id": "x"}, SANS) == {"notification_id": "x"}, "les autres appels passent tels quels")
+
 print("--- Consignes initiales et dates ---")
 check(decisions.reglages_initiaux({"consignes": {"confort": 20, "eco": 17.5, "absent": 14, "hors_gel": 10}}) ==
       {"input_number.chauffage_confort": "20.0", "input_number.chauffage_eco": "17.5",
