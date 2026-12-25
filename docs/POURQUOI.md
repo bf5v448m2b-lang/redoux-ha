@@ -45,6 +45,12 @@ Les quatre premiers points concernent le chauffage à eau.
 - **Chauffe sans effet comptée depuis le minimum.** Une pièce qui descend d'abord un peu ne doit pas être punie.
 - **Un garde-fou qui alerte sans piloter.** Un second régulateur créerait un second chef.
 
+## Pompe à chaleur
+
+- **La télécommande décide.** La personne dans la pièce sait ce qu'elle ressent : un écart d'un degré est accepté, au-delà la consigne revient après 3 minutes.
+- **Un seul mode par groupe extérieur.** Deux unités en chaud et en froid ne peuvent pas tourner ensemble.
+- **L'aération n'est jamais supposée.** Personne n'aère à coup sûr, ni pendant que la climatisation tourne.
+
 ## Pièces et logiciel
 
 - **Pièces ouvertes sur une autre.** Chauffer une chaudière pour une petite pièce coûte plus qu'il ne rapporte.

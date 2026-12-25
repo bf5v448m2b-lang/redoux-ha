@@ -107,4 +107,6 @@ C'est bon quand « Où en êtes-vous ? » annonce « Étape 3 sur 3 : piloter »
 | « Un radiateur a échoué à l'essai » | Relais injoignable | Refaites l'essai, sinon confirmez dans **Mise en service**. |
 | « Les radiateurs ont été coupés par sécurité » | L'intégration est désactivée | Réactivez-la dans **Paramètres, Appareils et services**. |
 
+Le disjoncteur saute souvent ? Voir le délestage dans [PRESENCE.md](PRESENCE.md).
+
 Suite : [UTILISATION.md](UTILISATION.md).

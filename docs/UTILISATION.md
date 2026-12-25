@@ -6,7 +6,7 @@ Ouvrez **Chauffage** dans la barre latérale.
 
 ![Les onglets du panneau Chauffage et ce qu'on y fait](images/panneau.svg)
 
-Un onglet par fonction facultative active s'ajoute avant **Fonctions**.
+Un onglet par fonction facultative active s'ajoute avant **Fonctions**. Avec une pompe à chaleur, l'onglet **Pompe à chaleur** est toujours là.
 
 ## La semaine habituelle
 
@@ -36,10 +36,13 @@ Avec un calendrier en ligne (iCloud, Google, CalDAV), ajoutez ou modifiez l'év�
 
 Onglet **Maison**, carte « Consignes » : Confort, Éco, Absent, Hors-gel. La carte « Réglages » porte **Chauffage général** (tout couper), **Pilotage réel** et **Apprentissage**, puis les réglages fins : **Durée minimale d'un cycle**, **Baisse fenêtre ouverte**, **Durée fenêtre ouverte** et **Attente du soleil**.
 
+Avec une pompe à chaleur, les températures de la climatisation se règlent dans l'onglet **Pompe à chaleur**.
+
 ## Les fonctions facultatives
 
 Onglet **Fonctions** : une carte par fonction, avec à quoi elle sert et ce qu'il faut. Appuyez sur **Activer**, **Enregistrer les choix** ou **Désactiver**. L'intégration se recharge en quelques secondes, sans redémarrer Home Assistant. Désactiver une fonction garde ce qu'elle a appris.
 
+- **Climatisation** (pompe à chaleur) : voir [GUIDE_PAC.md](GUIDE_PAC.md).
 - **Volets roulants** : voir [VOLETS.md](VOLETS.md).
 - **Présence**, et **Délestage** des radiateurs électriques : voir [PRESENCE.md](PRESENCE.md), avec le Confort temporaire.
 - **Humidité** : repère douches et nuits dans les pièces avec un capteur d'humidité.
@@ -84,7 +87,25 @@ Les alertes apparaissent dans **Paramètres, Réparations**.
 > | L'intégration ne tourne plus | Réactivez-la dans **Paramètres, Appareils et services**. |
 > | Une automatisation touche à un relais de radiateur | Désactivez-la : elle contredit l'intégration. |
 
+> **Pompe à chaleur**
+>
+> | Alerte | Que faire |
+> |---|---|
+> | Une unité a échoué à l'essai | Refaites l'essai, ou confirmez dans **Mise en service**. |
+> | Une unité ne suit pas les ordres, ou est injoignable | Essayez la télécommande, puis vérifiez le wifi et la liaison. |
+> | Une programmation ou le mode vacances du fabricant est allumé | Éteignez-le dans l'application du fabricant. |
+> | Une automatisation touche à une unité | Désactivez-la : elle contredit l'intégration. |
+> | Deux unités sont réglées dans des modes opposés | Mettez-les dans le même mode, ou éteignez l'une des deux. |
+> | La climatisation tourne sans rafraîchir | Fermez fenêtres et portes, éteignez Econo et l'œil intelligent. |
+> | Une unité tenue à la main laisse une pièce froide | **Rendre la main à Redoux**, onglet **Pompe à chaleur**. |
+> | Nombre d'ordres du jour atteint | Rien : tout reprend à minuit. |
+> | Redoux ne pilote plus vos unités | Réactivez l'intégration : les unités gardent leur dernier réglage. |
+
 ## Questions fréquentes
+
+### La pièce tient-elle sa température ?
+
+Onglet **Pièces**, **Dernières 24 heures** : l'écart habituel et le plus grand dépassement pendant le Confort. La première heure de chaque Confort ne compte pas.
 
 ### Pourquoi une pièce ne chauffe pas ?
 

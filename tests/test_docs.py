@@ -32,8 +32,8 @@ def sans_encadres(texte):
 
 
 # Longueurs maximales (mots).
-LIMITES = {"docs/GUIDE_EAU.md": 1100, "docs/GUIDE_ELECTRIQUE.md": 900, "docs/GUIDE_PAC.md": 1550, "docs/UTILISATION.md": 1000, "docs/VOLETS.md": 900, "docs/PRESENCE.md": 700,
-           "docs/MATERIEL_EAU.md": 1100, "docs/FONCTIONNEMENT.md": 2200, "docs/POURQUOI.md": 900, "README.md": 450}
+LIMITES = {"docs/GUIDE_EAU.md": 1100, "docs/GUIDE_ELECTRIQUE.md": 900, "docs/GUIDE_PAC.md": 1550, "docs/UTILISATION.md": 1200, "docs/VOLETS.md": 950, "docs/PRESENCE.md": 700,
+           "docs/MATERIEL_EAU.md": 1100, "docs/FONCTIONNEMENT.md": 2200, "docs/POURQUOI.md": 900, "README.md": 500}
 for f, m in LIMITES.items():
     texte = lire(f)
     if f == "README.md":     # hors blocs de sécurité

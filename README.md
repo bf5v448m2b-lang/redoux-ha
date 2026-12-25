@@ -16,6 +16,11 @@ Vous dites quand vous voulez avoir chaud. Redoux apprend comment chaque pièce c
 
 Au départ, rien n'est commandé : l'intégration observe et note ce qu'elle aurait fait. Vous activerez le pilotage réel plus tard, quand ses décisions vous paraîtront justes.
 
+**Nouveau en 0.4.0**
+
+- **Présence (facultatif).** Quelqu'un est là en dehors des heures prévues : sa zone passe en Confort.
+- **Pompe à chaleur.** Vos splits chauffent et, si vous le voulez, rafraîchissent. La télécommande reste à vous. Testé en simulation seulement.
+
 **Version bêta.** Relisez ses décisions en simulation avant de lui confier votre chauffage.
 
 ![Du matériel au pilotage réel, en sept étapes](docs/images/parcours.svg)
@@ -30,7 +35,7 @@ Il faut Home Assistant 2026.12 ou plus récent, une clé Zigbee et un thermomèt
 | Radiateurs électriques | [GUIDE_ELECTRIQUE.md](docs/GUIDE_ELECTRIQUE.md) |
 | Pompe à chaleur air/air (splits), testée en simulation seulement | [GUIDE_PAC.md](docs/GUIDE_PAC.md) |
 
-Ensuite : [UTILISATION.md](docs/UTILISATION.md) au quotidien, [VOLETS.md](docs/VOLETS.md) pour les volets, [MATERIEL_EAU.md](docs/MATERIEL_EAU.md) pour les détails du matériel à eau, [FONCTIONNEMENT.md](docs/FONCTIONNEMENT.md) et [POURQUOI.md](docs/POURQUOI.md) pour comprendre.
+Ensuite : [UTILISATION.md](docs/UTILISATION.md) au quotidien, [VOLETS.md](docs/VOLETS.md) pour les volets, [PRESENCE.md](docs/PRESENCE.md) pour la présence et le délestage, [MATERIEL_EAU.md](docs/MATERIEL_EAU.md) pour les détails du matériel à eau, [FONCTIONNEMENT.md](docs/FONCTIONNEMENT.md) et [POURQUOI.md](docs/POURQUOI.md) pour comprendre.
 
 ## Sécurité
 

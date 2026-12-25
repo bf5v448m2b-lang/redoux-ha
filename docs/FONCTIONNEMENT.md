@@ -12,6 +12,10 @@ L'intégration décide quand allumer pour atteindre la température demandée à
 >
 > L'intégration commande un relais par radiateur. Il n'y a ni chaudière ni tête. Elle crée une commande par relais : une consigne d'ouverture ferme le relais, une consigne de fermeture l'ouvre. Avec une consigne intermédiaire, le relais suit le thermomètre de la pièce ; sans mesure, il reste ouvert. En observation, tout ordre est refusé.
 
+> **Pompe à chaleur air/air**
+>
+> Le calcul décide quand et à combien chauffer chaque pièce, puis traduit cela en ordres aux unités, qui règlent elles-mêmes leur puissance. Les unités d'un même groupe extérieur sont toutes en chaud ou toutes en froid. La télécommande garde la priorité ([GUIDE_PAC.md](GUIDE_PAC.md)). Testé en simulation seulement.
+
 ## Les quatre rôles
 
 | Rôle | Ce qu'il fait |
@@ -115,6 +119,10 @@ Les réglages chiffrés prennent une valeur conseillée à leur création. Exemp
 >
 > Le relais n'est jamais fermé sans qu'une tête soit confirmée ouverte par son état, jamais par la consigne affichée. À l'arrêt, le relais s'ouvre d'abord, puis les têtes se ferment, pour ne pas faire tourner le circulateur contre des vannes fermées. Un relais fermé à la main sans demande de chauffe est rouvert. Une minuterie interne facultative ouvre le relais seul si Home Assistant tombe.
 
+> **Pompe à chaleur air/air**
+>
+> Sous 8 °C dans une pièce, une unité pilotée repart en chauffage. Les ordres du jour sont limités. Si Home Assistant s'arrête, chaque unité garde son dernier réglage.
+
 > **Radiateurs électriques**
 >
 > Au démarrage, rien n'est commandé : la consigne s'aligne sur l'état réel du relais. Si l'intégration est désactivée en mode actif, les relais allumés sont ouverts.
@@ -123,6 +131,9 @@ Les réglages chiffrés prennent une valeur conseillée à leur création. Exemp
 
 Chacune s'active depuis l'onglet **Fonctions**. Désactiver une fonction retire seulement son option : mémoire, relevés et historique sont gardés.
 
+- **Présence** : une personne sur place passe sa zone en Confort jusqu'à 14 h, ou jusqu'au soir ([PRESENCE.md](PRESENCE.md)). Le **Confort temporaire** le fait à la demande.
+- **Délestage** (radiateurs électriques) : quand la maison consomme trop, les pièces les moins froides attendent.
+- **Climatisation** (pompe à chaleur) : suit la même grille ; Confort veut dire frais l'été.
 - **Humidité** : repère cuisson, douche, aération et occupation, pour écarter des mesures et ne pas chauffer pour rien.
 - **Volets** : lus pour le soleil, pilotés si vous le demandez ([VOLETS.md](VOLETS.md)).
 - **Piles et signal** : suit la tension, reconnaît la chimie, apprend l'autonomie réelle et prévient avant l'arrêt. Il note aussi la qualité du signal Zigbee de chaque appareil. RSSI : bon à −65 dBm ou plus, correct à −75, faible à −85. Sans RSSI, LQI : bon à 150 ou plus, correct à 100, faible à 50.

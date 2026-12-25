@@ -43,7 +43,7 @@ L'onglet **Volets** affiche **Période chaude** si une protection est prévue, *
 
 La prévision utilise ce que l'intégration a appris de chaque pièce, sinon une estimation d'après ses vitres. Elle ne compte jamais sur une aération. Sans prévisions horaires, seules les fortes chaleurs comptent.
 
-Un volet piloté par l'intégration « Protection thermique » n'est protégé du soleil que par elle.
+Redoux n'envoie pas de message pour aérer. L'intégration [Protection thermique](https://github.com/bf5v448m2b-lang/protection-thermique-ha), à part, le fait : heures d'ouverture et de fermeture, chaque soir utile. Un volet qu'elle pilote n'est protégé du soleil que par elle.
 
 ## Les réglages
 
