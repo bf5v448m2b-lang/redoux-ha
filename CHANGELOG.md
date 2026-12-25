@@ -28,7 +28,7 @@ Protection solaire des volets, avec la période « Automatique » :
 - Les prévisions sans nébulosité, comme celles de Météo-France, sont prises en compte grâce au temps annoncé.
 - La « Période en cours » affiche la pièce concernée et la température prévue.
 - La protection solaire ne compte jamais sur l'aération. Les pertes de chaleur apprises l'été, fenêtres ouvertes, ne servent plus à la prévision : celles de l'hiver les remplacent.
-- Redoux laisse le soleil à l'intégration « Protection thermique » pour les volets qu'elle pilote.
+- Redoux laisse le soleil à l'intégration « À la fraîche » pour les volets qu'elle pilote.
 
 « Toujours chaude », « Toujours froide », l'ouverture du matin, la fermeture du soir, l'absence et les chaînes ne changent pas. Vos réglages sont conservés.
 

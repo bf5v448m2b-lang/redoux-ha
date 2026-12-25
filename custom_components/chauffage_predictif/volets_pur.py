@@ -13,7 +13,7 @@ Règles :
   Sans prévisions exploitables, l'ancienne détection de période prend le relais ;
 - période imposée ou détectée en secours, pour toute la maison : en période froide, le soleil entre toujours ; en période
   chaude, fermeture avant l'arrivée du soleil, réouverture quand il est passé ;
-- un volet dont l'intégration « Protection thermique » s'occupe (`ent["soleil_autre"]`) n'est ni fermé ni rouvert pour le
+- un volet dont l'intégration « À la fraîche » s'occupe (`ent["soleil_autre"]`) n'est ni fermé ni rouvert pour le
   soleil ici, et n'est pas ouvert tant qu'elle le garde fermé. Ses ordres ne sont jamais pris pour un geste ;
 - une action manuelle sur un volet interdit toute reprise pendant `RESPECT_MANUEL_H` ;
 - véto du matin : pendant la montée générale des volets, celui qui ferait surchauffer est refermé une fois ; si la
@@ -104,7 +104,7 @@ COMMANDE_EN_COURS_S = 90       # durée pendant laquelle « commande de volets e
 BALAYAGE_COUCHER_PAS_MIN = 5
 
 ETATS_OUVRABLES = ("open", "closed")
-GARDE_PAR_AUTRE = "gardé fermé contre le soleil par « Protection thermique »"
+GARDE_PAR_AUTRE = "gardé fermé contre le soleil par « À la fraîche »"
 
 # --- Fonctions activables (clé, nom d'usage, une phrase d'aide) ----------------------------------------------------
 FONCTIONS = (
@@ -652,7 +652,7 @@ def periode_du_plan(protection, ent, cfg, memoire, maintenant):
         delegues = volets_delegues(ent)[0]
         chaud = max(pieces, key=lambda p: p["sans"] - p["limite"]) if pieces else None
         if pilotes and not [e for e in pilotes if e not in delegues]:
-            raison = "l'intégration « Protection thermique » s'occupe du soleil"
+            raison = "l'intégration « À la fraîche » s'occupe du soleil"
         elif chaud is None:
             raison = "aucune fenêtre à protéger"
         elif chaud["raison"] == "froid":
@@ -864,7 +864,7 @@ def decider_volet(entite, cfg, ent, ctx, mv, maintenant):
     prevu = as_dict(ctx.get("protections")).get(entite)
     if delegue:
         solaire_actif, gains_voulus, prevu = False, True, None
-        raison = "le soleil est géré par « Protection thermique »"
+        raison = "le soleil est géré par « À la fraîche »"
     elif prevu is not None:
         expose, gains_voulus, raison = prevu["en_face"], not prevu["fermer"], prevu["raison"]
     if prevu is None and ctx.get("protections_actives"):

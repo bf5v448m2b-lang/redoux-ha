@@ -1,5 +1,5 @@
 """Protection solaire en période « Automatique » dans HA : prévisions horaires sans nébulosité, limite réglée, prévisions perdues, et
-voisinage avec l'intégration « Protection thermique » (ordres partagés, soleil délégué)."""
+voisinage avec l'intégration « À la fraîche » (ordres partagés, soleil délégué)."""
 import datetime as dt
 
 from custom_components.chauffage_predictif import descriptions, volets_ha
@@ -75,11 +75,11 @@ async def test_soleil_laisse_a_l_autre_integration(hass, services_simules, cover
     """En réel, elle seule protège ses volets ; en simulation, ou une fois retirée, Redoux protège comme avant."""
     entree, moteur, volets = await monter(hass, "actif", services_simules, covers, reel_volets=True, reglages={"periode": "auto", "plafond_chaud": 25.0})
     brancher(moteur)
-    soleil = {"par": "protection_thermique", "reel": True, "pilotes": [SEJOUR, CHAMBRE], "fermes": [SEJOUR]}
+    soleil = {"par": "a_la_fraiche", "reel": True, "pilotes": [SEJOUR, CHAMBRE], "fermes": [SEJOUR]}
     hass.data.setdefault(COORDINATION, {"ordres": {}})["soleil"] = soleil
     await volets.async_cycle()
     assert covers["close"] == [] and covers["open"] == []
-    assert "Protection thermique" in volets.publication["periode_raison"]
+    assert "À la fraîche" in volets.publication["periode_raison"]
     poser_volets(hass, "closed")                                                     # un matin, volets fermés
     await hass.async_block_till_done(wait_background_tasks=True)                     # les passages déclenchés par ce changement
     volets.memoire = {"pilotage_reel": True}
@@ -100,7 +100,7 @@ async def test_soleil_laisse_a_l_autre_integration(hass, services_simules, cover
 async def test_ordre_de_l_autre_integration_n_est_pas_un_geste(hass, services_simules, covers, freezer):
     entree, moteur, volets = await monter(hass, "actif", services_simules, covers, reel_volets=True, reglages={"periode": "froide"})
     await volets.async_cycle()
-    hass.data[COORDINATION]["ordres"][SEJOUR] = {"h": ete(7, 1), "etat": "closed", "par": "protection_thermique"}
+    hass.data[COORDINATION]["ordres"][SEJOUR] = {"h": ete(7, 1), "etat": "closed", "par": "a_la_fraiche"}
     moteur.horloge = lambda: ete(7, 2)
     freezer.move_to(ete(7, 2))                                                       # l'heure du changement compte
     hass.states.async_set(SEJOUR, "closed", {"current_position": 0})

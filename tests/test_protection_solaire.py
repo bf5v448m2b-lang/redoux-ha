@@ -1,5 +1,5 @@
 """Banc de la protection solaire en période « Automatique » : copie exacte du cœur, modèle tiré du moteur, températures de repli,
-Météo-France sans nébulosité, mi-saison, froid, réouverture, voisinage avec « Protection thermique ». Monde simulé, sans HA."""
+Météo-France sans nébulosité, mi-saison, froid, réouverture, voisinage avec « À la fraîche ». Monde simulé, sans HA."""
 import datetime as dt
 import hashlib
 import importlib
@@ -31,10 +31,10 @@ def t(mois, jour, h, m=0):
     return dt.datetime(2043, mois, jour, h, m, tzinfo=PARIS)
 
 
-print("--- Cœur : copie exacte de « Protection thermique » ---")
+print("--- Cœur : copie exacte de « À la fraîche » ---")
 EMPREINTE = "eb5d2210f2f6fef9"             # 16 premiers caractères
 COPIE = os.path.join(moteur_importable.DOSSIER_INTEGRATION, "protection_coeur.py")
-ORIGINAL = os.path.join(ICI, "..", "..", "protection_thermique", "custom_components", "protection_thermique", "coeur.py")
+ORIGINAL = os.path.join(ICI, "..", "..", "a_la_fraiche", "custom_components", "a_la_fraiche", "coeur.py")
 contenu = open(COPIE, "rb").read()
 if os.path.exists(ORIGINAL):
     check(contenu == open(ORIGINAL, "rb").read(), "protection_coeur.py identique à coeur.py")
@@ -336,13 +336,13 @@ check(pub["volets"][OUEST]["raison_gains"].startswith("fermeture prévue vers 1"
 cmd, _p = Monde("closed").passe(t(5, 12, 7, 35), 19.0, 9, 16)
 check((EST, OUVRIR) in cmd, "sans besoin de protection : ouverture normale")
 
-print("--- « Protection thermique » s'occupe du soleil ---")
+print("--- « À la fraîche » s'occupe du soleil ---")
 tout = {"pilotes": list(VOLETS), "fermes": [EST]}
 for periode in ("auto", "chaude"):
     cmd, pub = Monde().passe(juillet, 26.0, 21, 35, cfg=configuration(periode=periode), soleil_autre=tout)
     check(cmd == [], "période %s : aucune fermeture pour le soleil" % periode)
 _c, pub = Monde().passe(juillet, 26.0, 21, 35, soleil_autre=tout)
-check(pub["periode"] == "froide" and "Protection thermique" in pub["periode_raison"], pub["periode_raison"])
+check(pub["periode"] == "froide" and "À la fraîche" in pub["periode_raison"], pub["periode_raison"])
 mo = Monde()
 mo.passe(juillet, 26.0, 21, 35)
 check(mo.etats[EST][0] == "closed", "fermé par Redoux avant la prise en charge")
@@ -350,7 +350,7 @@ cmd, _p = mo.passe(t(7, 14, 16), 26.0, 21, 35, soleil_autre={"pilotes": [EST], "
 check(EST not in [c[0] for c in cmd] and (NUIT, OUVRIR) in cmd, "pas de réouverture solaire d'un volet pris en charge, les autres suivent")
 mo = Monde("closed")
 cmd, pub = mo.passe(t(7, 14, 9, 30), 26.0, 21, 35, soleil_autre=tout)
-check(sorted(cmd) == [(NUIT, OUVRIR), (OUEST, OUVRIR)] and "Protection thermique" in pub["volets"][EST]["motif"], "matin : le volet gardé reste fermé")
+check(sorted(cmd) == [(NUIT, OUVRIR), (OUEST, OUVRIR)] and "À la fraîche" in pub["volets"][EST]["motif"], "matin : le volet gardé reste fermé")
 check(pub["protections_actives"] == ["Baie est"], "il est affiché comme fermé pour le soleil")
 cmd, _p = mo.passe(t(7, 14, 15), 26.0, 21, 35, soleil_autre={"pilotes": list(VOLETS), "fermes": []})
 check(cmd == [(EST, OUVRIR)], "soleil passé : l'ouverture du matin reprend")

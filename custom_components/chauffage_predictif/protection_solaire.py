@@ -1,7 +1,7 @@
 """Protection solaire en période « Automatique » : traduit la maison de Redoux pour le cœur `protection_coeur` (budget de soleil
 de chaque pièce sur deux jours) et rend une réponse simple par volet. Décisions PURES : ni Home Assistant, ni entrée-sortie.
 
-`protection_coeur.py` est la copie exacte du cœur de l'intégration « Protection thermique » : ne pas le modifier ici.
+`protection_coeur.py` est la copie exacte du cœur de l'intégration « À la fraîche » : ne pas le modifier ici.
 
 L'aération n'est jamais tenue pour acquise : la prévision se fait fenêtres fermées. Si quelqu'un a aéré, la mesure le montre au
 passage suivant.

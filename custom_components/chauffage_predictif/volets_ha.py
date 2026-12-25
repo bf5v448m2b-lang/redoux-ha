@@ -45,7 +45,7 @@ RELECTURE_PREVISIONS_JOUR = dt.timedelta(hours=3)
 RETENTATIVE_PREVISIONS_JOUR = dt.timedelta(minutes=15)
 DELAI_LECTURE_S = 30
 
-# Partagé avec l'intégration « Protection thermique » : {"ordres": {entité: {h, etat, par}}, "soleil": {par, reel, pilotes, fermes}}.
+# Partagé avec l'intégration « À la fraîche » : {"ordres": {entité: {h, etat, par}}, "soleil": {par, reel, pilotes, fermes}}.
 CLE_COORDINATION = "volets_coordination"
 
 ID_AUTRE_PILOTE = "volets_autre_pilote"
