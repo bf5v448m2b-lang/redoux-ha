@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 0.4.1 (bêta)
+
+- L'intégration des volets et de l'aération, auparavant « Protection thermique », s'appelle maintenant [« À la fraîche »](https://github.com/bf5v448m2b-lang/a-la-fraiche-ha). Redoux emploie ce nom dans les raisons affichées pour les volets.
+- Documentation complétée : pompe à chaleur, présence, bilan sur 24 heures.
+- Le chauffage et vos réglages ne changent pas.
+
 ## 0.4.0 (bêta)
 
 Nouveau type de chauffage, la pompe à chaleur air/air (splits). Elle a été testée en simulation, jamais sur un vrai appareil : voir [GUIDE_PAC.md](docs/GUIDE_PAC.md).
