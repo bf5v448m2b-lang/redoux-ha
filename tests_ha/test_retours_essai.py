@@ -2,7 +2,9 @@
 modification après la configuration. Le pré-remplissage du calendrier a ses propres tests."""
 import copy
 
+import pytest
 from homeassistant import config_entries
+from homeassistant.helpers import device_registry as dr
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from homeassistant.data_entry_flow import FlowResultType
 
@@ -118,6 +120,101 @@ async def test_retour_entre_pieces_et_zones(hass, services_simules):
     zones = {s.unique_id: sorted(s.data["pieces"]) for s in entree.subentries.values() if s.subentry_type == "zone"}
     assert zones == {"ZJ": ["sejour"], "NU": ["bureau", "chambre"]}
     assert entree.options["calendrier"]["entite"] == "calendar.cal_test"
+
+
+async def _jusqu_a(hass, r, arret, surcharge, numero=None):
+    for _ in range(40):
+        if r["step_id"] == arret and numero in (None, r["description_placeholders"].get("numero")):
+            return r
+        saisie = {k: v for k, v in valeurs_proposees(r["data_schema"]).items() if k != "revenir"}
+        saisie.update(surcharge.get(r["step_id"], {}))
+        r = await etape(hass, r["flow_id"], saisie)
+    raise AssertionError("écran jamais atteint : " + arret)
+
+
+def _affiche(r):
+    """Valeurs affichées à l'écran, sections dépliées."""
+    return flux_pur.aplatir(valeurs_proposees(r["data_schema"]))
+
+
+SURCHARGE = {"securite": {"securite_lue": True}, "besoins": {"type_chauffage": "radiateurs", "volets_pilotes": True},
+             "calendrier_choix": {"mode": "existant"}, "calendrier_existant": {"calendrier": "calendar.cal_test"}}
+
+
+@pytest.mark.parametrize("langue", ("fr", "de"))
+async def test_rien_n_est_perdu_en_arriere_puis_en_avant(hass, services_simules, langue):
+    """Thermomètre changé, tête vidée, fenêtre avec son volet : tout revient, que l'écran soit validé ou quitté par le retour."""
+    hass.config.language = langue
+    monter_monde(hass, charger("registres_zha.json"))
+    r = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    r = await _jusqu_a(hass, r, "piece", SURCHARGE, "2")
+    fid, depart = r["flow_id"], _affiche(r)
+    assert depart["appareil_sonde"] and depart["appareils_tetes"]
+    autre = next(d.id for d in dr.async_get(hass).devices if d.id != depart["appareil_sonde"])
+    fenetre = {"orientation": "S", "largeur": 120, "hauteur": 100, "volet": "cover.essai"}
+    saisie = {"revenir": True, "nom": "Mon bureau", "appareil_sonde": autre, flux_pur.SECTION_FENETRES: {"fenetres": [fenetre]},
+              "options_piece": {"douche": True}, "avance_piece": {}}
+    r = await etape(hass, fid, saisie)                                  # écran quitté sans être validé, têtes vidées
+    assert r["step_id"] == "piece" and r["description_placeholders"]["numero"] == "1"
+    r = await etape(hass, fid, {"revenir": True})                       # encore un écran en arrière
+    assert r["step_id"] != "piece"
+    r = await _jusqu_a(hass, r, "piece", SURCHARGE, "2")
+    vu = _affiche(r)
+    assert vu["nom"] == "Mon bureau" and vu["appareil_sonde"] == autre and vu["fenetres"] == [fenetre] and vu["douche"] is True
+    assert not vu.get("appareils_tetes")                                # un champ vidé ne se remplit pas tout seul
+
+
+async def test_la_saisie_suit_sa_piece_et_les_volets_reviennent(hass, services_simules):
+    monter_monde(hass, charger("registres_zha.json"))
+    r = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    fid = r["flow_id"]
+    r = await _jusqu_a(hass, r, "pieces_trouvees", SURCHARGE)
+    toutes = _affiche(r)["pieces"]
+    r = await _jusqu_a(hass, r, "piece", SURCHARGE, "2")
+    volet = {"orientation": "S", "largeur": 120, "hauteur": 100, "volet": "cover.essai"}
+    nom = _affiche(r)["nom"]
+    r = await etape(hass, fid, dict(valeurs_proposees(r["data_schema"]), nom=nom + " bis", **{flux_pur.SECTION_FENETRES: {"fenetres": [volet]}}))
+    while r["step_id"] != "pieces_trouvees":
+        r = await etape(hass, fid, {"revenir": True})
+    r = await etape(hass, fid, {"pieces": toutes[1:]})                  # la 1re pièce est retirée : la 2e devient la 1re
+    r = await _jusqu_a(hass, r, "piece", SURCHARGE, "1")
+    assert _affiche(r)["nom"] == nom + " bis" and _affiche(r)["fenetres"] == [volet]
+    r = await _jusqu_a(hass, r, "volets", SURCHARGE)
+    reglages = {k: v for k, v in valeurs_proposees(r["data_schema"]).items() if k != "revenir"}
+    assert reglages["volets"] == ["cover.essai"]
+    r = await etape(hass, fid, dict(reglages, heure_vie="08:45:00", ouverts_absence=["cover.essai"], revenir=True))
+    assert r["step_id"] == "options"
+    r = await _jusqu_a(hass, r, "volets", SURCHARGE)
+    vu = _affiche(r)
+    assert vu["heure_vie"] == "08:45:00" and vu["ouverts_absence"] == ["cover.essai"] and vu["volets"] == ["cover.essai"]
+
+
+async def test_retour_sur_le_repere_de_la_premiere_zone(hass, services_simules):
+    """Revenir de la 2e zone au repère de la 1re : c'est bien la 1re qui est affichée et enregistrée."""
+    monter_monde(hass, charger("registres_zha.json"))
+    r = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    fid = r["flow_id"]
+    r = await _jusqu_a(hass, r, "zones_choix", SURCHARGE)
+    for saisie in ({"mode": "personnalise"}, {"nom": "Zone jour", "pieces": ["sejour"]}, {"code": "ZJ"},
+                   {"nom": "Zone nuit", "pieces": ["chambre", "bureau"]}):
+        r = await etape(hass, fid, saisie)
+    assert r["step_id"] == "zone_code"
+    for attendu in ("zone", "zone_code"):
+        r = await etape(hass, fid, {"revenir": True})
+        assert r["step_id"] == attendu
+    assert r["description_placeholders"]["zone"] == "Zone jour" and _affiche(r)["code"] == "ZJ"
+    r = await etape(hass, fid, {"code": "ZJ"})
+    assert r["step_id"] == "zone" and _affiche(r)["nom"] == "Zone nuit"
+
+
+def test_reprise_d_une_saisie():
+    champs = [flux_pur.champ("a", "texte", valeur="neuf"), flux_pur.champ("b", "texte", valeur="proposé"),
+              flux_pur.champ("c", "choix", valeur="x", options=[("x", "X")]), flux_pur.champ("d", "fichier"),
+              flux_pur.champ("e", "texte", valeur="jamais vu")]
+    avant = {"a": "ancien", "b": "proposé", "c": "x", "d": None}
+    vu = flux_pur.valeurs_proposees(flux_pur.reprendre_saisie(champs, {"a": "ancien", "c": "disparu", "d": "lu"}, avant))
+    # pas touché : nouvelle proposition ; vidé : vide ; choix disparu : proposition ; fichier : jamais repris
+    assert vu == {"a": "neuf", "b": None, "c": "x", "d": None, "e": "jamais vu"}
 
 
 def test_retour_ne_rejoue_jamais_une_creation():

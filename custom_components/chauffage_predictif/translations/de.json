@@ -720,7 +720,9 @@
       "unite_deux_groupes": "Ein Innengerät ist bei zwei Außengeräten eingetragen: Es ist nur an eines angeschlossen.",
       "unites_manquantes": "Wähle mindestens ein Innengerät in diesem Raum.",
       "unite_deja_utilisee": "Eines dieser Innengeräte wird schon für einen anderen Raum verwendet: Ein Innengerät gehört nur zu einem Raum.",
-      "unite_sans_chauffage": "Eines dieser Geräte bietet in Home Assistant kein Heizen an: Wähle ein Innengerät, das heizen kann."
+      "unite_sans_chauffage": "Eines dieser Geräte bietet in Home Assistant kein Heizen an: Wähle ein Innengerät, das heizen kann.",
+      "humidite_manquante": "Das Thermometer dieses Raums misst keine Feuchtigkeit. Wähle unter „Erweitert“ einen Feuchtigkeitssensor oder entferne das Häkchen.",
+      "humidite_necessaire": "Lass diese Option an: Ein Raum mit Dusche oder ein nachts genutzter Raum braucht sie."
     },
     "abort": {
       "already_configured": "Die Integration ist bereits konfiguriert."
@@ -986,7 +988,9 @@
         "relais_deja_utilise": "Eines dieser Relais wird schon für einen anderen Raum verwendet: Ein Relais gehört nur zu einem Raum.",
         "unites_manquantes": "Wähle mindestens ein Innengerät in diesem Raum.",
         "unite_deja_utilisee": "Eines dieser Innengeräte wird schon für einen anderen Raum verwendet: Ein Innengerät gehört nur zu einem Raum.",
-        "unite_sans_chauffage": "Eines dieser Geräte bietet in Home Assistant kein Heizen an: Wähle ein Innengerät, das heizen kann."
+        "unite_sans_chauffage": "Eines dieser Geräte bietet in Home Assistant kein Heizen an: Wähle ein Innengerät, das heizen kann.",
+        "humidite_manquante": "Das Thermometer dieses Raums misst keine Feuchtigkeit. Wähle unter „Erweitert“ einen Feuchtigkeitssensor oder entferne das Häkchen.",
+        "humidite_eteinte": "Dieses Kästchen braucht die Option „Feuchtigkeit“. Schalte sie zuerst ein: Konfigurieren, dann Optionen und Benachrichtigungen."
       },
       "initiate_flow": {
         "user": "Raum hinzufügen",
@@ -1694,7 +1698,8 @@
       "presence_sans_piece": "Ordne diese Geräte zuerst in Home Assistant einem Bereich zu, den Tauwetter kennt: {appareils}.",
       "presence_pivot": "Wähle eine Uhrzeit zwischen 11:00 und 17:00.",
       "presence_sans_appareil": "Wähle mindestens einen Sensor oder ein Gerät: Bei deinen Fenstern ist kein Rollladen angegeben.",
-      "delestage_compteur": "Dieser Sensor liefert gerade keine Leistung. Wähle einen anderen oder versuche es erneut."
+      "delestage_compteur": "Dieser Sensor liefert gerade keine Leistung. Wähle einen anderen oder versuche es erneut.",
+      "humidite_necessaire": "Lass diese Option an: Ein Raum mit Dusche oder ein nachts genutzter Raum braucht sie."
     },
     "abort": {
       "bientot_disponible": "Dieser Bildschirm ist noch nicht verfügbar.",

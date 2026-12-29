@@ -720,7 +720,9 @@
       "unite_deux_groupes": "Een unit staat bij twee buitenunits, maar kan er maar op één zijn aangesloten.",
       "unites_manquantes": "Kies minstens één unit in deze kamer.",
       "unite_deja_utilisee": "Een van deze units hoort al bij een andere kamer. Een unit hoort bij maar één kamer.",
-      "unite_sans_chauffage": "Een van deze apparaten biedt in Home Assistant geen verwarming aan: kies een unit die kan verwarmen."
+      "unite_sans_chauffage": "Een van deze apparaten biedt in Home Assistant geen verwarming aan: kies een unit die kan verwarmen.",
+      "humidite_manquante": "De thermometer van deze kamer meet geen vochtigheid. Kies een vochtigheidssensor bij “Geavanceerd” of haal dit vinkje weg.",
+      "humidite_necessaire": "Laat deze optie aan staan: een kamer met douche of waar 's nachts iemand slaapt heeft die nodig."
     },
     "abort": {
       "already_configured": "De integratie is al ingesteld."
@@ -986,7 +988,9 @@
         "relais_deja_utilise": "Een van deze relais hoort al bij een andere kamer. Een relais hoort bij maar één kamer.",
         "unites_manquantes": "Kies minstens één unit in deze kamer.",
         "unite_deja_utilisee": "Een van deze units hoort al bij een andere kamer. Een unit hoort bij maar één kamer.",
-        "unite_sans_chauffage": "Een van deze apparaten biedt in Home Assistant geen verwarming aan: kies een unit die kan verwarmen."
+        "unite_sans_chauffage": "Een van deze apparaten biedt in Home Assistant geen verwarming aan: kies een unit die kan verwarmen.",
+        "humidite_manquante": "De thermometer van deze kamer meet geen vochtigheid. Kies een vochtigheidssensor bij “Geavanceerd” of haal dit vinkje weg.",
+        "humidite_eteinte": "Dit vakje heeft de optie “Vochtigheid” nodig. Zet die eerst aan: Configureren, dan Opties en meldingen."
       },
       "initiate_flow": {
         "user": "Kamer toevoegen",
@@ -1694,7 +1698,8 @@
       "presence_sans_piece": "Zet deze apparaten eerst in een ruimte van Home Assistant die Dooi kent: {appareils}.",
       "presence_pivot": "Kies een tijd tussen 11:00 en 17:00.",
       "presence_sans_appareil": "Kies minstens één sensor of apparaat: bij je ramen is geen rolluik opgegeven.",
-      "delestage_compteur": "Deze sensor geeft nu geen vermogen door. Kies een andere of probeer het opnieuw."
+      "delestage_compteur": "Deze sensor geeft nu geen vermogen door. Kies een andere of probeer het opnieuw.",
+      "humidite_necessaire": "Laat deze optie aan staan: een kamer met douche of waar 's nachts iemand slaapt heeft die nodig."
     },
     "abort": {
       "bientot_disponible": "Dit scherm is nog niet beschikbaar.",

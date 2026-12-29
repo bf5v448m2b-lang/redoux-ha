@@ -307,6 +307,8 @@ if os.path.exists(chemin):
           "ni sur le premier écran, ni dans le menu de départ")
     for cle in ("sonde_introuvable", "sonde_est_une_tete", "tetes_introuvables"):
         check(cle in tr["config"]["error"] and cle in tr["config_subentries"]["piece"]["error"], "erreur d'appareil traduite : " + cle)
+    check(all(k in tr["config"]["error"] for k in ("humidite_manquante", "humidite_necessaire")) and "humidite_necessaire" in tr["options"]["error"]
+          and all(k in tr["config_subentries"]["piece"]["error"] for k in ("humidite_manquante", "humidite_eteinte")), "messages d'humidité traduits")
     for cle in ("champ_invalide",):
         check(cle in tr["config"]["error"], "erreur de l'assistant traduite : " + cle)
     for cle in ("champ_invalide", "fichier_illisible", "fiche_invalide"):

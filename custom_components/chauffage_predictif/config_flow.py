@@ -94,6 +94,7 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
         self._type = None          # plancher | radiateurs | electrique | pac (écran « besoins »)
         self._pac_groupes = {}         # pompe à chaleur : unités des groupes extérieurs 2, 3 et 4
         self._volets_pilotes = False   # « Piloter les volets » cochée à l'écran « besoins »
+        self._volets_montres = []      # volets proposés au dernier affichage de cet écran
         self._volets_reglages = None   # réglages de l'écran des volets (fin de l'assistant)
         self._i = 0
         self._piece = None
@@ -139,6 +140,14 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
             return len(self._b.zones)
         return None
 
+    def _cle_saisie(self, etape, repere):
+        """La saisie d'une pièce ou d'une zone sans thermomètre la suit, même si la liste des pièces change ensuite."""
+        if etape in ETAPES_PIECE and repere < len(self._file):
+            return etape, self._file[repere]["cle"]
+        if etape == "tete_sans_thermometre" and repere < len(self._zones_orphelines):
+            return etape, self._zones_orphelines[repere]["zone_ha"]
+        return etape, repere
+
     def _cible_retour(self, etape, repere):
         if etape == "memoire_trouvee" and self._memoire_retiree:
             # La mémoire est déjà archivée et retirée : on ne revient pas sur ce choix, on remonte d'un écran.
@@ -179,6 +188,9 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
             self._b.zones = []
         elif etape in ("zone", "zone_code"):
             self._b.zones = self._b.zones[:repere]
+            saisie = flux_pur.nettoyer(self._saisie_gardee("zone", repere))
+            if etape == "zone_code" and saisie.get("nom"):       # le repère affiché est celui de cette zone, pas de la suivante
+                self._zone_nom = self._zone_saisie(saisie)
 
     # ------------------------------------------------------------ interface du calendrier (mixin de saisie)
     async def _apres_calendrier(self):
@@ -223,6 +235,8 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
         champs = flux_pur.f_besoins()
         if user_input is None:
             return self._montrer("besoins", champs)
+        if self._type not in (None, user_input["type_chauffage"]):
+            self._saisies.pop(("pieces_trouvees", None), None)      # autre chauffage, autres pièces proposées
         self._type = user_input["type_chauffage"]
         self._volets_pilotes = bool(user_input.get("volets_pilotes"))
         self._b.type_chauffage = self._type
@@ -458,6 +472,7 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
             err.update(flux_pur.erreurs_relais(plat.get("relais"), self._b.pieces, proposee["cle"]))
         if self._pac:
             err.update(flux_pur.erreurs_unites(plat.get("unites"), self._b.pieces, proposee["cle"], self._reg))
+        err.update(flux_pur.erreurs_humidite(plat))
         if err:
             return self._montrer(etape, flux_pur.avec_valeurs(champs, flux_pur.nettoyer(user_input)), err, pl)
         _fenetres, err_f = flux_pur.fenetres_depuis_saisie(plat.get("fenetres"))
@@ -539,6 +554,10 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
             affectees += z["pieces"]
         return [(c, p["nom"]) for c, p in self._b.pieces.items() if c not in affectees]
 
+    def _zone_saisie(self, saisie):
+        libres = [c for c, _n in self._pieces_libres()]
+        return {"nom": saisie["nom"].strip(), "pieces": [c for c in saisie.get("pieces") or [] if c in libres]}
+
     async def async_step_zone(self, user_input=None):
         """Zone sur mesure, 1re moitié : son nom et ses pièces."""
         libres = self._pieces_libres()
@@ -554,7 +573,7 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
             err["pieces"] = "zone_sans_piece"
         if err:
             return self._montrer("zone", flux_pur.avec_valeurs(champs, s), err, pl)
-        self._zone_nom = {"nom": s["nom"].strip(), "pieces": [c for c in s["pieces"] if c in [x[0] for x in libres]]}
+        self._zone_nom = self._zone_saisie(s)
         return await self.async_step_zone_code()
 
     async def async_step_zone_code(self, user_input=None):
@@ -598,7 +617,7 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
         self._b.sections["options"] = opt
         self._b.sections["notifications"] = notif
         brut = self._b.brut()
-        err = flux_pur.erreurs_etape(brut, "options")
+        err = flux_pur.erreur_option_humidite(opt, self._b.pieces.values()) or flux_pur.erreurs_etape(brut, "options")
         base = flux_pur.erreurs_base(brut)
         if err or base:
             if base and not err:
@@ -619,6 +638,12 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
         pieces = [(c, p.get("nom") or c) for c, p in self._b.pieces.items() if any(d["piece"] == c for d in declares.values())]
         libelles = flux_options_volets._libelles(self, declares)
         actuel = self._volets_reglages or {"actif": True, "volets": list(declares)}
+        saisie = self._saisie_gardee("volets")
+        if user_input is None and saisie:
+            # Écran déjà rempli : les réglages reviennent, et un volet déclaré depuis est proposé en plus.
+            actuel = flux_options_volets.reglages_depuis_saisie(saisie, declares, pieces, actuel)
+            actuel["volets"] += [v for v in declares if v not in self._volets_montres]
+        self._volets_montres = list(declares)
         champs = flux_options_volets.construire_schema(declares, libelles, pieces, actuel).schema
         erreurs = None
         if user_input is not None:
@@ -830,6 +855,8 @@ class OptionsChauffage(_AdaptateurCalendrier, FluxCalendrierMixin, OptionsPresen
 
         def appliquer(o, saisie):
             o["options"], o["notifications"] = flux_pur.sections_options(saisie, o.get("options"))
+            return flux_pur.erreur_option_humidite(o["options"], [s["data"] for s in self._sous()
+                                                                  if s["subentry_type"] == config_modele.TYPE_PIECE])
         return await self._etape("options", champs, appliquer, user_input, "options")
 
     # ---------------------------------------------------------------- réglages avancés

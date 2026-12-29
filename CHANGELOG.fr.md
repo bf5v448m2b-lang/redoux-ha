@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 0.5.2 (bêta)
+
+- **Installation, retour en arrière** : « Revenir » ne perd plus ce que vous avez saisi. Thermomètres, têtes, fenêtres et volets sont toujours là quand vous revenez sur un écran, et un champ vidé reste vide. Avec des zones personnalisées, la bonne zone s'affiche. Le retour marche aussi dans toutes les langues quand un champ obligatoire est vide.
+- **Installation, thermomètres** : une prévision d'« À la fraîche » n'est plus proposée comme thermomètre d'une pièce. Une température mesurée passe toujours en premier.
+- **Installation, relais de la chaudière** : la liste ne montre que de vrais interrupteurs, sans les réglages de vos appareils. Si un seul nom parle de la chaudière, il est déjà choisi.
+- **Décalage des têtes** : il est maintenant reconnu quand Home Assistant n'est pas en anglais.
+- **Humidité** : un message clair dit ce qui manque quand une pièce avec douche, ou occupée la nuit, n'a pas de capteur d'humidité.
+- La régulation et vos réglages ne changent pas.
+
 ## 0.5.1 (bêta)
 
 - **Simulation** : quand le pilotage réel est éteint, Redoux n'envoie plus aucune commande au relais ni aux têtes. Avant, il éteignait au bout de 5 minutes un relais allumé par un autre chauffage. Il le signale seulement. Quand vous quittez le pilotage réel, il éteint encore le relais, pour ne pas laisser la chaudière allumée.

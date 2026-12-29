@@ -21,7 +21,8 @@ def collecter_registres(hass):
     entites = []
     for e in er.async_get(hass).entities.values():
         entites.append({"entity_id": e.entity_id, "device_id": e.device_id, "area_id": e.area_id,
-                        "platform": e.platform, "disabled_by": str(e.disabled_by) if e.disabled_by else None,
+                        "platform": e.platform, "categorie": str(e.entity_category) if e.entity_category else None,
+                        "disabled_by": str(e.disabled_by) if e.disabled_by else None,
                         "device_class": e.device_class or e.original_device_class})
     etats = []
     propres = {e["entity_id"] for e in entites if e["platform"] == DOMAIN}       # nos têtes virtuelles : jamais des têtes à détecter
@@ -76,20 +77,23 @@ async def texte_constat(hass, registres, entrees, emetteur):
 
 
 ETAPE_RETOUR = "retour"          # entrée « ← Retour » des menus (étape qui réaffiche l'écran précédent)
+ECRANS_SANS_REPRISE = ("importer_confirmer",)     # une confirmation se redonne à chaque fois
 CLE_REVENIR = "revenir"          # case « ← Revenir à l'écran précédent » en tête des formulaires
 
 
 def _enveloppe_retour(methode, etape):
-    """Enveloppe d'une étape `async_step_<etape>` d'un flux à retour : traite la case de retour, mémorise la saisie
-    (réaffichée au retour) et note l'écran affiché dans la pile."""
+    """Enveloppe d'une étape `async_step_<etape>` d'un flux à retour : mémorise la saisie (réaffichée dès que l'écran
+    revient, en arrière comme en avant), traite la case de retour et note l'écran affiché dans la pile."""
     async def enveloppe(self, user_input=None):
         if user_input is not None and CLE_REVENIR in user_input:
             demande = user_input.get(CLE_REVENIR)
             user_input = {k: v for k, v in user_input.items() if k != CLE_REVENIR}
             if demande:
+                if user_input:               # l'écran quitté n'est pas validé, mais rien de ce qui y est saisi n'est perdu
+                    self._garder_saisie(user_input)
                 return await self._revenir()
-        if user_input is not None and self._pile:
-            self._saisies[self._pile[-1]] = copy.deepcopy(user_input)
+        if user_input is not None:
+            self._garder_saisie(user_input)
         resultat = await methode(self, user_input)
         self._noter_resultat(resultat)
         return resultat
@@ -128,8 +132,8 @@ class FormulaireMixin(EcransTraduits):
         """Écrans affichés, du premier au dernier : [(identifiant d'étape, repère)] ; le dernier est l'écran courant."""
         if not hasattr(self, "_pile_ecrans"):
             self._pile_ecrans = []
-            self._saisies = {}
-            self._rejeu = False
+            self._saisies = {}          # {clé de l'écran : (saisie, valeurs proposées à ce moment)}
+            self._proposes = {}         # {clé de l'écran : valeurs proposées au dernier affichage}
         return self._pile_ecrans
 
     def _type_chauffage(self):
@@ -140,6 +144,20 @@ class FormulaireMixin(EcransTraduits):
     def _repere(self, etape):
         """Repère d'un écran qui se répète (ex. : le numéro de la pièce) ; None pour un écran unique. À surcharger."""
         return None
+
+    def _cle_saisie(self, etape, repere):
+        """Clé où la saisie d'un écran est gardée. À surcharger quand le repère peut désigner autre chose plus tard
+        (la 2e pièce n'est plus la même si la liste des pièces change)."""
+        return etape, repere
+
+    def _garder_saisie(self, saisie):
+        if self._pile:
+            cle = self._cle_saisie(*self._pile[-1])
+            self._saisies[cle] = (copy.deepcopy(saisie), self._proposes.get(cle) or {})
+
+    def _saisie_gardee(self, etape, repere=None):
+        """Dernière saisie de l'écran, validée ou non, ou None."""
+        return (self._saisies.get(self._cle_saisie(etape, repere)) or (None, None))[0] if self._pile else None
 
     def _restaurer(self, etape, repere):
         """Remet l'état du flux comme avant l'écran (`etape`, `repere`) quand on y revient. À surcharger."""
@@ -173,8 +191,6 @@ class FormulaireMixin(EcransTraduits):
         self._pile.pop()
         etape, repere = self._cible_retour(*self._pile.pop())
         self._restaurer(etape, repere)
-        self._rejeu = True
-        self._rejeu_saisie = self._saisies.get((etape, repere))
         return await getattr(self, "async_step_" + etape)(None)
 
     async def async_step_retour(self, user_input=None):
@@ -183,7 +199,6 @@ class FormulaireMixin(EcransTraduits):
 
     def _montrer_menu(self, step_id, options, **kwargs):
         """Menu avec, à partir du 2e écran, l'entrée « ← Retour »."""
-        self._rejeu = False
         liste = list(options)
         if self._retour_possible(step_id):
             liste.append(ETAPE_RETOUR)
@@ -192,12 +207,14 @@ class FormulaireMixin(EcransTraduits):
     def _montrer(self, step_id, champs, erreurs=None, placeholders=None):
         errors, texte = erreurs_vers_formulaire(erreurs)
         retour = self._retour_possible(step_id)
-        if self.RETOUR:
-            rejeu, self._rejeu = self._rejeu, False
-            saisie = getattr(self, "_rejeu_saisie", None) if rejeu else None
-            self._rejeu_saisie = None
-            if saisie:
-                champs = flux_pur.avec_valeurs(champs, flux_pur.aplatir(saisie))
+        if self.RETOUR and step_id not in ECRANS_SANS_REPRISE:
+            self._pile                       # crée la mémoire des écrans au premier affichage
+            cle = self._cle_saisie(step_id, self._repere(step_id))
+            proposes = flux_pur.valeurs_proposees(champs)
+            if cle in self._saisies:
+                champs = flux_pur.reprendre_saisie(champs, *self._saisies[cle])
+            if not erreurs or cle not in self._proposes:     # après une erreur, les champs portent déjà la saisie
+                self._proposes[cle] = proposes
         if retour:
             champs = [flux_pur.champ(CLE_REVENIR, "booleen", valeur=False)] + list(champs)
         # S2 : l'image de l'écran (vide s'il n'en a pas) ; un appelant peut la remplacer par un marqueur « schema ».

@@ -720,7 +720,9 @@
       "unite_deux_groupes": "A unit is listed under two outdoor units: it can only be connected to one.",
       "unites_manquantes": "Choose at least one unit for this room.",
       "unite_deja_utilisee": "One of these units is already used by another room: a unit belongs to one room only.",
-      "unite_sans_chauffage": "One of these devices has no heating mode in Home Assistant: choose a unit that can heat."
+      "unite_sans_chauffage": "One of these devices has no heating mode in Home Assistant: choose a unit that can heat.",
+      "humidite_manquante": "This room's thermometer does not measure humidity. Choose a humidity sensor under “Advanced”, or untick this box.",
+      "humidite_necessaire": "Keep this option: a room with a shower or occupied at night needs it."
     },
     "abort": {
       "already_configured": "The integration is already configured."
@@ -986,7 +988,9 @@
         "relais_deja_utilise": "One of these relays is already used by another room: a relay belongs to one room only.",
         "unites_manquantes": "Choose at least one unit for this room.",
         "unite_deja_utilisee": "One of these units is already used by another room: a unit belongs to one room only.",
-        "unite_sans_chauffage": "One of these devices has no heating mode in Home Assistant: choose a unit that can heat."
+        "unite_sans_chauffage": "One of these devices has no heating mode in Home Assistant: choose a unit that can heat.",
+        "humidite_manquante": "This room's thermometer does not measure humidity. Choose a humidity sensor under “Advanced”, or untick this box.",
+        "humidite_eteinte": "This box needs the “Humidity” option. Turn it on first: Configure, then Options and notifications."
       },
       "initiate_flow": {
         "user": "Add a room",
@@ -1694,7 +1698,8 @@
       "presence_sans_piece": "First assign these devices to a Home Assistant area that Warm Spell uses: {appareils}.",
       "presence_pivot": "Choose a time between 11:00 and 17:00.",
       "presence_sans_appareil": "Choose at least one sensor or device: none of your windows has a shutter listed.",
-      "delestage_compteur": "This sensor is not reporting any power right now. Choose another one, or try again."
+      "delestage_compteur": "This sensor is not reporting any power right now. Choose another one, or try again.",
+      "humidite_necessaire": "Keep this option: a room with a shower or occupied at night needs it."
     },
     "abort": {
       "bientot_disponible": "This screen is not available yet.",

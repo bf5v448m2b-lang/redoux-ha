@@ -720,7 +720,9 @@
       "unite_deux_groupes": "Jedna jednostka wewnętrzna jest podana dwa razy: może być podłączona tylko do jednej jednostki zewnętrznej.",
       "unites_manquantes": "Wybierz co najmniej jedną jednostkę wewnętrzną w tym pokoju.",
       "unite_deja_utilisee": "Jedna z tych jednostek jest już przypisana do innego pokoju: jednostka może należeć tylko do jednego pokoju.",
-      "unite_sans_chauffage": "Jedno z tych urządzeń nie ma w Home Assistant trybu ogrzewania: wybierz jednostkę, która może grzać."
+      "unite_sans_chauffage": "Jedno z tych urządzeń nie ma w Home Assistant trybu ogrzewania: wybierz jednostkę, która może grzać.",
+      "humidite_manquante": "Termometr w tym pokoju nie mierzy wilgotności. Wybierz czujnik wilgotności w sekcji „Zaawansowane” albo odznacz to pole.",
+      "humidite_necessaire": "Zostaw tę opcję włączoną: potrzebuje jej pokój z prysznicem lub używany w nocy."
     },
     "abort": {
       "already_configured": "Integracja jest już skonfigurowana."
@@ -986,7 +988,9 @@
         "relais_deja_utilise": "Jeden z tych przekaźników jest już przypisany do innego pokoju: przekaźnik może należeć tylko do jednego pokoju.",
         "unites_manquantes": "Wybierz co najmniej jedną jednostkę wewnętrzną w tym pokoju.",
         "unite_deja_utilisee": "Jedna z tych jednostek jest już przypisana do innego pokoju: jednostka może należeć tylko do jednego pokoju.",
-        "unite_sans_chauffage": "Jedno z tych urządzeń nie ma w Home Assistant trybu ogrzewania: wybierz jednostkę, która może grzać."
+        "unite_sans_chauffage": "Jedno z tych urządzeń nie ma w Home Assistant trybu ogrzewania: wybierz jednostkę, która może grzać.",
+        "humidite_manquante": "Termometr w tym pokoju nie mierzy wilgotności. Wybierz czujnik wilgotności w sekcji „Zaawansowane” albo odznacz to pole.",
+        "humidite_eteinte": "To pole wymaga opcji „Wilgotność”. Najpierw ją włącz: Konfiguruj, potem Opcje i powiadomienia."
       },
       "initiate_flow": {
         "user": "Dodaj pokój",
@@ -1694,7 +1698,8 @@
       "presence_sans_piece": "Najpierw przypisz te urządzenia do obszaru Home Assistant, który zna Odwilż: {appareils}.",
       "presence_pivot": "Wybierz godzinę między 11:00 a 17:00.",
       "presence_sans_appareil": "Wybierz co najmniej jeden czujnik lub urządzenie: w opisie twoich okien nie ma żadnej rolety.",
-      "delestage_compteur": "Ten czujnik nie podaje teraz mocy. Wybierz inny albo spróbuj ponownie."
+      "delestage_compteur": "Ten czujnik nie podaje teraz mocy. Wybierz inny albo spróbuj ponownie.",
+      "humidite_necessaire": "Zostaw tę opcję włączoną: potrzebuje jej pokój z prysznicem lub używany w nocy."
     },
     "abort": {
       "bientot_disponible": "Ten ekran nie jest jeszcze dostępny.",

@@ -720,7 +720,9 @@
       "unite_deux_groupes": "Une unité est citée dans deux groupes : elle n'est branchée que sur un seul.",
       "unites_manquantes": "Choisissez au moins une unité de cette pièce.",
       "unite_deja_utilisee": "Une de ces unités sert déjà à une autre pièce : une unité n'appartient qu'à une pièce.",
-      "unite_sans_chauffage": "Un de ces appareils ne propose pas le chauffage à Home Assistant : choisissez une unité qui sait chauffer."
+      "unite_sans_chauffage": "Un de ces appareils ne propose pas le chauffage à Home Assistant : choisissez une unité qui sait chauffer.",
+      "humidite_manquante": "Le thermomètre de cette pièce ne mesure pas l'humidité. Choisissez un capteur d'humidité dans « Avancé », ou décochez cette case.",
+      "humidite_necessaire": "Gardez cette option : une pièce avec douche ou occupée la nuit en a besoin."
     },
     "abort": {
       "already_configured": "L'intégration est déjà configurée."
@@ -987,7 +989,9 @@
         "relais_deja_utilise": "Un de ces relais sert déjà à une autre pièce : un relais n'appartient qu'à une pièce.",
         "unites_manquantes": "Choisissez au moins une unité de cette pièce.",
         "unite_deja_utilisee": "Une de ces unités sert déjà à une autre pièce : une unité n'appartient qu'à une pièce.",
-        "unite_sans_chauffage": "Un de ces appareils ne propose pas le chauffage à Home Assistant : choisissez une unité qui sait chauffer."
+        "unite_sans_chauffage": "Un de ces appareils ne propose pas le chauffage à Home Assistant : choisissez une unité qui sait chauffer.",
+        "humidite_manquante": "Le thermomètre de cette pièce ne mesure pas l'humidité. Choisissez un capteur d'humidité dans « Avancé », ou décochez cette case.",
+        "humidite_eteinte": "Cette case a besoin de l'option « Humidité ». Activez-la d'abord : Configurer, puis Options et notifications."
       },
       "abort": {},
       "initiate_flow": {
@@ -1705,7 +1709,8 @@
       "presence_sans_piece": "Rangez d'abord ces appareils dans une pièce de Home Assistant connue de Redoux : {appareils}.",
       "presence_pivot": "Choisissez une heure entre 11 h et 17 h.",
       "presence_sans_appareil": "Choisissez au moins un capteur ou un appareil : aucun volet n'est déclaré dans vos fenêtres.",
-      "delestage_compteur": "Ce capteur ne donne pas de puissance en ce moment. Choisissez-en un autre, ou réessayez."
+      "delestage_compteur": "Ce capteur ne donne pas de puissance en ce moment. Choisissez-en un autre, ou réessayez.",
+      "humidite_necessaire": "Gardez cette option : une pièce avec douche ou occupée la nuit en a besoin."
     },
     "abort": {
       "bientot_disponible": "Cet écran n'est pas encore disponible.",

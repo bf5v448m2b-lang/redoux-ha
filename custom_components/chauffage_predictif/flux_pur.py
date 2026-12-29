@@ -76,6 +76,50 @@ def avec_valeurs(champs, valeurs):
     return res
 
 
+def _permis(champ_, valeur):
+    """Valeur saisie encore possible dans ce champ (liste de choix, volet d'une fenêtre), ou None si elle ne l'est plus."""
+    if champ_["genre"] == "choix":
+        codes = [code for code, _libelle in champ_["options"]]
+        if champ_.get("multiple"):
+            return [v for v in valeur if v in codes]
+        return valeur if valeur in codes else None
+    if champ_["genre"] == "fenetres" and not champ_.get("volets"):
+        return [{k: v for k, v in f.items() if k != "volet"} for f in valeur]
+    return valeur
+
+
+def reprendre_saisie(champs, saisie, proposes):
+    """Copie des champs où revient ce que la personne avait saisi sur cet écran. `proposes` : {nom: valeur proposée quand
+    elle l'a rempli}. Un champ qu'elle a changé garde son choix, un champ qu'elle a vidé reste vide, et un champ qu'elle
+    n'a pas touché suit la nouvelle proposition. Un fichier déjà lu n'est jamais repris."""
+    plat = aplatir(saisie)
+    res = []
+    for c in champs:
+        c = dict(c)
+        res.append(c)
+        nom = c["nom"]
+        if nom not in proposes or c["genre"] == "fichier":
+            continue
+        voulu, avant = plat.get(nom), proposes[nom]
+        if _vide(voulu):
+            if c["genre"] != "booleen" and not _vide(avant):
+                c["valeur"] = None
+        elif voulu != avant:
+            permis = _permis(c, voulu)
+            if permis is not None and (permis or not isinstance(permis, list)):
+                c["valeur"] = permis
+    return res
+
+
+def valeurs_proposees(champs):
+    return {c["nom"]: c["valeur"] for c in champs}
+
+
+def avec_saisie(champs, saisie):
+    """Champs réaffichés après une erreur : exactement ce que la personne a saisi, un champ vidé reste vide."""
+    return reprendre_saisie(champs, saisie, valeurs_proposees(champs))
+
+
 def noms_champs(champs):
     return [c["nom"] for c in champs]
 
@@ -209,7 +253,9 @@ def valeurs_initiales(prop):
     for p in prop.get("pieces") or []:
         if p.get("humidite"):
             humidite = True
-    return {"relais": seule(prop.get("relais") or []), "marche": seule(prop.get("marches") or []),
+    # Plusieurs interrupteurs : le seul dont le nom parle de la chaudière est proposé, la personne le confirme.
+    relais = seule(prop.get("relais") or []) or seule(prop.get("relais_chaudiere") or [])
+    return {"relais": relais, "marche": seule(prop.get("marches") or []),
             "calendrier": seule(prop.get("calendriers") or []), "previsions": previsions, "nebulosite": nebulosite,
             "humidite": humidite, "volets": bool(prop.get("volets"))}
 
@@ -262,8 +308,11 @@ def f_chaudiere(prop=None, valeurs=None, ieee=None, cles_pieces=None, piece_defa
     sécurité seulement quand les pièces existent (options), présélectionnée sur `piece_defaut` (pièce de vie) tant que la
     personne n'en a pas choisi une."""
     prop = prop or proposition_vide()
+    relais, actuel = list(prop.get("relais") or []), (valeurs or {}).get("relais")
+    if relais and actuel and actuel not in relais:
+        relais.append(actuel)            # le relais déjà choisi reste toujours possible
     c = [champ("commande", "choix", True, "relais", options=COMMANDES),
-         champ("relais", "entite", domaines=["switch"], inclure=prop.get("relais") or None),
+         champ("relais", "entite", domaines=["switch"], inclure=relais or None),
          champ("marche", "entite", domaines=["binary_sensor"], classes=["running", "power", "heat"])]
     if cles_pieces:
         c.append(champ("piece_securite", "choix", valeur=piece_defaut or AUCUNE,
@@ -919,6 +968,22 @@ def erreurs_relais(relais, pieces, cle):
     if radiateurs_electriques.relais_pris_ailleurs(relais, pieces, cle):
         return {"relais": "relais_deja_utilise"}
     return {}
+
+
+OPTIONS_AVEC_HUMIDITE = ("douche", "occupation_nuit")
+
+
+def erreurs_humidite(plat, option_active=True):
+    """Douche ou nuit cochée sans capteur d'humidité, ou alors que l'option « Humidité » est éteinte : {case: clé de traduction}."""
+    cle = "humidite_manquante" if not plat.get("humidite") else None if option_active else "humidite_eteinte"
+    return {k: cle for k in OPTIONS_AVEC_HUMIDITE if plat.get(k)} if cle else {}
+
+
+def erreur_option_humidite(options, pieces):
+    """Option « Humidité » décochée alors qu'une pièce en a besoin : {champ: clé de traduction}. `pieces` : données des pièces."""
+    if options.get("humidite") or not any(p.get(k) for p in pieces for k in OPTIONS_AVEC_HUMIDITE):
+        return {}
+    return {"humidite": "humidite_necessaire"}
 
 
 def erreurs_unites(unites, pieces, cle, registres):

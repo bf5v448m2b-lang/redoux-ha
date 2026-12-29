@@ -314,6 +314,22 @@ async def test_volet_propose_dans_chaque_fenetre_et_option_cochee(hass, services
     await hass.async_block_till_done()
 
 
+async def test_douche_et_humidite_messages_clairs(hass, services_simules):
+    """Douche cochée sans capteur d'humidité, puis option « Humidité » décochée : une phrase simple, jamais un chemin de la fiche."""
+    liste = monde(hass, orphelin=False)
+    r = await avancer(hass, await demarrer(hass), ("piece",))
+    saisie = dict(valeurs_proposees(r["data_schema"]), options_piece={"douche": True})
+    r = await hass.config_entries.flow.async_configure(r["flow_id"], saisie)
+    assert r["errors"] == {"douche": "humidite_manquante"} and r["description_placeholders"]["erreurs"] == ""
+    er.async_get(hass).async_get_or_create("sensor", "test", "hum", suggested_object_id="test_hum", config_entry=liste)
+    hass.states.async_set("sensor.test_hum", "50", {"device_class": "humidity"})
+    r = await hass.config_entries.flow.async_configure(r["flow_id"], dict(saisie, avance_piece={"humidite": "sensor.test_hum"}))
+    r = await avancer(hass, r, ("options",))
+    options = dict(valeurs_proposees(r["data_schema"]), humidite=False)
+    r = await hass.config_entries.flow.async_configure(r["flow_id"], options)
+    assert r["step_id"] == "options" and r["errors"] == {"humidite": "humidite_necessaire"}
+
+
 async def test_sans_volet_option_non_cochee_et_champ_absent(hass, services_simules):
     monde(hass, orphelin=False)
     r = await avancer(hass, await demarrer(hass), ("piece",))

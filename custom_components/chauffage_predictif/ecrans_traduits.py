@@ -1,8 +1,6 @@
 """Écrans de l'assistant et des réparations : les textes composés par le code sont affichés dans la langue de Home Assistant.
 
 Les textes fixes viennent de `translations/` ; ceux d'ici (listes de choix, constats, images) passent par `langues.py`."""
-import copy
-
 import voluptuous as vol
 from homeassistant.data_entry_flow import section
 from homeassistant.helpers import selector as sel
@@ -38,8 +36,8 @@ def schema(donnees, traduire):
     """Copie d'un schéma de formulaire aux libellés traduits."""
     if donnees is None or not traduire.actif:
         return donnees
-    neuf = copy.copy(donnees)
-    neuf = vol.Schema({cle: _selecteur(champ, traduire) for cle, champ in donnees.schema.items()}, extra=neuf.extra)
+    # Même classe : l'écran à case de retour (`SchemaRetour`) ne doit pas redevenir un schéma ordinaire.
+    neuf = type(donnees)({cle: _selecteur(champ, traduire) for cle, champ in donnees.schema.items()}, extra=donnees.extra)
     return neuf
 
 

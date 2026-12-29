@@ -171,11 +171,12 @@ class FluxPiece(_Base):
             autres_pieces = {c: p for c, p in self._pieces().items() if c != (self._cle or (self._proposee or {}).get("cle"))}
             err_app.update(flux_pur.erreurs_unites(plat.get("unites"), autres_pieces, None, self._reg) if est_pac
                            else flux_pur.erreurs_relais(plat.get("relais"), autres_pieces, None))
+        err_app.update(flux_pur.erreurs_humidite(plat, bool((options.get("options") or {}).get("humidite"))))
         if err_app:
-            return self._montrer(etape, flux_pur.avec_valeurs(champs, s), err_app, pl)
+            return self._montrer(etape, flux_pur.avec_saisie(champs, user_input), err_app, pl)
         _fenetres, err_fenetres = flux_pur.fenetres_depuis_saisie(plat.get("fenetres"))
         if err_fenetres:
-            return self._montrer(etape, flux_pur.avec_valeurs(champs, s), {"fenetres": err_fenetres}, pl)
+            return self._montrer(etape, flux_pur.avec_saisie(champs, user_input), {"fenetres": err_fenetres}, pl)
         role = flux_pur.role_effectif(self._existant or {}, options.get("tetes"))
         cle = self._cle or (self._proposee["cle"] if self._proposee and self._proposee["cle"] not in self._pieces()
                             else flux_pur.cle_piece_libre(s.get("nom") or "piece", list(self._pieces())))
@@ -200,7 +201,7 @@ class FluxPiece(_Base):
         for champ_, message in flux_pur.erreur_suivi_reciproque(cle, piece.get("ouverte_sur"), self._pieces()).items():
             err.setdefault(champ_, message)
         if err:
-            return self._montrer(etape, flux_pur.avec_valeurs(champs, s), err, pl)
+            return self._montrer(etape, flux_pur.avec_saisie(champs, user_input), err, pl)
         self._cle, self._piece, self._zone = cle, piece, zone
         self._tete_i = 0
         if self._existant is not None and piece["tetes"] and not (electrique or est_pac):
@@ -226,7 +227,7 @@ class FluxPiece(_Base):
         brut = flux_pur.brut_avec_piece(self._options(), self._get_entry().subentries.values(), test, self._zone)
         err = flux_pur.erreurs_etape(brut, "piece", self._cle)
         if err:
-            return self._montrer("tete", flux_pur.avec_valeurs(champs, flux_pur.nettoyer(user_input)), err, pl)
+            return self._montrer("tete", flux_pur.avec_saisie(champs, user_input), err, pl)
         self._piece["tetes"][self._tete_i] = nouvelle
         self._tete_i += 1
         if self._tete_i < len(tetes):
@@ -301,7 +302,7 @@ class FluxZone(_Base):
             brut = flux_pur.brut_avec_zone(self._options(), self._get_entry().subentries.values(), zone, self._code_actuel)
             err = flux_pur.erreurs_etape(brut, "zone")
         if err:
-            return self._montrer("zone", flux_pur.avec_valeurs(champs, s), err,
+            return self._montrer("zone", flux_pur.avec_saisie(champs, user_input), err,
                                  {"titres": self._titres(code), "avertissement": avert})
         entree = self._get_entry()
         # Pièces cochées qui venaient d'une autre zone : elles la quittent (message de fin).

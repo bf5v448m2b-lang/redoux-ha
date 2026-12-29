@@ -223,5 +223,50 @@ for role in ("vanne", "consigne"):
         check(err == {} and nouveau == ancien, "aller-retour identique : %s (%s)" % (p["cle"], role))
 
 print()
+print("--- relais de la chaudière : seulement de vrais interrupteurs ---")
+R = {"entites": [], "etats": []}
+for eid, nom_e, platform, categorie in (("switch.exemple_chaudiere", "Exemple chaudière", "zha", None), ("switch.exemple_chaudiere_turbo", "Exemple chaudière Mode turbo", "zha", "config"),
+                                        ("switch.prise", "Prise", "zha", None), ("switch.a_la_fraiche_pilotage", "Pilotage", "a_la_fraiche", None)):
+    R["entites"].append({"entity_id": eid, "device_id": None, "area_id": None, "platform": platform, "categorie": categorie})
+    R["etats"].append({"entity_id": eid, "state": "off", "attributes": {"friendly_name": nom_e}})
+p = dec.proposer([], [], R["entites"], R["etats"], [])
+check(p["relais"] == ["switch.exemple_chaudiere", "switch.prise"], "ni réglage d'appareil, ni interrupteur d'À la fraîche : %s" % p["relais"])
+check(fp.valeurs_initiales(p)["relais"] == "switch.exemple_chaudiere", "le seul qui parle de la chaudière est proposé")
+deux = dict(p, relais_chaudiere=["switch.a", "switch.b"])
+check(fp.valeurs_initiales(deux)["relais"] is None, "deux possibles : la personne choisit")
+relais = [c for c in fp.f_chaudiere(p, {"relais": "switch.ancien"}) if c["nom"] == "relais"][0]
+check(relais["valeur"] == "switch.ancien" and "switch.ancien" in relais["inclure"] and "switch.ancien" not in p["relais"], "un relais déjà choisi reste possible")
+
+print("--- décalage d'une tête, nommé dans la langue de Home Assistant ---")
+for nom_e in ("Local temperature offset", "Décalage de température locale", "Lokale Temperaturkalibrierung", "Calibración de temperatura local",
+              "Calibrazione della temperatura locale", "Lokale temperatuurkalibratie", "Kalibracja temperatury lokalnej"):
+    check(dec._decalage_local("number.exemple_tete", {"friendly_name": nom_e}), nom_e)
+check(not dec._decalage_local("number.exemple_tete", {"friendly_name": "Température de consigne éco"}), "une consigne n'est pas un décalage")
+
+print("--- une prévision rangée dans la pièce n'est pas son thermomètre ---")
+for platform, attendu in (("a_la_fraiche", "jamais"), ("template", "après la mesure")):
+    R = copy.deepcopy(ZHA)
+    zone = [a for a in R["areas"] if a["area_id"] == [x for x in R["appareils"] if x["id"] == "d_sej_th"][0]["area_id"]][0]["area_id"]
+    R["appareils"].insert(0, {"id": "a_prevision", "area_id": zone, "identifiers": [[platform, "sejour"]], "name": "séjour"})
+    R["entites"].insert(0, {"entity_id": "sensor.a_maximum_prevu", "device_id": "a_prevision", "area_id": None, "platform": platform,
+                            "disabled_by": None, "device_class": "temperature"})
+    R["etats"].insert(0, {"entity_id": "sensor.a_maximum_prevu", "state": "24", "attributes": {"device_class": "temperature"}})
+    for e in R["etats"]:
+        if e["entity_id"] == "sensor.sejour_temperature":
+            e["attributes"]["state_class"] = "measurement"
+    check(cap.appareils_de_zone(zone, R)[0] == "d_sej_th", "thermomètre de la zone : le vrai (%s)" % platform)
+    p = dec.proposer(R["areas"], R["appareils"], R["entites"], R["etats"], [])
+    piece = [x for x in p["pieces"] if x["zone_ha_id"] == zone][0]
+    check(piece["sonde"] == "sensor.sejour_temperature" and piece["appareil_sonde"] == "d_sej_th" and piece["humidite"] == "sensor.sejour_humidity",
+          "assistant : le vrai thermomètre et son humidité (%s, %s)" % (platform, attendu))
+    check(("sensor.a_maximum_prevu" in p["ecartes_tetes"]) == (platform == "a_la_fraiche"), "liste des capteurs écartés (%s)" % platform)
+check(cap.thermometre("a_prevision", dict(ZHA, entites=[{"entity_id": "sensor.x", "device_id": "a_prevision", "platform": "a_la_fraiche",
+                                                         "device_class": "temperature"}])) is None, "choisi à la main : refusé, pas pris pour un thermomètre")
+check(fp.erreurs_humidite({"douche": True}) == {"douche": "humidite_manquante"} and fp.erreurs_humidite({"douche": True, "humidite": "x"}) == {}
+      and fp.erreurs_humidite({"occupation_nuit": True, "humidite": "x"}, False) == {"occupation_nuit": "humidite_eteinte"}
+      and fp.erreurs_humidite({}, False) == {}, "douche ou nuit : message clair sans humidité")
+check(fp.erreur_option_humidite({"humidite": False}, [{"douche": True}]) == {"humidite": "humidite_necessaire"}
+      and fp.erreur_option_humidite({"humidite": True}, [{"douche": True}]) == {} and fp.erreur_option_humidite({}, [{}]) == {}, "option « Humidité » gardée si besoin")
+
 print("RESULTAT : %s (%d vérifications)" % ("TOUT OK" if ok else "ÉCHEC", nb))
 sys.exit(0 if ok else 1)

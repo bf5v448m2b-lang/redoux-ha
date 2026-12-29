@@ -720,7 +720,9 @@
       "unite_deux_groupes": "Un'unità interna è indicata per due unità esterne: può essere collegata a una sola.",
       "unites_manquantes": "Scegli almeno un'unità di questa stanza.",
       "unite_deja_utilisee": "Una di queste unità è già usata da un'altra stanza: un'unità appartiene a una sola stanza.",
-      "unite_sans_chauffage": "Uno di questi dispositivi non offre il riscaldamento in Home Assistant: scegli un'unità che può scaldare."
+      "unite_sans_chauffage": "Uno di questi dispositivi non offre il riscaldamento in Home Assistant: scegli un'unità che può scaldare.",
+      "humidite_manquante": "Il termometro di questa stanza non misura l'umidità. Scegli un sensore di umidità in «Avanzate» o togli la spunta.",
+      "humidite_necessaire": "Lascia attiva questa opzione: serve a una stanza con doccia o occupata di notte."
     },
     "abort": {
       "already_configured": "L'integrazione è già configurata."
@@ -986,7 +988,9 @@
         "relais_deja_utilise": "Uno di questi relè è già usato da un'altra stanza: un relè appartiene a una sola stanza.",
         "unites_manquantes": "Scegli almeno un'unità di questa stanza.",
         "unite_deja_utilisee": "Una di queste unità è già usata da un'altra stanza: un'unità appartiene a una sola stanza.",
-        "unite_sans_chauffage": "Uno di questi dispositivi non offre il riscaldamento in Home Assistant: scegli un'unità che può scaldare."
+        "unite_sans_chauffage": "Uno di questi dispositivi non offre il riscaldamento in Home Assistant: scegli un'unità che può scaldare.",
+        "humidite_manquante": "Il termometro di questa stanza non misura l'umidità. Scegli un sensore di umidità in «Avanzate» o togli la spunta.",
+        "humidite_eteinte": "Questa casella richiede l'opzione «Umidità». Attivala prima: Configura, poi Opzioni e notifiche."
       },
       "initiate_flow": {
         "user": "Aggiungi una stanza",
@@ -1694,7 +1698,8 @@
       "presence_sans_piece": "Assegna prima questi dispositivi a un'area di Home Assistant che Disgelo conosce: {appareils}.",
       "presence_pivot": "Scegli un'ora tra le 11:00 e le 17:00.",
       "presence_sans_appareil": "Scegli almeno un sensore o un dispositivo: nessuna delle tue finestre ha una tapparella indicata.",
-      "delestage_compteur": "In questo momento il sensore non fornisce una potenza. Scegline un altro, oppure riprova."
+      "delestage_compteur": "In questo momento il sensore non fornisce una potenza. Scegline un altro, oppure riprova.",
+      "humidite_necessaire": "Lascia attiva questa opzione: serve a una stanza con doccia o occupata di notte."
     },
     "abort": {
       "bientot_disponible": "Questa schermata non è ancora disponibile.",

@@ -79,11 +79,16 @@ def _cle(c):
 
 class SchemaRetour(vol.Schema):
     """Schéma d'un écran qui propose « ← Revenir à l'écran précédent » : si la case est cochée, le reste du formulaire
-    n'est pas validé (on ne valide pas l'écran qu'on quitte) et seule la demande de retour est transmise."""
+    n'est pas refusé (on ne valide pas l'écran qu'on quitte) ; il est transmis pour être réaffiché plus tard."""
 
     def __call__(self, data):
         if isinstance(data, dict) and data.get("revenir") is True:
-            return {"revenir": True}
+            if len(data) == 1:
+                return dict(data)
+            try:
+                return super().__call__(data)
+            except vol.Invalid:
+                return dict(data)
         return super().__call__(data)
 
 
@@ -108,6 +113,7 @@ CLES_ERREURS = ("code_invalide", "code_en_double", "zone_sans_piece",
                 "liste_invalide", "fichier_illisible", "fiche_invalide", "sonde_introuvable", "sonde_est_une_tete",
                 "tetes_introuvables", "fenetre_invalide", "nom_manquant", "calendrier_introuvable", "nom_vide", "nom_reserve",
                 "creation_impossible", "archivage_impossible", "securite_non_cochee",
+                "humidite_manquante", "humidite_eteinte", "humidite_necessaire",
                 "relais_manquants", "relais_deja_utilise",
                 "unites_manquantes", "unite_deja_utilisee", "unite_sans_chauffage", "unite_deux_groupes")
 

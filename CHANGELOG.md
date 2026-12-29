@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.2 (beta)
+
+- **Setup, going back**: “Back to the previous screen” no longer loses what you entered. Your thermometers, TRVs, windows and shutters are still there when you return to a screen, and a field you emptied stays empty. With custom zones, the right zone is shown. Going back now also works in every language when a required field is empty.
+- **Setup, thermometers**: a forecast from “Cool Spell” is no longer proposed as the thermometer of a room. A measured temperature always comes first.
+- **Setup, boiler relay**: the list only shows real switches, without the settings of your devices. If only one name mentions the boiler, it is already selected.
+- **TRV offset**: it is now recognized when Home Assistant is not in English.
+- **Humidity**: a clear message explains what is missing when a room with a shower, or occupied at night, has no humidity sensor.
+- The way the heating is controlled and your settings do not change.
+
 ## 0.5.1 (beta)
 
 - **Simulation**: while live control is off, Warm Spell no longer sends any command to the relay or the TRVs. Before, it turned off a relay that another heating system had turned on, after 5 minutes. Now it only shows a notification. When you leave live control, it still turns the relay off, so that the boiler is not left on.

@@ -94,9 +94,15 @@ def _entite_climate(appareil, par_appareil, etats):
     return None
 
 
+def _est_temperature(e, etats):
+    """Capteur de température actif ; une température prévue ou calculée par nos intégrations n'en est pas un."""
+    return e["entity_id"].startswith("sensor.") and _actif(e) and _classe(e, etats) == "temperature" \
+        and e.get("platform") not in decouverte.NOS_INTEGRATIONS
+
+
 def _entite_temperature(appareil, par_appareil, etats):
     for e in par_appareil.get(appareil) or []:
-        if e["entity_id"].startswith("sensor.") and _actif(e) and _classe(e, etats) == "temperature":
+        if _est_temperature(e, etats):
             return e["entity_id"]
     return None
 
@@ -139,9 +145,10 @@ def _dans_zone(entite, appareil, zone, appareils):
 
 
 def appareils_de_zone(zone, registres):
-    """(appareil thermomètre ou None, [appareils têtes]) situés dans une zone de HA ; ordre alphabétique de l'appareil."""
+    """(appareil thermomètre ou None, [appareils têtes]) situés dans une zone de HA ; ordre alphabétique de
+    l'appareil, une température mesurée passant avant une autre."""
     etats, par_appareil, appareils = _index(registres)
-    therm = None
+    therm, mesure = None, False
     tetes = []
     for appareil in sorted(k for k in par_appareil if k):
         for e in par_appareil[appareil]:
@@ -151,11 +158,12 @@ def appareils_de_zone(zone, registres):
                 tetes.append(appareil)
         if appareil in tetes:
             continue
-        if therm is None and not _entite_climate(appareil, par_appareil, etats):
+        if not mesure and not _entite_climate(appareil, par_appareil, etats):
             for e in par_appareil[appareil]:
-                if e["entity_id"].startswith("sensor.") and _actif(e) and _classe(e, etats) == "temperature" \
-                        and _dans_zone(e, appareil, zone, appareils):
-                    therm = appareil
+                if _est_temperature(e, etats) and _dans_zone(e, appareil, zone, appareils):
+                    mesuree = decouverte.est_mesuree(_attrs(etats, e["entity_id"]))
+                    if therm is None or mesuree:
+                        therm, mesure = appareil, mesuree
                     break
     return therm, tetes
 

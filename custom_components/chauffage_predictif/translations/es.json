@@ -720,7 +720,9 @@
       "unite_deux_groupes": "Una unidad aparece en dos unidades exteriores: solo puede estar conectada a una.",
       "unites_manquantes": "Elige al menos una unidad de esta habitación.",
       "unite_deja_utilisee": "Una de estas unidades ya se usa en otra habitación: una unidad solo pertenece a una habitación.",
-      "unite_sans_chauffage": "Uno de estos dispositivos no ofrece la calefacción en Home Assistant: elige una unidad que pueda calentar."
+      "unite_sans_chauffage": "Uno de estos dispositivos no ofrece la calefacción en Home Assistant: elige una unidad que pueda calentar.",
+      "humidite_manquante": "El termómetro de esta habitación no mide la humedad. Elige un sensor de humedad en «Avanzado» o desmarca esta casilla.",
+      "humidite_necessaire": "Deja esta opción activada: la necesita una habitación con ducha u ocupada por la noche."
     },
     "abort": {
       "already_configured": "La integración ya está configurada."
@@ -986,7 +988,9 @@
         "relais_deja_utilise": "Uno de estos relés ya se usa en otra habitación: un relé solo pertenece a una habitación.",
         "unites_manquantes": "Elige al menos una unidad de esta habitación.",
         "unite_deja_utilisee": "Una de estas unidades ya se usa en otra habitación: una unidad solo pertenece a una habitación.",
-        "unite_sans_chauffage": "Uno de estos dispositivos no ofrece la calefacción en Home Assistant: elige una unidad que pueda calentar."
+        "unite_sans_chauffage": "Uno de estos dispositivos no ofrece la calefacción en Home Assistant: elige una unidad que pueda calentar.",
+        "humidite_manquante": "El termómetro de esta habitación no mide la humedad. Elige un sensor de humedad en «Avanzado» o desmarca esta casilla.",
+        "humidite_eteinte": "Esta casilla necesita la opción «Humedad». Actívala primero: Configurar y luego Opciones y notificaciones."
       },
       "initiate_flow": {
         "user": "Añadir una habitación",
@@ -1694,7 +1698,8 @@
       "presence_sans_piece": "Asigna primero estos dispositivos a un área de Home Assistant que Veranillo conozca: {appareils}.",
       "presence_pivot": "Elige una hora entre las 11:00 y las 17:00.",
       "presence_sans_appareil": "Elige al menos un sensor o un dispositivo: ninguna de tus ventanas tiene persiana.",
-      "delestage_compteur": "Este sensor no da ningún valor de potencia en este momento. Elige otro, o inténtalo de nuevo."
+      "delestage_compteur": "Este sensor no da ningún valor de potencia en este momento. Elige otro, o inténtalo de nuevo.",
+      "humidite_necessaire": "Deja esta opción activada: la necesita una habitación con ducha u ocupada por la noche."
     },
     "abort": {
       "bientot_disponible": "Esta pantalla todavía no está disponible.",

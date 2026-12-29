@@ -36,6 +36,23 @@ def _par_appareil(registre):
     return res
 
 
+# Nos intégrations ne sont pas des appareils de la maison : « Maximum prévu » d'À la fraîche est rangé dans la pièce comme un
+# thermomètre, mais c'est une prévision ; leurs interrupteurs sont des réglages, jamais le relais de la chaudière.
+NOS_INTEGRATIONS = ("a_la_fraiche", "chauffage_predictif")
+
+
+MOTS_CHAUDIERE = ("chaudiere", "boiler", "bruleur", "burner", "flame", "flamme")
+
+
+# « Décalage de température locale » : Home Assistant nomme l'entité dans sa langue.
+MOTS_DECALAGE = ("calibration", "offset", "decalage", "kalibr", "versatz", "calibraci", "desfase", "calibrazion", "scostamento", "przesuniec")
+
+
+def est_mesuree(attrs):
+    """Vrai si Home Assistant présente la valeur comme une mesure (et non une prévision ou un calcul)."""
+    return (attrs or {}).get("state_class") == "measurement"
+
+
 def _integration(entite_reg, appareil_reg):
     """Intégration d'une entité : « zha », « mqtt »… (plateforme de l'entité, sinon identifiants de l'appareil)."""
     if entite_reg and entite_reg.get("platform"):
@@ -68,8 +85,9 @@ def _role_compagnon(eid, attrs):
 
 
 def _normaliser(texte):
-    """Minuscules, séparateurs ramenés à une espace : « External_Temperature » -> « external temperature »."""
-    return re.sub(r"[^a-z0-9]+", " ", (texte or "").lower()).strip()
+    """Minuscules sans accent, séparateurs ramenés à une espace : « Décalage_Température » -> « decalage temperature »."""
+    texte = "".join(c for c in unicodedata.normalize("NFKD", texte or "") if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", texte.lower()).strip()
 
 
 def _cle_nom_piece(texte):
@@ -205,8 +223,8 @@ def analyser(etats, reg_entites=None, reg_appareils=None, reg_pieces=None, servi
         elif domaine == "sensor":
             classe = attrs.get("device_class")
             if classe == "temperature":
-                if i["appareil"] in appareils_tetes:
-                    res["ecartes_tetes"].append(eid)          # température d'une tête : jamais une sonde
+                if i["appareil"] in appareils_tetes or i["integration"] in NOS_INTEGRATIONS:
+                    res["ecartes_tetes"].append(eid)          # température d'une tête ou prévue : jamais une sonde
                 else:
                     res["thermometres"].append(fiche)
             elif classe == "humidity":
@@ -214,14 +232,15 @@ def analyser(etats, reg_entites=None, reg_appareils=None, reg_pieces=None, servi
                     res["humidites"].append(fiche)
         elif domaine == "switch":
             # Un interrupteur d'une tête (sonde externe, verrou enfant…) n'est pas le relais de la chaudière.
-            if i["appareil"] not in appareils_tetes:
+            # Ni le réglage d'un appareil (« Mode turbo », voyant…), que Home Assistant range dans sa configuration.
+            if i["appareil"] not in appareils_tetes and i["integration"] not in NOS_INTEGRATIONS \
+                    and not (par_entite.get(eid) or {}).get("categorie"):
                 res["relais"].append(fiche)
         elif domaine == "binary_sensor":
             # Marche de la chaudière (facultative) : classe « heat » / « running » ou nom évocateur ; jamais un capteur de tête.
             if i["appareil"] not in appareils_tetes and attrs.get("device_class") != "problem":
                 texte = _normaliser(eid.split(".", 1)[1]) + " " + _normaliser(attrs.get("friendly_name"))
-                mots = ["chaudiere", "boiler", "bruleur", "burner", "flame", "flamme"]
-                if attrs.get("device_class") in ("heat", "running") or any_mot(texte, mots):
+                if attrs.get("device_class") in ("heat", "running") or any_mot(texte, MOTS_CHAUDIERE):
                     res["marches"].append(fiche)
         elif domaine == "weather":
             res["meteo"].append(fiche)
@@ -301,6 +320,7 @@ def proposer(areas, appareils, entites, etats, services=None, electrique=False):
     therm = analyse["thermometres"]
     tetes = analyse["tetes"]
     hum = analyse["humidites"]
+    mesures = [e["entity_id"] for e in etats or [] if est_mesuree(e.get("attributes"))]
     noms_zones = []
     for x in therm + ([] if electrique else tetes):
         if x["piece_ha"] and x["piece_ha"] not in noms_zones:
@@ -309,7 +329,7 @@ def proposer(areas, appareils, entites, etats, services=None, electrique=False):
     incompletes = []
     cles = []
     for nom_ha in noms_zones:
-        sondes = [t for t in therm if t["piece_ha"] == nom_ha]
+        sondes = sorted([t for t in therm if t["piece_ha"] == nom_ha], key=lambda t: t["entite"] not in mesures)
         ses_tetes = [] if electrique else [t for t in tetes if t["piece_ha"] == nom_ha]
         if not sondes:
             incompletes.append({"zone_ha": nom_ha, "manque": "thermometre", "zone_ha_id": ses_tetes[0]["zone_ha_id"] if ses_tetes else None,
@@ -344,6 +364,8 @@ def proposer(areas, appareils, entites, etats, services=None, electrique=False):
     def ids(liste):
         return [x["entite"] for x in liste]
     return {"pieces": pieces, "incompletes": incompletes, "relais": ids(analyse["relais"]),
+            "relais_chaudiere": [x["entite"] for x in analyse["relais"]
+                                 if any_mot(_normaliser(x["entite"]) + " " + _normaliser(x["nom"]), MOTS_CHAUDIERE)],
             "marches": ids(analyse["marches"]), "meteo": ids(analyse["meteo"]),
             "meteo_nuages": ids(analyse["meteo_nuages"]),
             "meteo_france": [x["entite"] for x in analyse["meteo"] if x.get("integration") == PLATEFORME_METEO_RECOMMANDEE],
@@ -362,7 +384,7 @@ def _appareil_de(entite_id, entites):
 def _decalage_local(eid, attrs):
     """Vrai si le nom évoque un décalage de température locale (calibration, offset) : heuristique à confirmer."""
     texte = _normaliser(eid.split(".", 1)[1]) + " " + _normaliser(attrs.get("friendly_name"))
-    return "temperature" in texte and ("calibration" in texte or "offset" in texte)
+    return "temperat" in texte and any_mot(texte, MOTS_DECALAGE)
 
 
 def entites_associees(climate, registres):
