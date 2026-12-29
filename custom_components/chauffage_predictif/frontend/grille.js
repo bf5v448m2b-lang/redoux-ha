@@ -105,6 +105,7 @@ function creer(balise, classe, texte) {
 // Phrase d'erreur lisible : les erreurs de HA arrivent en objet {message} ou en texte.
 function phraseErreur(erreur) {
   const texte = erreur && (erreur.message || erreur.error || String(erreur));
+  if (erreur && erreur.translation_key === "programme_administrateur") return texte;
   return T("Ça n'a pas marché : {0}", texte || T("erreur inconnue")) + ". " + T("Réessayez dans un instant.");
 }
 

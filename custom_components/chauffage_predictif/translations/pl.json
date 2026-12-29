@@ -2358,7 +2358,7 @@
     },
     "fonction_regler": {
       "name": "Włącz lub wyłącz funkcję",
-      "description": "Włącza lub wyłącza opcjonalną funkcję ogrzewania. Integracja się przeładowuje; wyuczona pamięć i historia pozostają bez zmian.",
+      "description": "Włącza lub wyłącza opcjonalną funkcję ogrzewania. Integracja się przeładowuje; wyuczona pamięć i historia pozostają bez zmian. Tylko dla administratorów.",
       "fields": {
         "cle": {
           "name": "Funkcja",
@@ -2698,6 +2698,9 @@
     },
     "programme_calendrier_indisponible": {
       "message": "Kalendarz programu na razie nie odpowiada. Spróbuj ponownie za minutę albo przeładuj integrację."
+    },
+    "programme_administrateur": {
+      "message": "Pierwszy zapis tworzy kalendarz programu, dlatego musi go wykonać administrator Home Assistant. Potem każdy może zmieniać tydzień."
     },
     "programme_creation_impossible": {
       "message": "Nie udało się utworzyć kalendarza. Sprawdź, czy integracja „Kalendarz lokalny” jest dostępna, a potem spróbuj ponownie."

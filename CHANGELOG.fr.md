@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 0.5.1 (bêta)
+
+- **Simulation** : quand le pilotage réel est éteint, Redoux n'envoie plus aucune commande au relais ni aux têtes. Avant, il éteignait au bout de 5 minutes un relais allumé par un autre chauffage. Il le signale seulement. Quand vous quittez le pilotage réel, il éteint encore le relais, pour ne pas laisser la chaudière allumée.
+- **Droits** : seul un administrateur de Home Assistant peut activer ou désactiver une fonction, ou enregistrer le programme la première fois (le calendrier est alors créé). Ensuite, chacun peut modifier la semaine.
+- Italien et espagnol : un relais « allumé » n'est plus appelé « fermé ».
+
 ## 0.5.0 (bêta)
 
 - **Sept langues** : français, anglais, allemand, néerlandais, italien, espagnol et polonais, pour l'interface, les messages et la documentation. Si Home Assistant est dans une autre langue que le français, le calendrier comprend les modes dans cette langue.

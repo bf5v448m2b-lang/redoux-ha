@@ -2358,7 +2358,7 @@
     },
     "fonction_regler": {
       "name": "Funktion aktivieren oder deaktivieren",
-      "description": "Aktiviert oder deaktiviert eine optionale Funktion der Heizung. Die Integration lädt neu; die gelernten Daten und der Verlauf bleiben erhalten.",
+      "description": "Aktiviert oder deaktiviert eine optionale Funktion der Heizung. Die Integration lädt neu; die gelernten Daten und der Verlauf bleiben erhalten. Nur für Administratoren.",
       "fields": {
         "cle": {
           "name": "Funktion",
@@ -2698,6 +2698,9 @@
     },
     "programme_calendrier_indisponible": {
       "message": "Der Programmkalender antwortet im Moment nicht. Versuche es in einer Minute erneut oder lade die Integration neu."
+    },
+    "programme_administrateur": {
+      "message": "Beim ersten Speichern wird der Kalender für das Programm angelegt. Das muss ein Administrator von Home Assistant tun. Danach können alle die Woche ändern."
     },
     "programme_creation_impossible": {
       "message": "Der Kalender konnte nicht erstellt werden. Prüfe, ob die Integration „Lokaler Kalender“ verfügbar ist, und versuche es dann erneut."

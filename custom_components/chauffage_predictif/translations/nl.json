@@ -2358,7 +2358,7 @@
     },
     "fonction_regler": {
       "name": "Een functie aan- of uitzetten",
-      "description": "Zet een optionele functie van de verwarming aan of uit. De integratie wordt opnieuw geladen. De geleerde gegevens en de geschiedenis blijven bewaard.",
+      "description": "Zet een optionele functie van de verwarming aan of uit. De integratie wordt opnieuw geladen. De geleerde gegevens en de geschiedenis blijven bewaard. Alleen voor beheerders.",
       "fields": {
         "cle": {
           "name": "Functie",
@@ -2698,6 +2698,9 @@
     },
     "programme_calendrier_indisponible": {
       "message": "De agenda van het programma reageert op dit moment niet. Probeer het over een minuut opnieuw of laad de integratie opnieuw."
+    },
+    "programme_administrateur": {
+      "message": "Bij de eerste keer opslaan wordt de agenda voor het programma aangemaakt. Dat moet een beheerder van Home Assistant doen. Daarna kan iedereen de week aanpassen."
     },
     "programme_creation_impossible": {
       "message": "De agenda kon niet worden gemaakt. Controleer of de integratie “Lokale agenda” beschikbaar is en probeer het opnieuw."

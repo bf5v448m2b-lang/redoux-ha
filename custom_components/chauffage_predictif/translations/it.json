@@ -2358,7 +2358,7 @@
     },
     "fonction_regler": {
       "name": "Attiva o disattiva una funzione",
-      "description": "Attiva o disattiva una funzione facoltativa del riscaldamento. L'integrazione si ricarica; la memoria appresa e lo storico vengono conservati.",
+      "description": "Attiva o disattiva una funzione facoltativa del riscaldamento. L'integrazione si ricarica; la memoria appresa e lo storico vengono conservati. Solo per gli amministratori.",
       "fields": {
         "cle": {
           "name": "Funzione",
@@ -2698,6 +2698,9 @@
     },
     "programme_calendrier_indisponible": {
       "message": "Al momento il calendario del programma non risponde. Riprova tra un minuto o ricarica l'integrazione."
+    },
+    "programme_administrateur": {
+      "message": "Il primo salvataggio crea il calendario del programma: deve farlo un amministratore di Home Assistant. Poi tutti possono modificare la settimana."
     },
     "programme_creation_impossible": {
       "message": "Non è stato possibile creare il calendario. Verifica che l'integrazione «Calendario locale» sia disponibile, poi riprova."

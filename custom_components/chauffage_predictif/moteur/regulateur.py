@@ -303,6 +303,8 @@ RELAIS_SANS_REPONSE_MIN = 10
 # l'occasion se referment VANNE_APRES_RELAIS_MIN après l'ouverture du relais.
 # Remplace la tolérance de 60 min sans ouverture des têtes.
 RELAIS_MANUEL_MIN = 5
+# Sortie du pilotage réel : durée maximale de renvoi de l'arrêt du relais, s'il n'est pas constaté.
+RELAIS_SORTIE_MAX_MIN = 15
 # Pièce dont les têtes s'ouvrent pour la sécurité du relais (fiche : chaudiere.piece_securite, défaut 1re pièce).
 ZONE_SECURITE_RELAIS = FICHE["chaudiere"]["piece_securite"]
 # Texte des notifications et du journal pour cette pièce (nom d'usage tiré de la fiche).
@@ -2258,6 +2260,41 @@ def suivre_relais_manuel(memoire, souhaite_avant, now, journal):
     return "fin"
 
 
+def suivre_relais_simulation(memoire, quitte_reel, souhaite_avant, now, journal):
+    """Pilotage réel éteint : le relais appartient à un autre chauffage, aucune commande ne part (ni relais, ni têtes).
+    Un relais allumé alors que le calcul ne demande rien est seulement signalé. Seule exception : à la sortie du
+    pilotage, l'arrêt du relais, renvoyé tant qu'il n'est pas constaté (RELAIS_SORTIE_MAX_MIN au plus), pour ne pas
+    laisser la chaudière forcée si la commande s'est perdue."""
+    if memoire.get("relais_manuel") is not None:
+        memoire["relais_manuel"] = None
+        effacer_notification("chauffage_relais_hors_pilotage")
+    if quitte_reel:
+        memoire["relais_sortie"] = iso(now)
+    etat = safe_state(RELAIS)
+    if memoire.get("relais_sortie") is not None:
+        ecoule = minutes_depuis(memoire.get("relais_sortie"), now)
+        if etat != "off" and ecoule is not None and ecoule <= RELAIS_SORTIE_MAX_MIN:
+            if commander_relais(False):
+                journaliser(journal, now, "chaudiere", "RELAIS_ARRET_SECURITE", "sortie du pilotage réel")
+            return
+        memoire["relais_sortie"] = None
+    if etat == "on" and not souhaite_avant:
+        if not memoire.get("relais_autre_signale"):
+            memoire["relais_autre_signale"] = True
+            journaliser(journal, now, "chaudiere", "RELAIS_FERME_HORS_PILOTAGE", "pilotage réel éteint : aucune commande")
+            notifier("chauffage_relais_hors_pilotage", "Chauffage - relais allumé par un autre chauffage",
+                     "Le relais de la chaudière est allumé, mais pas par Redoux. Le pilotage réel est éteint : "
+                     "Redoux n'envoie aucune commande.")
+    elif etat != "on":
+        oublier_relais_autre(memoire)
+
+
+def oublier_relais_autre(memoire):
+    if memoire.get("relais_autre_signale"):
+        memoire["relais_autre_signale"] = False
+        effacer_notification("chauffage_relais_hors_pilotage")
+
+
 def message_relais(attendu, etat, ecart, now):
     """Texte de la notification « relais sans réponse », avec ce que HA peut constater : le relais communique-t-il,
     les thermomètres (Zigbee aussi) répondent-ils."""
@@ -3100,7 +3137,13 @@ def executer_regulateur(piles_changees=None):
     # Relais fermé sans commande du régulateur : têtes de la pièce de sécurité ouvertes,
     # relais laissé à la main RELAIS_MANUEL_MIN, puis repris.
     # Commande « aucune » : pas de relais, donc ni prise en main manuelle ni reprise.
-    manuel = None if AUCUNE else suivre_relais_manuel(memoire, souhaite_avant, now, journal)
+    # Pilotage réel éteint : pas de prise en main non plus (voir suivre_relais_simulation).
+    if AUCUNE or not reel_demande:
+        manuel = None
+    else:
+        oublier_relais_autre(memoire)
+        memoire["relais_sortie"] = None
+        manuel = suivre_relais_manuel(memoire, souhaite_avant, now, journal)
     if changement_mode and not reel and manuel in ["fenetre", "reprise"]:
         # Arrêt d'urgence (chauffage général OFF) ou sortie du pilotage : pas d'attente.
         manuel = "reprise"
@@ -3239,8 +3282,8 @@ def executer_regulateur(piles_changees=None):
         if (not AUCUNE) and manuel != "fenetre" and commander_relais(relais["souhaite"], memoire):
             log.info("[REGULATEUR] REEL | relais %s", "ON" if relais["souhaite"] else "OFF")
     else:
-        # Hors pilotage réel, seule la sécurité commande : têtes de la pièce de sécurité ouvertes
-        # pendant la prise en main, refermées ensuite.
+        # Pilotage suspendu (chauffage général éteint), seule la sécurité commande : têtes de la pièce de sécurité
+        # ouvertes pendant la prise en main, refermées ensuite.
         if manuel in ["fenetre", "apres", "fin"]:
             for tete in ZONES[ZONE_SECURITE_RELAIS]["tetes"]:
                 if zone_role_consigne(ZONE_SECURITE_RELAIS) and manuel == "fin" and tete in consignes:
@@ -3255,8 +3298,10 @@ def executer_regulateur(piles_changees=None):
             # la consigne Éco ; le décalage n'est pas touché.
             if bool(memoire.get("reel_prec", False)):
                 envoyer_eco_aux_tetes(journal, now)
-        elif manuel is None and (reel_demande or bool(memoire.get("reel_prec", False))):
-            # Pilotage suspendu ou quitté : la chaudière ne doit pas rester forcée.
+        elif not reel_demande:
+            suivre_relais_simulation(memoire, bool(memoire.get("reel_prec", False)), souhaite_avant, now, journal)
+        elif manuel is None:
+            # Pilotage suspendu : la chaudière ne doit pas rester forcée.
             if commander_relais(False):
                 journaliser(journal, now, "chaudiere", "RELAIS_ARRET_SECURITE", "sortie du pilotage réel")
     if not AUCUNE:

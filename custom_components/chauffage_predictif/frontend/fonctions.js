@@ -231,6 +231,9 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
       racine.appendChild(carte);
       carte.appendChild(creer("h2", "titre_carte", T("Fonctions facultatives")));
       carte.appendChild(creer("p", "aide", T(TEXTE_AIDE)));
+      if (!this._administrateur()) {
+        carte.appendChild(creer("p", "aide", T("Seul un administrateur de Home Assistant peut changer ces fonctions.")));
+      }
       if (this._message) carte.appendChild(creer("div", "message" + (this._erreur ? " erreur" : ""), this._message));
       if (!this._lecture) {
         if (!this._message) carte.appendChild(creer("p", "", T("Chargement des fonctions…")));
@@ -315,8 +318,14 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
       }
     }
 
+    _administrateur() {
+      const personne = this._hass && this._hass.user;
+      return !personne || personne.is_admin !== false;
+    }
+
     _actions(f) {
       const actions = creer("div", "actions");
+      if (!this._administrateur()) return actions;
       const reglable = ["gaz", "exterieur", "notifications"].indexOf(f.cle) >= 0;
       if (this._occupe && this._cleOccupee === f.cle) {
         const b = creer("button", "bouton plein", T(TEXTE_RECHARGEMENT));

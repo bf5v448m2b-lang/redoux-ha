@@ -10,6 +10,7 @@ import voluptuous as vol
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.util import dt as dt_util
 
 from . import fonctions_ha, langues, programme
@@ -87,6 +88,14 @@ def _moteur(hass: HomeAssistant):
     return entrees[0].runtime_data
 
 
+async def _administrateur(hass, appel):
+    """Vrai pour un administrateur, et pour une automatisation (aucun utilisateur), comme `async_register_admin_service`."""
+    if not appel.context.user_id:
+        return True
+    utilisateur = await hass.auth.async_get_user(appel.context.user_id)
+    return utilisateur is not None and utilisateur.is_admin
+
+
 def _fabrique_service_moteur(hass, nom):
     fonction = SERVICES_MOTEUR[nom]
 
@@ -116,6 +125,10 @@ def enregistrer(hass: HomeAssistant):
     hass.services.async_register(DOMAIN, "signaler_suivi", signaler_suivi, schema=SCHEMAS["signaler_suivi"])
 
     async def programme_enregistrer(appel: ServiceCall):
+        # Ouvert à toute la maison : il n'écrit que la semaine. Le tout premier enregistrement crée le calendrier du
+        # programme et change la configuration : réservé à un administrateur.
+        if programme.creation_necessaire(hass) and not await _administrateur(hass, appel):
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="programme_administrateur")
         return await programme.async_enregistrer(hass, appel.data["zone"], appel.data["grille"])
 
     async def programme_lire(appel: ServiceCall):
@@ -134,5 +147,6 @@ def enregistrer(hass: HomeAssistant):
 
     hass.services.async_register(DOMAIN, "fonctions_lire", fonctions_lire, schema=SCHEMAS["fonctions_lire"],
                                  supports_response=SupportsResponse.ONLY)
-    hass.services.async_register(DOMAIN, "fonction_regler", fonction_regler, schema=SCHEMAS["fonction_regler"],
+    # Change la configuration et recharge l'intégration : administrateurs seulement.
+    async_register_admin_service(hass, DOMAIN, "fonction_regler", fonction_regler, schema=SCHEMAS["fonction_regler"],
                                  supports_response=SupportsResponse.OPTIONAL)

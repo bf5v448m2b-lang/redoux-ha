@@ -94,6 +94,16 @@
    "module": "chauffage_fiche",
    "raison": "TOLERANCE_ARRIVEE = 0,3 °C par défaut, réglable (D2)",
    "references": "toutes régénérées (visée de préchauffe plus haute : démarrages calculés plus tard, appels de service modifiés) ; résumé du diff joint au compte rendu"
+  },
+  {
+   "empreinte": [
+    "34eebbde7d7c774c9dc02cd135f34152",
+    "6246ed89bf862a7d22bda0fc0facf669"
+   ],
+   "etape": "M6",
+   "module": "regulateur",
+   "raison": "Pilotage réel éteint : aucune commande au relais ni aux têtes (relecture HACS) ; seul l'arrêt du relais à la sortie du pilotage est gardé, renvoyé 15 min au plus",
+   "references": "inchangées"
   }
  ],
  "moteur": {

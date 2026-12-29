@@ -2358,7 +2358,7 @@
     },
     "fonction_regler": {
       "name": "Turn a feature on or off",
-      "description": "Turns an optional heating feature on or off. The integration reloads. The learned data and the history are kept.",
+      "description": "Turns an optional heating feature on or off. The integration reloads. The learned data and the history are kept. Administrators only.",
       "fields": {
         "cle": {
           "name": "Feature",
@@ -2698,6 +2698,9 @@
     },
     "programme_calendrier_indisponible": {
       "message": "The schedule calendar is not responding right now. Try again in a minute, or reload the integration."
+    },
+    "programme_administrateur": {
+      "message": "Saving for the first time creates the schedule calendar, so a Home Assistant administrator must do it. After that, everyone can edit the week."
     },
     "programme_creation_impossible": {
       "message": "The calendar could not be created. Check that the “Local Calendar” integration is available, then try again."

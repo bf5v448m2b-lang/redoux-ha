@@ -2358,7 +2358,7 @@
     },
     "fonction_regler": {
       "name": "Activar o desactivar una función",
-      "description": "Activa o desactiva una función opcional de la calefacción. La integración se recarga; la memoria aprendida y el historial se conservan.",
+      "description": "Activa o desactiva una función opcional de la calefacción. La integración se recarga; la memoria aprendida y el historial se conservan. Solo para administradores.",
       "fields": {
         "cle": {
           "name": "Función",
@@ -2698,6 +2698,9 @@
     },
     "programme_calendrier_indisponible": {
       "message": "El calendario del programa no responde por ahora. Inténtalo de nuevo dentro de un minuto o recarga la integración."
+    },
+    "programme_administrateur": {
+      "message": "Al guardar por primera vez se crea el calendario del programa: debe hacerlo un administrador de Home Assistant. Después, todos pueden modificar la semana."
     },
     "programme_creation_impossible": {
       "message": "No se ha podido crear el calendario. Comprueba que la integración «Calendario local» está disponible y vuelve a intentarlo."

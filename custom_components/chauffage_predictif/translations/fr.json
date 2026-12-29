@@ -2373,7 +2373,7 @@
     },
     "fonction_regler": {
       "name": "Activer ou désactiver une fonction",
-      "description": "Active ou désactive une fonction facultative du chauffage. L'intégration se recharge ; la mémoire apprise et l'historique sont gardés.",
+      "description": "Active ou désactive une fonction facultative du chauffage. L'intégration se recharge ; la mémoire apprise et l'historique sont gardés. Réservé aux administrateurs.",
       "fields": {
         "cle": {
           "name": "Fonction",
@@ -2721,6 +2721,9 @@
     },
     "programme_calendrier_indisponible": {
       "message": "Le calendrier du programme ne répond pas pour l'instant. Réessayez dans une minute ou rechargez l'intégration."
+    },
+    "programme_administrateur": {
+      "message": "Le premier enregistrement crée le calendrier du programme : un administrateur de Home Assistant doit le faire. Ensuite, chacun peut modifier la semaine."
     },
     "programme_creation_impossible": {
       "message": "Le calendrier n'a pas pu être créé. Vérifiez que l'intégration « Calendrier local » est disponible, puis réessayez."

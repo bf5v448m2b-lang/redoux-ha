@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 (beta)
+
+- **Simulation**: while live control is off, Warm Spell no longer sends any command to the relay or the TRVs. Before, it turned off a relay that another heating system had turned on, after 5 minutes. Now it only shows a notification. When you leave live control, it still turns the relay off, so that the boiler is not left on.
+- **Permissions**: only a Home Assistant administrator can turn a feature on or off, or save the schedule for the first time (this creates the calendar). After that, everyone can edit the week.
+- Italian and Spanish: a relay that is on is no longer called “closed”.
+
 ## 0.5.0 (beta)
 
 - **Seven languages**: French, English, German, Dutch, Italian, Spanish and Polish, for the interface, the messages and the documentation. If Home Assistant is not in French, the calendar understands the modes in your language, for example “Z1 - Away”.

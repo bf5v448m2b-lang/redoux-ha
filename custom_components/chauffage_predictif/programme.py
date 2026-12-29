@@ -281,6 +281,11 @@ async def _supprimer_evenements_zone(hass, objet, code):
     return len(uids)
 
 
+def creation_necessaire(hass: HomeAssistant):
+    """Vrai si le prochain enregistrement doit d'abord créer le calendrier du programme (et l'écrire dans les options)."""
+    return entite_programme(entree_chargee(hass)) is None
+
+
 async def async_enregistrer(hass: HomeAssistant, zone, grille):
     """Valide, enregistre et écrit le programme d'une zone. Renvoie `{"evenements": n, "grille": grille}`.
 

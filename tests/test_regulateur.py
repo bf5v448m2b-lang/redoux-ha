@@ -688,35 +688,65 @@ step(base + real_dt.timedelta(minutes=72))
 check(any(c[1] == "dismiss" and c[2].get("notification_id") == "chauffage_relais" for c in calls), "relais revenu -> notification effacée")
 
 
-# 20. RELAIS FERMÉ À LA MAIN HORS PILOTAGE RÉEL : têtes de la pièce de vie ouvertes,
-#     5 min à la main, puis relais rouvert et têtes refermées 2 min après
+# 20. PILOTAGE RÉEL ÉTEINT : le relais appartient à un autre chauffage, aucune commande ne part
 st.values["input_boolean.chauffage_pilotage_reel"] = "off"
 step(base + real_dt.timedelta(minutes=80))           # sortie du pilotage : relais coupé
 check(st.values["switch.test_chaudiere"] == "off", "sortie du pilotage réel -> relais coupé")
 check(not st.attrs["pyscript.chauffage_regulateur_memoire"].get("relais_manuel"), "relais coupé par le régulateur : pas une prise en main")
 salon = "climate.test_tete_piece_de_vie_1"
 sejour = "climate.test_tete_piece_de_vie_2"
-st.attrs[salon]["temperature"] = 5.0
-st.attrs[sejour]["temperature"] = 5.0
-st.attrs["climate.test_tete_chambre_1_1"]["temperature"] = 5.0
-st.values["switch.test_chaudiere"] = "on"           # essai manuel ou entrée filaire
-del calls[:]
+for t_ in tetes:
+    st.attrs[t_]["temperature"] = 5.0
 main = base + real_dt.timedelta(minutes=85)
-r = step(main)
-print("   ", r["relais_raison"])
-check(st.values["switch.test_chaudiere"] == "on", "relais fermé à la main : laissé à la main")
-check(st.attrs[salon]["temperature"] == 30.0 and st.attrs[sejour]["temperature"] == 30.0,
-      "têtes de la pièce de vie ouvertes aussitôt (même en simulation)")
-check(st.attrs["climate.test_tete_chambre_1_1"]["temperature"] == 5.0, "les têtes des autres pièces ne bougent pas")
-check(any("hors_pilotage" in str(c[2].get("notification_id")) for c in calls), "notification immédiate")
-step(main + real_dt.timedelta(minutes=4))
-check(st.values["switch.test_chaudiere"] == "on", "4 min : toujours à la main")
-r = step(main + real_dt.timedelta(minutes=5, seconds=5))
-check(st.values["switch.test_chaudiere"] == "off", "5 min : hors pilotage réel, le régulateur rouvre le relais")
-check(st.attrs[salon]["temperature"] == 30.0, "têtes encore ouvertes à l'ouverture du relais")
-step(main + real_dt.timedelta(minutes=7, seconds=10))
-check(st.attrs[salon]["temperature"] == 5.0 and st.attrs[sejour]["temperature"] == 5.0, "têtes refermées 2 min après")
-check(not st.attrs["pyscript.chauffage_regulateur_memoire"].get("relais_manuel"), "prise en main terminée")
+step(main)                                            # arrêt constaté
+check(st.attrs["pyscript.chauffage_regulateur_memoire"].get("relais_sortie") is None, "arrêt constaté : plus rien à renvoyer")
+st.values["switch.test_chaudiere"] = "on"           # l'autre chauffage allume la chaudière
+del calls[:]
+for minute in (5, 9, 10, 12, 15, 30, 60, 180):
+    step(main + real_dt.timedelta(minutes=minute, seconds=5))
+check(st.values["switch.test_chaudiere"] == "on", "simulation : 3 h de chauffe d'un autre chauffage, relais jamais coupé")
+check(not [c for c in calls if c[0] in ("switch", "climate", "number")], "simulation : aucune commande au relais ni aux têtes")
+avis = [c for c in calls if "hors_pilotage" in str(c[2].get("notification_id"))]
+check(len(avis) == 1 and avis[0][1] == "create" and "aucune commande" in avis[0][2]["message"], "simulation : un seul message, qui dit qu'aucune commande ne part")
+check(st.attrs[salon]["temperature"] == 5.0 and st.attrs[sejour]["temperature"] == 5.0, "simulation : têtes intactes")
+del calls[:]
+st.values["switch.test_chaudiere"] = "off"
+step(main + real_dt.timedelta(minutes=185))
+check([c[1] for c in calls] == ["dismiss"], "relais éteint : message effacé, rien d'autre")
+# Arrêt perdu à la sortie du pilotage : renvoyé, mais jamais au-delà de 15 min
+sortie = main + real_dt.timedelta(minutes=200)
+st.values["input_boolean.chauffage_pilotage_reel"] = "on"
+step(sortie)
+g["service"] = ServiceRelaisMuet()
+st.values["switch.test_chaudiere"] = "on"
+st.values["input_boolean.chauffage_pilotage_reel"] = "off"
+del calls[:]
+step(sortie + real_dt.timedelta(minutes=1))
+step(sortie + real_dt.timedelta(minutes=6))
+check([c[1] for c in calls if c[0] == "switch"] == ["turn_off", "turn_off"], "arrêt non constaté : renvoyé")
+step(sortie + real_dt.timedelta(minutes=17))
+del calls[:]
+step(sortie + real_dt.timedelta(minutes=22))
+check(not [c for c in calls if c[0] == "switch"], "au-delà de 15 min : plus aucune commande")
+g["service"] = ServiceReel()
+st.values["switch.test_chaudiere"] = "off"
+# Prise en main en cours quand on éteint le pilotage : relais coupé une fois, message effacé
+st.values["input_boolean.chauffage_pilotage_reel"] = "on"
+temps_avant = dict(temps)
+for t_ in temps:
+    temps[t_] = 25.0
+step(sortie + real_dt.timedelta(minutes=30))
+st.values["switch.test_chaudiere"] = "on"
+step(sortie + real_dt.timedelta(minutes=35))
+check(st.attrs["pyscript.chauffage_regulateur_memoire"].get("relais_manuel"), "pilotage réel : la prise en main existe toujours")
+st.values["input_boolean.chauffage_pilotage_reel"] = "off"
+del calls[:]
+step(sortie + real_dt.timedelta(minutes=36))
+check(st.values["switch.test_chaudiere"] == "off", "sortie pendant une prise en main : relais coupé")
+check(any(c[1] == "dismiss" and "hors_pilotage" in str(c[2].get("notification_id")) for c in calls), "message effacé")
+temps.update(temps_avant)
+step(sortie + real_dt.timedelta(minutes=40))
+main = sortie + real_dt.timedelta(minutes=60)
 
 
 # 21. ORDRE VANNE / RELAIS : à l'arrêt, relais d'abord, vanne 2 min après
