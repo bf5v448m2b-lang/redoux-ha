@@ -172,7 +172,7 @@ async def test_action_manuelle_respectee(hass, services_simules, covers):
         await volets.async_cycle()
     assert covers["close"] == [] and covers["open"] == []
     assert any("ouvert à la main" in t for t in volets.journal)
-    assert "action manuelle" in volets.publication["volets"][SEJOUR]["motif"]
+    assert "bougé à la main" in volets.publication["volets"][SEJOUR]["motif"]
     await hass.config_entries.async_unload(entree.entry_id)
 
 

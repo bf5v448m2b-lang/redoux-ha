@@ -220,6 +220,7 @@ async def test_cartes_du_panneau_reglages_horaires_periode(hass, services_simule
 
     from custom_components.chauffage_predictif import tableau
     entree, moteur, volets = await monter(hass, "actif", services_simules, covers)
+    moteur.aeration.choisir_saison("protection")              # en chauffage, la page ne montre que les horaires
     await volets.async_cycle()
     panneau = hass.data["lovelace"].dashboards[tableau.URL_PANNEAU]
     vue = [v for v in (await panneau.async_load(False))["views"] if v["title"] == "Volets"][0]
@@ -227,8 +228,8 @@ async def test_cartes_du_panneau_reglages_horaires_periode(hass, services_simule
     titres = [c.get("title") for c in cartes]
     assert titres[1:4] == ["Réglages", "Horaires du jour", "Période en cours"]
     noms = [e["name"] for e in cartes[1]["entities"]]
-    assert noms == ["Période", "Ouverture pièces de vie", "Ouverture chambres", "Fermeture si absence (min)",
-                    "Activation solaire (°C)", "Pilotage réel des volets"]
+    assert noms == ["Période", "Ouverture pièces de vie", "Ouverture chambres", "Fermer avant coucher (min)",
+                    "Température maximale (°C)", "Pilotage réel des volets"]
     for ligne in cartes[1]["entities"]:
         assert hass.states.get(ligne["entity"]) is not None, ligne
     horaires = Template(cartes[2]["content"], hass).async_render()

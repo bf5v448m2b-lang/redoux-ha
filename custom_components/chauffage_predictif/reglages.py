@@ -10,13 +10,13 @@ import logging
 
 from homeassistant.components import persistent_notification
 from homeassistant.components.calendar import CalendarEntityFeature
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, async_get_hass
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from . import config_modele, reglages_pur as rp
+from . import config_modele, langues, messages_ha, modes_calendrier, reglages_pur as rp
 from .const import DOMAIN
 from .flux_calendrier import entite_calendrier
 
@@ -30,7 +30,7 @@ SIGNAL = DOMAIN + "_renommages_%s"
 
 def refuser(message):
     """Refus clair, en français, affiché tel quel dans l'interface."""
-    raise ServiceValidationError(message)
+    raise ServiceValidationError(langues.de(async_get_hass(), DOMAIN)(message))
 
 
 # ------------------------------------------------------------------ lecture de l'entrée
@@ -171,9 +171,8 @@ async def _publier(hass, entry):
     """Notification persistante (ou retrait) et signal aux entités (binaire « renommage en attente »)."""
     phrases = await phrases_en_attente(hass, entry)
     if phrases:
-        persistent_notification.async_create(
-            hass, "\n\n".join(phrases) + "\n\nAppuyez sur « Renommer les événements » dans l'onglet Maison du panneau Chauffage.",
-            title="Calendrier à mettre à jour", notification_id=id_notification(entry))
+        messages_ha.afficher(hass, "\n\n".join(phrases) + "\n\nAppuyez sur « Renommer les événements » dans la page Accueil de Redoux.",
+                             "Calendrier à mettre à jour", id_notification(entry))
     else:
         persistent_notification.async_dismiss(hass, id_notification(entry))
     async_dispatcher_send(hass, SIGNAL % entry.entry_id)
@@ -201,7 +200,7 @@ def _calendrier(hass, entry, droit):
 async def evenements_a_renommer(hass, entry, renommages):
     """{uid: (événement, nouveau titre)} des événements dont le titre est « ANCIEN - mode reconnu ». Une série répétée
     compte pour un seul événement (même uid)."""
-    entite = _calendrier(hass, entry, None)
+    entite, langue = _calendrier(hass, entry, None), langues.de(hass, DOMAIN).langue
     maintenant = dt_util.now()
     debut = maintenant - dt.timedelta(days=rp.FENETRE_AVANT_J)
     fin = maintenant + dt.timedelta(days=rp.FENETRE_APRES_J)
@@ -210,9 +209,9 @@ async def evenements_a_renommer(hass, entry, renommages):
         if not evt.uid or evt.uid in res:
             continue
         for r in renommages:
-            titre = rp.nouveau_titre(evt.summary, r["ancien"], r["nouveau"])
+            titre = rp.nouveau_titre(modes_calendrier.lire(evt.summary, langue), r["ancien"], r["nouveau"])
             if titre is not None:
-                res[evt.uid] = (evt, titre)
+                res[evt.uid] = (evt, modes_calendrier.ecrire(titre, langue))
                 break
     return res
 
@@ -249,9 +248,9 @@ async def renommer_evenements(hass: HomeAssistant, entry):
     texte = rp.phrase_resultat(faits)
     if echecs:
         texte += " %d n'ont pas pu être modifiés : la demande reste en attente." % echecs
-        persistent_notification.async_create(hass, texte, title="Calendrier mis à jour", notification_id=id_notification(entry))
+        messages_ha.afficher(hass, texte, "Calendrier mis à jour", id_notification(entry))
     else:
         await suivi.async_ecrire(entry.entry_id, [])
-        persistent_notification.async_create(hass, texte, title="Calendrier mis à jour", notification_id=id_notification(entry))
+        messages_ha.afficher(hass, texte, "Calendrier mis à jour", id_notification(entry))
     async_dispatcher_send(hass, SIGNAL % entry.entry_id)
     return faits

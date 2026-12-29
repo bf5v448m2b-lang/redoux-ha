@@ -441,7 +441,7 @@ brut["pieces"] = {k: brut["pieces"][k] for k in reversed(list(brut["pieces"]))}
 check(cf.empreinte(cf.charger(brut)[0]) == cf.empreinte(fp), "empreinte indépendante de l'ordre des clés de dictionnaire")
 
 # ------------------------------------------------------------
-# Modes de chauffe : rôle des têtes, commande de la chaudière, sonde déportée
+# Modes de chauffe : rôle des têtes, commande de la chaudière, sonde externe
 # ------------------------------------------------------------
 AUTONOME = lire("tests/fiches/radiateurs_consigne_autonome.yaml")
 MIXTE = lire("tests/fiches/mixte_relais.yaml")
@@ -461,7 +461,7 @@ for nom, fiche in [["plancher", fp], ["radiateurs", fr], ["exemple", fe]]:
         if roles.get(cle) != "vanne" or fiche["pieces"][cle]["role_tetes"] is not None:
             tous_vanne = False
     check(tous_vanne and list(roles) == list(fiche["pieces"]), "défaut %s : toutes les pièces en rôle vanne" % nom)
-    check(cf.sondes_deportees(fiche) == {}, "défaut %s : aucune sonde déportée" % nom)
+    check(cf.sondes_deportees(fiche) == {}, "défaut %s : aucune sonde externe" % nom)
 check(list(cf.decalages(fp)) == list(cf.tetes_regulateur(fp)), "défaut plancher : décalages de toutes les têtes (identique à avant)")
 vide, _ = cf.charger({})
 check(vide["chaudiere"]["commande"] == "relais" and vide["tetes"]["role"] == "vanne" and cf.commande_chaudiere(vide) == "relais"
@@ -518,10 +518,10 @@ check(a_erreur(variante(RADIATEURS, poser(["pieces", "chambre", "role_tetes"], "
 check(cf.charger(variante(variante(RADIATEURS, poser(["tetes", "role"], "consigne")), poser(["tetes", "confirmation"], "hvac_action")))[1] == [],
       "rôle consigne avec hvac_action accepté")
 tete_vanne = variante(PLANCHER, poser(["pieces", "cuisine", "tetes"], [{"entite": "climate.test_tete_cuisine_1", "sonde_deportee": "number.test_x"}]))
-check(a_erreur(tete_vanne, "sonde_deportee"), "sonde déportée sur une tête vanne refusée")
+check(a_erreur(tete_vanne, "sonde_deportee"), "sonde externe sur une tête vanne refusée")
 tete_ok = variante(MIXTE, poser(["pieces", "bureau", "tetes", 0, "sonde_deportee"], "sensor.test_x"))
-check(a_erreur(tete_ok, "number"), "sonde déportée d'un autre domaine que number refusée")
-check(a_erreur(variante(AUTONOME, poser(["pieces", "sejour", "tetes", 0, "sonde_deportee"], None)), "exige"), "choix sans sonde déportée refusé")
+check(a_erreur(tete_ok, "number"), "sonde externe d'un autre domaine que number refusée")
+check(a_erreur(variante(AUTONOME, poser(["pieces", "sejour", "tetes", 0, "sonde_deportee"], None)), "exige"), "choix sans sonde externe refusé")
 check(a_erreur(variante(AUTONOME, poser(["pieces", "sejour", "tetes", 0, "sonde_deportee_choix"], "number.test_x")), "sonde_deportee_choix"), "choix d'un domaine inconnu refusé")
 check(a_erreur(variante(AUTONOME, poser(["pieces", "chambre", "tetes", 0, "choix_externe"], "SUPPRIMER")), "obligatoires"), "select sans choix_externe refusé")
 check(a_erreur(variante(AUTONOME, poser(["pieces", "chambre", "tetes", 0, "choix_interne"], "SUPPRIMER")), "obligatoires"), "select sans choix_interne refusé")
@@ -532,8 +532,8 @@ check(a_erreur(variante(AUTONOME, poser(["pieces", "bureau", "tetes", 0, "choix_
 check(a_erreur(variante(AUTONOME, poser(["pieces", "chambre", "tetes", 0, "choix_externe"], 5)), "texte non vide"), "option non textuelle refusée")
 check(a_erreur(variante(MIXTE, poser(["pieces", "bureau", "tetes", 0, "mode"], "x")), "Clé inconnue"), "clé de tête inconnue toujours refusée")
 check(a_erreur(variante(PLANCHER, poser(["chaudiere", "mode"], "x")), "Clé inconnue"), "clé de chaudière inconnue toujours refusée")
-check(cf.charger(variante(AUTONOME, poser(["pieces", "sejour", "tetes", 0, "sonde_deportee_choix"], "SUPPRIMER")))[1] == [], "sonde déportée sans choix acceptée")
-check(a_erreur(variante(AUTONOME, poser(["pieces", "chambre", "role_tetes"], "vanne")), "sonde_deportee"), "sonde déportée sur une pièce repassée en vanne refusée")
+check(cf.charger(variante(AUTONOME, poser(["pieces", "sejour", "tetes", 0, "sonde_deportee_choix"], "SUPPRIMER")))[1] == [], "sonde externe sans choix acceptée")
+check(a_erreur(variante(AUTONOME, poser(["pieces", "chambre", "role_tetes"], "vanne")), "sonde_deportee"), "sonde externe sur une pièce repassée en vanne refusée")
 check(cf.constantes(fa)["VITESSE_MONTEE_DEFAUT"] == cf.CONSTANTES_RADIATEURS["VITESSE_MONTEE_DEFAUT"], "constantes de l'émetteur inchangées en mode consigne")
 
 # ------------------------------------------------------------

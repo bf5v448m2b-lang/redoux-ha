@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="360" height="460" role="img" font-family="sans-serif">
+<title>Relais: Schutzregeln</title>
+<desc>Drei Regeln: Das Relais schaltet nie ein, ohne dass ein Thermostat bestätigt, dass es offen ist; beim Abschalten geht zuerst das Relais aus, dann schließen sich die Thermostate; ein von Hand eingeschaltetes Relais bleibt 5 Minuten eingeschaltet.</desc>
+<rect x="0" y="0" width="360" height="460" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Relais: Schutzregeln</text>
+<rect x="16" y="52" width="328" height="110" rx="12" fill="#FFFFFF" stroke="#C8453B" stroke-width="2"/>
+<g transform="translate(60 98) scale(0.9)"><rect x="-24" y="-15" width="48" height="30" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-13" cy="5" r="3.5" fill="#333" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="5" r="3.5" fill="#333" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="-13" y1="5" x2="9" y2="-8" stroke="#E8833A" stroke-width="4" stroke-linecap="round"/></g>
+<g transform="translate(84 126) scale(0.55)"><circle r="14" fill="#C8453B" stroke="#C8453B"/><path d="M-6,-6 L6,6 M6,-6 L-6,6" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/></g>
+<g transform="translate(300 100) scale(1)"><path d="M-8,-4 V-10 a8,8 0 0 1 16,0 V-4" fill="none" stroke="#333" stroke-width="3.5"/><rect x="-13" y="-4" width="26" height="20" rx="4" fill="#C8453B" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="104" y="86" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Nie eingeschaltet</text>
+<text x="104" y="106" font-size="13.8" text-anchor="start" fill="#222" font-weight="bold">ohne offenes Thermostat</text>
+<text x="104" y="140" font-size="13" text-anchor="start" fill="#222">Der Kessel hat immer</text>
+<text x="104" y="156" font-size="13" text-anchor="start" fill="#222">einen Weg fürs Wasser</text>
+<rect x="16" y="174" width="328" height="128" rx="12" fill="#FFFFFF" stroke="#E8833A" stroke-width="2"/>
+<text x="30" y="202" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Aus</text>
+<rect x="30" y="214" width="130" height="40" rx="8" fill="#FBE6D5" stroke="#E8833A" stroke-width="2"/>
+<circle cx="52" cy="234" r="13" fill="#E8833A" stroke="#E8833A" stroke-width="1"/>
+<text x="52" y="239" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">1</text>
+<text x="106" y="239" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Relais</text>
+<line x1="162" y1="234" x2="183.0" y2="234.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<polygon points="194,234 183.0,240.0 183.0,228.0" fill="#333"/>
+<rect x="196" y="214" width="134" height="40" rx="8" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
+<circle cx="218" cy="234" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="218" y="239" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">2</text>
+<text x="280" y="239" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Ventile</text>
+<text x="180" y="286" font-size="13" text-anchor="middle" fill="#222">Erst das Relais, dann die Ventile</text>
+<rect x="16" y="314" width="328" height="110" rx="12" fill="#FFFFFF" stroke="#2F7FC1" stroke-width="2"/>
+<g transform="translate(60 352) scale(0.9)"><rect x="-24" y="-15" width="48" height="30" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-13" cy="5" r="3.5" fill="#333" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="5" r="3.5" fill="#333" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="-13" y1="5" x2="9" y2="-8" stroke="#E8833A" stroke-width="4" stroke-linecap="round"/></g>
+<g transform="translate(300 368) scale(0.9)"><circle r="18" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-10 V0 L8,5" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="104" y="350" font-size="12.1" text-anchor="start" fill="#222" font-weight="bold">Relais von Hand eingeschaltet:</text>
+<text x="104" y="370" font-size="12.4" text-anchor="start" fill="#222" font-weight="bold">bleibt 5 Minuten eingeschaltet</text>
+<text x="104" y="402" font-size="13" text-anchor="start" fill="#222">dann steuert Tauwetter wieder</text>
+</svg>

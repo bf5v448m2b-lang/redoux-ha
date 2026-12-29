@@ -71,7 +71,7 @@ USAGES = {
     "relais": "le relais de la chaudière",
     "marche": "le capteur de marche de la chaudière",
     "previsions": "les prévisions météo",
-    "nebulosite": "la nébulosité",
+    "nebulosite": "la prévision des nuages",
     "nuages": "le capteur de nuages",
     "uv": "le capteur d'UV",
     "sonde": "le thermomètre",

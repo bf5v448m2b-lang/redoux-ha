@@ -270,7 +270,7 @@ def tete_sans_appareil(entite, registres):
 
 
 def _bloc_sonde(t):
-    """Forme `decouverte.proposer` du bloc de sonde déportée d'une tête (None sans sonde déportée)."""
+    """Forme `decouverte.proposer` du bloc de sonde externe d'une tête (None sans sonde déportée)."""
     if not t.get("sonde_deportee"):
         return None
     return {"valeur": t["sonde_deportee"], "choix": t.get("sonde_deportee_choix"), "type_choix": t.get("type_choix"),
@@ -434,7 +434,7 @@ def bilan_piece(nom, thermo, details, reglages=None):
     if thermo is None:
         return [_ligne(A_VERIFIER, "Pas de thermomètre trouvé pour « %s »" % nom, "choisissez l'appareil du thermomètre")]
     if thermo.get("releve_min") is not None and thermo["releve_min"] > REPERE_RELEVE_MIN:
-        lignes.append(_ligne(A_VERIFIER, "Thermomètre de « %s » : relevé toutes les %d min (repère : %d min)"
+        lignes.append(_ligne(A_VERIFIER, "Thermomètre de « %s » : une mesure toutes les %d min (conseillé : %d min au plus)"
                              % (nom, thermo["releve_min"], REPERE_RELEVE_MIN), "préférez un thermomètre dédié"))
     for t in details:
         if not t.get("hvac_action"):
@@ -505,7 +505,7 @@ def _compare(ancienne, detectee, registres):
     return None
 
 
-LIBELLES_CHAMP = {"sonde_deportee": "sonde déportée", "sonde_deportee_choix": "choix de la sonde",
+LIBELLES_CHAMP = {"sonde_deportee": "sonde externe", "sonde_deportee_choix": "choix de la sonde",
                   "choix_externe": "option de sonde externe", "choix_interne": "option de sonde interne",
                   "decalage_entite": "décalage de température", "batterie": "batterie", "rssi": "signal",
                   "lqi": "qualité du signal", "defaut": "témoin de défaut", "sonde_batterie": "batterie du thermomètre",

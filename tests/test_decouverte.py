@@ -87,7 +87,7 @@ check(dec.slug("") == "piece" and dec.slug("12") == "piece_12", "clé valide mê
 # Entités associées à une tête.
 a1 = dec.entites_associees("climate.test_tete_salon_1", reg)
 check(a1.get("sonde_deportee") == "number.exemple_t1_sonde" and a1.get("sonde_deportee_choix") == "switch.exemple_t1_choix"
-      and a1.get("type_choix") == "switch", "tête 1 : sonde déportée et interrupteur de choix")
+      and a1.get("type_choix") == "switch", "tête 1 : sonde externe et interrupteur de choix")
 check(a1.get("decalage_entite") == "number.exemple_t1_decalage", "tête 1 : décalage local")
 check(a1.get("batterie") == "sensor.exemple_tete_salon_1_batterie" and a1.get("lqi") == "sensor.exemple_tete_salon_1_lqi"
       and a1.get("defaut") == "binary_sensor.exemple_tete_salon_1_defaut" and "rssi" not in a1, "tête 1 : batterie, lqi, défaut")

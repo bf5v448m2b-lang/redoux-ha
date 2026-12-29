@@ -17,7 +17,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from . import calendrier_modele as cm
-from . import config_modele
+from . import config_modele, langues, modes_calendrier
 from . import grille as gr
 from .const import (CLE_GRILLES, CLE_SANS_RECHARGEMENT, DOMAIN, DOMAINE_CALENDRIER_LOCAL, NOM_CALENDRIER_PROGRAMME,
                     VERSION_GRILLES)
@@ -220,8 +220,9 @@ async def async_creer_calendrier(hass: HomeAssistant):
         return {"calendrier_programme": entite_programme(entry), "cree": False}
     # Après une réinstallation, le calendrier du programme existe déjà (Calendrier local refuse un 2e calendrier du même
     # nom) : on le reprend, avec le programme qu'il contient. Il porte le nom réservé à Redoux.
-    entite = calendrier_local_du_nom(hass, NOM_CALENDRIER_PROGRAMME) or await async_creer_calendrier_local(
-        hass, NOM_CALENDRIER_PROGRAMME)
+    nom = langues.de(hass, DOMAIN)(NOM_CALENDRIER_PROGRAMME)
+    entite = calendrier_local_du_nom(hass, NOM_CALENDRIER_PROGRAMME) or calendrier_local_du_nom(hass, nom) \
+        or await async_creer_calendrier_local(hass, nom)
     if entite is None:
         _refuser("programme_creation_impossible")
     options = dict(entry.options)
@@ -244,7 +245,7 @@ def _minutes(texte):
     return int(heures) * 60 + int(minutes)
 
 
-def evenements_zone(code, grille, lundi):
+def evenements_zone(code, grille, lundi, langue=langues.SOURCE):
     """Arguments de `async_create_event` pour toutes les périodes d'une zone : un événement par période et par jour,
     répété chaque semaine, commençant la semaine de `lundi` ; une fin à minuit est le lendemain 00:00."""
     fuseau = dt_util.get_default_time_zone()
@@ -259,7 +260,7 @@ def evenements_zone(code, grille, lundi):
                 fin_dt = dt.datetime.combine(date + dt.timedelta(days=1), dt.time(0), tzinfo=fuseau)
             else:
                 fin_dt = dt.datetime.combine(date, dt.time(*divmod(minutes_fin, 60)), tzinfo=fuseau)
-            res.append({"dtstart": debut_dt, "dtend": fin_dt, "summary": cm.titre_evenement(code, mode),
+            res.append({"dtstart": debut_dt, "dtend": fin_dt, "summary": modes_calendrier.ecrire(cm.titre_evenement(code, mode), langue),
                         "rrule": "FREQ=WEEKLY;BYDAY=" + cm.CODES_RRULE[jour]})
     return res
 
@@ -303,7 +304,7 @@ async def async_enregistrer(hass: HomeAssistant, zone, grille):
     await _sauver(donnees)
     await _supprimer_evenements_zone(hass, objet, zone)
     ecrits = 0
-    for evenement in evenements_zone(zone, grille, _lundi_de_la_semaine()):
+    for evenement in evenements_zone(zone, grille, _lundi_de_la_semaine(), langues.de(hass, DOMAIN).langue):
         await objet.async_create_event(**evenement)
         ecrits += 1
     await _relire_calendrier(entry)
@@ -361,6 +362,7 @@ def _suivre_lecture(hass, etat, cle, identifiant, entite, reussie, erreur, libel
 def reecrire_titres(hass: HomeAssistant, reponse):
     """Une seule zone : les événements dont le titre est seulement un mode (« Absent ») deviennent « <CODE> - Absent », le
     format que lit le moteur figé. Plusieurs zones ou aucune : réponse inchangée."""
+    reponse = modes_calendrier.lire_reponse(reponse, langues.de(hass, DOMAIN).langue)
     entrees = hass.config_entries.async_loaded_entries(DOMAIN)
     if not entrees:
         return reponse

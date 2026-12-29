@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 452" width="360" height="452" role="img" font-family="sans-serif">
+<title>De pagina's van Dooi per seizoen</title>
+<desc>Bij verwarmen: Start, Kamers, Programma, Rolluiken, Inzicht en Instellingen. Bij bescherming tegen hitte: Start, Rolluiken, Inzicht en Instellingen. Rolluiken zie je alleen als die functie aanstaat.</desc>
+<rect x="0" y="0" width="360" height="452" rx="14" fill="#F7F7F5"/>
+<rect x="8" y="10" width="170" height="432" rx="12" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<rect x="182" y="10" width="170" height="432" rx="12" fill="#EAF3FA" stroke="#3E7CB1" stroke-width="2"/>
+<text x="93" y="34" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Bij verwarmen</text>
+<text x="267" y="34" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Bij hitte</text>
+<rect x="16" y="46" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="65" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Start</text>
+<text x="26" y="81" font-size="11.4" text-anchor="start" fill="#222">status van de verwarming,</text>
+<text x="26" y="96" font-size="12" text-anchor="start" fill="#222">Tijdelijk Comfort</text>
+<rect x="190" y="46" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="65" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Start</text>
+<text x="200" y="81" font-size="12" text-anchor="start" fill="#222">wanneer je kunt luchten,</text>
+<text x="200" y="96" font-size="12" text-anchor="start" fill="#222">wat er per kamer komt</text>
+<rect x="16" y="111" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="130" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Kamers</text>
+<text x="26" y="146" font-size="12" text-anchor="start" fill="#222">een kaart per kamer,</text>
+<text x="26" y="161" font-size="12" text-anchor="start" fill="#222">en de reden</text>
+<text x="267" y="144" font-size="13" text-anchor="middle" fill="#666">verborgen</text>
+<rect x="16" y="176" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="195" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Programma</text>
+<text x="26" y="211" font-size="12" text-anchor="start" fill="#222">week, uitzonderingen,</text>
+<text x="26" y="226" font-size="12" text-anchor="start" fill="#222">temperaturen</text>
+<text x="267" y="209" font-size="13" text-anchor="middle" fill="#666">verborgen</text>
+<rect x="16" y="241" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="260" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Rolluiken</text>
+<text x="26" y="276" font-size="12" text-anchor="start" fill="#222">tijden en standen</text>
+<rect x="190" y="241" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="260" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Rolluiken</text>
+<text x="200" y="276" font-size="12" text-anchor="start" fill="#222">tijden en bescherming</text>
+<text x="200" y="291" font-size="12" text-anchor="start" fill="#222">tegen de zon</text>
+<rect x="16" y="306" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="325" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Inzicht</text>
+<text x="26" y="341" font-size="12" text-anchor="start" fill="#222">gas, batterijen, tests,</text>
+<text x="26" y="356" font-size="12" text-anchor="start" fill="#222">model</text>
+<rect x="190" y="306" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="325" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Inzicht</text>
+<text x="200" y="341" font-size="12" text-anchor="start" fill="#222">gas, batterijen</text>
+<rect x="16" y="371" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="390" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Instellingen</text>
+<text x="26" y="406" font-size="12" text-anchor="start" fill="#222">meldingen, zones,</text>
+<text x="26" y="421" font-size="12" text-anchor="start" fill="#222">functies, help</text>
+<rect x="190" y="371" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="390" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Instellingen</text>
+<text x="200" y="406" font-size="12" text-anchor="start" fill="#222">meldingen,</text>
+<text x="200" y="421" font-size="12" text-anchor="start" fill="#222">functies, help</text>
+</svg>

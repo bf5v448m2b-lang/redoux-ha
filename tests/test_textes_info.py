@@ -46,7 +46,7 @@ def lire(*chemin):
     """Texte d'un fichier du dépôt, sans le préfixe « > » des encadrés."""
     brut = open(os.path.join(RACINE, *chemin), encoding="utf-8").read()
     return "\n".join(l[2:] if l.startswith("> ") else ("" if l == ">" else l) for l in brut.split("\n"))
-readme = lire("README.md")
+readme = lire("README.fr.md")
 check(ti.PRESENTATION in readme and "GUIDE_EAU.md#sécurité" in readme and "GUIDE_ELECTRIQUE.md#sécurité" in readme
       and "sous votre responsabilité, sans garantie" in readme, "README : présentation, sécurité en bref et renvoi vers celle de chaque guide")
 guide_eau = lire("docs", "GUIDE_EAU.md")

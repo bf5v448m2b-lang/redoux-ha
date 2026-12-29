@@ -297,7 +297,7 @@ async def test_un_autre_chauffage_en_service_bloque_les_ordres(hass, hiver):
     hass.states.async_set("pyscript.chauffage_regulateur", "reel", {"mode": "REEL"})
     b.moteur.bus.poser_reglage("input_boolean.chauffage_pilotage_reel", "on")
     await b.pilote.async_cycle()
-    assert b.appels == [] and b.pilote.sans_commande == "un autre chauffage est en service"
+    assert b.appels == [] and b.pilote.sans_commande == "un autre système de chauffage est en service"
     await b.fermer()
 
 

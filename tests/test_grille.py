@@ -155,8 +155,8 @@ conf = tableau.configuration_tableau({"options": {}}, [], ["Z1"])
 vues = {v["title"]: v for v in conf["views"]}
 check("Programme" in vues and "Calendrier" not in vues and [c["type"] for c in vues["Programme"]["cards"]][:3] == ["heading", "markdown", "custom:chauffage-predictif-grille"],
       "vue « Programme » : la semaine habituelle en haut, avec la grille")
-check(list(vues).index("Programme") == 1 and list(vues).index("Programme") < list(vues).index("Pièces") and list(vues)[-1] == "Aide",
-      "vue Programme juste après Maison, avant l'Aide")
+check(list(vues)[:3] == ["Accueil", "Pièces", "Programme"] and list(vues)[-1] == "Aide",
+      "Accueil, Pièces, Programme en tête, Aide en dernier")
 check(tableau.types_de_cartes(conf) <= set(tableau.TYPES_CARTES), "types de cartes connus")
 avec_cal = {v["title"]: v for v in tableau.configuration_tableau({"options": {"calendrier": {"entite": "calendar.exemple"}}}, [], ["Z1"])["views"]}
 check("calendar" in [c["type"] for c in avec_cal["Programme"]["cards"]] and "Calendrier" not in avec_cal,

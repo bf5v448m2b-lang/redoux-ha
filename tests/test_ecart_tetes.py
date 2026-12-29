@@ -109,9 +109,9 @@ def check(cond, msg):
         ok = False
 
 
-ZONE, TETE = "bureau", "climate.test_tete_bureau_1"                    # tête sans sonde déportée
-ZONE_S, TETE_S = "sejour", "climate.test_tete_sejour_1"               # sonde déportée + interrupteur de choix
-ZONE_L, TETE_L = "chambre", "climate.test_tete_chambre_1"             # sonde déportée + liste de choix
+ZONE, TETE = "bureau", "climate.test_tete_bureau_1"                    # tête sans sonde externe
+ZONE_S, TETE_S = "sejour", "climate.test_tete_sejour_1"               # sonde externe + interrupteur de choix
+ZONE_L, TETE_L = "chambre", "climate.test_tete_chambre_1"             # sonde externe + liste de choix
 CIBLE = 20.0
 
 
@@ -193,7 +193,7 @@ def sonde_active(st, g):
 
 
 check(echantillons_apres(60, zone=ZONE_S, tete=TETE_S, avant=sonde_active) == 0,
-      "sonde déportée active (interrupteur sur externe) : aucun échantillon")
+      "sonde externe active (interrupteur sur externe) : aucun échantillon")
 
 
 def sonde_secours(st, g):
@@ -357,7 +357,7 @@ regler(st, g, ZONE_S, TETE_S, chauffe=False, heating=False)
 sonde_active(st, g)
 g["cycle"](None, None, Clock.t + 5 * MINUTE)
 me = modele_ecart(st, g, ZONE_S, TETE_S)
-check(me["source"] == "sonde_deportee" and me["applique"] == 0.0, "sonde déportée active : appliqué 0, source « sonde_deportee »")
+check(me["source"] == "sonde_deportee" and me["applique"] == 0.0, "sonde externe active : appliqué 0, source « sonde_deportee »")
 sonde_secours(st, g)
 g["cycle"](None, None, Clock.t + 10 * MINUTE)
 check(modele_ecart(st, g, ZONE_S, TETE_S)["applique"] == 1.5, "secours « interne » : la valeur apprise s'applique de nouveau")

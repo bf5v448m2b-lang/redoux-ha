@@ -72,8 +72,8 @@ MESSAGES = {
                           "Extinction demandée : on attend que le radiateur s'arrête."),
     "fermeture_echec": ("la tête s'est ouverte mais ne s'est pas refermée en %s.",
                         "le radiateur s'est allumé mais ne s'est pas éteint en %s."),
-    "reussi": ("S'est ouverte en %s puis refermée correctement. Le contrôle des 30 minutes (la tête ne doit pas se "
-               "refermer seule radiateur chaud) reste à observer.",
+    "reussi": (("S'est ouverte en %s puis refermée correctement. Reste à vérifier pendant 30 minutes de chauffe : la tête ne doit "
+                "pas se refermer seule quand le radiateur est chaud."),
                "S'est allumé en %s puis éteint correctement."),
     "repos": ("La tête chauffait déjà : on la met d'abord au repos.",
               "Le radiateur chauffait déjà : on l'éteint d'abord."),
@@ -289,7 +289,7 @@ class Essai:
             try:
                 await self._appeler("number", "set_value", tete["sonde_deportee"], value=rel["valeur_sonde"])
             except EchecTete:
-                echecs.append("la sonde déportée")
+                echecs.append("la sonde externe")
         if tete.get("choix") and rel["choix"] is not None:
             try:
                 await self._remettre_choix(tete, rel["choix"])
@@ -320,7 +320,7 @@ class Essai:
         rel = None
         resultat = None
         try:
-            self._noter(tete, "Approchez-vous du %s." % tete["nom"])
+            self._noter(tete, "Approchez-vous : %s." % tete["nom"])
             rel = self._relever(tete)
             if tete["role"] == ROLE_CONSIGNE:
                 raison = await self._essai_consigne(tete, rel)
@@ -335,7 +335,7 @@ class Essai:
             if rel is not None:
                 echecs = await self._rendre(tete, rel)
                 if echecs and resultat is not None:
-                    resultat["raison"] += " Attention : %s n'ont pas pu être remis comme avant, à vérifier." % (
+                    resultat["raison"] += " Attention, à remettre vous-même comme avant : %s." % (
                         ", ".join(echecs))
         resultat["le"] = self.acces.horodatage()
         return resultat
@@ -409,23 +409,22 @@ class Essai:
         """Envoie à la tête une valeur de sonde 3 °C sous la pièce, puis une consigne égale à la pièce : elle doit chauffer."""
         e = self.acces.etat(tete["sonde_deportee"])
         if e is None or e[0] in ETATS_INJOIGNABLES:
-            raise EchecTete("la sonde déportée de la tête ne répond pas.")
+            raise EchecTete("la sonde externe de la tête ne répond pas.")
         attrs = e[1] or {}
         valeur = round(t_piece - ECART_SONDE_C, 1)
         mini = _nombre(attrs.get("min"))
         if mini is not None and valeur < mini:
             valeur = mini
         if valeur > t_piece - 1:
-            raise EchecTete("les limites de la sonde déportée ne permettent pas d'envoyer une valeur sous la température "
-                            "de la pièce.")
+            raise EchecTete("les limites de la sonde externe ne permettent pas d'envoyer une valeur sous la température de la pièce.")
         await self._choisir_sonde_externe(tete)
-        self._noter(tete, "Sonde déportée : valeur plus fraîche envoyée, la tête doit chauffer.", ATTENTE_MAX_S)
+        self._noter(tete, "Sonde externe : valeur plus fraîche envoyée, la tête doit chauffer.", ATTENTE_MAX_S)
         await self._appeler("number", "set_value", tete["sonde_deportee"], value=valeur)
         consigne = self._borner(tete, round(t_piece * 2) / 2)
         await self._appeler("climate", "set_temperature", tete["entite"], temperature=consigne)
-        if not await self._attendre_action(tete, True, "Sonde déportée : on attend que la tête chauffe."):
-            raise EchecTete("la tête ne tient pas compte de la sonde déportée (elle ne chauffe pas quand on lui envoie "
-                            "une température plus fraîche que la consigne).")
+        if not await self._attendre_action(tete, True, "Sonde externe : on attend que la tête chauffe."):
+            raise EchecTete(("la tête ne tient pas compte de la sonde externe (elle ne chauffe pas quand on lui envoie une température plus "
+                             "fraîche que la consigne)."))
         _e, a = self._lire(tete["entite"])
         affichee = _nombre(a.get("current_temperature"))
         if affichee is None:
@@ -433,8 +432,8 @@ class Essai:
         elif abs(affichee - valeur) <= 0.6:
             suivi = " La température affichée par la tête suit la valeur envoyée."
         else:
-            suivi = " La température affichée par la tête ne suit pas la valeur envoyée (ce n'est pas garanti)."
-        return " La sonde déportée est prise en compte." + suivi
+            suivi = " La température affichée par la tête ne suit pas la valeur envoyée (certaines têtes ne l'affichent pas)."
+        return " La sonde externe est prise en compte." + suivi
 
     # ------------------------------------------------------------ série
     async def lancer(self):

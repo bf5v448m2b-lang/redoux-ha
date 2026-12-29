@@ -12,7 +12,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
 
-from . import fonctions_ha, programme
+from . import fonctions_ha, langues, programme
 from .const import DOMAIN, ETATS_SUIVI, SERVICES_MOTEUR
 
 
@@ -127,10 +127,10 @@ def enregistrer(hass: HomeAssistant):
                                  supports_response=SupportsResponse.ONLY)
 
     async def fonctions_lire(appel: ServiceCall):
-        return await fonctions_ha.async_lire(hass)
+        return langues.de(hass, DOMAIN).tout(await fonctions_ha.async_lire(hass))
 
     async def fonction_regler(appel: ServiceCall):
-        return await fonctions_ha.async_regler(hass, appel.data["cle"], appel.data["active"], appel.data.get("reglages"))
+        return langues.de(hass, DOMAIN).tout(await fonctions_ha.async_regler(hass, appel.data["cle"], appel.data["active"], appel.data.get("reglages")))
 
     hass.services.async_register(DOMAIN, "fonctions_lire", fonctions_lire, schema=SCHEMAS["fonctions_lire"],
                                  supports_response=SupportsResponse.ONLY)

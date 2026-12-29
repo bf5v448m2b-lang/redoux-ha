@@ -147,7 +147,7 @@ mo.passe(cfg, t(7, 16, 10, 0), 24.0, 31.0, 34.0, 23.0)
 check(mo.etats["cover.est"][0] == "closed", "fermé pour protection")
 mo.poser("cover.est", "open")
 cmd, pub = mo.passe(cfg, t(7, 16, 10, 30), 24.0, 31.0, 34.0, 23.0)
-check("cover.est" not in [c[0] for c in cmd] and "action manuelle" in pub["volets"]["cover.est"]["motif"], "geste détecté et respecté")
+check("cover.est" not in [c[0] for c in cmd] and "bougé à la main" in pub["volets"]["cover.est"]["motif"], "geste détecté et respecté")
 cmd, _ = mo.passe(cfg, t(7, 16, 12, 35), 24.0, 31.0, 34.0, 23.0)
 check(("cover.est", "close_cover") in cmd, "après 2 h on reprend")
 check(mo.memoire["volets"]["cover.est"].get("manuel_depuis") is not None, "geste noté")
@@ -170,7 +170,7 @@ check(("cover.est", "close_cover") in cmd, "première ouverture : refermée (vé
 check("refermée" in pub["volets"]["cover.est"]["motif"], "motif explicite")
 mo.poser("cover.est", "open")
 cmd, pub = mo.passe(cfg, t(7, 18, 8, 32), 21.0, 26.0, 33.0, 21.0)
-check(not cmd and "action manuelle" in pub["volets"]["cover.est"]["motif"], "insistance : la main est rendue")
+check(not cmd and "bougé à la main" in pub["volets"]["cover.est"]["motif"], "insistance : la main est rendue")
 check(pub["volets"]["cover.est"]["veto_disponible"] is False, "véto consommé")
 cmd, _ = mo.passe(cfg, t(7, 18, 10, 40), 21.0, 26.0, 33.0, 21.0)
 check(("cover.est", "close_cover") in cmd, "reprise après 2 h")
@@ -246,7 +246,7 @@ check(len(m["journal"]) == 40, "40 lignes au plus")
 check(all(len(vp.NOMS_COURTS[c]) <= 26 for c in vp.CLES_FONCTIONS), "onglet Volets : noms d'interrupteur de 26 caractères au plus")
 noms = {c: n for c, n, _p in vp.FONCTIONS}
 check(all(noms[c] == vp.NOMS_COURTS[c] for c in vp.CLES_FONCTIONS), "un seul nom par fonction")
-for ligne in ("Fermeture si absence (min)", "Ouverture pièces de vie", "Ouverture chambres", "Activation solaire (°C)",
+for ligne in ("Fermer avant coucher (min)", "Ouverture pièces de vie", "Ouverture chambres", "Température maximale (°C)",
               "Pilotage réel des volets", "Volet en mouvement", "Mode du pilotage", "Piloter les volets"):
     check(len(ligne) <= 26, "onglet Volets : « %s » tient en 26 caractères" % ligne)
 src = open(os.path.join(ICI, "..", "custom_components", "chauffage_predictif", "tableau.py"), encoding="utf-8").read()

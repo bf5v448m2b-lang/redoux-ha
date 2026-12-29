@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" role="img" font-family="sans-serif">
+<title>Lo que necesitas</title>
+<desc>Tres columnas: la calefacción de agua necesita un cabezal termostático por radiador y un relé para la caldera; la calefacción eléctrica, un relé Zigbee por radiador y un termómetro en la habitación; las persianas deben estar en Home Assistant e indicar su posición. En todos los casos: un adaptador Zigbee y un termómetro por habitación.</desc>
+<rect x="0" y="0" width="360" height="380" rx="14" fill="#F7F7F5"/>
+<text x="180" y="32" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Lo que necesitas</text>
+<rect x="16" y="46" width="328" height="52" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="68" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Para todos: un adaptador Zigbee</text>
+<text x="180" y="88" font-size="14" text-anchor="middle" fill="#222">y un termómetro por habitación</text>
+<rect x="16" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="68" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Calefacción</text>
+<text x="68" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">de agua</text>
+<rect x="24" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="68" y="210" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Cabezal</text>
+<text x="68" y="229" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">termos-</text>
+<text x="68" y="248" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">tático</text>
+<rect x="24" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="68" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Relé</text>
+<text x="68" y="324" font-size="13" text-anchor="middle" fill="#222">caldera</text>
+<rect x="128" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Radiadores</text>
+<text x="180" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">eléctricos</text>
+<rect x="136" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="180" y="218" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Relé Zigbee</text>
+<text x="180" y="238" font-size="13" text-anchor="middle" fill="#222">por radiador</text>
+<rect x="136" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="180" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Termómetro</text>
+<text x="180" y="324" font-size="10.9" text-anchor="middle" fill="#222">en la habitación</text>
+<rect x="240" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="292" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Persianas</text>
+<text x="292" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">controladas</text>
+<rect x="248" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="292" y="218" font-size="9.4" text-anchor="middle" fill="#222" font-weight="bold">Entidad Persiana</text>
+<text x="292" y="238" font-size="13" text-anchor="middle" fill="#222">abrir, cerrar</text>
+<rect x="248" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="292" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Posición</text>
+<text x="292" y="324" font-size="13" text-anchor="middle" fill="#222">conocida</text>
+</svg>

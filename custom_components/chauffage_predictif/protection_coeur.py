@@ -355,10 +355,12 @@ DUREE_AERATION_MIN_H = 1.0
 FRAICHEUR_SUFFISANTE_C = 5.0       # pièce descendue à la limite moins 5 °C : inutile d'aller plus loin
 
 
-def plan_aeration(temperature, serie_fermee, dehors, modele, limite, k_aeration=K_AERATION_DEPART, ouverte=False, froid=False):
+def plan_aeration(temperature, serie_fermee, dehors, modele, limite, k_aeration=K_AERATION_DEPART, ouverte=False, froid=False,
+                  anticiper=False):
     """De quand à quand aérer une pièce dans les 24 h : {debut, fin (heures), gain (°C), plus_frais (°C dehors), raison}.
 
     `serie_fermee` : températures prévues fenêtres fermées (`plan["serie"]`). `ouverte` : l'aération est déjà conseillée.
+    `anticiper` : une chaleur plus lointaine que l'horizon justifie d'aérer une pièce qui reste sous sa limite d'ici là.
     On ouvre quand dehors est plus frais que la pièce de ECART_AERER_C ; on referme juste avant que l'air extérieur ne la
     réchauffe, ou quand elle est assez fraîche. debut et fin valent None si aérer est inutile ou sans effet (`raison`)."""
     rien = {"debut": None, "fin": None, "gain": 0.0, "plus_frais": None}
@@ -368,7 +370,7 @@ def plan_aeration(temperature, serie_fermee, dehors, modele, limite, k_aeration=
         return dict(rien, raison="froid")
     un_jour = int(24 / PAS_H)
     # Une plage commencée va jusqu'à son heure de fin : la pièce déjà rafraîchie ne la rend pas inutile.
-    if not ouverte and temperature <= limite - MARGE_AERER_C and max(serie_fermee[:int(36 / PAS_H)]) <= limite:
+    if not ouverte and not anticiper and temperature <= limite - MARGE_AERER_C and max(serie_fermee) <= limite:
         return dict(rien, raison="inutile")
     debut = 0 if ouverte and dehors[0] < temperature - ECART_FERMER_C else None
     for e in range(un_jour):

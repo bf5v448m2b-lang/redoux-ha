@@ -55,7 +55,10 @@ CLE_TOLERANCE_ARRIVEE = "TOLERANCE_ARRIVEE"
 
 # Pièce de sécurité par défaut (têtes ouvertes quand le relais est fermé à la main) : la première pièce dont le nom (ou la pièce
 # de Home Assistant) évoque une pièce de vie, accents et casse ignorés.
-MOTS_PIECE_DE_VIE = ("salon", "sejour", "piece de vie", "salle a manger", "living", "salle de sejour", "salle commune")
+MOTS_PIECE_DE_VIE = ("salon", "sejour", "piece de vie", "salle a manger", "living", "salle de sejour", "salle commune",
+                     # les autres langues de l'intégration
+                     "living room", "lounge", "dining room", "wohnzimmer", "esszimmer", "woonkamer", "eetkamer", "soggiorno", "salotto",
+                     "sala da pranzo", "comedor", "sala de estar", "pokoj dzienny", "jadalnia")
 
 CODE_ZONE_MAX = 20     # longueur maximale d'un code de zone (limite de `chauffage_fiche._zone_valide`)
 

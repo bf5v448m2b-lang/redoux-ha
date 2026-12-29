@@ -18,7 +18,7 @@ PRESENTATION = """Vous dites quand vous voulez avoir chaud. Redoux apprend comme
 - **Apprentissage.** Pour chaque pièce, l'intégration mesure la vitesse de montée, le temps de réaction du chauffage, les pertes selon la température extérieure et le soleil reçu. Elle part de valeurs moyennes, puis s'affine au fil des semaines.
 - **Calendrier.** Vous réglez la semaine de chaque zone (Confort ou Éco) dans une grille horaire, et les exceptions, comme les vacances, dans un calendrier de Home Assistant.
 - **Volets (facultatif).** L'intégration lit leur position pour savoir combien de soleil entre. Elle peut aussi les piloter : ouverture le matin, fermeture le soir. Quand une pièce aurait trop chaud, elle ferme ses volets avant l'arrivée du soleil, puis les rouvre quand il est passé.
-- **Surveillance.** Chaque chauffe doit faire monter la température. Sinon, l'intégration s'arrête et vous prévient.
+- **Surveillance.** Chaque chauffe doit faire monter la température. Sinon, Redoux arrête le chauffage et vous prévient.
 
 Au départ, rien n'est commandé : l'intégration observe et note ce qu'elle aurait fait. Vous activerez le pilotage réel plus tard, quand ses décisions vous paraîtront justes."""
 
@@ -34,7 +34,7 @@ LIGNE_UNITES = "- **Unités de la pompe à chaleur.** Celles de chaque pièce. U
 LIGNES_SUITE = """- **Météo.** Température extérieure et prévisions à l'heure : elles servent à prévoir les pertes et le soleil des heures qui viennent.
 - **Températures voulues.** Confort, Éco, Absent et Hors-gel : ce sont les cibles que le chauffage vise selon le calendrier.
 - **Zones.** Les pièces chauffées aux mêmes heures. Une zone a une seule semaine à régler.
-- **Calendrier.** Il dit quand avoir chaud. Après l'installation, vous réglez la semaine dans une grille (onglet Programme du panneau Chauffage) et les exceptions dans un calendrier.
+- **Calendrier.** Il dit quand avoir chaud. Après l'installation, vous réglez la semaine dans une grille (page Programme de Redoux) et les exceptions dans un calendrier.
 - **Fenêtres et volets.** Largeur, hauteur, orientation. Une baie plein sud peut réchauffer nettement une pièce : sans ces mesures, l'intégration ne peut pas l'anticiper.
 - **Pièces qui se suivent.** Une cuisine ouverte sur le séjour chauffe avec lui. Le dire évite d'allumer la chaudière pour un petit écart dans la cuisine."""
 INTRO_DONNEES = "Des réponses exactes donnent des heures d'allumage justes."
@@ -61,17 +61,17 @@ SECURITE_TEXTE = """Redoux commande votre chauffage. Il ne remplace pas les séc
 Vous installez et utilisez cette intégration sous votre responsabilité, sans garantie. En cas de doute sur votre chaudière, demandez conseil à un chauffagiste."""
 
 SECURITE_REGLAGES = """- Branchez le relais à la place du thermostat d'ambiance, sur l'entrée prévue par le fabricant (contact sec). Jamais sur l'alimentation électrique de la chaudière.
-- Choisissez un relais qui reste ouvert au retour du courant.
+- Choisissez un relais qui reste éteint (contact ouvert) au retour du courant.
 - Plancher chauffant : eau de départ limitée vers 35 °C, sur la chaudière ou par une vanne de mélange. Remettez le thermostat de sécurité du plancher en série avec le relais.
 - Laissez la chaudière régler sa température d'eau et ses sécurités. Pas de marche forcée manuelle pendant le pilotage.
 - Un circulateur qui pompe contre des vannes toutes fermées s'use et peut chauffer. Il faut une soupape de dérivation (by-pass) ou un radiateur sans tête, sauf si la chaudière arrête sa pompe d'elle-même."""
 
-SECURITE_ESSAIS = """1. Relais ouvert, une tête ouverte : la chaudière ne chauffe pas.
-2. Relais fermé, une tête ouverte : la chaudière démarre en quelques minutes et le tuyau de la pièce devient chaud.
-3. Juste après une chauffe, relais ouvert et toutes les têtes fermées : si le circulateur tourne encore plus de quelques minutes, vérifiez que l'eau peut passer (by-pass ou radiateur sans tête).
-4. Coupez le courant du relais puis remettez-le : il doit revenir ouvert.
+SECURITE_ESSAIS = """1. Relais éteint (contact ouvert), une tête ouverte : la chaudière ne chauffe pas.
+2. Relais allumé (contact fermé), une tête ouverte : la chaudière démarre en quelques minutes et le tuyau de la pièce devient chaud.
+3. Juste après une chauffe, relais éteint et toutes les têtes fermées : si le circulateur tourne encore au bout de quelques minutes, vérifiez que l'eau peut passer (by-pass ou radiateur sans tête).
+4. Coupez le courant du relais puis remettez-le : le relais doit rester éteint.
 5. Plancher : pendant une chauffe, l'eau de départ ne dépasse pas la limite réglée.
-6. Si votre relais a une minuterie interne, activez la coupure de secours du relais (Configurer, Chaudière), puis arrêtez Home Assistant pendant une chauffe : le relais doit s'ouvrir seul dans le délai réglé."""
+6. Si votre relais a une minuterie interne, activez la coupure de secours du relais (Configurer, Chaudière), puis arrêtez Home Assistant pendant une chauffe : le relais doit s'éteindre seul dans le délai réglé."""
 
 SECURITE_ESSAIS_SUITE = "L'essai des têtes se fait ensuite depuis Configurer, Essai des têtes."
 SECURITE_ESSAIS_SUITE_ELEC = "L'essai des radiateurs se fait ensuite depuis Configurer, Essai des radiateurs."
@@ -96,12 +96,12 @@ Vous installez et utilisez cette intégration sous votre responsabilité, sans g
 
 SECURITE_REGLAGES_ELEC = """- Réglez le thermostat de chaque radiateur sur une température fixe, au-dessus de votre température Confort : par exemple 23 °C. Le relais fait la régulation ; le thermostat du radiateur coupe à 23 °C si le relais restait collé.
 - Le relais doit supporter le courant du radiateur, avec de la marge : ne dépassez pas 80 % du courant indiqué sur le relais. Courant = puissance ÷ 230.
-- Au retour du courant, le relais doit rester ouvert. Réglez-le ainsi dans Home Assistant (comportement à la mise sous tension : éteint).
+- Au retour du courant, le relais doit rester éteint. Réglez-le ainsi dans Home Assistant (comportement à la mise sous tension : éteint).
 - Le branchement en 230 V doit respecter la norme NF C 15-100. Faites-le faire par un électricien si vous n'êtes pas qualifié."""
 
-SECURITE_ESSAIS_ELEC = """1. Relais ouvert : le radiateur reste froid.
-2. Relais fermé : le radiateur chauffe en quelques minutes.
-3. Coupez le courant du relais puis remettez-le : il doit revenir ouvert.
+SECURITE_ESSAIS_ELEC = """1. Relais éteint : le radiateur reste froid.
+2. Relais allumé : le radiateur chauffe en quelques minutes.
+3. Coupez le courant du relais puis remettez-le : le relais doit rester éteint.
 4. Après une heure de chauffe, touchez le relais ou sa prise : ils doivent rester tièdes. S'ils sont chauds, coupez tout et prenez un relais plus puissant."""
 
 
@@ -114,16 +114,16 @@ SECURITE_TEXTE_PAC = """Redoux envoie des ordres à vos unités par Home Assista
 Ce type de chauffage a été testé en simulation, pas encore sur un vrai appareil. Commencez par l'observation, puis la simulation. Vous installez et utilisez cette intégration sous votre responsabilité, sans garantie. En cas de doute sur votre installation, demandez conseil à votre installateur."""
 
 SECURITE_REGLAGES_PAC = """- Éteignez toutes les programmations horaires : dans l'application du fabricant et sur chaque télécommande. Sinon elles contrediraient Redoux.
-- Éteignez l'œil intelligent et le mode vacances des unités Daikin : ils changent la température ou arrêtent l'unité sans que Redoux le décide.
+- Éteignez l'œil intelligent (détecteur de mouvement) et le mode vacances des unités Daikin : ils changent la température ou arrêtent l'unité sans que Redoux le décide.
 - Les unités d'un même groupe extérieur travaillent toutes dans le même mode. La première allumée l'impose ; une unité allumée dans l'autre mode attend, voyant clignotant : ce n'est pas une panne.
 - Demandez à votre installateur de laisser éteinte la fonction « local prioritaire » : elle donnerait à une seule unité le choix du mode.
 - Pendant le dégivrage, une unité ne souffle plus d'air chaud quelques minutes. C'est normal.
 - Après un arrêt, une unité attend 3 minutes avant de repartir. C'est normal.
 - Dans une maison sans autre chauffage, gardez un moyen de chauffer en cas de panne."""
 
-SECURITE_ESSAIS_PAC = """1. Réglez chaque unité à la télécommande : le changement doit apparaître dans Home Assistant (jusqu'à une demi-heure par le nuage du fabricant).
+SECURITE_ESSAIS_PAC = """1. Réglez chaque unité à la télécommande : le changement doit apparaître dans Home Assistant (en une demi-heure au plus si la liaison passe par Internet).
 2. Réglez chaque unité depuis Home Assistant : elle doit obéir.
-3. Vérifiez que chaque télécommande fonctionne : c'est elle qui reprend la main si Home Assistant, ou Internet pour une liaison par le nuage, tombe en panne."""
+3. Vérifiez que chaque télécommande fonctionne : elle vous servira si Home Assistant tombe en panne, ou Internet quand la liaison en dépend."""
 SECURITE_ESSAIS_SUITE_PAC = "L'essai des unités se fait ensuite depuis Configurer, Essai des unités."
 
 
@@ -177,14 +177,14 @@ BLOC_GAZ = (
     """- **Un compteur de gaz communicant Gazpar**, de GRDF.
 - **L'intégration « GrDF Gazpar »**, à installer depuis le Marketplace de Home Assistant, avec votre compte GRDF.""",
     """- Les relevés arrivent 2 à 3 jours après la consommation : les derniers jours apparaissent plus tard.
-- Indiquez le prix du kWh dans Configurer, Options. Les montants sont hors abonnement.
+- Indiquez le prix du kWh dans Configurer, Options et notifications. Les montants sont hors abonnement.
 - Sans ce suivi, le chauffage fonctionne de la même façon.""")
 
 BLOC_ELECTRIQUE = (
     "Radiateurs électriques",
     """- **Un relais Zigbee par radiateur**, posé dans la boîte de connexion du radiateur ou sur sa prise.
 - **Le relais doit supporter le courant du radiateur, avec de la marge.**
-- **Au retour du courant, le relais doit rester ouvert.**
+- **Au retour du courant, le relais doit rester éteint.**
 - Le branchement en 230 V doit respecter la norme NF C 15-100. Faites-le faire par un électricien si vous n'êtes pas qualifié.""",
     """- Un radiateur chauffe des heures sans s'arrêter : ne dépassez pas 80 % du courant indiqué sur le relais. Courant = puissance ÷ 230. Un radiateur de 2000 W tire 8,7 A.
 - Jusqu'à 1500 W : SONOFF ZBMINIR2 (10 A, avec neutre).
@@ -196,7 +196,7 @@ BLOC_ELECTRIQUE = (
 BLOC_PAC = (
     "Pompe à chaleur air/air",
     """- **Vos unités doivent apparaître dans Home Assistant comme des thermostats** que vous pouvez allumer, éteindre et régler depuis Home Assistant.
-- **La liaison** dépend de la marque : par votre réseau, ou par le nuage du fabricant avec un compte et un nombre d'échanges limité par jour.
+- **La liaison** dépend de la marque : par votre réseau, ou par Internet et les serveurs du fabricant. Dans ce second cas, il faut un compte et le nombre d'échanges par jour est limité.
 - **Un thermomètre dans la pièce, en plus de celui de l'unité** : l'unité mesure l'air près du plafond.""",
     """- Daikin récent : la liaison passe en général par l'application Onecta. Il faut l'intégration communautaire Daikin Onecta et un compte développeur Daikin. Daikin permet 200 échanges par jour, lecture comprise ; Redoux en utilise 60 au plus pour ses ordres.
 - Daikin plus ancien : l'intégration Daikin de Home Assistant fonctionne par votre réseau si le wifi de l'unité le permet. La version du wifi se lit dans l'application Onecta, dans les informations de l'unité.
@@ -267,11 +267,11 @@ FONCTION_DELESTAGE = "delestage"
 LIGNES_PREREQUIS_HUMIDITE = """- **Un capteur d'humidité** dans au moins une pièce, par exemple la salle de bain.
 - Vous indiquez ensuite, pièce par pièce, si l'on y prend des douches ou si l'on y dort : l'humidité sert alors à repérer une douche ou une nuit."""
 LIGNES_PREREQUIS_PILES = """- **Rien à installer.** L'intégration suit l'usure des piles des thermomètres et des têtes de vos pièces.
-- Après un changement de pile, appuyez sur le bouton de l'appareil dans l'onglet Piles et signal."""
+- Après un changement de pile, appuyez sur le bouton de l'appareil dans la page Piles et signal."""
 LIGNES_PREREQUIS_PILES_PAC = """- **Rien à installer.** L'intégration suit l'usure des piles des thermomètres de vos pièces.
-- Après un changement de pile, appuyez sur le bouton de l'appareil dans l'onglet Piles et signal."""
+- Après un changement de pile, appuyez sur le bouton de l'appareil dans la page Piles et signal."""
 LIGNES_PREREQUIS_ESSAIS = """- **Rien à installer.** Quand la maison est vide, l'intégration peut faire de courts essais de chauffe pour mieux connaître vos pièces.
-- Un budget d'heures limite ces essais. Vous le réglez dans l'onglet Essais."""
+- Un budget d'heures limite ces essais. Vous le réglez dans la page Essais."""
 LIGNES_PREREQUIS_CLIM = """- **Des unités qui savent refroidir.** Rien d'autre à installer.
 - La climatisation suit la même semaine que le chauffage. Pendant une absence, elle reste éteinte.
 - Le chauffage et la climatisation ne se suivent jamais de près : Redoux attend 6 heures entre les deux."""
@@ -280,7 +280,7 @@ LIGNES_PREREQUIS_PRESENCE = """- **Un volet déclaré dans une fenêtre suffit**
 - Un ordre donné depuis un écran, une application ou une automatisation ne compte pas."""
 LIGNES_PREREQUIS_DELESTAGE = """- **Un compteur qui donne la puissance de toute la maison** à Home Assistant, en watts, au moins une fois par minute.
 - Choisissez-le dans Configurer, Délestage, avec la puissance à ne pas dépasser : un peu moins que celle de votre abonnement.
-- C'est un confort. Le disjoncteur reste la seule protection."""
+- Le disjoncteur reste la seule protection de votre installation."""
 LIGNES_PREREQUIS_EXTERIEUR = """- **Un thermomètre placé dehors**, à l'ombre et à l'abri du vent, qui ne fait partie d'aucune pièce.
 - Sans lui, la température extérieure vient de la météo."""
 LIGNES_PREREQUIS_NOTIFICATIONS = """- **L'application Home Assistant** sur votre téléphone, ou un autre service de messages déjà réglé dans Home Assistant.
@@ -305,14 +305,19 @@ def prerequis_fonction(cle, type_chauffage=None):
         return (_lignes_bloc(BLOC_GAZ, [0, 2])
                 + "\n- Le prix du kWh, hors abonnement, vous est demandé à l'activation.")
     if cle == FONCTION_VOLETS:
-        return _lignes_bloc(BLOC_VOLETS) + "\n- **Au moins une fenêtre avec un volet déclarée** dans une pièce de l'intégration."
+        return _lignes_bloc(BLOC_VOLETS) + "\n- **Au moins un volet déclaré** avec sa fenêtre, dans une pièce de l'intégration."
     return {FONCTION_HUMIDITE: LIGNES_PREREQUIS_HUMIDITE, FONCTION_PILES: LIGNES_PREREQUIS_PILES, FONCTION_CLIM: LIGNES_PREREQUIS_CLIM,
             FONCTION_PRESENCE: LIGNES_PREREQUIS_PRESENCE, FONCTION_DELESTAGE: LIGNES_PREREQUIS_DELESTAGE,
             FONCTION_ESSAIS: LIGNES_PREREQUIS_ESSAIS, FONCTION_EXTERIEUR: LIGNES_PREREQUIS_EXTERIEUR,
             FONCTION_NOTIFICATIONS: LIGNES_PREREQUIS_NOTIFICATIONS}.get(cle, "")
 
 
-PHRASE_FONCTIONS_PLUS_TARD = "Vous pourrez activer ces fonctions plus tard depuis l'onglet Fonctions du panneau Chauffage."
+PHRASE_FONCTIONS_PLUS_TARD = "Vous pourrez activer ces fonctions plus tard dans Redoux, page Réglages, bouton Fonctions."
+AIDE_CHALEUR = ("""- **Fenêtres.** Redoux compare la température dehors et dans chaque pièce. L'Accueil donne la prochaine plage où ouvrir rafraîchit la maison.
+- **Volets.** Si une pièce risque d'avoir trop chaud, ses volets se ferment avant l'arrivée du soleil, puis se rouvrent. Pour cela, activez **Piloter les volets** dans la page Volets.
+- **Température.** La limite est « Température maximale », dans la page Volets.
+
+Pour décider des volets, Redoux ne compte jamais sur l'aération : il ne peut pas savoir si vous ouvrirez les fenêtres.""")
 
 
 def icu(texte):

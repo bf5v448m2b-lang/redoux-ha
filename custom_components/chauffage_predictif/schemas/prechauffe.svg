@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="360" height="460" role="img" font-family="sans-serif">
 <title>La préchauffe</title>
-<desc>Le chauffage démarre avant l'heure Confort, selon le retard de l'émetteur, pour arriver à la bonne température. Il s'arrête avant la fin pour profiter de la chaleur restante.</desc>
+<desc>Le chauffage démarre avant l'heure Confort, selon son temps de réaction, pour arriver à la bonne température. Il s'arrête avant la fin pour profiter de la chaleur restante.</desc>
 <rect x="0" y="0" width="360" height="460" rx="14" fill="#F7F7F5"/>
 <text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">La préchauffe</text>
 <text x="22" y="66" font-size="13" text-anchor="start" fill="#222" font-weight="bold">température</text>
@@ -27,7 +27,7 @@
 <text x="310" y="173" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">4</text>
 <circle cx="34" cy="352" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
 <text x="34" y="357" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">1</text>
-<text x="56" y="357" font-size="14" text-anchor="start" fill="#222">Démarrage calculé (retard émetteur)</text>
+<text x="56" y="357" font-size="14" text-anchor="start" fill="#222">Démarrage calculé (retard compris)</text>
 <circle cx="34" cy="380" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
 <text x="34" y="385" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">2</text>
 <text x="56" y="385" font-size="14" text-anchor="start" fill="#222">Début Confort : dans la tolérance</text>

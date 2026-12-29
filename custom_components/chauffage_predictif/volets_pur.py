@@ -115,9 +115,11 @@ FONCTIONS = (
     ("solaire", "Protection solaire",
      "Ferme le volet d'une fenêtre avant l'arrivée du soleil si la pièce risque d'avoir trop chaud, et le rouvre quand il est passé. Par temps froid, le soleil entre toujours."),
     ("humain", "Respect du geste humain",
-     "Laisse un volet tranquille pendant 2 h après un geste de votre main. Éteinte, l'intégration pourra annuler un mouvement que vous avez fait à la main."),
+     ("Laisse un volet tranquille pendant 2 h quand vous l'avez bougé à la main. Si cette fonction est éteinte, "
+      "l'intégration peut annuler votre geste.")),
     ("absence", "Mode absence",
-     "Quand une zone est en Absent, seuls les volets cochés « Ouverts aussi pendant une absence » vivent normalement, les autres restent fermés."),
+     ("Quand une zone est en Absent, seuls les volets cochés « Ouverts aussi pendant une absence » continuent de s'ouvrir "
+      "et de se fermer. Les autres restent fermés.")),
     ("presence", "Capteur de présence",
      "Si le capteur de présence a détecté quelqu'un dans la journée, les volets ne se ferment pas le soir."),
     ("chaine_matin", "Ouvrir tous les volets",
@@ -457,7 +459,7 @@ def plafond_regle(cfg):
 
 
 def plafond_chaud(cfg, confort=None):
-    """Température d'activation de la protection solaire (°C, température intérieure) : max(valeur réglée, Confort + 2 °C).
+    """Température maximale (°C, température intérieure) : max(valeur réglée, Confort + 2 °C).
     Sans valeur réglée : max(PLAFOND_CHAUD_DEFAUT, Confort + 2 °C). `confort` : consigne Confort, sinon `cfg["confort"]` ;
     inconnue, la valeur réglée (ou la valeur par défaut) est rendue telle quelle. L'ancien plafond d'hiver n'existe plus :
     en période froide, aucun volet n'est fermé pour le soleil."""
@@ -571,7 +573,7 @@ def critere_mesures(memoire, maintenant, ent, plafond):
     temperatures = [t for t in temperatures if t is not None]
     if not temperatures or max(temperatures) <= plafond:
         return False, None
-    return True, "plus de %d °C mesurés %d des %d derniers jours, pièce la plus chaude à %s °C pour un plafond de %s °C" % (
+    return True, "plus de %d °C mesurés %d des %d derniers jours, pièce la plus chaude à %s °C pour une limite de %s °C" % (
         int(SEUIL_JOUR_CHAUD_C), len(chauds), MESURES_JOURS, nombre(max(temperatures)), nombre(plafond))
 
 
@@ -820,11 +822,11 @@ def raison_gains(temperature, plafond, maximum, heure_max, periode):
     if temperature is None:
         return None, "température de la pièce inconnue"
     if temperature >= plafond:
-        return False, "déjà %s °C pour un plafond de %s °C" % (nombre(temperature), nombre(plafond))
+        return False, "déjà %s °C pour une limite de %s °C" % (nombre(temperature), nombre(plafond))
     if maximum is not None and maximum > plafond:
         quand = (" à " + heure_texte(heure_max)) if heure_max is not None else ""
-        return False, "%s °C prévus%s, au-dessus du plafond de %s °C" % (nombre(maximum), quand, nombre(plafond))
-    return False, "période chaude : pas d'apport solaire recherché"
+        return False, "%s °C prévus%s, au-dessus de la limite de %s °C" % (nombre(maximum), quand, nombre(plafond))
+    return False, "période chaude : le soleil n'est pas souhaité"
 
 
 def decider_volet(entite, cfg, ent, ctx, mv, maintenant):
@@ -896,7 +898,7 @@ def decider_volet(entite, cfg, ent, ctx, mv, maintenant):
         else:
             motif = "soleil encore en face : on reste fermé pour l'instant"
     elif expose and gains_voulus and ferme_par_nous:
-        souhait, motif = "open", "apport solaire souhaité : " + raison
+        souhait, motif = "open", "le soleil est souhaité : " + raison
     elif expose and not apport_significatif and ferme_par_nous:
         motif = "ciel couvert mais soleil toujours en face : on reste fermé"
 
@@ -936,7 +938,7 @@ def decider_volet(entite, cfg, ent, ctx, mv, maintenant):
     blocage = None
     manuel = minutes_depuis(mv.get("manuel_depuis"), maintenant)
     if fct.get("humain", True) and manuel is not None and manuel < RESPECT_MANUEL_H * 60:
-        blocage = "action manuelle il y a %d min (on n'y touche pas pendant %d h)" % (int(manuel), int(RESPECT_MANUEL_H))
+        blocage = "volet bougé à la main il y a %d min (on n'y touche pas pendant %d h)" % (int(manuel), int(RESPECT_MANUEL_H))
     if blocage is None and ctx["hauteur_soleil"] < ELEVATION_NUIT and souhait == "open":
         blocage = "nuit : pas de réouverture automatique"
     if blocage is None and garde_ferme and souhait == "open":
@@ -1045,8 +1047,7 @@ def analyser_changement(entite, v, mv, memoire, ent, maintenant):
         if compte == 1 and montee_du_matin(memoire, maintenant) and not mv.get("veto_utilise"):
             mv["veto_actif"] = True
             mv["veto_utilise"] = True
-            journaliser(memoire, maintenant, "%s ouvert pour la montée du matin : refermé une fois si le soleil "
-                        "réchauffe trop la pièce" % v["libelle"])
+            journaliser(memoire, maintenant, "%s ouvert à la main ce matin : refermé une fois si le soleil réchauffe trop la pièce" % v["libelle"])
         else:
             mv["veto_actif"] = False
             mv["manuel_depuis"] = iso(maintenant)
@@ -1320,7 +1321,7 @@ def chainer(entite, souhait, motif, cfg, ent, memoire, maintenant, commandes, de
                    minutes_depuis(as_dict(memoire.get("gestes")).get(entite), maintenant)]
         recents = [m for m in recents if m is not None and 0 <= m < RESPECT_MANUEL_H * 60]
         if recents:
-            refus = "geste de la main il y a %d min (on n'y touche pas pendant %d h)" % (int(min(recents)), int(RESPECT_MANUEL_H))
+            refus = "volet bougé à la main il y a %d min (on n'y touche pas pendant %d h)" % (int(min(recents)), int(RESPECT_MANUEL_H))
     if refus is None and souhait == "open" and entite in volets_delegues(ent)[1]:
         refus = GARDE_PAR_AUTRE
     attente = minutes_depuis(mv.get("derniere_commande"), maintenant)
@@ -1330,7 +1331,7 @@ def chainer(entite, souhait, motif, cfg, ent, memoire, maintenant, commandes, de
         refus = "nombre de mouvements du jour atteint"
     if refus is not None:
         if bavard:
-            journaliser(memoire, maintenant, "Chaîne : %s laissé tel quel, %s" % (v["libelle"], refus))
+            journaliser(memoire, maintenant, "Règle d'ouverture ou de fermeture : %s laissé tel quel, %s" % (v["libelle"], refus))
         return False
     if not commander(entite, souhait, mv, v, ent, memoire, maintenant, motif, commandes):
         return False
@@ -1368,7 +1369,7 @@ def evaluer_chaines(cfg, ent, memoire, maintenant, gestes, commandes, fct):
                     continue
                 for cible in cibles:
                     if cible != entite:
-                        chainer(cible, "open", "chaîne du matin, %s ouvert à la main" % volets[entite]["libelle"],
+                        chainer(cible, "open", "règle du matin, %s ouvert à la main" % volets[entite]["libelle"],
                                 cfg, ent, memoire, maintenant, commandes, deja, fct)
     regle = as_dict(cfg.get("chaine_soir"))
     surveilles = [e for e in regle.get("surveilles") or [] if e in volets]
@@ -1393,7 +1394,7 @@ def evaluer_chaines(cfg, ent, memoire, maintenant, gestes, commandes, fct):
             return
     if etat_reference(dernier, as_dict(volets_memoire.get(dernier)), ent)[0] != "open":
         return
-    chainer(dernier, "closed", "chaîne du soir, " + cause, cfg, ent, memoire, maintenant, commandes, deja, fct,
+    chainer(dernier, "closed", "règle du soir, " + cause, cfg, ent, memoire, maintenant, commandes, deja, fct,
             bavard=not periodique)
 
 

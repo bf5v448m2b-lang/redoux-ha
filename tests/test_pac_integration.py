@@ -256,11 +256,11 @@ check("Consigne de chauffage" in pieces and "'pieces'" in pieces and "Consigne a
       "Pièces et Programme : la clim est dite, la consigne est celle du chauffage")
 autre = {v["title"]: v for v in panneau({"type_chauffage": "electrique"})["views"]}
 check("Consigne appliquée" in json.dumps(autre["Pièces"], ensure_ascii=False) and "avoir chaud" in json.dumps(autre["Programme"], ensure_ascii=False), "Pièces et Programme : inchangés pour l'électrique")
-check("clim_confort" not in sans and "onglet Fonctions" in sans, "climatisation éteinte : l'onglet dit où l'activer")
+check("clim_confort" not in sans and "page Fonctions" in sans, "climatisation éteinte : l'onglet dit où l'activer")
 libelles = [ligne["name"] for v in vues.values() for c in v["cards"] for c2 in [c] + c.get("cards", []) for ligne in c2.get("entities", []) if isinstance(ligne, dict) and "name" in ligne]
 check(max(len(x) for x in libelles) <= 26, "libellés de 26 caractères au plus")
 INTERDITS = re.compile(r"\btêtes?\b|chaudière|vanne|plancher|\bgaz\b|radiateur", re.I)
-aide = json.dumps(vues["Aide"], ensure_ascii=False) + json.dumps(vues["Maison"], ensure_ascii=False)
+aide = json.dumps(vues["Aide"], ensure_ascii=False) + json.dumps(vues["Accueil"], ensure_ascii=False)
 aide = aide.replace(json.dumps(ti.PRESENTATION, ensure_ascii=False)[1:-1], "").replace(schemas.image("presentation"), "")
 check(not INTERDITS.search(aide), "Aide et Maison : aucun mot des autres types %s" % [aide[max(0, m.start() - 40):m.end() + 20] for m in INTERDITS.finditer(aide)][:3])
 for t in (ti.prerequis("pac"), ti.securite(False, "pac"), ti.donnees("pac")):

@@ -1,5 +1,7 @@
 """Configuration de pytest pour les tests dans Home Assistant (pytest-homeassistant-custom-component)."""
+import copy
 import os
+import re
 import sys
 import types
 
@@ -16,7 +18,7 @@ sys.path.insert(0, os.path.join(RACINE, "tests"))
 from homeassistant.core import SupportsResponse  # noqa: E402
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_mock_service  # noqa: E402
 
-from custom_components.chauffage_predictif import config_modele  # noqa: E402
+from custom_components.chauffage_predictif import config_modele, langues  # noqa: E402
 from custom_components.chauffage_predictif.const import DOMAIN  # noqa: E402
 
 
@@ -29,6 +31,37 @@ def activer_integrations_personnalisees(enable_custom_integrations):
     else:
         with remplacement:
             yield
+
+
+@pytest.fixture(autouse=True)
+def en_francais(request):
+    """Home Assistant en français, comme les textes du code ; `test_langues_ha.py` change de langue."""
+    if "hass" in request.fixturenames:
+        request.getfixturevalue("hass").config.language = "fr"
+
+
+MOTS_FRANCAIS = re.compile(r"[àâçèêëîïôùûœ]|\b(le|la|les|des|une?|du|est|sont|pas|vous|votre|pour|dans|avec|volets?|pièces?|jour|soir|heures?|"
+                           r"chauffe|tête|aucune?|depuis|zone)\b", re.I)
+
+
+@pytest.fixture(autouse=True)
+def tout_se_traduit(monkeypatch, request):
+    """Chaque texte affiché pendant un test français passe aussi par l'allemand : aucun morceau ne doit rester en français."""
+    temoin = langues.charger("de")
+    for nom in ("__call__", "tout", "page"):
+        def doubler(original=getattr(langues.Traducteur, nom)):
+            def appel(self, donnees, *autres):
+                if self is not temoin and not self.actif:
+                    original(temoin, copy.deepcopy(donnees), *autres)
+                return original(self, donnees, *autres)
+            return appel
+        monkeypatch.setattr(langues.Traducteur, nom, doubler())
+    yield
+    # Les noms donnés par la personne (pièces, zones, appareils) restent tels quels ; les codes du moteur aussi.
+    restes = [m for m in temoin.manques if MOTS_FRANCAIS.search(m)]
+    if restes and os.environ.get("RELEVE_LANGUES"):
+        with open(os.environ["RELEVE_LANGUES"], "a", encoding="utf-8") as f:
+            f.write("".join(["%s\t%s\n" % (request.node.name, m) for m in restes]))
 
 
 def fiche(nom="radiateurs_3_pieces"):

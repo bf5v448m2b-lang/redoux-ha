@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" role="img" font-family="sans-serif">
+<title>Lo que necesitas</title>
+<desc>Para todos: un adaptador Zigbee y un termómetro por habitación. El suelo radiante necesita un cabezal termostático por circuito y un relé para la caldera. Las persianas controladas deben ser persianas de Home Assistant que indiquen su posición.</desc>
+<rect x="0" y="0" width="360" height="380" rx="14" fill="#F7F7F5"/>
+<text x="180" y="32" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Lo que necesitas</text>
+<rect x="16" y="46" width="328" height="52" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="68" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Para todos: un adaptador Zigbee</text>
+<text x="180" y="88" font-size="14" text-anchor="middle" fill="#222">y un termómetro por habitación</text>
+<rect x="16" y="112" width="158" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="95" y="138" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Suelo</text>
+<text x="95" y="157" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">radiante</text>
+<rect x="26" y="180" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="95" y="203" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Cabezal</text>
+<text x="95" y="223" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">termostático</text>
+<text x="95" y="243" font-size="14" text-anchor="middle" fill="#222">por circuito</text>
+<rect x="26" y="270" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="95" y="303" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Relé</text>
+<text x="95" y="323" font-size="14" text-anchor="middle" fill="#222">caldera</text>
+<rect x="186" y="112" width="158" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="265" y="138" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Persianas</text>
+<text x="265" y="157" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">controladas</text>
+<rect x="196" y="180" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="265" y="213" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Entidad Persiana</text>
+<text x="265" y="233" font-size="14" text-anchor="middle" fill="#222">abrir, cerrar</text>
+<rect x="196" y="270" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="265" y="303" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Posición</text>
+<text x="265" y="323" font-size="14" text-anchor="middle" fill="#222">conocida</text>
+</svg>

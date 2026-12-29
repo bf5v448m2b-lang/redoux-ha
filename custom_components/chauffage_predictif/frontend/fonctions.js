@@ -7,6 +7,13 @@
  * Les fonctions pures (en tête du fichier) sont exportées par `module.exports` pour les tests (`tests/fonctions_cas.js`).
  * Carte : `type: custom:chauffage-fonctions`. */
 
+/* ------------------------------------------------------------------ langue */
+// Phrases traduites, reçues du tableau de bord (`textes` de la carte : {français: traduction}) ; vide en français.
+const TEXTES = {};
+function T(texte, ...valeurs) {
+  return (TEXTES[texte] || texte).replace(/\{(\d)\}/g, (_tout, i) => String(valeurs[Number(i)]));
+}
+
 /* ------------------------------------------------------------------ logique pure */
 const CLE_MESSAGE = "chauffage_fonctions_message";
 const ATTENTE_MAX_MS = 20000;
@@ -34,15 +41,15 @@ function lignesMarkdown(texte) {
   return res;
 }
 
-// Message affiché après le rechargement : « Suivi du gaz activé : l'onglet Gaz est ajouté. »
+// Message affiché après le rechargement : « Suivi du gaz activé : la page Gaz est ajoutée. »
 function messageChangement(fonction, active, avaitOnglet) {
   const titre = fonction.titre;
   if (active) {
-    if (fonction.onglet_titre && !fonction.active) return titre + " activé : l'onglet " + fonction.onglet_titre + " est ajouté.";
-    return titre + " activé.";
+    if (fonction.onglet_titre && !fonction.active) return T("{0} activé : la page {1} est ajoutée.", titre, fonction.onglet_titre);
+    return T("{0} activé.", titre);
   }
-  if (fonction.onglet_titre && avaitOnglet) return titre + " désactivé : l'onglet " + fonction.onglet_titre + " est retiré.";
-  return titre + " désactivé.";
+  if (fonction.onglet_titre && avaitOnglet) return T("{0} désactivé : la page {1} est retirée.", titre, fonction.onglet_titre);
+  return T("{0} désactivé.", titre);
 }
 
 // Réglages à envoyer pour une fonction, depuis la saisie de la carte (seulement ce qui est utile à cette fonction).
@@ -123,7 +130,7 @@ function creer(balise, classe, texte) {
 // Phrase d'erreur lisible : les erreurs de HA arrivent en objet {message} ou en texte.
 function phraseErreur(erreur) {
   const texte = erreur && (erreur.message || erreur.error || String(erreur));
-  return "Ça n'a pas marché : " + (texte || "erreur inconnue");
+  return T("Ça n'a pas marché : {0}", texte || T("erreur inconnue"));
 }
 
 function lireMessageGarde() {
@@ -180,6 +187,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
 
     setConfig(config) {
       this._config = config || {};
+      Object.assign(TEXTES, this._config.textes || {});
     }
 
     getCardSize() {
@@ -207,7 +215,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
           if (!this._saisie[f.cle]) this._saisie[f.cle] = saisieInitiale(f);
         }
       } catch (e) {
-        this._message = phraseErreur(e) + ". Réessayez dans un instant.";
+        this._message = phraseErreur(e) + ". " + T("Réessayez dans un instant.");
         this._erreur = true;
       }
       this._afficher();
@@ -221,11 +229,11 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
       racine.appendChild(style);
       const carte = creer("ha-card");
       racine.appendChild(carte);
-      carte.appendChild(creer("h2", "titre_carte", "Fonctions facultatives"));
-      carte.appendChild(creer("p", "aide", TEXTE_AIDE));
+      carte.appendChild(creer("h2", "titre_carte", T("Fonctions facultatives")));
+      carte.appendChild(creer("p", "aide", T(TEXTE_AIDE)));
       if (this._message) carte.appendChild(creer("div", "message" + (this._erreur ? " erreur" : ""), this._message));
       if (!this._lecture) {
-        if (!this._message) carte.appendChild(creer("p", "", "Chargement des fonctions…"));
+        if (!this._message) carte.appendChild(creer("p", "", T("Chargement des fonctions…")));
         return;
       }
       for (const f of this._lecture.fonctions || []) carte.appendChild(this._construireFonction(f));
@@ -235,11 +243,11 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
       const bloc = creer("div", "fonction");
       const entete = creer("div", "entete");
       entete.appendChild(creer("span", "titre", f.titre));
-      entete.appendChild(creer("span", "etat" + (f.active ? " active" : ""), f.active ? "Activée" : "Désactivée"));
+      entete.appendChild(creer("span", "etat" + (f.active ? " active" : ""), f.active ? T("Activée") : T("Désactivée")));
       bloc.appendChild(entete);
       bloc.appendChild(creer("div", "phrase", f.phrase));
       const details = creer("details");
-      details.appendChild(creer("summary", "", "Ce qu'il faut"));
+      details.appendChild(creer("summary", "", T("Ce qu'il faut")));
       ajouterTexte(details, f.prerequis);
       bloc.appendChild(details);
       const liste = creer("ul", "detection");
@@ -256,10 +264,10 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
       if (f.cle === "gaz" || f.cle === "exterieur") {
         if (choix.length > 1 || (f.cle === "exterieur" && choix.length)) {
           const champ = creer("label", "champ");
-          champ.appendChild(creer("span", "", f.cle === "gaz" ? "Capteur de gaz" : "Thermomètre extérieur"));
+          champ.appendChild(creer("span", "", f.cle === "gaz" ? T("Capteur de gaz") : T("Thermomètre extérieur")));
           const sel = creer("select");
           const cleChamp = f.cle === "gaz" ? "gazpar" : "sonde";
-          sel.appendChild(creer("option", "", "Choisissez…")).value = "";
+          sel.appendChild(creer("option", "", T("Choisissez…"))).value = "";
           for (const c of choix) {
             const o = creer("option", "", c.nom);
             o.value = c.valeur;
@@ -273,7 +281,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
       }
       if (f.cle === "gaz" && choix.length) {
         const champ = creer("label", "champ");
-        champ.appendChild(creer("span", "", "Prix du kWh en euros (hors abonnement)"));
+        champ.appendChild(creer("span", "", T("Prix du kWh en euros (hors abonnement)")));
         const entree = creer("input");
         entree.type = "number";
         entree.step = "0.001";
@@ -284,11 +292,11 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
         entree.addEventListener("input", () => { saisie.prix = entree.value; });
         champ.appendChild(entree);
         bloc.appendChild(champ);
-        bloc.appendChild(creer("div", "note", "Les relevés de GRDF arrivent 2 à 3 jours après la consommation."));
+        bloc.appendChild(creer("div", "note", T("Les relevés de GRDF arrivent 2 à 3 jours après la consommation.")));
       }
       if (f.cle === "notifications" && choix.length) {
         const groupe = creer("div", "champ");
-        groupe.appendChild(creer("span", "", "Où envoyer les alertes"));
+        groupe.appendChild(creer("span", "", T("Où envoyer les alertes")));
         for (const c of choix) {
           const ligne = creer("label", "case");
           const coche = creer("input");
@@ -311,24 +319,24 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
       const actions = creer("div", "actions");
       const reglable = ["gaz", "exterieur", "notifications"].indexOf(f.cle) >= 0;
       if (this._occupe && this._cleOccupee === f.cle) {
-        const b = creer("button", "bouton plein", TEXTE_RECHARGEMENT);
+        const b = creer("button", "bouton plein", T(TEXTE_RECHARGEMENT));
         b.disabled = true;
         actions.appendChild(b);
         return actions;
       }
       if (!f.active) {
-        const b = creer("button", "bouton plein", "Activer");
+        const b = creer("button", "bouton plein", T("Activer"));
         b.disabled = this._occupe;
         b.addEventListener("click", () => this._changer(f, true));
         actions.appendChild(b);
       } else {
         if (reglable) {
-          const e = creer("button", "bouton plein", "Enregistrer les choix");
+          const e = creer("button", "bouton plein", T("Enregistrer les choix"));
           e.disabled = this._occupe;
           e.addEventListener("click", () => this._changer(f, true));
           actions.appendChild(e);
         }
-        const b = creer("button", "bouton", "Désactiver");
+        const b = creer("button", "bouton", T("Désactiver"));
         b.disabled = this._occupe;
         b.addEventListener("click", () => this._changer(f, false));
         actions.appendChild(b);
@@ -339,7 +347,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
     async _changer(f, active) {
       this._occupe = true;
       this._cleOccupee = f.cle;
-      this._message = (active ? "Activation" : "Désactivation") + " en cours…";
+      this._message = T(active ? "Activation en cours…" : "Désactivation en cours…");
       this._erreur = false;
       this._afficher();
       try {
@@ -367,7 +375,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
       }
       this._occupe = false;
       if (!fini) {
-        this._message = "Le rechargement prend plus de temps que prévu. Rechargez la page dans un instant.";
+        this._message = T("Le rechargement prend plus de temps que prévu. Rechargez la page dans un instant.");
         this._erreur = true;
         this._afficher();
         return;
@@ -381,8 +389,8 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
     customElements.define("chauffage-fonctions", ChauffageFonctionsCarte);
   }
   window.customCards = window.customCards || [];
-  window.customCards.push({type: "chauffage-fonctions", name: "Fonctions du chauffage",
-    description: "Activer ou désactiver les fonctions facultatives : gaz, volets, humidité, piles, essais, thermomètre extérieur, notifications."});
+  window.customCards.push({type: "chauffage-fonctions", name: "Warm Spell (Redoux) : fonctions / features",
+    description: "Fonctions facultatives. Optional features."});
 }
 
 if (typeof module !== "undefined" && module.exports) {

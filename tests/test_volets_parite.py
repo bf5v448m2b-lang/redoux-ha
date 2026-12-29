@@ -198,7 +198,7 @@ mo = Monde()
 cmd, pub = mo.passe(t(1, 10, 11, 0), temperature=19.0, exterieur=4.0, maxi=7.0, mini=2.0)
 check(pub["periode"] == "froide" and pub["plafond_confort"] is None, "période froide, aucun plafond")
 check(fermes(cmd) == [], "aucun volet fermé")
-check(pub["volets"]["cover.vie_est"]["gains_souhaites"] is True, "apport solaire souhaité")
+check(pub["volets"]["cover.vie_est"]["gains_souhaites"] is True, "le soleil est souhaité")
 mo = Monde()
 fermetures_jour = []
 for pas in range(0, 10 * 6):
@@ -474,7 +474,7 @@ mo.passe(t(7, 16, 10, 0), temperature=24.0, exterieur=31.0, maxi=34.0, mini=23.0
 check(mo.etats["cover.vie_est"][0] == "closed", "séjour fermé pour protection")
 mo.poser("cover.vie_est", "open")
 cmd, pub = mo.passe(t(7, 16, 10, 30), temperature=24.0, exterieur=31.0, maxi=34.0, mini=23.0)
-check("manuelle" in pub["volets"]["cover.vie_est"]["motif"] and "cover.vie_est" not in [c[0] for c in cmd], "geste détecté et respecté")
+check("à la main" in pub["volets"]["cover.vie_est"]["motif"] and "cover.vie_est" not in [c[0] for c in cmd], "geste détecté et respecté")
 cmd, _p = mo.passe(t(7, 16, 12, 35), temperature=24.0, exterieur=31.0, maxi=34.0, mini=23.0)
 check("cover.vie_est" in fermes(cmd), "reprise de la main après 2 h")
 
@@ -494,7 +494,7 @@ cmd, pub = mo.passe(t(7, 18, 8, 31), temperature=21.0, exterieur=26.0, maxi=33.0
 check("cover.vie_est" in fermes(cmd) and "refermée" in pub["volets"]["cover.vie_est"]["motif"], "première ouverture : refermée (véto)")
 mo.poser("cover.vie_est", "open")
 cmd, pub = mo.passe(t(7, 18, 8, 32), temperature=21.0, exterieur=26.0, maxi=33.0, mini=21.0)
-check("cover.vie_est" not in [c[0] for c in cmd] and "action manuelle" in pub["volets"]["cover.vie_est"]["motif"],
+check("cover.vie_est" not in [c[0] for c in cmd] and "bougé à la main" in pub["volets"]["cover.vie_est"]["motif"],
       "insistance : la main est rendue")
 check(pub["volets"]["cover.vie_est"]["veto_disponible"] is False and pub["volets"]["cover.vie_est"]["ouvertures_externes_du_jour"] == 2,
       "véto consommé, deux ouvertures comptées")
@@ -508,7 +508,7 @@ mo.poser("cover.vie_ouest", "open")
 mo.memoire["jour_ouverture"] = "2043-07-18"
 mo.memoire["ouverture_matin"] = vp.iso(t(7, 18, 8, 0))
 cmd, pub = mo.passe(t(7, 18, 17, 1), temperature=24.0, exterieur=30.0, maxi=34.0, mini=22.0)
-check("cover.vie_ouest" not in [c[0] for c in cmd] and "action manuelle" in pub["volets"]["cover.vie_ouest"]["motif"],
+check("cover.vie_ouest" not in [c[0] for c in cmd] and "bougé à la main" in pub["volets"]["cover.vie_ouest"]["motif"],
       "ouverture à la main en pleine chaleur l'après-midi : respectée tout de suite")
 
 print("--- Fermeture manuelle respectée ---")
@@ -754,7 +754,7 @@ mo.passe(t(1, 5, 7, 59), cfg=cfg_chaine(), **CTX)
 mo.poser("cover.chambre_a", "open")
 cmd, pub = mo.passe(t(1, 5, 8, 0), cfg=cfg_chaine(), **CTX)
 check(ouverts(cmd) == CIBLES_MATIN, "une personne ouvre une chambre : les pièces de vie et la salle de bain s'ouvrent (%s)" % ouverts(cmd))
-check(any("Ouverture de" in x and "chaîne du matin" in x for x in journal(mo)), "journal : chaîne du matin")
+check(any("Ouverture de" in x and "règle du matin" in x for x in journal(mo)), "journal : chaîne du matin")
 cmd, _p = mo.passe(t(1, 5, 8, 1), cfg=cfg_chaine(), **CTX)
 check(cmd == [], "les ouvertures de l'intégration ne relancent aucune chaîne (la salle de bain n'ouvre pas la baie de la cuisine)")
 
@@ -778,7 +778,7 @@ mo = Monde("closed")
 mo.passe(t(1, 5, 7, 59), cfg=cfg_chaine(), reel=False, **CTX)
 mo.poser("cover.chambre_a", "open")
 cmd, _p = mo.passe(t(1, 5, 8, 0), cfg=cfg_chaine(), reel=False, **CTX)
-check(cmd == [] and len([x for x in journal(mo) if "Aurait ouvert" in x and "chaîne du matin" in x]) == 5,
+check(cmd == [] and len([x for x in journal(mo) if "Aurait ouvert" in x and "règle du matin" in x]) == 5,
       "pilotage réel éteint : aucun ordre, cinq lignes « aurait ouvert » au journal")
 mo.passe(t(1, 5, 8, 5), cfg=cfg_chaine(), reel=False, **CTX)
 check(len([x for x in journal(mo) if "Aurait ouvert" in x]) == 5, "la simulation ne se répète pas")
@@ -843,7 +843,7 @@ mo.passe(t(1, 6, 20, 55), cfg=cfg_chaine(), **CTX)
 mo.poser("cover.bain", "closed")
 cmd, _p = mo.passe(t(1, 6, 20, 58), cfg=cfg_chaine(), **CTX)
 check(fermes(cmd) == ["cover.chambre_b"], "une personne ferme le dernier volet surveillé : la chambre B se ferme")
-check(any("Fermeture de Chambre B" in x and "chaîne du soir" in x for x in journal(mo)), "journal : chaîne du soir")
+check(any("Fermeture de Chambre B" in x and "règle du soir" in x for x in journal(mo)), "journal : chaîne du soir")
 mo = etat_soir(["cover.bain", "cover.vie_est"])
 mo.passe(t(1, 6, 20, 55), cfg=cfg_chaine(), **CTX)
 mo.poser("cover.bain", "closed")

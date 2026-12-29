@@ -18,10 +18,10 @@ class TexteZone(EntiteChauffage, TextEntity):
         self._champ = champ
         self._attr_translation_key = None
         if champ == "nom":
-            self._attr_name = "Nom de la zone %s" % zone["nom"]
+            self._attr_name = self.traduire("Nom de la zone %s" % zone["nom"])
             self._attr_native_max = rp.NOM_ZONE_MAX
         else:
-            self._attr_name = "Repère calendrier de la zone %s" % zone["nom"]
+            self._attr_name = self.traduire("Repère calendrier de la zone %s" % zone["nom"])
             self._attr_native_max = config_modele.CODE_ZONE_MAX
 
     @property

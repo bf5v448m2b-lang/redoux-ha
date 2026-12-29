@@ -380,7 +380,7 @@ def texte_source_temperature(source, nom_sonde):
     if source == "sonde":
         return nom_sonde
     if source == "derniere_mesure":
-        return "Dernière mesure connue (sonde muette)"
+        return "Dernière mesure connue (le thermomètre ne répond plus)"
     if source == "estimation_autres_zones":
         return "Estimée d'après les autres pièces"
     return "Aucune mesure"

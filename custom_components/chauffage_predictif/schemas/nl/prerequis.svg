@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" role="img" font-family="sans-serif">
+<title>Wat je nodig hebt</title>
+<desc>Drie kolommen. Verwarming met water: een thermostaatkraan per radiator en een relais voor de cv-ketel. Elektrische verwarming: een Zigbee-relais per radiator en een thermometer in de kamer. Rolluiken: ze moeten in Home Assistant staan en hun stand melden. Altijd nodig: een Zigbee-stick en een thermometer per kamer.</desc>
+<rect x="0" y="0" width="360" height="380" rx="14" fill="#F7F7F5"/>
+<text x="180" y="32" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Wat je nodig hebt</text>
+<rect x="16" y="46" width="328" height="52" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="68" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Altijd nodig: een Zigbee-stick</text>
+<text x="180" y="88" font-size="14" text-anchor="middle" fill="#222">en een thermometer per kamer</text>
+<rect x="16" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="68" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Verwarming</text>
+<text x="68" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">met water</text>
+<rect x="24" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="68" y="210" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Kraan</text>
+<text x="68" y="229" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">met</text>
+<text x="68" y="248" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">thermostaat</text>
+<rect x="24" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="68" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Relais</text>
+<text x="68" y="324" font-size="13" text-anchor="middle" fill="#222">cv-ketel</text>
+<rect x="128" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Radiatoren</text>
+<text x="180" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">elektrisch</text>
+<rect x="136" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="180" y="218" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Zigbee-relais</text>
+<text x="180" y="238" font-size="13" text-anchor="middle" fill="#222">per radiator</text>
+<rect x="136" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="180" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Thermometer</text>
+<text x="180" y="324" font-size="13" text-anchor="middle" fill="#222">in de kamer</text>
+<rect x="240" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="292" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Rolluiken</text>
+<text x="292" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">aangestuurd</text>
+<rect x="248" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="292" y="218" font-size="10.7" text-anchor="middle" fill="#222" font-weight="bold">Entiteit Rolluik</text>
+<text x="292" y="238" font-size="11.2" text-anchor="middle" fill="#222">openen, sluiten</text>
+<rect x="248" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="292" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Stand</text>
+<text x="292" y="324" font-size="13" text-anchor="middle" fill="#222">bekend</text>
+</svg>

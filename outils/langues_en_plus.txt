@@ -1,0 +1,160 @@
+lundi
+mardi
+mercredi
+jeudi
+vendredi
+samedi
+dimanche
+aujourd'hui
+Aujourd'hui
+demain
+Ouverts
+Matin
+Soir
+Absence
+Retour
+Notifications
+À
+Fermés de {0} à {1}
+Fermés demain de {0} à {1}
+{0} d'après la météo
+C'est le moment d'ouvrir les fenêtres : {0} dehors, {1} dans la pièce « {2} ». Refermez vers {3}.
+C'est le moment d'ouvrir les fenêtres : {0} dehors d'après la météo, {1} dans la pièce « {2} ». Refermez vers {3}.
+Si vos fenêtres sont ouvertes, refermez-les maintenant : la maison est assez fraîche.
+Si vos fenêtres sont ouvertes, refermez-les maintenant : l'air extérieur ne rafraîchit plus la maison.
+Si vos fenêtres sont ouvertes, refermez-les avant {0} : la maison sera assez fraîche.
+Si vos fenêtres sont ouvertes, refermez-les avant {0} : dehors, il fera bientôt plus chaud que chez vous.
+N'ouvrez pas les fenêtres avant {0} : dehors, il fait encore plus chaud que dedans.
+N'ouvrez pas les fenêtres avant {0} : dehors, il ne fait pas encore assez frais.
+Si vous préférez ne pas vous relever : ouvrir à {0} convient aussi, la pièce perd autant de degrés.
+Si vous préférez ne pas vous relever : ouvrir à {0} convient aussi, la pièce perd presque autant de degrés.
+Si vous préférez ne pas vous relever : ouvrir à {0} convient aussi, la pièce perd {1} au lieu de {2}.
+Sans tenir compte de {0} : ces pièces n'ont pas été aérées ces dernières nuits.
+Sans tenir compte de {0} : cette pièce n'a pas été aérée ces dernières nuits.
+en simulation, {0}
+**{0}** : {1}
+Radiateur du {0}
+Radiateur {0} du {1}
+Radiateur de la {0}
+Radiateur {0} de la {1}
+Radiateur de l'{0}
+Radiateur {0} de l'{1}
+Radiateur des {0}
+Radiateur {0} des {1}
+Unité du {0}
+Unité {0} du {1}
+Unité de la {0}
+Unité {0} de la {1}
+Unité de l'{0}
+Unité {0} de l'{1}
+Unité des {0}
+Unité {0} des {1}
+unité du {0}
+unité de la {0}
+unité de l'{0}
+unité des {0}
+janvier
+mars
+avril
+mai
+juin
+juillet
+septembre
+octobre
+novembre
+radiateurs
+appareils
+ordres
+volet
+Chauffage
+{0} : {1} ordre
+{0} : {1} ordres
+{0} : {1}.
+chauffage à {0} °C
+climatisation à {0} °C
+mode automatique à {0} °C
+Confort : {0} °C pour une cible de {1} °C
+Avance sur le Confort : {0} °C pour une cible de {1} °C
+{0} °C pour une cible de {1} °C
+{0} °C choisis à la main : retour à {1} °C dans {2} min
+Pilotage éteint : cette unité est entièrement à vous
+En veille : une autre unité tourne dans le mode opposé
+Le mode vacances du fabricant est allumé : Redoux attend
+Arrêtée à la main à {0} : Redoux attend que vous la rallumiez
+Pompe à chaleur en chauffage : {0}
+Pompe à chaleur en climatisation : {0}
+Fin du pilotage réel : vos unités restent dans leur état
+Redoux s'arrête ou se recharge : vos unités restent dans leur état
+{0} : ventilation discrète pour la nuit
+{0} arrêtée
+Aurait réglé {0} : {1}
+Aurait réglé {0}
+A réglé {0} : {1}
+Sur {0} h de Confort : écart habituel {1} °C, au plus {2} °C au-dessus de la consigne.
+Sur {0} h de Confort : écart habituel {1} °C, au plus {2} °C au-dessus de la consigne, et {3} h à plus de 1 °C en dessous.
+T={0} °C, cible {1} °C : chauffe.
+T={0} °C, cible {1} °C : pas de chauffe.
+T={0} °C, cible {1} °C (essai) : chauffe.
+T={0} °C, cible {1} °C (essai) : pas de chauffe.
+T={0} °C, cible {1} °C (préchauffe pour {2} à {3}) : chauffe.
+T={0} °C, cible {1} °C (préchauffe pour {2} à {3}) : pas de chauffe.
+T={0} °C, cible {1} °C (préchauffe pour {2} à {3}, visée {4} °C) : chauffe.
+T={0} °C, cible {1} °C (préchauffe pour {2} à {3}, visée {4} °C) : pas de chauffe.
+T={0} °C, cible {1} °C (fin à {2} anticipée : une chauffe lancée maintenant n'agirait qu'après, retard du plancher {3} h, arrêt calculé {4}) : pas de chauffe.
+T={0} °C, cible {1} °C : le soleil suffit d'ici {2} h (+{3} °C), pas de chauffe.
+T={0} °C, cible {1} °C
+soleil +{0} °C/h : chauffe.
+soleil +{0} °C/h : pas de chauffe.
+soleil +{0} °C/h : le soleil suffit d'ici {1} h (+{2} °C), pas de chauffe.
+soleil +{0} °C/h
+pièce de référence satisfaite : seuil abaissé de {0} °C : chauffe.
+pièce de référence satisfaite : seuil abaissé de {0} °C : pas de chauffe.
+le {0} à {1}
+{0} tête
+{0} têtes
+Décalage en cours d'apprentissage ({0} mesure sur {1})
+Décalage en cours d'apprentissage ({0} mesures sur {1})
+Décalage appris : {0} °C ({1} mesure)
+Décalage appris : {0} °C ({1} mesures)
+{0} : thermomètre
+{0} : thermomètres
+{0} radiateur en attente : la maison consomme {1} W pour {2} W permis
+{0} radiateurs en attente : la maison consomme {1} W pour {2} W permis
+{0} fenêtre enregistrée.
+{0} fenêtres enregistrées.
+{0} unité qui sait refroidir.
+{0} unités qui savent refroidir.
+{0} appareil ou capteur suivi.
+{0} appareils ou capteurs suivis.
+{0} fenêtre avec un volet trouvée.
+{0} fenêtres avec un volet trouvées.
+{0} pièce avec un capteur d'humidité.
+{0} pièces avec un capteur d'humidité.
+{0} thermomètre possible trouvé.
+{0} thermomètres possibles trouvés.
+{0} destination trouvée.
+{0} destinations trouvées.
+{0} seule à demander
+{0} seules à demander
+à {0}
+hier à {0}
+{0} °C (à protéger aussi : {1})
+{0} °C prévus à {1}, au-dessus de la limite de {2} °C
+{0} °C prévus, au-dessus de la limite de {1} °C
+{0} : {1} (qualité {2} sur {3}), mesure {4}, tendance : {5}
+{0} : {1} ({2} dBm), mesure {3}, tendance : {4}
+pas encore assez de jours de mesures
+Pas encore assez de jours de mesures
+chauffage
+climatisation
+ventilation
+demain à {0}
+injoignable
+inconnue
+inconnu
+radiateur {0}
+{0} (tête {1})
+{0} et {1}
+{0} °C ({1})
+« {0} » est obligatoire (prix du kWh, nombre positif).
+« {0} » doit être l'une des zones de « {1} » (reçu : {2}).

@@ -28,7 +28,8 @@ spec.loader.exec_module(schemas)
 
 fichiers = sorted(f[:-4] for f in os.listdir(DOSSIER) if f.endswith(".svg"))
 autres = [f for f in os.listdir(DOSSIER) if not f.endswith(".svg")]
-check(not autres, "le dossier ne contient que des .svg %s" % autres)
+check(sorted(autres) == ["de", "en", "es", "it", "nl", "pl"], "des .svg, et un dossier par langue %s" % autres)
+check(all(sorted(n[:-4] for n in os.listdir(os.path.join(DOSSIER, l))) == fichiers for l in autres), "chaque langue a tous les schémas")
 check(sorted(schemas.SCHEMAS) == fichiers, "SCHEMAS et fichiers identiques (%d)" % len(fichiers))
 check(len(fichiers) >= 22 and "volets" in fichiers, "au moins 22 schémas (dont « volets »)")
 

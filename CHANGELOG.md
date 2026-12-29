@@ -1,58 +1,70 @@
-# Journal des versions
+# Changelog
 
-## 0.4.1 (bêta)
+## 0.5.0 (beta)
 
-- L'intégration des volets et de l'aération, auparavant « Protection thermique », s'appelle maintenant [« À la fraîche »](https://github.com/bf5v448m2b-lang/a-la-fraiche-ha). Redoux emploie ce nom dans les raisons affichées pour les volets.
-- Documentation complétée : pompe à chaleur, présence, bilan sur 24 heures.
-- Le chauffage et vos réglages ne changent pas.
+- **Seven languages**: French, English, German, Dutch, Italian, Spanish and Polish, for the interface, the messages and the documentation. If Home Assistant is not in French, the calendar understands the modes in your language, for example “Z1 - Away”.
+- The page in the sidebar is called **Warm Spell**. Its icon and its pages follow the season: heating, or protection from the heat. The season is automatic, or chosen in **Settings**. The way the heating is controlled does not change.
+- Fewer pages: Gas, Batteries, Trials and Model open from **Monitoring**, Features and Help from **Settings**.
+- **Ventilation**: in the protection season, the Home page tells you when to open the windows and when to close them. An evening forecast and notifications at the right moment are sent to your phone.
+- **Prepare for heat waves**: the ventilation advice looks 7 days ahead. It tells you to open the windows on the nights before the heat arrives, if the house can hold on to the coolness. When this feature is off, the advice looks 48 hours ahead.
+- **Notifications**: each one is off, standard or urgent, and you choose the hours when they are turned off.
+- **Presence**: a shutter started by a scene, a group of groups or Home Assistant's “favorite position” button is no longer taken for someone operating it by hand. Neither is the end of a slow movement.
+- **Clearer wording**: a relay is “on” or “off”, and each setting has a single name. The setting that decides when the sun protection starts is now called “Temperature limit”.
+- Do not install “Cool Spell” as well as Warm Spell.
 
-## 0.4.0 (bêta)
+## 0.4.1 (beta)
 
-Nouveau type de chauffage, la pompe à chaleur air/air (splits). Elle a été testée en simulation, jamais sur un vrai appareil : voir [GUIDE_PAC.md](docs/GUIDE_PAC.md).
+- The shutter and ventilation integration, previously called “Protection thermique”, is now called [“Cool Spell (À la fraîche)”](https://github.com/bf5v448m2b-lang/a-la-fraiche-ha). Warm Spell uses this name in the reasons shown for the shutters.
+- More complete documentation: heat pump, presence, 24-hour summary.
+- The heating and your settings do not change.
 
-- Redoux allume, règle et arrête les unités de chaque pièce, à l'avance comme pour les autres chauffages.
-- Les unités d'un même groupe extérieur travaillent toutes en chaud ou toutes en froid. Redoux les arrête avant de changer de mode.
-- La télécommande reste à vous : arrêt, mode et ventilation sont gardés, la température aussi à 1 °C près. Au-delà, la consigne revient après 3 minutes.
-- Les programmations et le mode vacances d'Onecta restés allumés sont signalés. Les contacts de fenêtre, facultatifs, arrêtent l'unité de la pièce.
-- Une unité arrêtée à la télécommande repart au prochain Confort. Chaque unité a aussi son interrupteur pour ne plus être pilotée.
-- Une ventilation discrète la nuit, si vous l'activez.
-- La climatisation est facultative et éteinte au départ. Elle suit la même grille que le chauffage, et les volets pilotés se ferment avant elle.
+## 0.4.0 (beta)
 
-Pour tous les chauffages :
+New type of heating: air-to-air heat pumps (mini-splits). It has been tested in simulation, never on a real unit: see [GUIDE_HEAT_PUMP.md](docs/en/GUIDE_HEAT_PUMP.md).
 
-- **Confort temporaire** : un interrupteur par zone, pour la durée de votre choix.
-- **Présence**, facultative : un volet manœuvré sur place ou un capteur passe la zone en Confort jusqu'à 14 h, ou jusqu'au soir. Voir [PRESENCE.md](docs/PRESENCE.md).
-- **Bilan sur 24 heures** dans l'onglet Pièces : écart habituel et plus grand dépassement pendant le Confort.
-- **Délestage**, facultatif, pour les radiateurs électriques : les moins utiles attendent quand la maison consomme trop. Testé en simulation seulement.
+- Warm Spell turns on, sets and stops the units in each room, ahead of time as with the other types of heating.
+- Units on the same outdoor unit all heat or all cool. Warm Spell stops them before changing the mode.
+- You can still use the remote control: turning a unit off, its mode and its fan setting are kept, and so is the temperature, within 1 °C. Beyond that, the target temperature comes back after 3 minutes.
+- Schedules and holiday mode left on in Onecta are reported. Window sensors, which are optional, stop the unit in their room.
+- A unit turned off with the remote control starts again at the next Comfort period. Each unit also has its own switch, so that Warm Spell stops controlling it.
+- A quiet fan at night, if you turn it on.
+- Cooling is optional and off by default. It follows the same grid as the heating, and the controlled shutters close before it starts.
 
-Protection solaire des volets, avec la période « Automatique » :
+For all types of heating:
 
-- Chaque pièce est prévue sur deux jours. Seuls les volets utiles se ferment, y compris en mi-saison.
-- La « Température d'activation » est maintenant la limite de chaque pièce. Auparavant, en période chaude, tous les volets au soleil se fermaient, quel que soit ce réglage.
-- Tant qu'une pièce aurait besoin de chauffage sans le soleil, il entre jusqu'à 25 °C. Quand une forte chaleur est annoncée, la limite est abaissée d'un degré pour garder la maison fraîche.
-- Une pièce dont le thermomètre ne répond pas est protégée aussi, avec une température estimée.
-- Les prévisions sans nébulosité, comme celles de Météo-France, sont prises en compte grâce au temps annoncé.
-- La « Période en cours » affiche la pièce concernée et la température prévue.
-- La protection solaire ne compte jamais sur l'aération. Les pertes de chaleur apprises l'été, fenêtres ouvertes, ne servent plus à la prévision : celles de l'hiver les remplacent.
-- Redoux laisse le soleil à l'intégration « À la fraîche » pour les volets qu'elle pilote.
+- **Temporary Comfort**: one switch per zone, for as long as you choose.
+- **Presence**, optional: a shutter operated by hand or a sensor switches the zone to Comfort until 14:00, or until the evening. See [PRESENCE.md](docs/en/PRESENCE.md).
+- **24-hour summary** on the Rooms page: typical difference and largest overshoot during Comfort.
+- **Power limit**, optional, for electric radiators: the least useful ones wait when the house uses too much power. Tested in simulation only.
 
-« Toujours chaude », « Toujours froide », l'ouverture du matin, la fermeture du soir, l'absence et les chaînes ne changent pas. Vos réglages sont conservés.
+Sun protection with the shutters, when the period is “Automatic”:
 
-Correction : le résumé du soir sur la chaudière n'est plus envoyé aux installations sans chaudière suivie, comme les radiateurs électriques.
+- Each room is forecast over two days. Only the shutters that help close, including in spring and fall.
+- The “Température d'activation” (activation temperature) setting is now the limit for each room. Before, during a hot period, all the shutters in the sun closed, whatever this setting was.
+- As long as a room would need heating without the sun, the sun comes in, up to 25 °C. When a heat wave is forecast, the limit is lowered by one degree to keep the house cool.
+- A room whose thermometer is not responding is protected too, using an estimated temperature.
+- Forecasts without cloud cover, such as those from Météo-France, are taken into account using the forecast weather conditions.
+- “Current period” shows the room concerned and the forecast temperature.
+- The sun protection never counts on open windows. The heat loss learned in summer, with the windows open, is no longer used for the forecast: the values from winter replace it.
+- Warm Spell leaves sun protection to the “Cool Spell” integration for the shutters that Cool Spell controls.
 
-## 0.3.1 (bêta)
+“Always hot”, “Always cold”, the morning opening, the evening closing, Away mode and the linked shutters do not change. Your settings are kept.
 
-- L'intégration s'appelle maintenant **Redoux**, avec un nouveau logo.
-- Rien d'autre ne change : vos réglages, ce que l'intégration a appris et vos automatisations restent en place.
+Fix: the evening summary about the boiler is no longer sent to homes without a monitored boiler, such as those with electric radiators.
 
-## 0.3.0 (bêta)
+## 0.3.1 (beta)
 
-Première version publique.
+- The integration is now called **Redoux** (“Warm Spell” in English), with a new logo.
+- Nothing else changes: your settings, what the integration has learned and your automations stay in place.
 
-- Chauffage à eau (plancher ou radiateurs) et radiateurs électriques.
-- Le chauffage démarre à l'avance, selon ce que l'intégration a appris de chaque pièce.
-- La semaine se règle dans une grille, les vacances et jours fériés dans un calendrier.
-- Fonctions facultatives : volets, gaz, piles et signal, humidité, essais pendant une absence.
-- L'intégration simule 3 jours avant de pouvoir piloter votre chauffage.
+## 0.3.0 (beta)
 
-Version bêta : elle n'a pas encore passé un hiver complet en pilotage réel. Relisez ses décisions avant de lui confier votre chauffage.
+First public version.
+
+- Hot-water heating (underfloor heating or radiators) and electric radiators.
+- Heating starts ahead of time, based on what the integration has learned about each room.
+- You set the week in a grid, and vacations and public holidays in a calendar.
+- Optional features: shutters, gas, batteries and signal, humidity, heating trials while you are away.
+- The integration simulates for 3 days before it can control your heating.
+
+Beta version: it has not yet been through a full winter in live control. Review its decisions before you trust it with your heating.

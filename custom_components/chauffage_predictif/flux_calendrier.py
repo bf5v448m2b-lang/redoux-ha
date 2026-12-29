@@ -11,8 +11,8 @@ seulement lu."""
 import logging
 
 from . import calendrier_modele as cm
-from . import flux_pur, programme
-from .const import NOM_CALENDRIER_PROGRAMME
+from . import flux_pur, langues, programme
+from .const import DOMAIN, NOM_CALENDRIER_PROGRAMME
 from .schemas_flux import construire_schema
 
 _LOGGER = logging.getLogger(__name__)
@@ -78,11 +78,11 @@ class FluxCalendrierMixin:
 
     async def async_step_calendrier_creation(self, user_input=None):
         if user_input is None:
-            return self._montrer_cal("calendrier_creation", champs_creation())
+            return self._montrer_cal("calendrier_creation", champs_creation(langues.de(self.hass, DOMAIN)(cm.NOM_CALENDRIER_DEFAUT)))
         nom = (user_input.get("nom") or "").strip()
         if not nom:
             return self._montrer_cal("calendrier_creation", champs_creation(nom), "nom_vide")
-        if nom == NOM_CALENDRIER_PROGRAMME:
+        if nom in (NOM_CALENDRIER_PROGRAMME, langues.de(self.hass, DOMAIN)(NOM_CALENDRIER_PROGRAMME)):
             return self._montrer_cal("calendrier_creation", champs_creation(nom), "nom_reserve")
         # Réinstallation : un « Calendrier local » de ce nom existe déjà. Il n'est jamais écrit : on le reprend.
         entity_id = programme.calendrier_local_du_nom(self.hass, nom) or await programme.async_creer_calendrier_local(

@@ -1,0 +1,2775 @@
+{
+  "title": "Dooi",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Welkom",
+        "description": "{schema}\nTijd om je verwarming in te stellen. Reken op 15 minuten.\n\n'<details><summary>'Optioneel: toevoegen als je het hebt'</summary>'\n\n- Buitenthermometer: meet hoe koud het bij jou echt is.\n- Rolluiken: hun stand bepaalt hoeveel zon er binnenkomt.\n- Ramen (breedte, hoogte, oriëntatie): daarmee schat Dooi hoeveel zon er binnenkomt. Tip: ga voor het raam staan, dan geeft het kompas van je telefoon de hoek.\n- Vochtigheidssensor: herkent douches en nachten.\n- Gasmeter en prijs per kWh (bij verwarming op gas): voor de berekening van de kosten.\n- Bewolkings- of UV-sensor: maakt de schatting van de zon nauwkeuriger.\n- Batterijbewaking: waarschuwt je voordat een apparaat uitvalt.\n\n'</details>'{avertissement}{erreurs}",
+        "data": {
+          "observation": "Beginnen met observeren (aanbevolen)"
+        },
+        "data_description": {
+          "observation": "Er wordt niets aangestuurd: je controleert eerst de berekeningen, daarna pas laat je Dooi de verwarming aansturen."
+        }
+      },
+      "chaudiere": {
+        "title": "Cv-ketel",
+        "description": "{schema}\nGeef aan hoe de cv-ketel start: via een relais of vanzelf.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "commande": "Aansturing van de cv-ketel",
+          "relais": "Relais van de cv-ketel",
+          "marche": "Sensor “ketel aan” (optioneel)"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "commande": "“Een relais stuurt de cv-ketel aan”: de integratie schakelt hem in. “De cv-ketel werkt zelfstandig”: hij start vanzelf.",
+          "relais": "De schakelaar die de cv-ketel inschakelt. Voorbeeld: Relais cv-ketel.",
+          "marche": "Optioneel, als de cv-ketel vanzelf start: een sensor die aangeeft dat hij brandt."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Nooduitschakeling van het relais",
+            "description": "Het relais schakelt vanzelf uit als het geen commando's van de integratie meer krijgt.",
+            "data": {
+              "minuterie": "Nooduitschakeling gebruiken",
+              "minuterie_minutes": "Uitschakelen na (minuten)"
+            },
+            "data_description": {
+              "minuterie": "Het relais schakelt vanzelf uit als Home Assistant niet meer reageert. Het apparaat wordt automatisch herkend.",
+              "minuterie_minutes": "Van 6 tot 109 minuten. Het commando wordt elke 5 minuten herhaald. Voorbeeld: 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Thermostaatkranen",
+        "description": "{schema}\n{constat}\n\nDeze waarden komen van je apparaten: bevestig ze of pas ze aan.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "consigne_ouverture": "Temperatuur om te openen (°C)",
+          "consigne_fermeture": "Temperatuur om te sluiten (°C)",
+          "decalage": "Temperatuurcorrectie van de kranen (°C)"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "consigne_ouverture": "De temperatuur die een kraan krijgt om helemaal open te gaan. Voorbeeld: 30.",
+          "consigne_fermeture": "De temperatuur die een kraan krijgt om dicht te gaan. Voorbeeld: 5.",
+          "decalage": "Aantal graden dat bij de temperatuur komt die de kraan meet. Met een negatief getal gaan er graden af. Laat leeg om de huidige instelling van de kranen te houden."
+        },
+        "sections": {
+          "avance": {
+            "name": "Geavanceerd",
+            "description": "Wijzig dit alleen als het voorstel niet klopt.",
+            "data": {
+              "confirmation": "Hoe blijkt dat een kraan verwarmt",
+              "role": "Hoe de kranen werken"
+            },
+            "data_description": {
+              "confirmation": "De gewone keuze: de kraan geeft zelf aan of hij verwarmt.",
+              "role": "Klep: Dooi opent of sluit de kraan. Doeltemperatuur: de kraan krijgt een temperatuur en regelt zelf hoe ver hij opengaat."
+            }
+          }
+        }
+      },
+      "consignes": {
+        "title": "Starttemperaturen",
+        "description": "Kies de temperaturen om mee te beginnen. Later wijzig je ze op de pagina Programma.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "confort": "Comfort (°C)",
+          "eco": "Eco (°C)",
+          "absent": "Afwezig (°C)",
+          "hors_gel": "Vorstbeveiliging (°C)"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "confort": "De temperatuur als er iemand thuis is. Voorbeeld: 20.",
+          "eco": "De temperatuur 's nachts of als je even weg bent. Voorbeeld: 17.",
+          "absent": "De temperatuur als het huis leeg is. Voorbeeld: 14.",
+          "hors_gel": "De minimumtemperatuur die het huis beschermt. Voorbeeld: 10."
+        }
+      },
+      "pieces_trouvees": {
+        "title": "Gevonden kamers",
+        "description": "{schema}\nElke ruimte in Home Assistant met een thermometer wordt een kamer in Dooi. Vink de kamers uit die je later wilt toevoegen.{incompletes}\n\n{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "pieces": "Kamers"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "pieces": "Voorbeeld: Woonkamer, Slaapkamer."
+        }
+      },
+      "piece": {
+        "title": "Kamer {numero} van {total}",
+        "description": "Geef de kamer een naam: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "nom": "Naam van de kamer",
+          "zone_ha": "Ruimte in Home Assistant",
+          "appareil_sonde": "Thermometer (apparaat)",
+          "appareils_tetes": "Thermostaatkranen (apparaten)",
+          "relais": "Relais van de radiatoren in deze kamer"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "nom": "De naam die je in de app ziet. Voorbeeld: Woonkamer.",
+          "zone_ha": "De thermometer en de thermostaatkranen van deze ruimte worden automatisch gevonden.",
+          "appareil_sonde": "Optioneel als je een ruimte in Home Assistant hebt gekozen. Kies nooit een thermostaatkraan.",
+          "appareils_tetes": "Optioneel als je een ruimte in Home Assistant hebt gekozen. Een apparaat hoort bij maar één kamer.",
+          "relais": "Eén relais per radiator. Een kamer kan meerdere relais hebben, maar een relais hoort bij maar één kamer."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Ramen van de kamer (voor de zon)",
+            "description": "De zon die binnenkomt, verwarmt de kamer. Geef elk raam en elke glazen pui op: breedte, hoogte, oriëntatie en, als dat er is, het rolluik.",
+            "data": {
+              "fenetres": "Ramen"
+            },
+            "data_description": {
+              "fenetres": "Klik voor elk raam op Toevoegen. Voorbeeld: 120 × 140 cm, pal op het zuiden. Optioneel: je kunt ze ook later toevoegen."
+            }
+          },
+          "options_piece": {
+            "name": "Opties van de kamer",
+            "description": "Deze instellingen heb je zelden nodig. Wijzig ze alleen als het moet.",
+            "data": {
+              "douche": "Kamer met douche",
+              "occupation_nuit": "Kamer waar 's nachts iemand slaapt",
+              "chaudiere_seule_limitee": "Kleine kamer: de cv-ketel nooit alleen voor deze kamer inschakelen",
+              "ouverte_sur": "Deze kamer volgt een grotere kamer ernaast",
+              "tolerance_ouverte": "Toegestaan verschil (°C)"
+            },
+            "data_description": {
+              "douche": "Hiervoor heb je een vochtigheidssensor en de optie “Vochtigheid” nodig.",
+              "occupation_nuit": "Hiervoor heb je een vochtigheidssensor en de optie “Vochtigheid” nodig.",
+              "chaudiere_seule_limitee": "Deze kamer wordt verwarmd als een andere kamer al verwarmd wordt, of vlak daarvoor.",
+              "ouverte_sur": "Stel dit in bij de kleine kamer. Is je keuken open naar de woonkamer? Kies dan bij de keuken de woonkamer. De cv-ketel gaat dan niet alleen voor de keuken aan. “Geen”: de kamer staat op zichzelf.",
+              "tolerance_ouverte": "Hoeveel de temperatuur mag verschillen van die in de grotere kamer ernaast."
+            }
+          },
+          "avance_piece": {
+            "name": "Geavanceerd: sensoren met de hand kiezen",
+            "description": "Alleen nodig als er iets verkeerd is herkend: deze keuzes vervangen de ruimte in Home Assistant en de apparaten.",
+            "data": {
+              "sonde": "Thermometer van de kamer",
+              "tetes": "Thermostaatkranen",
+              "humidite": "Vochtigheidssensor (optioneel)"
+            },
+            "data_description": {
+              "sonde": "De thermometer van de kamer, nooit die van een thermostaatkraan.",
+              "tetes": "De thermostaatkranen van deze kamer.",
+              "humidite": "Nodig voor de opties voor de douche en voor kamers waar iemand slaapt."
+            }
+          }
+        }
+      },
+      "zones_choix": {
+        "title": "Je verwarmingszones",
+        "description": "{schema}\nEen zone = kamers die op dezelfde tijden verwarmd worden.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "mode": "Hoe wil je de kamers groeperen?"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "mode": "Elke zone heeft een eigen week in het rooster."
+        }
+      },
+      "zone": {
+        "title": "Je verwarmingszones",
+        "description": "{schema}\nEen zone = kamers die op dezelfde tijden verwarmd worden. Kamers zonder zone: {restantes}.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "nom": "Naam van de zone",
+          "pieces": "Kamers in deze zone"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "nom": "Bijv.: Dagzone, Boven noord.",
+          "pieces": "Vink de kamers aan die op dezelfde tijden verwarmd worden."
+        }
+      },
+      "options": {
+        "title": "Opties",
+        "description": "Alles is optioneel. Je kunt deze functies later aanzetten in Dooi: pagina Instellingen, knop Functies.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "humidite": "Vochtigheid",
+          "volets": "Rolluiken",
+          "essais": "Tests als je afwezig bent",
+          "piles": "Batterijbewaking",
+          "notifications": "Meldingen"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "humidite": "Herkent douches en nachten in de kamers met een vochtigheidssensor.",
+          "volets": "Houdt rekening met de stand van je rolluiken om te berekenen hoeveel zon er binnenkomt. Staat al aangevinkt als een raam een rolluik heeft.",
+          "essais": "Staat korte verwarmingstests toe als het huis leeg is.",
+          "piles": "Volgt hoe snel de batterijen van je thermometers en andere draadloze apparaten leeglopen.",
+          "notifications": "Waar de meldingen naartoe moeten. Voorbeeld: de mobiele app."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gas",
+            "description": "Alleen als je je gasverbruik volgt met de integratie GrDF Gazpar, die je installeert via de Marketplace van Home Assistant. De meterstanden komen 2 tot 3 dagen na het verbruik binnen.",
+            "data": {
+              "gazpar": "Sensor voor het gasverbruik",
+              "prix_kwh": "Prijs per kWh (€)",
+              "debut_journee_h": "Begin van de gasdag (uur)"
+            },
+            "data_description": {
+              "gazpar": "De sensor van de integratie GrDF Gazpar. Laat leeg als je je gasverbruik niet volgt.",
+              "prix_kwh": "Voor de berekening van de gaskosten, zonder vaste kosten.",
+              "debut_journee_h": "Het uur waarop bij je leverancier een nieuwe dag begint. Voorbeeld: 6 voor GRDF."
+            }
+          }
+        }
+      },
+      "constat": {
+        "title": "Wat de integratie heeft gevonden",
+        "description": "{schema}\n{constat}\n\n“Klaar”: je hoeft niets te doen. “Controleren”: de integratie werkt, maar kijk even naar dit punt. Je kunt alles later nog wijzigen.",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen."
+        }
+      },
+      "meteo": {
+        "title": "Weerdienst",
+        "description": "Dooi gebruikt de weersvoorspelling om op kou en zon vooruit te lopen.\n\nOptioneel. Een thermometer buiten, in de schaduw, meet hoe koud het bij jou echt is. Heb je er geen, dan gebruikt Dooi de weerdienst, die minder nauwkeurig is. Tip: aan de noordkant, beschut tegen regen.{conseil}{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "previsions": "Weersvoorspelling",
+          "nebulosite": "Verwachte bewolking (optioneel)",
+          "sonde_exterieure": "Buitenthermometer (optioneel)"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "previsions": "Zo start de verwarming eerder als het koud wordt.",
+          "nebulosite": "Bij helder weer verwarmt de zon de kamers en start de verwarming later. Kies de bron die het dichtst bij je huis ligt. Zonder bron houdt Dooi geen rekening met de zon.",
+          "sonde_exterieure": "Meet hoe koud het bij jou echt is."
+        },
+        "sections": {
+          "avance": {
+            "name": "Andere weersensoren",
+            "description": "Alleen als je deze sensoren hebt.",
+            "data": {
+              "nuages": "Bewolkingssensor (optioneel)",
+              "uv": "UV-sensor (optioneel)"
+            },
+            "data_description": {
+              "nuages": "Meet de bewolking, zodat Dooi beter schat hoeveel zon er binnenkomt.",
+              "uv": "Meet de zonnestraling, zodat Dooi beter schat hoeveel zon er binnenkomt."
+            }
+          }
+        }
+      },
+      "zone_code": {
+        "title": "Agendacode van de zone",
+        "description": "{schema}\nDe titel van elke afspraak in de agenda begint met de agendacode. Bijv.: Z1 - Comfort.\n\nZone: {zone}{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "code": "Agendacode"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "code": "Het begin van de titel van de afspraken in de agenda, bijv.: Z1 - Comfort."
+        }
+      },
+      "calendrier_choix": {
+        "title": "Agenda voor uitzonderingen",
+        "description": "{schema}\nDe week stel je na de installatie in, in het rooster. In deze agenda zet je de uitzonderingen: vakantie, feestdagen, gasten.\n\n'<details><summary>'Hoe noteer je een uitzondering?'</summary>'\n\n- {regle}\n- Standen die Dooi herkent: Comfort, Eco, Afwezig, Vorstbeveiliging.\n- Vakantie: een afspraak Afwezig voor de hele periode.\n- Feestdag: een afspraak Comfort op de tijden die je wilt.\n- Vul de tijd in waarop je het warm wilt hebben, niet de tijd waarop de verwarming moet aangaan.\n\n'</details>'",
+        "data": {
+          "mode": "Je keuze",
+          "revenir": "← Terug naar het vorige scherm"
+        },
+        "data_description": {
+          "mode": "Je kunt dit later wijzigen via Configureren.",
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Je agenda",
+        "description": "Kies de agenda die Dooi leest. Dooi schrijft er niets in.",
+        "data": {
+          "calendrier": "Agenda",
+          "revenir": "← Terug naar het vorige scherm"
+        },
+        "data_description": {
+          "calendrier": "Je agenda blijft zoals hij is: Dooi voegt niets toe en wijzigt niets.",
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen."
+        }
+      },
+      "calendrier_creation": {
+        "title": "Nieuwe agenda",
+        "description": "Dooi maakt een lege agenda voor je uitzonderingen.",
+        "data": {
+          "nom": "Naam van de agenda",
+          "revenir": "← Terug naar het vorige scherm"
+        },
+        "data_description": {
+          "nom": "Zo vind je hem terug in Home Assistant. Bijv.: Verwarming.",
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen."
+        }
+      },
+      "memoire_trouvee": {
+        "title": "Geleerde gegevens gevonden",
+        "description": "{schema}\nDooi heeft de gegevens van een eerdere installatie gevonden: alles wat het over je huis had geleerd.\n\nLaatst opgeslagen: {date}.\n\nBekende kamers: {pieces}.\n\nAls je opnieuw begint, gaan ze naar het archief: er gaat niets verloren.{reprise}{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "choix": "Wat wil je met deze gegevens doen?"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "choix": "Je kunt ze zonder risico overnemen. Begin je opnieuw, dan gaan ze naar het archief en leert Dooi alles opnieuw."
+        }
+      },
+      "tete_sans_thermometre": {
+        "title": "Thermostaatkraan zonder thermometer",
+        "description": "{question}\n\nThermostaatkranen: {tetes}.\n\nEen ruimte in Home Assistant zonder thermometer wordt geen kamer in Dooi. Koppel de kranen aan de kamer die ze verwarmen, of negeer ze.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "piece": "Kamer van deze kranen"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "piece": "Voorbeeld: thermostaatkranen in de ruimte “Zithoek” van Home Assistant, die geen thermometer heeft, verwarmen misschien de woonkamer."
+        }
+      },
+      "presentation": {
+        "title": "Wat Dooi doet",
+        "description": "{schema}\nJij zegt wanneer je het warm wilt hebben. Dooi leert hoe elke kamer opwarmt en afkoelt, volgt het weer en zet de verwarming precies op tijd aan. Dooi verwarmt niet eerder dan nodig: goed voor de planeet en voor je rekening.\n\n- **Vooruitkijken.** De verwarming start eerder als het erg koud is, en later als de zon gaat helpen. Ze stopt al voor het einde als de opgeslagen warmte genoeg is.\n- **Leren.** Voor elke kamer meet de integratie hoe snel het warmer wordt, hoe snel de verwarming reageert, hoeveel warmte er bij welke buitentemperatuur verloren gaat en hoeveel zon er binnenkomt. Ze begint met gemiddelde waarden en wordt met de weken nauwkeuriger.\n- **Agenda.** De week van elke zone (Comfort of Eco) stel je in een weekrooster in. Uitzonderingen, zoals vakanties, zet je in een agenda van Home Assistant.\n- **Rolluiken (optioneel).** De integratie leest hun stand om te weten hoeveel zon er binnenkomt. Ze kan ze ook aansturen: 's ochtends open, 's avonds dicht. Dreigt een kamer te warm te worden, dan sluit ze de rolluiken voordat de zon komt en opent ze die weer als de zon weg is.\n- **Bewaking.** Als er verwarmd wordt, moet de temperatuur stijgen. Gebeurt dat niet, dan stopt Dooi de verwarming en krijg je bericht.\n\nIn het begin wordt er niets aangestuurd: de integratie kijkt mee en noteert wat ze zou hebben gedaan. “Echt aansturen” zet je later aan, als je tevreden bent met haar beslissingen.",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen."
+        }
+      },
+      "besoins": {
+        "title": "Wat je wilt",
+        "description": "{schema}\nMet twee vragen passen we de volgende stappen aan. Of Dooi de rolluiken aanstuurt, kun je later wijzigen via Configureren. Voor een ander type verwarming moet je de integratie opnieuw installeren.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "type_chauffage": "Je verwarming",
+          "volets_pilotes": "Rolluiken automatisch openen en sluiten"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "type_chauffage": "Hiervan hangt af hoe Dooi vooruitrekent: kies zorgvuldig.",
+          "volets_pilotes": "'s Ochtends, 's avonds en bij warm weer tegen de zon. Vink je dit niet aan, dan leest Dooi alleen de stand van de rolluiken om te berekenen hoeveel zon er binnenkomt."
+        }
+      },
+      "prerequis": {
+        "title": "Wat je nodig hebt",
+        "description": "{schema}\n{prerequis}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen."
+        }
+      },
+      "donnees": {
+        "title": "Wat we je gaan vragen, en waarom",
+        "description": "{schema}\n{donnees}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen."
+        }
+      },
+      "securite": {
+        "title": "Veiligheid: lezen voordat je verdergaat",
+        "description": "{schema}\n{securite}{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "securite_lue": "Ik heb deze aanwijzingen gelezen en laat de beveiligingen van mijn installatie op hun plaats"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "securite_lue": "Vink aan om door te gaan."
+        }
+      },
+      "volets": {
+        "title": "Rolluiken",
+        "description": "{schema}\nDe integratie opent de gekozen rolluiken 's ochtends. Ze sluit ze 's avonds, en ook als het door de zon te warm zou worden. Zolang “Rolluiken echt aansturen” uitstaat, noteert ze alleen wat ze zou hebben gedaan.\n{texte}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "actif": "Rolluiken aansturen",
+          "volets": "Aangestuurde rolluiken",
+          "chambres": "Slaapkamers (gaan later open)",
+          "heure_vie": "Openingstijd van de woonzone",
+          "heure_chambres": "Openingstijd van de slaapkamers",
+          "soir_avant_min": "'s Avonds sluiten: minuten vóór zonsondergang",
+          "periode": "Periode",
+          "plafond_chaud": "Maximumtemperatuur",
+          "ouverts_absence": "Gaan ook open als je afwezig bent",
+          "presence": "Aanwezigheidssensor (optioneel)"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "actif": "Vink aan om de integratie te laten berekenen wanneer de rolluiken bewegen.",
+          "volets": "Het gaat alleen om deze rolluiken. De andere beweegt Dooi niet.",
+          "chambres": "Deze kamers gaan 's ochtends later open.",
+          "heure_vie": "Vóór deze tijd gaat geen rolluik van de woonzone open. Voorbeeld: 07:30.",
+          "heure_chambres": "Vóór deze tijd gaat geen rolluik van een slaapkamer open. Voorbeeld: 09:00.",
+          "soir_avant_min": "De rolluiken gaan één keer per avond dicht, alleen als er de hele dag niemand is geweest of als een zone op Afwezig staat. Voorbeeld: 30. Met een negatief getal gaan ze na zonsondergang dicht.",
+          "periode": "Automatisch: voor elke kamer kijkt Dooi twee dagen vooruit, en alleen de rolluiken die nodig zijn gaan dicht. Je kunt ook zelf de warme of koude periode kiezen.",
+          "plafond_chaud": "De temperatuur die in de zomer in geen enkele kamer overschreden mag worden. Komt de voorspelling erboven, dan gaan de rolluiken dicht voordat de zon komt. Minstens 2 °C boven de temperatuur van Comfort. Voorbeeld: 22,5 °C.",
+          "ouverts_absence": "Staat een zone op Afwezig, dan gaan alleen deze rolluiken gewoon open en dicht. De andere blijven dicht.",
+          "presence": "Kies je er een, dan gaan de rolluiken 's avonds alleen dicht als er die dag niemand is gedetecteerd."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Functies om aan te zetten",
+            "description": "Elke functie heeft ook een eigen schakelaar op de pagina Rolluiken van Dooi.",
+            "data": {
+              "matin": "Ochtendopening",
+              "soir": "Avondsluiting",
+              "solaire": "Zonbescherming",
+              "humain": "Handmatige bediening respecteren",
+              "absence": "Afwezigheid",
+              "presence": "Aanwezigheidssensor",
+              "chaine_matin": "Alle rolluiken openen",
+              "chaine_soir": "Laatste rolluik sluiten"
+            },
+            "data_description": {
+              "matin": "Opent de rolluiken 's ochtends, na zonsopgang en nooit vóór de gekozen tijd.",
+              "soir": "Sluit de rolluiken één keer per avond, vóór zonsondergang, als er die dag niemand is geweest of als een zone op Afwezig staat.",
+              "solaire": "Sluit voordat de zon komt als de kamer te warm dreigt te worden, en opent daarna weer. Bij koud weer mag de zon altijd binnen.",
+              "humain": "Laat een rolluik 2 uur met rust nadat je het zelf hebt bediend. Staat dit uit, dan kan de integratie jouw beweging ongedaan maken.",
+              "absence": "Staat een zone op Afwezig, dan gaan alleen de rolluiken bij “Gaan ook open als je afwezig bent” gewoon open en dicht. De andere blijven dicht.",
+              "presence": "Heeft de aanwezigheidssensor die dag iemand gedetecteerd, dan gaan de rolluiken 's avonds niet dicht.",
+              "chaine_matin": "Open je 's ochtends zelf een rolluik, dan gaan de andere ook open. De slaapkamers doen niet mee, tenzij je ze hebt gekozen. De rolluiken en de tijden stel je hieronder in.",
+              "chaine_soir": "Zijn 's avonds alle andere rolluiken dicht, dan gaat het laatste ook dicht. De rolluiken en de tijden kies je hieronder."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Alle rolluiken openen, regel 1",
+            "description": "Open je een van de rolluiken die de regel starten, dan gaan de andere gekozen rolluiken ook open.",
+            "data": {
+              "declencheurs": "Rolluiken die de regel starten",
+              "cibles": "Rolluiken die dan opengaan",
+              "debut": "Begintijd",
+              "fin": "Eindtijd",
+              "jours": "Dagen"
+            },
+            "data_description": {
+              "declencheurs": "Open je zelf een van deze rolluiken, dan start de regel.",
+              "cibles": "Deze rolluiken gaan open, behalve als je ze de laatste 2 uur zelf hebt bediend.",
+              "debut": "De regel geldt pas vanaf deze tijd. Voorbeeld: 07:00.",
+              "fin": "Vanaf deze tijd geldt de regel niet meer. Voorbeeld: 10:00.",
+              "jours": "Geen dag aangevinkt: elke dag. Voorbeeld: maandag tot en met vrijdag."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Alle rolluiken openen, regel 2",
+            "description": "Open je een van de rolluiken die de regel starten, dan gaan de andere gekozen rolluiken ook open.",
+            "data": {
+              "declencheurs": "Rolluiken die de regel starten",
+              "cibles": "Rolluiken die dan opengaan",
+              "debut": "Begintijd",
+              "fin": "Eindtijd",
+              "jours": "Dagen"
+            },
+            "data_description": {
+              "declencheurs": "Open je zelf een van deze rolluiken, dan start de regel.",
+              "cibles": "Deze rolluiken gaan open, behalve als je ze de laatste 2 uur zelf hebt bediend.",
+              "debut": "De regel geldt pas vanaf deze tijd. Voorbeeld: 07:00.",
+              "fin": "Vanaf deze tijd geldt de regel niet meer. Voorbeeld: 10:00.",
+              "jours": "Geen dag aangevinkt: elke dag. Voorbeeld: maandag tot en met vrijdag."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Alle rolluiken openen, regel 3",
+            "description": "Open je een van de rolluiken die de regel starten, dan gaan de andere gekozen rolluiken ook open.",
+            "data": {
+              "declencheurs": "Rolluiken die de regel starten",
+              "cibles": "Rolluiken die dan opengaan",
+              "debut": "Begintijd",
+              "fin": "Eindtijd",
+              "jours": "Dagen"
+            },
+            "data_description": {
+              "declencheurs": "Open je zelf een van deze rolluiken, dan start de regel.",
+              "cibles": "Deze rolluiken gaan open, behalve als je ze de laatste 2 uur zelf hebt bediend.",
+              "debut": "De regel geldt pas vanaf deze tijd. Voorbeeld: 07:00.",
+              "fin": "Vanaf deze tijd geldt de regel niet meer. Voorbeeld: 10:00.",
+              "jours": "Geen dag aangevinkt: elke dag. Voorbeeld: maandag tot en met vrijdag."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Alle rolluiken openen, regel 4",
+            "description": "Open je een van de rolluiken die de regel starten, dan gaan de andere gekozen rolluiken ook open.",
+            "data": {
+              "declencheurs": "Rolluiken die de regel starten",
+              "cibles": "Rolluiken die dan opengaan",
+              "debut": "Begintijd",
+              "fin": "Eindtijd",
+              "jours": "Dagen"
+            },
+            "data_description": {
+              "declencheurs": "Open je zelf een van deze rolluiken, dan start de regel.",
+              "cibles": "Deze rolluiken gaan open, behalve als je ze de laatste 2 uur zelf hebt bediend.",
+              "debut": "De regel geldt pas vanaf deze tijd. Voorbeeld: 07:00.",
+              "fin": "Vanaf deze tijd geldt de regel niet meer. Voorbeeld: 10:00.",
+              "jours": "Geen dag aangevinkt: elke dag. Voorbeeld: maandag tot en met vrijdag."
+            }
+          },
+          "chaine_soir": {
+            "name": "Laatste rolluik sluiten",
+            "description": "Heb je alle gevolgde rolluiken gesloten, dan gaat het laatste rolluik ook dicht als het nog open was.",
+            "data": {
+              "surveilles": "Gevolgde rolluiken",
+              "dernier": "Rolluik dat als laatste dichtgaat",
+              "debut": "Begin van de avondperiode",
+              "fin": "Einde van de avondperiode",
+              "verif_debut": "Begin van de controles",
+              "verif_fin": "Einde van de controles",
+              "verif_pas_min": "Minuten tussen twee controles"
+            },
+            "data_description": {
+              "surveilles": "Heb je al deze rolluiken gesloten, dan gaat het laatste ook dicht.",
+              "dernier": "Dit rolluik gaat dicht als alle gevolgde rolluiken dicht zijn.",
+              "debut": "De regel geldt als je vanaf deze tijd een rolluik sluit. Voorbeeld: 19:00.",
+              "fin": "Einde van de regel. Dat mag na middernacht zijn. Voorbeeld: 05:00.",
+              "verif_debut": "Vanaf deze tijd controleert de integratie nog eens of alle gevolgde rolluiken dicht zijn, voor het geval een rolluik zijn stand niet goed heeft doorgegeven. Voorbeeld: 21:00.",
+              "verif_fin": "Einde van de controles. Dat mag na middernacht zijn. Voorbeeld: 01:00.",
+              "verif_pas_min": "Voorbeeld: 30 voor een controle om de 30 minuten. 0: geen controle."
+            }
+          }
+        }
+      },
+      "piece_electrique": {
+        "title": "Kamer {numero} van {total}",
+        "description": "Geef de kamer een naam: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "nom": "Naam van de kamer",
+          "zone_ha": "Ruimte in Home Assistant",
+          "appareil_sonde": "Thermometer (apparaat)",
+          "relais": "Relais van de radiatoren in deze kamer"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "nom": "De naam die je in de app ziet. Voorbeeld: Woonkamer.",
+          "zone_ha": "De thermometer van deze ruimte wordt automatisch gevonden.",
+          "appareil_sonde": "Optioneel als je een ruimte in Home Assistant hebt gekozen.",
+          "relais": "Eén relais per radiator. Een kamer kan meerdere relais hebben, maar een relais hoort bij maar één kamer."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Ramen van de kamer (voor de zon)",
+            "description": "De zon die binnenkomt, verwarmt de kamer. Geef elk raam en elke glazen pui op: breedte, hoogte, oriëntatie en, als dat er is, het rolluik.",
+            "data": {
+              "fenetres": "Ramen"
+            },
+            "data_description": {
+              "fenetres": "Klik voor elk raam op Toevoegen. Voorbeeld: 120 × 140 cm, pal op het zuiden. Optioneel: je kunt ze ook later toevoegen."
+            }
+          },
+          "options_piece": {
+            "name": "Opties van de kamer",
+            "description": "Deze instellingen heb je zelden nodig. Wijzig ze alleen als het moet.",
+            "data": {
+              "douche": "Kamer met douche",
+              "occupation_nuit": "Kamer waar 's nachts iemand slaapt",
+              "ouverte_sur": "Deze kamer volgt een grotere kamer ernaast",
+              "tolerance_ouverte": "Toegestaan verschil (°C)"
+            },
+            "data_description": {
+              "douche": "Hiervoor heb je een vochtigheidssensor en de optie “Vochtigheid” nodig.",
+              "occupation_nuit": "Hiervoor heb je een vochtigheidssensor en de optie “Vochtigheid” nodig.",
+              "ouverte_sur": "Stel dit in bij de kleine kamer. Is je keuken open naar de woonkamer? Kies dan bij de keuken de woonkamer. De keuken wordt dan niet in haar eentje verwarmd. “Geen”: de kamer staat op zichzelf.",
+              "tolerance_ouverte": "Hoeveel de temperatuur mag verschillen van die in de grotere kamer ernaast."
+            }
+          },
+          "avance_piece": {
+            "name": "Geavanceerd: sensoren met de hand kiezen",
+            "description": "Alleen nodig als er iets verkeerd is herkend: deze keuzes vervangen de ruimte in Home Assistant en de apparaten.",
+            "data": {
+              "sonde": "Thermometer van de kamer",
+              "humidite": "Vochtigheidssensor (optioneel)"
+            },
+            "data_description": {
+              "sonde": "De thermometer van de kamer.",
+              "humidite": "Nodig voor de opties voor de douche en voor kamers waar iemand slaapt."
+            }
+          }
+        }
+      },
+      "piece_pac": {
+        "title": "Kamer {numero} van {total}",
+        "description": "Geef de kamer een naam: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "nom": "Naam van de kamer",
+          "zone_ha": "Ruimte in Home Assistant",
+          "appareil_sonde": "Thermometer (apparaat)",
+          "unites": "Units van deze kamer",
+          "contacts": "Raamsensoren (optioneel)"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "nom": "De naam die je in de app ziet. Voorbeeld: Woonkamer.",
+          "zone_ha": "De thermometer van deze ruimte wordt automatisch gevonden.",
+          "appareil_sonde": "Optioneel als je een ruimte in Home Assistant hebt gekozen.",
+          "unites": "De wandunits of vloermodellen in deze kamer. Een unit hoort bij maar één kamer.",
+          "contacts": "De unit stopt 2 minuten nadat een raam is opengegaan en start weer als alles dicht is."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Ramen van de kamer (voor de zon)",
+            "description": "De zon die binnenkomt, verwarmt de kamer. Geef elk raam en elke glazen pui op: breedte, hoogte, oriëntatie en, als dat er is, het rolluik.",
+            "data": {
+              "fenetres": "Ramen"
+            },
+            "data_description": {
+              "fenetres": "Klik voor elk raam op Toevoegen. Voorbeeld: 120 × 140 cm, pal op het zuiden. Optioneel: je kunt ze ook later toevoegen."
+            }
+          },
+          "options_piece": {
+            "name": "Opties van de kamer",
+            "description": "Deze instellingen heb je zelden nodig. Wijzig ze alleen als het moet.",
+            "data": {
+              "douche": "Kamer met douche",
+              "occupation_nuit": "Kamer waar 's nachts iemand slaapt",
+              "ouverte_sur": "Deze kamer volgt een grotere kamer ernaast",
+              "tolerance_ouverte": "Toegestaan verschil (°C)"
+            },
+            "data_description": {
+              "douche": "Hiervoor heb je een vochtigheidssensor en de optie “Vochtigheid” nodig.",
+              "occupation_nuit": "Hiervoor heb je een vochtigheidssensor en de optie “Vochtigheid” nodig.",
+              "ouverte_sur": "Stel dit in bij de kleine kamer. Is je keuken open naar de woonkamer? Kies dan bij de keuken de woonkamer. De keuken wordt dan niet in haar eentje verwarmd. “Geen”: de kamer staat op zichzelf.",
+              "tolerance_ouverte": "Hoeveel de temperatuur mag verschillen van die in de grotere kamer ernaast."
+            }
+          },
+          "avance_piece": {
+            "name": "Geavanceerd: sensoren met de hand kiezen",
+            "description": "Alleen nodig als er iets verkeerd is herkend: deze keuzes vervangen de ruimte in Home Assistant en de apparaten.",
+            "data": {
+              "sonde": "Thermometer van de kamer",
+              "humidite": "Vochtigheidssensor (optioneel)"
+            },
+            "data_description": {
+              "sonde": "De thermometer van de kamer.",
+              "humidite": "Nodig voor de opties voor de douche en voor kamers waar iemand slaapt."
+            }
+          }
+        }
+      },
+      "pac_groupes": {
+        "title": "Buitenunit",
+        "description": "{schema}\nZijn al je units op dezelfde buitenunit aangesloten? Laat het vakje dan uitgevinkt.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "plusieurs_groupes": "Ik heb meerdere buitenunits"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "plusieurs_groupes": "Units op dezelfde buitenunit verwarmen of koelen allemaal tegelijk. Dooi moet weten welke bij elkaar horen."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Units per buitenunit",
+        "description": "{schema}\nUnits die je hier niet noemt, horen bij de eerste buitenunit.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "groupe_2": "Units op de tweede buitenunit",
+          "groupe_3": "Units op de derde buitenunit",
+          "groupe_4": "Units op de vierde buitenunit"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "groupe_2": "Volg de leidingen, of vraag het je installateur.",
+          "groupe_3": "Laat leeg als je er maar twee hebt.",
+          "groupe_4": "Laat leeg als je er geen hebt."
+        }
+      }
+    },
+    "error": {
+      "champ_invalide": "Corrigeer de waarde die bovenaan het formulier staat.",
+      "code_invalide": "Deze agendacode kan niet: alleen hoofdletters, cijfers en _, hooguit 20 tekens.",
+      "code_en_double": "Deze agendacode hoort al bij een andere zone: kies een andere.",
+      "zone_sans_piece": "Vink minstens één kamer aan.",
+      "liste_invalide": "Voer getallen in, gescheiden door komma's.",
+      "sonde_introuvable": "Geen thermometer gevonden: kies een ruimte in Home Assistant of het apparaat van een thermometer.",
+      "sonde_est_une_tete": "Dit apparaat is een thermostaatkraan: kies een echte thermometer.",
+      "tetes_introuvables": "Geen thermostaatkraan gevonden: kies een ruimte in Home Assistant of de apparaten zelf.",
+      "fenetre_invalide": "Een raam is onvolledig: vul oriëntatie (of hoek van 0 tot 360), breedte en hoogte in (10 tot 1000 cm).",
+      "nom_manquant": "Geef een naam op.",
+      "calendrier_introuvable": "Deze agenda is niet gevonden.",
+      "nom_vide": "Voer een naam in.",
+      "creation_impossible": "De agenda kon niet worden gemaakt. Controleer of de integratie “Lokale agenda” beschikbaar is.",
+      "archivage_impossible": "De oude gegevens konden niet worden gearchiveerd en zijn dus niet verwijderd. Kies “Overnemen” of probeer het opnieuw.",
+      "securite_non_cochee": "Vink het vakje aan om door te gaan.",
+      "relais_manquants": "Kies minstens één relais: één per radiator in de kamer.",
+      "relais_deja_utilise": "Een van deze relais hoort al bij een andere kamer. Een relais hoort bij maar één kamer.",
+      "volets_plafond_trop_bas": "De maximumtemperatuur moet minstens {minimum} °C zijn: 2 °C boven de temperatuur van Comfort.",
+      "volets_aucun_choisi": "Kies minstens één rolluik, of vink “Rolluiken aansturen” uit.",
+      "nom_reserve": "Deze naam is gereserveerd voor het weekprogramma: kies een andere.",
+      "volets_chaine_incomplete": "Een regel voor de ochtend is onvolledig: kies zowel rolluiken die de regel starten als rolluiken die dan opengaan.",
+      "volets_chaine_soir_incomplete": "Voor “Laatste rolluik sluiten” moet je gevolgde rolluiken kiezen en een rolluik dat als laatste dichtgaat.",
+      "volets_chaine_dernier_surveille": "Het rolluik dat als laatste dichtgaat, mag niet bij de gevolgde rolluiken staan.",
+      "unite_deux_groupes": "Een unit staat bij twee buitenunits, maar kan er maar op één zijn aangesloten.",
+      "unites_manquantes": "Kies minstens één unit in deze kamer.",
+      "unite_deja_utilisee": "Een van deze units hoort al bij een andere kamer. Een unit hoort bij maar één kamer.",
+      "unite_sans_chauffage": "Een van deze apparaten biedt in Home Assistant geen verwarming aan: kies een unit die kan verwarmen."
+    },
+    "abort": {
+      "already_configured": "De integratie is al ingesteld."
+    },
+    "create_entry": {
+      "default": "{schema}\nDe integratie is geïnstalleerd. Laatste stap: open “Dooi” in de zijbalk en ga naar de pagina Programma. Controleer de voorgestelde week van elke zone en druk op Opslaan. Voor een uitzondering voeg je lager op dezelfde pagina een afspraak toe."
+    }
+  },
+  "config_subentries": {
+    "piece": {
+      "step": {
+        "user": {
+          "title": "Kamer toevoegen",
+          "description": "{schema}\nKies een ruimte die Home Assistant al kent, of vul de kamer zelf in.{erreurs}",
+          "data": {
+            "choix": "Kamer die je wilt toevoegen"
+          },
+          "data_description": {
+            "choix": "De voorgestelde kamers hebben al een thermometer."
+          }
+        },
+        "piece": {
+          "title": "Kamer",
+          "description": "Geef de kamer een naam: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Naam van de kamer",
+            "zone_ha": "Ruimte in Home Assistant",
+            "appareil_sonde": "Thermometer (apparaat)",
+            "appareils_tetes": "Thermostaatkranen (apparaten)",
+            "zone": "Zone in het programma",
+            "relais": "Relais van de radiatoren in deze kamer"
+          },
+          "data_description": {
+            "nom": "De naam die je in de app ziet. Voorbeeld: Woonkamer.",
+            "zone_ha": "De thermometer en de thermostaatkranen van deze ruimte worden automatisch gevonden.",
+            "appareil_sonde": "Optioneel als je een ruimte in Home Assistant hebt gekozen. Kies nooit een thermostaatkraan.",
+            "appareils_tetes": "Optioneel als je een ruimte in Home Assistant hebt gekozen. Een apparaat hoort bij maar één kamer.",
+            "zone": "De zone in de agenda die bepaalt wanneer deze kamer verwarmd wordt. Voorbeeld: Dag.",
+            "relais": "Eén relais per radiator. Een kamer kan meerdere relais hebben, maar een relais hoort bij maar één kamer."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Ramen van de kamer (voor de zon)",
+              "description": "De zon die binnenkomt, verwarmt de kamer. Geef elk raam en elke glazen pui op: breedte, hoogte, oriëntatie en, als dat er is, het rolluik.",
+              "data": {
+                "fenetres": "Ramen"
+              },
+              "data_description": {
+                "fenetres": "Klik voor elk raam op Toevoegen. Voorbeeld: 120 × 140 cm, pal op het zuiden. Optioneel: je kunt ze ook later toevoegen."
+              }
+            },
+            "options_piece": {
+              "name": "Opties van de kamer",
+              "description": "Deze instellingen heb je zelden nodig. Wijzig ze alleen als het moet.",
+              "data": {
+                "douche": "Kamer met douche",
+                "occupation_nuit": "Kamer waar 's nachts iemand slaapt",
+                "chaudiere_seule_limitee": "Kleine kamer: de cv-ketel nooit alleen voor deze kamer inschakelen",
+                "ouverte_sur": "Deze kamer volgt een grotere kamer ernaast",
+                "tolerance_ouverte": "Toegestaan verschil (°C)"
+              },
+              "data_description": {
+                "douche": "Hiervoor heb je een vochtigheidssensor en de optie “Vochtigheid” nodig.",
+                "occupation_nuit": "Hiervoor heb je een vochtigheidssensor en de optie “Vochtigheid” nodig.",
+                "chaudiere_seule_limitee": "Deze kamer wordt verwarmd als een andere kamer al verwarmd wordt, of vlak daarvoor.",
+                "ouverte_sur": "Stel dit in bij de kleine kamer. Is je keuken open naar de woonkamer? Kies dan bij de keuken de woonkamer. De cv-ketel gaat dan niet alleen voor de keuken aan. “Geen”: de kamer staat op zichzelf.",
+                "tolerance_ouverte": "Hoeveel de temperatuur mag verschillen van die in de grotere kamer ernaast."
+              }
+            },
+            "avance_piece": {
+              "name": "Geavanceerd: sensoren met de hand kiezen",
+              "description": "Alleen nodig als er iets verkeerd is herkend: deze keuzes vervangen de ruimte in Home Assistant en de apparaten.",
+              "data": {
+                "sonde": "Thermometer van de kamer",
+                "tetes": "Thermostaatkranen",
+                "humidite": "Vochtigheidssensor (optioneel)"
+              },
+              "data_description": {
+                "sonde": "De thermometer van de kamer, nooit die van een thermostaatkraan.",
+                "tetes": "De thermostaatkranen van deze kamer.",
+                "humidite": "Nodig voor de opties voor de douche en voor kamers waar iemand slaapt."
+              }
+            }
+          }
+        },
+        "tete": {
+          "title": "Thermostaatkraan {numero} van {total}",
+          "description": "{schema}\nDe sensoren voor batterij en signaal worden vanzelf gevonden. Open “Geavanceerd” alleen als er iets verkeerd is herkend.{erreurs}",
+          "data": {
+            "nom": "Naam van de thermostaatkraan"
+          },
+          "data_description": {
+            "nom": "De naam die je in de app ziet. Voorbeeld: Slaapkamer."
+          },
+          "sections": {
+            "avance": {
+              "name": "Geavanceerd",
+              "description": "Wijzig dit alleen als er iets verkeerd is herkend.",
+              "data": {
+                "choix_externe": "Optie “externe sensor”",
+                "choix_interne": "Optie “interne sensor”",
+                "sonde_deportee": "Temperatuur die de thermostaatkraan ontvangt",
+                "sonde_deportee_choix": "Keuze van de sensor",
+                "decalage_entite": "Temperatuurcorrectie van de thermostaatkraan"
+              },
+              "data_description": {
+                "choix_externe": "De optie in de lijst van het apparaat die de externe sensor inschakelt.",
+                "choix_interne": "De optie waarmee de thermostaatkraan zijn interne sensor weer gebruikt.",
+                "sonde_deportee": "Hiermee krijgt de thermostaatkraan de temperatuur die in de kamer is gemeten.",
+                "sonde_deportee_choix": "De schakelaar of keuzelijst die de externe sensor van de thermostaatkraan inschakelt.",
+                "decalage_entite": "De temperatuurcorrectie in de thermostaatkraan zelf, als die er is."
+              }
+            }
+          }
+        },
+        "fenetres": {
+          "title": "{piece}: ramen",
+          "description": "{schema}\nLaat het oppervlak leeg om dit over te slaan. Vink “Nog een raam toevoegen” uit als je klaar bent.{erreurs}",
+          "data": {
+            "surface": "Oppervlak van het raam (m²)",
+            "orientation": "Oriëntatie",
+            "volet": "Rolluik (optioneel)",
+            "autre": "Nog een raam toevoegen"
+          },
+          "data_description": {
+            "surface": "In m². Voorbeeld: 1,5. Laat leeg om over te slaan.",
+            "orientation": "De richting waarop het raam uitkijkt. Voorbeeld: Zuid.",
+            "volet": "Optioneel: zo houdt Dooi er rekening mee als het rolluik dicht is.",
+            "autre": "Vink aan om nog een raam in deze kamer te beschrijven."
+          }
+        },
+        "constat": {
+          "title": "Wat de integratie heeft gevonden",
+          "description": "{schema}\n{constat}\n\n“Klaar”: je hoeft niets te doen. “Controleren”: de integratie werkt, maar kijk even naar dit punt. Je kunt alles later nog wijzigen."
+        },
+        "piece_electrique": {
+          "title": "Kamer",
+          "description": "Geef de kamer een naam: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Naam van de kamer",
+            "zone_ha": "Ruimte in Home Assistant",
+            "appareil_sonde": "Thermometer (apparaat)",
+            "zone": "Zone in het programma",
+            "relais": "Relais van de radiatoren in deze kamer"
+          },
+          "data_description": {
+            "nom": "De naam die je in de app ziet. Voorbeeld: Woonkamer.",
+            "zone_ha": "De thermometer van deze ruimte wordt automatisch gevonden.",
+            "appareil_sonde": "Optioneel als je een ruimte in Home Assistant hebt gekozen.",
+            "zone": "De zone in de agenda die bepaalt wanneer deze kamer verwarmd wordt. Voorbeeld: Dag.",
+            "relais": "Eén relais per radiator. Een kamer kan meerdere relais hebben, maar een relais hoort bij maar één kamer."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Ramen van de kamer (voor de zon)",
+              "description": "De zon die binnenkomt, verwarmt de kamer. Geef elk raam en elke glazen pui op: breedte, hoogte, oriëntatie en, als dat er is, het rolluik.",
+              "data": {
+                "fenetres": "Ramen"
+              },
+              "data_description": {
+                "fenetres": "Klik voor elk raam op Toevoegen. Voorbeeld: 120 × 140 cm, pal op het zuiden. Optioneel: je kunt ze ook later toevoegen."
+              }
+            },
+            "options_piece": {
+              "name": "Opties van de kamer",
+              "description": "Deze instellingen heb je zelden nodig. Wijzig ze alleen als het moet.",
+              "data": {
+                "douche": "Kamer met douche",
+                "occupation_nuit": "Kamer waar 's nachts iemand slaapt",
+                "ouverte_sur": "Deze kamer volgt een grotere kamer ernaast",
+                "tolerance_ouverte": "Toegestaan verschil (°C)"
+              },
+              "data_description": {
+                "douche": "Hiervoor heb je een vochtigheidssensor en de optie “Vochtigheid” nodig.",
+                "occupation_nuit": "Hiervoor heb je een vochtigheidssensor en de optie “Vochtigheid” nodig.",
+                "ouverte_sur": "Stel dit in bij de kleine kamer. Is je keuken open naar de woonkamer? Kies dan bij de keuken de woonkamer. De keuken wordt dan niet in haar eentje verwarmd. “Geen”: de kamer staat op zichzelf.",
+                "tolerance_ouverte": "Hoeveel de temperatuur mag verschillen van die in de grotere kamer ernaast."
+              }
+            },
+            "avance_piece": {
+              "name": "Geavanceerd: sensoren met de hand kiezen",
+              "description": "Alleen nodig als er iets verkeerd is herkend: deze keuzes vervangen de ruimte in Home Assistant en de apparaten.",
+              "data": {
+                "sonde": "Thermometer van de kamer",
+                "humidite": "Vochtigheidssensor (optioneel)"
+              },
+              "data_description": {
+                "sonde": "De thermometer van de kamer.",
+                "humidite": "Nodig voor de opties voor de douche en voor kamers waar iemand slaapt."
+              }
+            }
+          }
+        },
+        "piece_pac": {
+          "title": "Kamer",
+          "description": "Geef de kamer een naam: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Naam van de kamer",
+            "zone_ha": "Ruimte in Home Assistant",
+            "appareil_sonde": "Thermometer (apparaat)",
+            "zone": "Zone in het programma",
+            "unites": "Units van deze kamer",
+            "contacts": "Raamsensoren (optioneel)"
+          },
+          "data_description": {
+            "nom": "De naam die je in de app ziet. Voorbeeld: Woonkamer.",
+            "zone_ha": "De thermometer van deze ruimte wordt automatisch gevonden.",
+            "appareil_sonde": "Optioneel als je een ruimte in Home Assistant hebt gekozen.",
+            "zone": "De zone in de agenda die bepaalt wanneer deze kamer verwarmd wordt. Voorbeeld: Dag.",
+            "unites": "De wandunits of vloermodellen in deze kamer. Een unit hoort bij maar één kamer.",
+            "contacts": "De unit stopt 2 minuten nadat een raam is opengegaan en start weer als alles dicht is."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Ramen van de kamer (voor de zon)",
+              "description": "De zon die binnenkomt, verwarmt de kamer. Geef elk raam en elke glazen pui op: breedte, hoogte, oriëntatie en, als dat er is, het rolluik.",
+              "data": {
+                "fenetres": "Ramen"
+              },
+              "data_description": {
+                "fenetres": "Klik voor elk raam op Toevoegen. Voorbeeld: 120 × 140 cm, pal op het zuiden. Optioneel: je kunt ze ook later toevoegen."
+              }
+            },
+            "options_piece": {
+              "name": "Opties van de kamer",
+              "description": "Deze instellingen heb je zelden nodig. Wijzig ze alleen als het moet.",
+              "data": {
+                "douche": "Kamer met douche",
+                "occupation_nuit": "Kamer waar 's nachts iemand slaapt",
+                "ouverte_sur": "Deze kamer volgt een grotere kamer ernaast",
+                "tolerance_ouverte": "Toegestaan verschil (°C)"
+              },
+              "data_description": {
+                "douche": "Hiervoor heb je een vochtigheidssensor en de optie “Vochtigheid” nodig.",
+                "occupation_nuit": "Hiervoor heb je een vochtigheidssensor en de optie “Vochtigheid” nodig.",
+                "ouverte_sur": "Stel dit in bij de kleine kamer. Is je keuken open naar de woonkamer? Kies dan bij de keuken de woonkamer. De keuken wordt dan niet in haar eentje verwarmd. “Geen”: de kamer staat op zichzelf.",
+                "tolerance_ouverte": "Hoeveel de temperatuur mag verschillen van die in de grotere kamer ernaast."
+              }
+            },
+            "avance_piece": {
+              "name": "Geavanceerd: sensoren met de hand kiezen",
+              "description": "Alleen nodig als er iets verkeerd is herkend: deze keuzes vervangen de ruimte in Home Assistant en de apparaten.",
+              "data": {
+                "sonde": "Thermometer van de kamer",
+                "humidite": "Vochtigheidssensor (optioneel)"
+              },
+              "data_description": {
+                "sonde": "De thermometer van de kamer.",
+                "humidite": "Nodig voor de opties voor de douche en voor kamers waar iemand slaapt."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Corrigeer de waarde die bovenaan het formulier staat.",
+        "liste_invalide": "Voer getallen in, gescheiden door komma's.",
+        "sonde_introuvable": "Geen thermometer gevonden: kies een ruimte in Home Assistant of het apparaat van een thermometer.",
+        "sonde_est_une_tete": "Dit apparaat is een thermostaatkraan: kies een echte thermometer.",
+        "tetes_introuvables": "Geen thermostaatkraan gevonden: kies een ruimte in Home Assistant of de apparaten zelf.",
+        "fenetre_invalide": "Een raam is onvolledig: vul oriëntatie (of hoek van 0 tot 360), breedte en hoogte in (10 tot 1000 cm).",
+        "relais_manquants": "Kies minstens één relais: één per radiator in de kamer.",
+        "relais_deja_utilise": "Een van deze relais hoort al bij een andere kamer. Een relais hoort bij maar één kamer.",
+        "unites_manquantes": "Kies minstens één unit in deze kamer.",
+        "unite_deja_utilisee": "Een van deze units hoort al bij een andere kamer. Een unit hoort bij maar één kamer.",
+        "unite_sans_chauffage": "Een van deze apparaten biedt in Home Assistant geen verwarming aan: kies een unit die kan verwarmen."
+      },
+      "initiate_flow": {
+        "user": "Kamer toevoegen",
+        "reconfigure": "Opnieuw configureren"
+      },
+      "entry_type": "Kamer"
+    },
+    "zone": {
+      "step": {
+        "zone": {
+          "title": "Verwarmingszone",
+          "description": "{schema}\nEen zone = kamers die op dezelfde tijden verwarmd worden.{avertissement}\n\nTitels in de agenda: {titres}{erreurs}",
+          "data": {
+            "nom": "Naam van de zone",
+            "code": "Agendacode",
+            "pieces": "Kamers in deze zone"
+          },
+          "data_description": {
+            "nom": "Bijv.: Dagzone, Boven noord.",
+            "code": "Het begin van de titel van de afspraken in de agenda, bijv.: Z1 - Comfort. Laat je dit leeg, dan gebruikt Dooi de beginletters van de naam.",
+            "pieces": "Vink je een kamer uit een andere zone aan, dan verdwijnt ze daar automatisch."
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Corrigeer de waarde die bovenaan het formulier staat.",
+        "code_invalide": "Deze agendacode kan niet: alleen hoofdletters, cijfers en _, hooguit 20 tekens.",
+        "code_en_double": "Deze agendacode hoort al bij een andere zone: kies een andere.",
+        "zone_sans_piece": "Vink minstens één kamer aan."
+      },
+      "abort": {
+        "zone_modifiee": "{message}"
+      },
+      "initiate_flow": {
+        "user": "Zone toevoegen",
+        "reconfigure": "Opnieuw configureren"
+      },
+      "entry_type": "Zone"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dooi",
+        "description": "Wat wil je instellen?",
+        "menu_options": {
+          "constat": "Wat de integratie heeft gevonden",
+          "chaudiere": "Cv-ketel",
+          "tetes": "Thermostaatkranen",
+          "meteo": "Weerdienst en buitenthermometer",
+          "calendrier": "Agenda om te lezen",
+          "options": "Opties en meldingen",
+          "avance": "Geavanceerde instellingen",
+          "mode": "Bedrijfsmodus",
+          "mise_en_service": "Ingebruikname",
+          "memoire": "Geleerde gegevens",
+          "importer_fiche": "Configuratie importeren (geavanceerd)",
+          "essai_tetes": "Thermostaatkranen testen",
+          "volets": "Rolluiken",
+          "essai_radiateurs": "Radiatoren testen",
+          "pac_groupes": "Buitenunits",
+          "essai_pac": "Units testen",
+          "presence": "Aanwezigheid",
+          "delestage": "Vermogensbegrenzing"
+        }
+      },
+      "chaudiere": {
+        "title": "Cv-ketel",
+        "description": "{schema}\nKies hoe de cv-ketel wordt aangestuurd.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "commande": "Aansturing van de cv-ketel",
+          "relais": "Relais van de cv-ketel",
+          "marche": "Sensor “ketel aan” (optioneel)",
+          "piece_securite": "Referentiekamer voor de beveiliging"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "commande": "“Een relais stuurt de cv-ketel aan”: de integratie schakelt hem in. “De cv-ketel werkt zelfstandig”: hij start vanzelf.",
+          "relais": "De schakelaar die de cv-ketel inschakelt. Voorbeeld: Relais cv-ketel.",
+          "marche": "Optioneel, als de cv-ketel vanzelf start: een sensor die aangeeft dat hij brandt.",
+          "piece_securite": "De thermostaatkranen van deze kamer gaan open als je het relais met de hand inschakelt. Zo kan het water rondstromen. “Automatisch”: de woonkamer of zitkamer, anders de kamer met het meeste glas, anders de eerste."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Nooduitschakeling van het relais",
+            "description": "Het relais schakelt vanzelf uit als het geen commando's van de integratie meer krijgt.",
+            "data": {
+              "minuterie": "Nooduitschakeling gebruiken",
+              "minuterie_minutes": "Uitschakelen na (minuten)"
+            },
+            "data_description": {
+              "minuterie": "Het relais schakelt vanzelf uit als Home Assistant niet meer reageert. Het apparaat wordt automatisch herkend.",
+              "minuterie_minutes": "Van 6 tot 109 minuten. Het commando wordt elke 5 minuten herhaald. Voorbeeld: 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Thermostaatkranen",
+        "description": "{schema}\n{constat}{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "consigne_ouverture": "Temperatuur om te openen (°C)",
+          "consigne_fermeture": "Temperatuur om te sluiten (°C)",
+          "decalage": "Temperatuurcorrectie van de kranen (°C)",
+          "apprendre_decalage": "Afwijking van de thermostaatkranen leren"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "consigne_ouverture": "De temperatuur die een kraan krijgt om helemaal open te gaan. Voorbeeld: 30.",
+          "consigne_fermeture": "De temperatuur die een kraan krijgt om dicht te gaan. Voorbeeld: 5.",
+          "decalage": "Aantal graden dat bij de temperatuur komt die de kraan meet. Met een negatief getal gaan er graden af. Laat leeg om de huidige instelling van de kranen te houden.",
+          "apprendre_decalage": "Aan het einde van een Comfort-periode vergelijkt Dooi de temperatuur die elke kraan meet met die van de kamer. Zo leert Dooi de afwijking van de kraan. Staat standaard aan."
+        },
+        "sections": {
+          "avance": {
+            "name": "Geavanceerd",
+            "description": "Wijzig dit alleen als het voorstel niet klopt.",
+            "data": {
+              "confirmation": "Hoe blijkt dat een kraan verwarmt",
+              "role": "Hoe de kranen werken"
+            },
+            "data_description": {
+              "confirmation": "De gewone keuze: de kraan geeft zelf aan of hij verwarmt.",
+              "role": "Klep: Dooi opent of sluit de kraan. Doeltemperatuur: de kraan krijgt een temperatuur en regelt zelf hoe ver hij opengaat."
+            }
+          }
+        }
+      },
+      "options": {
+        "title": "Opties en meldingen",
+        "description": "Je kunt deze functies later aanzetten in Dooi: pagina Instellingen, knop Functies.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "humidite": "Vochtigheid",
+          "volets": "Rolluiken",
+          "essais": "Tests als je afwezig bent",
+          "piles": "Batterijbewaking",
+          "notifications": "Meldingen"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "humidite": "Herkent douches en nachten in de kamers met een vochtigheidssensor.",
+          "volets": "Houdt rekening met de stand van je rolluiken om te berekenen hoeveel zon er binnenkomt.",
+          "essais": "Staat korte verwarmingstests toe als het huis leeg is.",
+          "piles": "Volgt hoe snel de batterijen van je thermometers en andere draadloze apparaten leeglopen.",
+          "notifications": "Waar de meldingen naartoe moeten. Voorbeeld: de mobiele app."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gas",
+            "description": "Alleen als je je gasverbruik volgt met de integratie GrDF Gazpar, die je installeert via de Marketplace van Home Assistant. De meterstanden komen 2 tot 3 dagen na het verbruik binnen.",
+            "data": {
+              "gazpar": "Sensor voor het gasverbruik",
+              "prix_kwh": "Prijs per kWh (€)",
+              "debut_journee_h": "Begin van de gasdag (uur)"
+            },
+            "data_description": {
+              "gazpar": "De sensor van de integratie GrDF Gazpar. Laat leeg als je je gasverbruik niet volgt.",
+              "prix_kwh": "Voor de berekening van de gaskosten, zonder vaste kosten.",
+              "debut_journee_h": "Het uur waarop bij je leverancier een nieuwe dag begint. Voorbeeld: 6 voor GRDF."
+            }
+          }
+        }
+      },
+      "avance": {
+        "title": "Geavanceerde instellingen",
+        "description": "{schema}\nDeze instellingen verfijnen de berekening. Laat een veld leeg om de waarde van jouw type verwarming te gebruiken. Wijzig er alleen een als je weet waarom.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "RETARD_REPONSE_DEFAUT_H": "Reactietijd van de verwarming, startwaarde (u)",
+          "VITESSE_MONTEE_DEFAUT": "Opwarmsnelheid, startwaarde (°C/u)",
+          "DALLE_FROIDE_MIN": "Koude start: minimumtijd zonder verwarming (min)",
+          "RESTITUTION_DALLE_MIN": "Tijd dat er na het stoppen nog warmte vrijkomt (min)",
+          "DERIVE_FENETRE_MIN": "Temperatuur stijgt door na het stoppen: minimumduur (min)",
+          "DERIVE_FENETRE_MAX_MIN": "Temperatuur stijgt door na het stoppen: maximumduur (min)",
+          "DERIVE_PLATEAU_MIN": "Einde van de stijging na het stoppen: tijd zonder nieuw maximum (min)",
+          "DERIVE_VITESSE_MAX": "Snelste toegestane stijging na het stoppen (°C/u)",
+          "VITESSE_MAX": "Hoogste geloofwaardige opwarmsnelheid (°C/u)",
+          "CHAUFFE_SANS_PROGRES_H": "Verwarmen zonder resultaat tot waarschuwing (u)",
+          "MARGE_PROGRES_APRES_RETARD_H": "Extra wachttijd na de reactietijd, vóór de waarschuwing (u)",
+          "SAUT_BRUSQUE_C": "Plotselinge temperatuursprong (°C)",
+          "PRECHAUFFE_MAX_H": "Maximale voorverwarmtijd (u)",
+          "DALLE_BORNE_H": "Maximaal verschil tussen de starttijden van de twee modellen (u)",
+          "GRILLE_Q": "Nauwkeurig model: geprobeerde opwarmsnelheden (lijst, °C/u)",
+          "GRILLE_TAU": "Nauwkeurig model: geprobeerde opwarmtijden (lijst, u)",
+          "GRILLE_THETA": "Nauwkeurig model: geprobeerde reactietijden (lijst, in stappen van 5 min)",
+          "FENETRE_APRES_ARRET_MIN": "Nauwkeurig model: hoelang het volgen doorgaat na het stoppen (min)",
+          "RELANCE_CLOT_APRES_MIN": "Nauwkeurig model: tijd na het stoppen waarna opnieuw verwarmen apart telt (min)",
+          "INITIALISATION_MIN": "Nauwkeurig model: wachttijd bij het starten van de integratie (min)",
+          "DALLE_VIDE_H": "Tijd zonder verwarming tot de opgeslagen warmte op is (u)",
+          "VITESSE_MAX_SANS_SOURCE": "Bij een snellere stijging komt de warmte ergens anders vandaan: oven, kookplaat (°C/u)",
+          "HORIZON_SIMULATION_H": "Hoever de simulatie vooruitkijkt (u)",
+          "MARGE_ARRIVEE_MIN": "Extra tijd boven op de berekende voorverwarming (min)",
+          "ARRIVEE_ERREUR_MAX_MIN": "Nauwkeurig model: toegestane afwijking van de streeftijd (min)",
+          "MARCHE_CONTINUE_ALERTE_H": "Onafgebroken verwarmen tot waarschuwing (u)",
+          "OSCILLATION_DEMARRAGES": "Aantal starts in 2 uur voordat er een waarschuwing komt",
+          "DEMARRAGES_JOUR_ALERTE": "Starts per dag tot waarschuwing",
+          "TOLERANCE_ARRIVEE": "Toegestaan verschil op de streeftijd (°C)",
+          "MARCHE_JOUR_ALERTE_H": "Verwarmen per dag tot waarschuwing (u)",
+          "JOURS_APPRENTISSAGE_MIN": "Leerdagen voordat het nauwkeurige model wordt gebruikt"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "RETARD_REPONSE_DEFAUT_H": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "VITESSE_MONTEE_DEFAUT": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "DALLE_FROIDE_MIN": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "RESTITUTION_DALLE_MIN": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "DERIVE_FENETRE_MIN": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "DERIVE_FENETRE_MAX_MIN": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "DERIVE_PLATEAU_MIN": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "DERIVE_VITESSE_MAX": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "VITESSE_MAX": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "CHAUFFE_SANS_PROGRES_H": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "MARGE_PROGRES_APRES_RETARD_H": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "SAUT_BRUSQUE_C": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "PRECHAUFFE_MAX_H": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "DALLE_BORNE_H": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "GRILLE_Q": "Laat leeg om de waarde van jouw type verwarming te gebruiken. Scheid de getallen met komma's.",
+          "GRILLE_TAU": "Laat leeg om de waarde van jouw type verwarming te gebruiken. Scheid de getallen met komma's.",
+          "GRILLE_THETA": "Laat leeg om de waarde van jouw type verwarming te gebruiken. Scheid de getallen met komma's.",
+          "FENETRE_APRES_ARRET_MIN": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "RELANCE_CLOT_APRES_MIN": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "INITIALISATION_MIN": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "DALLE_VIDE_H": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "VITESSE_MAX_SANS_SOURCE": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "HORIZON_SIMULATION_H": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "MARGE_ARRIVEE_MIN": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "ARRIVEE_ERREUR_MAX_MIN": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "MARCHE_CONTINUE_ALERTE_H": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "OSCILLATION_DEMARRAGES": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "DEMARRAGES_JOUR_ALERTE": "Laat leeg om de waarde van jouw type verwarming te gebruiken.",
+          "TOLERANCE_ARRIVEE": "Hoeveel de kamer op de streeftijd kouder mag zijn dan gewenst, van 0 tot 1,5 °C. Leeg: 0,5 °C. Hoe groter het verschil, hoe later de verwarming start en hoe minder ze verbruikt.",
+          "MARCHE_JOUR_ALERTE_H": "Na zoveel uur verwarmen op één dag krijg je een waarschuwing (6 tot 24). Leeg: standaardwaarde.",
+          "JOURS_APPRENTISSAGE_MIN": "Aantal leerdagen (1 tot 60) voordat het nauwkeurige model de starttijd berekent. Leeg: standaardwaarde."
+        }
+      },
+      "mode": {
+        "title": "Bedrijfsmodus",
+        "description": "{schema}\nBij observeren wordt er niets aangestuurd. Ga over op simulatie: dan begint het tellen van de 3 dagen voordat je “Echt aansturen” kunt aanzetten.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "actif": "Overgaan op simulatie"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "actif": "Aangevinkt: de integratie rekent, maar stuurt niets aan. Een ander systeem kan gewoon blijven aansturen."
+        }
+      },
+      "importer_fiche": {
+        "title": "Configuratie importeren",
+        "description": "Vervangt de configuratie door die uit een configuratiebestand (.yaml). De geleerde gegevens blijven bewaard.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "fichier": "Configuratiebestand"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "fichier": "Een configuratiebestand (.yaml) dat je vanaf je apparaat uploadt."
+        }
+      },
+      "importer_confirmer": {
+        "title": "Import bevestigen",
+        "description": "Dit bestand bevat {pieces} kamer(s) en {zones} zone(s).{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "confirmer": "Ik bevestig de vervanging"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "confirmer": "De huidige kamers en zones worden vervangen. De geleerde gegevens blijven bewaard."
+        }
+      },
+      "memoire": {
+        "title": "{titre}",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "action": "Wat wil je doen?",
+          "fichier": "Diagnosebestand (.json)",
+          "correspond": "Deze kamer komt overeen met",
+          "appareil_correspond": "Dit apparaat komt overeen met",
+          "confirmer": "Ja, de geleerde gegevens vervangen",
+          "annuler": "Annuleren en terug naar het menu"
+        }
+      },
+      "mise_en_service": {
+        "title": "Ingebruikname",
+        "description": "{schema}\n**Voordat je “Echt aansturen” kunt aanzetten:**\n{reste}\n\nDe test van de thermostaatkranen en de 3 dagen simulatie houdt Dooi zelf bij: daarvoor hoef je niets aan te vinken.",
+        "data": {
+          "tetes_essayees": "De thermostaatkranen zijn getest (ze gaan open en dicht)",
+          "relais_pose": "Het relais van de cv-ketel is geplaatst en getest door een vakman",
+          "simulation_3j": "Minstens 3 dagen simulatie zijn bekeken en lijken te kloppen",
+          "securite_plancher": "Vloerverwarming: begrensde aanvoertemperatuur (ongeveer 35 °C) en een veiligheidsthermostaat in serie met het relais, gecontroleerd door een vakman",
+          "tetes_acceptees": "Thermostaatkranen die niet door de test kwamen"
+        },
+        "data_description": {
+          "relais_pose": "Vink dit pas aan als het relais is geplaatst en getest, bijvoorbeeld door je installateur of een elektricien.",
+          "securite_plancher": "Zonder deze beveiliging kan een vloer te heet worden. “Echt aansturen” blijft dan onmogelijk.",
+          "tetes_acceptees": "Vink een kraan aan om toch door te gaan, ook al kwam hij niet door de test. Je kunt de test op elk moment opnieuw doen."
+        }
+      },
+      "essai_tetes": {
+        "title": "Thermostaatkranen testen",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Thermostaatkranen om te testen",
+          "proche": "Ik sta bij de radiatoren en kan ze aanraken"
+        },
+        "data_description": {
+          "tetes": "Vink de kranen aan die open en weer dicht moeten gaan.",
+          "proche": "De test zet de kranen echt open: blijf bij de radiatoren."
+        }
+      },
+      "essai_tetes_en_cours": {
+        "title": "Test van de thermostaatkranen bezig"
+      },
+      "essai_tetes_rapport": {
+        "title": "Resultaat van de test van de thermostaatkranen",
+        "description": "{schema}\n{texte}\n\nBevestig om deze resultaten op te slaan. Is een kraan niet door de test gekomen? Bij “Ingebruikname” kun je kiezen om toch door te gaan."
+      },
+      "constat": {
+        "title": "Wat de integratie heeft gevonden",
+        "description": "{schema}\n{constat}\n\nDit zijn de huidige apparaten per kamer. Je kunt hier niets wijzigen.",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen."
+        }
+      },
+      "meteo": {
+        "title": "Weerdienst",
+        "description": "Dooi gebruikt de weersvoorspelling om op kou en zon vooruit te lopen.\n\nOptioneel. Een thermometer buiten, in de schaduw, meet hoe koud het bij jou echt is. Heb je er geen, dan gebruikt Dooi de weerdienst, die minder nauwkeurig is. Tip: aan de noordkant, beschut tegen regen.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "previsions": "Weersvoorspelling",
+          "nebulosite": "Verwachte bewolking (optioneel)",
+          "sonde_exterieure": "Buitenthermometer (optioneel)"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "previsions": "Zo start de verwarming eerder als het koud wordt.",
+          "nebulosite": "Bij helder weer verwarmt de zon de kamers en start de verwarming later. Kies de bron die het dichtst bij je huis ligt. Zonder bron houdt Dooi geen rekening met de zon.",
+          "sonde_exterieure": "Meet hoe koud het bij jou echt is."
+        },
+        "sections": {
+          "avance": {
+            "name": "Andere weersensoren",
+            "description": "Alleen als je deze sensoren hebt.",
+            "data": {
+              "nuages": "Bewolkingssensor (optioneel)",
+              "uv": "UV-sensor (optioneel)"
+            },
+            "data_description": {
+              "nuages": "Meet de bewolking, zodat Dooi beter schat hoeveel zon er binnenkomt.",
+              "uv": "Meet de zonnestraling, zodat Dooi beter schat hoeveel zon er binnenkomt."
+            }
+          }
+        }
+      },
+      "calendrier_choix": {
+        "title": "Agenda voor uitzonderingen",
+        "description": "{schema}\nDe week stel je na de installatie in, in het rooster. In deze agenda zet je de uitzonderingen: vakantie, feestdagen, gasten.\n\n'<details><summary>'Hoe noteer je een uitzondering?'</summary>'\n\n- {regle}\n- Standen die Dooi herkent: Comfort, Eco, Afwezig, Vorstbeveiliging.\n- Vakantie: een afspraak Afwezig voor de hele periode.\n- Feestdag: een afspraak Comfort op de tijden die je wilt.\n- Vul de tijd in waarop je het warm wilt hebben, niet de tijd waarop de verwarming moet aangaan.\n\n'</details>'",
+        "data": {
+          "mode": "Je keuze",
+          "revenir": "← Terug naar het vorige scherm"
+        },
+        "data_description": {
+          "mode": "Je kunt dit later wijzigen via Configureren.",
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Je agenda",
+        "description": "Kies de agenda die Dooi leest. Dooi schrijft er niets in.",
+        "data": {
+          "calendrier": "Agenda",
+          "revenir": "← Terug naar het vorige scherm"
+        },
+        "data_description": {
+          "calendrier": "Je agenda blijft zoals hij is: Dooi voegt niets toe en wijzigt niets.",
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen."
+        }
+      },
+      "calendrier_creation": {
+        "title": "Nieuwe agenda",
+        "description": "Dooi maakt een lege agenda voor je uitzonderingen.",
+        "data": {
+          "nom": "Naam van de agenda",
+          "revenir": "← Terug naar het vorige scherm"
+        },
+        "data_description": {
+          "nom": "Zo vind je hem terug in Home Assistant. Bijv.: Verwarming.",
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen."
+        }
+      },
+      "volets": {
+        "title": "Rolluiken",
+        "description": "{schema}\nDe integratie opent de gekozen rolluiken 's ochtends. Ze sluit ze 's avonds, en ook als het door de zon te warm zou worden. Zolang “Rolluiken echt aansturen” uitstaat, noteert ze alleen wat ze zou hebben gedaan.\n{texte}",
+        "data": {
+          "actif": "Rolluiken aansturen",
+          "volets": "Aangestuurde rolluiken",
+          "chambres": "Slaapkamers (gaan later open)",
+          "heure_vie": "Openingstijd van de woonzone",
+          "heure_chambres": "Openingstijd van de slaapkamers",
+          "soir_avant_min": "'s Avonds sluiten: minuten vóór zonsondergang",
+          "periode": "Periode",
+          "plafond_chaud": "Maximumtemperatuur",
+          "ouverts_absence": "Gaan ook open als je afwezig bent",
+          "presence": "Aanwezigheidssensor (optioneel)"
+        },
+        "data_description": {
+          "actif": "Vink aan om de integratie te laten berekenen wanneer de rolluiken bewegen.",
+          "volets": "Het gaat alleen om deze rolluiken. De andere beweegt Dooi niet.",
+          "chambres": "Deze kamers gaan 's ochtends later open.",
+          "heure_vie": "Vóór deze tijd gaat geen rolluik van de woonzone open. Voorbeeld: 07:30.",
+          "heure_chambres": "Vóór deze tijd gaat geen rolluik van een slaapkamer open. Voorbeeld: 09:00.",
+          "soir_avant_min": "De rolluiken gaan één keer per avond dicht, alleen als er de hele dag niemand is geweest of als een zone op Afwezig staat. Voorbeeld: 30. Met een negatief getal gaan ze na zonsondergang dicht.",
+          "periode": "Automatisch: voor elke kamer kijkt Dooi twee dagen vooruit, en alleen de rolluiken die nodig zijn gaan dicht. Je kunt ook zelf de warme of koude periode kiezen.",
+          "plafond_chaud": "De temperatuur die in de zomer in geen enkele kamer overschreden mag worden. Komt de voorspelling erboven, dan gaan de rolluiken dicht voordat de zon komt. Minstens 2 °C boven de temperatuur van Comfort. Voorbeeld: 22,5 °C.",
+          "ouverts_absence": "Staat een zone op Afwezig, dan gaan alleen deze rolluiken gewoon open en dicht. De andere blijven dicht.",
+          "presence": "Kies je er een, dan gaan de rolluiken 's avonds alleen dicht als er die dag niemand is gedetecteerd."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Functies om aan te zetten",
+            "description": "Elke functie heeft ook een eigen schakelaar op de pagina Rolluiken van Dooi.",
+            "data": {
+              "matin": "Ochtendopening",
+              "soir": "Avondsluiting",
+              "solaire": "Zonbescherming",
+              "humain": "Handmatige bediening respecteren",
+              "absence": "Afwezigheid",
+              "presence": "Aanwezigheidssensor",
+              "chaine_matin": "Alle rolluiken openen",
+              "chaine_soir": "Laatste rolluik sluiten"
+            },
+            "data_description": {
+              "matin": "Opent de rolluiken 's ochtends, na zonsopgang en nooit vóór de gekozen tijd.",
+              "soir": "Sluit de rolluiken één keer per avond, vóór zonsondergang, als er die dag niemand is geweest of als een zone op Afwezig staat.",
+              "solaire": "Sluit voordat de zon komt als de kamer te warm dreigt te worden, en opent daarna weer. Bij koud weer mag de zon altijd binnen.",
+              "humain": "Laat een rolluik 2 uur met rust nadat je het zelf hebt bediend. Staat dit uit, dan kan de integratie jouw beweging ongedaan maken.",
+              "absence": "Staat een zone op Afwezig, dan gaan alleen de rolluiken bij “Gaan ook open als je afwezig bent” gewoon open en dicht. De andere blijven dicht.",
+              "presence": "Heeft de aanwezigheidssensor die dag iemand gedetecteerd, dan gaan de rolluiken 's avonds niet dicht.",
+              "chaine_matin": "Open je 's ochtends zelf een rolluik, dan gaan de andere ook open. De slaapkamers doen niet mee, tenzij je ze hebt gekozen. De rolluiken en de tijden stel je hieronder in.",
+              "chaine_soir": "Zijn 's avonds alle andere rolluiken dicht, dan gaat het laatste ook dicht. De rolluiken en de tijden kies je hieronder."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Alle rolluiken openen, regel 1",
+            "description": "Open je een van de rolluiken die de regel starten, dan gaan de andere gekozen rolluiken ook open.",
+            "data": {
+              "declencheurs": "Rolluiken die de regel starten",
+              "cibles": "Rolluiken die dan opengaan",
+              "debut": "Begintijd",
+              "fin": "Eindtijd",
+              "jours": "Dagen"
+            },
+            "data_description": {
+              "declencheurs": "Open je zelf een van deze rolluiken, dan start de regel.",
+              "cibles": "Deze rolluiken gaan open, behalve als je ze de laatste 2 uur zelf hebt bediend.",
+              "debut": "De regel geldt pas vanaf deze tijd. Voorbeeld: 07:00.",
+              "fin": "Vanaf deze tijd geldt de regel niet meer. Voorbeeld: 10:00.",
+              "jours": "Geen dag aangevinkt: elke dag. Voorbeeld: maandag tot en met vrijdag."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Alle rolluiken openen, regel 2",
+            "description": "Open je een van de rolluiken die de regel starten, dan gaan de andere gekozen rolluiken ook open.",
+            "data": {
+              "declencheurs": "Rolluiken die de regel starten",
+              "cibles": "Rolluiken die dan opengaan",
+              "debut": "Begintijd",
+              "fin": "Eindtijd",
+              "jours": "Dagen"
+            },
+            "data_description": {
+              "declencheurs": "Open je zelf een van deze rolluiken, dan start de regel.",
+              "cibles": "Deze rolluiken gaan open, behalve als je ze de laatste 2 uur zelf hebt bediend.",
+              "debut": "De regel geldt pas vanaf deze tijd. Voorbeeld: 07:00.",
+              "fin": "Vanaf deze tijd geldt de regel niet meer. Voorbeeld: 10:00.",
+              "jours": "Geen dag aangevinkt: elke dag. Voorbeeld: maandag tot en met vrijdag."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Alle rolluiken openen, regel 3",
+            "description": "Open je een van de rolluiken die de regel starten, dan gaan de andere gekozen rolluiken ook open.",
+            "data": {
+              "declencheurs": "Rolluiken die de regel starten",
+              "cibles": "Rolluiken die dan opengaan",
+              "debut": "Begintijd",
+              "fin": "Eindtijd",
+              "jours": "Dagen"
+            },
+            "data_description": {
+              "declencheurs": "Open je zelf een van deze rolluiken, dan start de regel.",
+              "cibles": "Deze rolluiken gaan open, behalve als je ze de laatste 2 uur zelf hebt bediend.",
+              "debut": "De regel geldt pas vanaf deze tijd. Voorbeeld: 07:00.",
+              "fin": "Vanaf deze tijd geldt de regel niet meer. Voorbeeld: 10:00.",
+              "jours": "Geen dag aangevinkt: elke dag. Voorbeeld: maandag tot en met vrijdag."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Alle rolluiken openen, regel 4",
+            "description": "Open je een van de rolluiken die de regel starten, dan gaan de andere gekozen rolluiken ook open.",
+            "data": {
+              "declencheurs": "Rolluiken die de regel starten",
+              "cibles": "Rolluiken die dan opengaan",
+              "debut": "Begintijd",
+              "fin": "Eindtijd",
+              "jours": "Dagen"
+            },
+            "data_description": {
+              "declencheurs": "Open je zelf een van deze rolluiken, dan start de regel.",
+              "cibles": "Deze rolluiken gaan open, behalve als je ze de laatste 2 uur zelf hebt bediend.",
+              "debut": "De regel geldt pas vanaf deze tijd. Voorbeeld: 07:00.",
+              "fin": "Vanaf deze tijd geldt de regel niet meer. Voorbeeld: 10:00.",
+              "jours": "Geen dag aangevinkt: elke dag. Voorbeeld: maandag tot en met vrijdag."
+            }
+          },
+          "chaine_soir": {
+            "name": "Laatste rolluik sluiten",
+            "description": "Heb je alle gevolgde rolluiken gesloten, dan gaat het laatste rolluik ook dicht als het nog open was.",
+            "data": {
+              "surveilles": "Gevolgde rolluiken",
+              "dernier": "Rolluik dat als laatste dichtgaat",
+              "debut": "Begin van de avondperiode",
+              "fin": "Einde van de avondperiode",
+              "verif_debut": "Begin van de controles",
+              "verif_fin": "Einde van de controles",
+              "verif_pas_min": "Minuten tussen twee controles"
+            },
+            "data_description": {
+              "surveilles": "Heb je al deze rolluiken gesloten, dan gaat het laatste ook dicht.",
+              "dernier": "Dit rolluik gaat dicht als alle gevolgde rolluiken dicht zijn.",
+              "debut": "De regel geldt als je vanaf deze tijd een rolluik sluit. Voorbeeld: 19:00.",
+              "fin": "Einde van de regel. Dat mag na middernacht zijn. Voorbeeld: 05:00.",
+              "verif_debut": "Vanaf deze tijd controleert de integratie nog eens of alle gevolgde rolluiken dicht zijn, voor het geval een rolluik zijn stand niet goed heeft doorgegeven. Voorbeeld: 21:00.",
+              "verif_fin": "Einde van de controles. Dat mag na middernacht zijn. Voorbeeld: 01:00.",
+              "verif_pas_min": "Voorbeeld: 30 voor een controle om de 30 minuten. 0: geen controle."
+            }
+          }
+        }
+      },
+      "essai_radiateurs": {
+        "title": "Radiatoren testen",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Radiatoren om te testen",
+          "proche": "Ik sta bij de radiatoren en kan ze aanraken"
+        },
+        "data_description": {
+          "tetes": "Vink de radiatoren aan die aan en weer uit moeten gaan.",
+          "proche": "De test zet de radiatoren echt aan: blijf erbij."
+        }
+      },
+      "essai_radiateurs_en_cours": {
+        "title": "Test van de radiatoren bezig"
+      },
+      "essai_radiateurs_rapport": {
+        "title": "Resultaat van de test van de radiatoren",
+        "description": "{schema}\n{texte}\n\nBevestig om deze resultaten op te slaan. Is een radiator niet door de test gekomen? Bij “Ingebruikname” kun je kiezen om toch door te gaan."
+      },
+      "mise_en_service_electrique": {
+        "title": "Ingebruikname",
+        "description": "{schema}\n**Voordat je “Echt aansturen” kunt aanzetten:**\n{reste}\n\nDe test van de radiatoren en de 3 dagen simulatie houdt Dooi zelf bij: daarvoor hoef je niets aan te vinken.",
+        "data": {
+          "relais_radiateurs": "De relais van de radiatoren zijn geplaatst en getest door een vakman",
+          "tetes_acceptees": "Radiatoren die niet door de test kwamen"
+        },
+        "data_description": {
+          "relais_radiateurs": "Vink dit aan als je de tests op het scherm Veiligheid hebt gedaan. Relais uitgeschakeld: radiator koud. Relais ingeschakeld: radiator warm. Na een stroomstoring: relais uitgeschakeld. Na een uur verwarmen: relais hooguit lauw.",
+          "tetes_acceptees": "Vink een radiator aan om toch door te gaan, ook al kwam hij niet door de test. Je kunt de test op elk moment opnieuw doen."
+        }
+      },
+      "pac_groupes": {
+        "title": "Buitenunit",
+        "description": "{schema}\nZijn al je units op dezelfde buitenunit aangesloten? Laat het vakje dan uitgevinkt.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "plusieurs_groupes": "Ik heb meerdere buitenunits"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "plusieurs_groupes": "Units op dezelfde buitenunit verwarmen of koelen allemaal tegelijk. Dooi moet weten welke bij elkaar horen."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Units per buitenunit",
+        "description": "{schema}\nUnits die je hier niet noemt, horen bij de eerste buitenunit.{erreurs}",
+        "data": {
+          "revenir": "← Terug naar het vorige scherm",
+          "groupe_2": "Units op de tweede buitenunit",
+          "groupe_3": "Units op de derde buitenunit",
+          "groupe_4": "Units op de vierde buitenunit"
+        },
+        "data_description": {
+          "revenir": "Vink aan om terug te gaan naar het vorige scherm, zonder dit scherm te bevestigen.",
+          "groupe_2": "Volg de leidingen, of vraag het je installateur.",
+          "groupe_3": "Laat leeg als je er maar twee hebt.",
+          "groupe_4": "Laat leeg als je er geen hebt."
+        }
+      },
+      "essai_pac": {
+        "title": "Units testen",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Units om te testen",
+          "proche": "Ik sta bij de units"
+        },
+        "data_description": {
+          "tetes": "Vink de units aan die een paar minuten moeten verwarmen.",
+          "proche": "De test laat de units echt verwarmen: blijf erbij om de lucht te voelen."
+        }
+      },
+      "essai_pac_en_cours": {
+        "title": "Test van de units bezig"
+      },
+      "essai_pac_rapport": {
+        "title": "Resultaat van de test van de units",
+        "description": "{schema}\n{texte}\n\nBevestig om deze resultaten op te slaan. Is een unit niet door de test gekomen? Bij “Ingebruikname” kun je kiezen om toch door te gaan."
+      },
+      "mise_en_service_pac": {
+        "title": "Ingebruikname",
+        "description": "{schema}\n**Voordat je “Echt aansturen” kunt aanzetten:**\n{reste}\n\nDe test van de units en de 3 dagen simulatie houdt Dooi zelf bij: daarvoor hoef je niets aan te vinken.",
+        "data": {
+          "programmations_eteintes": "De timers zijn uit en geen enkele unit heeft voorrang",
+          "tetes_acceptees": "Units die niet door de test kwamen"
+        },
+        "data_description": {
+          "programmations_eteintes": "App van de fabrikant, afstandsbedieningen en de functie “voorrangskamer” (vraag het je installateur): alles moet uitstaan.",
+          "tetes_acceptees": "Vink een unit aan om toch door te gaan, ook al kwam die niet door de test. Je kunt de test op elk moment opnieuw doen."
+        }
+      },
+      "presence": {
+        "title": "Aanwezigheid",
+        "description": "Is er iemand thuis buiten de Comfort-tijden? Dan gaat de zone op Comfort: 's ochtends tot het begin van de middag, daarna tot het Comfort van de avond. Je rolluiken worden al gevolgd: ze thuis bedienen is genoeg.",
+        "data": {
+          "active": "Aanwezigheid detecteren",
+          "capteurs": "Aanwezigheidssensoren (optioneel)",
+          "appareils": "Andere apparaten die je thuis met de hand bedient (optioneel)",
+          "personnes": "Bewoners (optioneel)",
+          "pivot": "Begin van de middag",
+          "marge_min": "Wachttijd na Comfort",
+          "meme_absent": "Ook detecteren tijdens een geplande afwezigheid"
+        },
+        "data_description": {
+          "active": "Ook zonder deze functie kun je Tijdelijk Comfort gebruiken op de pagina Start.",
+          "capteurs": "Aanwezigheid of beweging. Even binnenlopen telt niet: er zijn 5 minuten nodig, of twee detecties binnen een half uur.",
+          "appareils": "Schakelaars, lampen, knoppen of deurcontacten. Elk telt voor de zone van de ruimte waar het in Home Assistant bij hoort. Een commando van een app of een automatisering telt niet.",
+          "personnes": "Zijn ze allemaal een kwartier weg, dan loopt het programma weer gewoon door. De detectie stopt tot er iemand terug is.",
+          "pivot": "Tussen 11:00 en 17:00. Is er in het uur daarvoor iemand, dan telt dat al voor de middag.",
+          "marge_min": "Wat je bij het weggaan doet, vlak na het Comfort van de ochtend, telt niet.",
+          "meme_absent": "Beter uit als er iemand langskomt om je planten water te geven: de zone zou op Comfort gaan."
+        }
+      },
+      "delestage": {
+        "title": "Vermogensbegrenzing",
+        "description": "Vraagt het huis meer vermogen dan dit, dan zet Dooi een paar radiatoren in de wacht en schakelt ze daarna een voor een weer in. De automatische zekering blijft de enige bescherming van je installatie.",
+        "data": {
+          "active": "Vermogensbegrenzing gebruiken",
+          "compteur": "Vermogen van het hele huis",
+          "limite_w": "Maximaal vermogen",
+          "puissance_w": "Vermogen van een radiator"
+        },
+        "data_description": {
+          "active": "Staat dit uit, dan volgen de radiatoren alleen het programma.",
+          "compteur": "De sensor van je elektriciteitsmeter, die minstens één keer per minuut wordt bijgewerkt.",
+          "limite_w": "Iets minder dan je aansluiting aankan. Voorbeeld: 8000 W bij 9 kVA.",
+          "puissance_w": "Een gemiddelde waarde om mee te beginnen. Daarna leert Dooi de waarde van elke radiator."
+        }
+      }
+    },
+    "error": {
+      "champ_invalide": "Corrigeer de waarde die bovenaan het formulier staat.",
+      "fichier_illisible": "Dit bestand kon niet worden gelezen.",
+      "fiche_invalide": "Het bestand bevat fouten: zie bovenaan het formulier.",
+      "liste_invalide": "Voer getallen in, gescheiden door komma's.",
+      "fichier_refuse": "Dit bestand kan niet worden overgenomen: zie de details hierboven.",
+      "memoire_autre_maison": "Deze gegevens horen bij geen enkele kamer in je configuratie. Je kunt ze niet overnemen.",
+      "confirmation_requise": "Vink het vakje aan om te bevestigen dat je alles wilt vervangen.",
+      "pas_de_copie_veille": "Er is nog geen kopie van gisteren. Die komt er na één dag.",
+      "copie_veille_illisible": "De kopie van gisteren is onleesbaar.",
+      "pas_de_moteur_pyscript": "Er is geen ander verwarmingssysteem gevonden.",
+      "moteur_pyscript_incompatible": "De gegevens van dat andere verwarmingssysteem passen niet bij deze versie.",
+      "essai_tetes_rien": "Kies minstens één thermostaatkraan om te testen.",
+      "essai_tetes_pas_pres": "Ga bij de radiatoren staan en vink dan het vakje aan: de test zet de kranen echt open en dicht.",
+      "fenetre_invalide": "Een raam is onvolledig: vul oriëntatie (of hoek van 0 tot 360), breedte en hoogte in (10 tot 1000 cm).",
+      "nom_manquant": "Geef een naam op.",
+      "calendrier_introuvable": "Deze agenda is niet gevonden.",
+      "nom_vide": "Voer een naam in.",
+      "creation_impossible": "De agenda kon niet worden gemaakt. Controleer of de integratie “Lokale agenda” beschikbaar is.",
+      "volets_plafond_trop_bas": "De maximumtemperatuur moet minstens {minimum} °C zijn: 2 °C boven de temperatuur van Comfort.",
+      "volets_aucun_choisi": "Kies minstens één rolluik, of vink “Rolluiken aansturen” uit.",
+      "essai_radiateurs_rien": "Kies minstens één radiator om te testen.",
+      "essai_radiateurs_pas_pres": "Ga bij de radiatoren staan en vink dan het vakje aan: de test zet de radiatoren echt aan.",
+      "nom_reserve": "Deze naam is gereserveerd voor het weekprogramma: kies een andere.",
+      "volets_chaine_incomplete": "Een regel voor de ochtend is onvolledig: kies zowel rolluiken die de regel starten als rolluiken die dan opengaan.",
+      "volets_chaine_soir_incomplete": "Voor “Laatste rolluik sluiten” moet je gevolgde rolluiken kiezen en een rolluik dat als laatste dichtgaat.",
+      "volets_chaine_dernier_surveille": "Het rolluik dat als laatste dichtgaat, mag niet bij de gevolgde rolluiken staan.",
+      "unite_deux_groupes": "Een unit staat bij twee buitenunits, maar kan er maar op één zijn aangesloten.",
+      "essai_pac_rien": "Kies minstens één unit om te testen.",
+      "essai_pac_pas_pres": "Ga bij de units staan en vink dan het vakje aan: de test laat de units echt verwarmen.",
+      "presence_sans_piece": "Zet deze apparaten eerst in een ruimte van Home Assistant die Dooi kent: {appareils}.",
+      "presence_pivot": "Kies een tijd tussen 11:00 en 17:00.",
+      "presence_sans_appareil": "Kies minstens één sensor of apparaat: bij je ramen is geen rolluik opgegeven.",
+      "delestage_compteur": "Deze sensor geeft nu geen vermogen door. Kies een andere of probeer het opnieuw."
+    },
+    "abort": {
+      "bientot_disponible": "Dit scherm is nog niet beschikbaar.",
+      "import_annule": "Import geannuleerd.",
+      "moteur_non_charge": "De verwarming is niet gestart. Los eerst de problemen op die bij Instellingen, Reparaties staan en probeer het dan opnieuw.",
+      "mise_en_service_observation": "De ingebruikname heeft pas zin als je op simulatie bent overgegaan: open eerst “Bedrijfsmodus”.",
+      "essai_tetes_observation": "De test zet de kranen echt open en dicht: ga eerst over op simulatie (“Bedrijfsmodus”).",
+      "essai_tetes_pilotage_actif": "“Echt aansturen” staat aan. Zet het eerst uit, anders sturen de verwarming en de test dezelfde kranen aan.",
+      "essai_tetes_aucune": "Er is geen thermostaatkraan ingesteld.",
+      "essai_tetes_perdu": "De test loopt niet meer. Start hem opnieuw vanuit het menu.",
+      "essai_tetes_vide": "Er kon geen enkele thermostaatkraan worden getest: er is niets opgeslagen.",
+      "constat_fait": "Er is niets gewijzigd.",
+      "volets_aucun_declare": "Geen enkel raam heeft een rolluik. Voeg bij een raam het rolluik toe in het scherm van de kamer en kom dan hier terug.",
+      "essai_radiateurs_observation": "De test zet de radiatoren echt aan: ga eerst over op simulatie (“Bedrijfsmodus”).",
+      "essai_radiateurs_pilotage_actif": "“Echt aansturen” staat aan. Zet het eerst uit, anders sturen de verwarming en de test dezelfde radiatoren aan.",
+      "essai_radiateurs_aucune": "Er is geen radiator ingesteld.",
+      "essai_radiateurs_perdu": "De test loopt niet meer. Start hem opnieuw vanuit het menu.",
+      "essai_radiateurs_vide": "Er kon geen enkele radiator worden getest: er is niets opgeslagen.",
+      "essai_pac_observation": "De test laat de units echt verwarmen: ga eerst over op simulatie (“Bedrijfsmodus”).",
+      "essai_pac_pilotage_actif": "“Echt aansturen” staat aan. Zet het eerst uit, anders sturen Dooi en de test dezelfde units aan.",
+      "essai_pac_aucune": "Er is geen unit ingesteld.",
+      "essai_pac_perdu": "De test loopt niet meer. Start hem opnieuw vanuit het menu.",
+      "essai_pac_vide": "Er kon geen enkele unit worden getest: er is niets opgeslagen.",
+      "essai_pac_mode_oppose": "Een unit staat op koelen, ontvochtigen of automatisch. Zet die uit en start de test opnieuw: alle units werken in dezelfde stand.",
+      "essai_pac_trop_chaud": "Buiten is het warmer dan 24 °C: de warmtepomp kan dan niet verwarmen. Doe de test vroeg in de ochtend of op een koelere dag."
+    },
+    "progress": {
+      "essai": "{texte}\n\nBlijf op dit scherm: als je het sluit, stopt de test en krijgen de thermostaatkranen hun vorige instelling terug.",
+      "essai_radiateurs": "{texte}\n\nBlijf op dit scherm: als je het sluit, stopt de test en gaan de radiatoren terug naar hun vorige stand.",
+      "essai_pac": "{texte}\n\nBlijf op dit scherm: als je het sluit, stopt de test en gaat de unit terug naar de vorige stand."
+    }
+  },
+  "selector": {
+    "apprentissage_quoi": {
+      "options": {
+        "tout": "Alles",
+        "pertes": "Warmteverlies",
+        "solaire": "Zon",
+        "chauffe": "Verwarming"
+      }
+    },
+    "suivi_etat": {
+      "options": {
+        "en_cours": "Bezig",
+        "ok": "Zonder problemen afgerond",
+        "erreur": "Fout",
+        "termine": "Controles afgerond"
+      }
+    },
+    "volets_periode": {
+      "options": {
+        "auto": "Automatisch",
+        "chaude": "Altijd warm",
+        "froide": "Altijd koud"
+      }
+    },
+    "volets_jours": {
+      "options": {
+        "mon": "Maandag",
+        "tue": "Dinsdag",
+        "wed": "Woensdag",
+        "thu": "Donderdag",
+        "fri": "Vrijdag",
+        "sat": "Zaterdag",
+        "sun": "Zondag"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "signal_zigbee": {
+        "name": "Signaal van de apparaten"
+      },
+      "ordres_radio": {
+        "name": "Radiocommando's (laatste uur)"
+      },
+      "etat": {
+        "name": "Verwarming",
+        "state": {
+          "simulation": "Simulatie (geen commando's)",
+          "reel": "Echt aansturen",
+          "suspendu": "Gestopt (hoofdschakelaar verwarming uit)",
+          "fiche_invalide": "Ongeldige configuratie"
+        }
+      },
+      "zones_en_chauffe": {
+        "name": "Kamers die verwarmd worden"
+      },
+      "temps_chauffe_jour": {
+        "name": "Verwarmingstijd vandaag"
+      },
+      "source_planning": {
+        "name": "Gevolgd programma"
+      },
+      "source_exterieure": {
+        "name": "Bron van de buitentemperatuur"
+      },
+      "defauts": {
+        "name": "Keren verwarmd zonder effect"
+      },
+      "verrou": {
+        "name": "Veiligheidsblokkering",
+        "state": {
+          "libre": "Niet geblokkeerd",
+          "verrouillee": "Geblokkeerd"
+        }
+      },
+      "configuration": {
+        "name": "Configuratie",
+        "state": {
+          "ok": "Geldig",
+          "erreur": "Fout"
+        }
+      },
+      "modele": {
+        "name": "Kamers met geleerd model"
+      },
+      "modele_dalle": {
+        "name": "Leerdagen van het nauwkeurige model"
+      },
+      "garde_fou": {
+        "name": "Beveiliging"
+      },
+      "essais_etat": {
+        "name": "Verwarmingstests"
+      },
+      "commandes_retenues": {
+        "name": "Niet-verzonden commando's"
+      },
+      "dernier_calcul": {
+        "name": "Laatste berekening"
+      },
+      "gaz_jour_kwh": {
+        "name": "Gas van de laatste bekende dag"
+      },
+      "gaz_jour_euros": {
+        "name": "Gaskosten van de laatste bekende dag"
+      },
+      "gaz_semaine_kwh": {
+        "name": "Gas deze week"
+      },
+      "gaz_semaine_euros": {
+        "name": "Gaskosten deze week"
+      },
+      "gaz_mois_kwh": {
+        "name": "Gas deze maand"
+      },
+      "gaz_mois_euros": {
+        "name": "Gaskosten deze maand"
+      },
+      "gaz_annee_kwh": {
+        "name": "Gas dit jaar"
+      },
+      "gaz_annee_euros": {
+        "name": "Gaskosten dit jaar"
+      },
+      "piles_prochaine": {
+        "name": "Volgende batterijwissel"
+      },
+      "piles_minimum": {
+        "name": "Laagste batterijniveau"
+      },
+      "piles_appareil_bas": {
+        "name": "Apparaat met de laagste batterij"
+      },
+      "mode_zone": {
+        "name": "Stand van de zone {zone}",
+        "state": {
+          "confort": "Comfort",
+          "eco": "Eco",
+          "absent": "Afwezig",
+          "hors_gel": "Vorstbeveiliging"
+        }
+      },
+      "consigne": {
+        "name": "Doeltemperatuur"
+      },
+      "etat_piece": {
+        "name": "Status"
+      },
+      "source_temperature": {
+        "name": "Bron van de temperatuur"
+      },
+      "apport_solaire": {
+        "name": "Zonnewarmte"
+      },
+      "k": {
+        "name": "Warmteverlies"
+      },
+      "tau": {
+        "name": "Tijdconstante"
+      },
+      "gain_solaire": {
+        "name": "Zonnewinst"
+      },
+      "confiance": {
+        "name": "Betrouwbaarheid van het model"
+      },
+      "erreur_1h": {
+        "name": "Voorspellingsfout na 1 uur"
+      },
+      "vitesse_montee": {
+        "name": "Opwarmsnelheid"
+      },
+      "retard": {
+        "name": "Reactietijd van de verwarming"
+      },
+      "arret_avant_cible": {
+        "name": "Uitschakelen vóór het doel"
+      },
+      "mise_en_service": {
+        "name": "Ingebruikname",
+        "state": {
+          "observation": "Observeren",
+          "simulation": "Simuleren",
+          "a_completer": "Simuleren: nog punten te regelen",
+          "pret": "Klaar om aan te sturen",
+          "reel": "Aansturen"
+        }
+      },
+      "volets": {
+        "name": "Rolluiken",
+        "state": {
+          "simulation": "Simulatie (geen commando's)",
+          "reel": "Echt aansturen"
+        }
+      },
+      "decalages_tetes": {
+        "name": "Thermostaatkranen met geleerde afwijking"
+      },
+      "pac": {
+        "name": "Warmtepomp",
+        "state": {
+          "arret": "Uit",
+          "chauffage": "Verwarming",
+          "climatisation": "Koeling",
+          "mixte": "Eén stand per groep"
+        }
+      },
+      "bilan": {
+        "name": "Overzicht van de kamers over 24 uur"
+      },
+      "presence": {
+        "name": "Zones tijdelijk op Comfort"
+      },
+      "delestage": {
+        "name": "Vermogensbegrenzing"
+      },
+      "aeration": {
+        "name": "Volgende keer luchten",
+        "state": {
+          "rien": "Niets gepland",
+          "prevue": "Gepland",
+          "maintenant": "Het is tijd"
+        }
+      }
+    },
+    "binary_sensor": {
+      "relais_souhaite": {
+        "name": "Warmtevraag"
+      },
+      "fenetre_detectee": {
+        "name": "Raam gedetecteerd"
+      },
+      "pile_a_remplacer": {
+        "name": "Batterij vervangen"
+      },
+      "observation": {
+        "name": "Alleen observeren"
+      },
+      "chauffe": {
+        "name": "Verwarming aan"
+      },
+      "renommage_en_attente": {
+        "name": "Agenda moet worden bijgewerkt"
+      },
+      "commande_volets": {
+        "name": "Rolluik in beweging"
+      }
+    },
+    "number": {
+      "confort": {
+        "name": "Temperatuur voor Comfort"
+      },
+      "eco": {
+        "name": "Temperatuur voor Eco"
+      },
+      "absent": {
+        "name": "Temperatuur voor Afwezig"
+      },
+      "hors_gel": {
+        "name": "Temperatuur voor Vorstbeveiliging"
+      },
+      "cycle_min": {
+        "name": "Minimumduur van een cyclus"
+      },
+      "fenetre_delta": {
+        "name": "Temperatuurdaling bij open raam"
+      },
+      "fenetre_duree": {
+        "name": "Duur bij open raam"
+      },
+      "attente_solaire": {
+        "name": "Wachten op de zon"
+      },
+      "essais_budget_h": {
+        "name": "Budget voor verwarmingstests"
+      },
+      "prix_kwh": {
+        "name": "Prijs per kWh"
+      },
+      "volets_soir_avant_min": {
+        "name": "Sluiten vóór zonsondergang (min)"
+      },
+      "volets_plafond_chaud": {
+        "name": "Maximumtemperatuur"
+      },
+      "clim_confort": {
+        "name": "Koeltemperatuur voor Comfort"
+      },
+      "clim_eco": {
+        "name": "Koeltemperatuur voor Eco"
+      },
+      "confort_temporaire_duree": {
+        "name": "Duur van tijdelijk Comfort"
+      }
+    },
+    "select": {
+      "volets_periode": {
+        "name": "Periode voor de rolluiken",
+        "state": {
+          "auto": "Automatisch",
+          "chaude": "Altijd warm",
+          "froide": "Altijd koud"
+        }
+      },
+      "messages_alertes": {
+        "name": "Melding bij storing of gevaar",
+        "state": {
+          "non": "Uitgeschakeld",
+          "normale": "Gewoon",
+          "urgente": "Dringend"
+        }
+      },
+      "messages_infos": {
+        "name": "Informatiemelding",
+        "state": {
+          "non": "Uitgeschakeld",
+          "normale": "Gewoon",
+          "urgente": "Dringend"
+        }
+      },
+      "messages_ouvrir": {
+        "name": "Melding om de ramen te openen",
+        "state": {
+          "non": "Uitgeschakeld",
+          "normale": "Gewoon",
+          "urgente": "Dringend"
+        }
+      },
+      "messages_fermer": {
+        "name": "Melding om de ramen te sluiten",
+        "state": {
+          "non": "Uitgeschakeld",
+          "normale": "Gewoon",
+          "urgente": "Dringend"
+        }
+      },
+      "saison": {
+        "name": "Weergegeven seizoen",
+        "state": {
+          "auto": "Automatisch",
+          "chauffage": "Verwarming",
+          "protection": "Hittebescherming"
+        }
+      }
+    },
+    "time": {
+      "volets_heure_vie": {
+        "name": "Openingstijd woonzone"
+      },
+      "volets_heure_chambres": {
+        "name": "Openingstijd slaapkamers"
+      },
+      "messages_calme_debut": {
+        "name": "Gewone meldingen uit van"
+      },
+      "messages_calme_fin": {
+        "name": "Gewone meldingen uit tot"
+      },
+      "messages_sourdine_debut": {
+        "name": "Dringende meldingen uit van"
+      },
+      "messages_sourdine_fin": {
+        "name": "Dringende meldingen uit tot"
+      },
+      "messages_jour_debut": {
+        "name": "Dringende meldingen ook uit van"
+      },
+      "messages_jour_fin": {
+        "name": "Dringende meldingen ook uit tot"
+      },
+      "messages_prevision_heure": {
+        "name": "Tijd van de avondvoorspelling"
+      }
+    },
+    "switch": {
+      "general": {
+        "name": "Hoofdschakelaar verwarming"
+      },
+      "pilotage_reel": {
+        "name": "Echt aansturen"
+      },
+      "apprentissage": {
+        "name": "Warmtegedrag leren"
+      },
+      "mesures_perturbees": {
+        "name": "Verstoorde metingen"
+      },
+      "essais": {
+        "name": "Verwarmingstests"
+      },
+      "suivi_piles": {
+        "name": "Batterijbewaking"
+      },
+      "pilotage_reel_volets": {
+        "name": "Rolluiken echt aansturen"
+      },
+      "volets_fonction_matin": {
+        "name": "Ochtendopening"
+      },
+      "volets_fonction_soir": {
+        "name": "Avondsluiting"
+      },
+      "volets_fonction_solaire": {
+        "name": "Zonbescherming"
+      },
+      "volets_fonction_humain": {
+        "name": "Handmatige bediening respecteren"
+      },
+      "volets_fonction_absence": {
+        "name": "Afwezigheid"
+      },
+      "volets_fonction_presence": {
+        "name": "Aanwezigheidssensor"
+      },
+      "volets_fonction_chaine_matin": {
+        "name": "Alle rolluiken openen"
+      },
+      "volets_fonction_chaine_soir": {
+        "name": "Laatste rolluik sluiten"
+      },
+      "piloter_volets": {
+        "name": "Rolluiken aansturen"
+      },
+      "pac_clim_auto": {
+        "name": "Koelen automatisch starten"
+      },
+      "pac_reprise_confort": {
+        "name": "Hervatten bij het volgende Comfort na handmatig stoppen"
+      },
+      "pac_nuit_discrete": {
+        "name": "Stille ventilator 's nachts"
+      },
+      "messages_calme": {
+        "name": "Gewone meldingen op elk moment"
+      },
+      "messages_discret": {
+        "name": "Dringende meldingen vervangen door gewone"
+      },
+      "messages_prevision": {
+        "name": "Avondvoorspelling"
+      },
+      "messages_sourdine": {
+        "name": "Dringende meldingen op elk moment"
+      },
+      "messages_jour": {
+        "name": "Tweede periode zonder dringende meldingen"
+      },
+      "aeration": {
+        "name": "Advies om te luchten"
+      },
+      "aeration_anticiper": {
+        "name": "Op hitte anticiperen"
+      }
+    },
+    "calendar": {
+      "gaz_consommation": {
+        "name": "Gasverbruik"
+      }
+    },
+    "button": {
+      "recalculer": {
+        "name": "Nu herberekenen"
+      },
+      "piles_annuler": {
+        "name": "Laatste reset van de batterijen ongedaan maken"
+      },
+      "renommer_evenements": {
+        "name": "Afspraken hernoemen"
+      },
+      "pac_rendre_main": {
+        "name": "Dooi laten overnemen"
+      }
+    }
+  },
+  "services": {
+    "essai_programmer": {
+      "name": "Een verwarmingstest plannen",
+      "description": "Plant een verwarmingstest tijdens een afwezigheid: een agendazone, een stand en een periode. Wordt geweigerd als de tests uitstaan, als het budget op is of als in de agenda al Comfort of Eco staat.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Agendacode van de zone (bijvoorbeeld DAG)."
+        },
+        "mode": {
+          "name": "Stand",
+          "description": "Geteste stand: Comfort of Eco."
+        },
+        "debut": {
+          "name": "Begin",
+          "description": "Begin van de test."
+        },
+        "fin": {
+          "name": "Einde",
+          "description": "Einde van de test."
+        },
+        "motif": {
+          "name": "Reden",
+          "description": "Wat de test moet meten (optioneel)."
+        }
+      }
+    },
+    "essai_annuler": {
+      "name": "Verwarmingstests annuleren",
+      "description": "Annuleert geplande of lopende tests: allemaal, die van één zone, of één enkele test.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Annuleert alleen de tests van deze zone (optioneel)."
+        },
+        "identifiant": {
+          "name": "Id",
+          "description": "Annuleert één enkele test (optioneel)."
+        }
+      }
+    },
+    "apprentissage_reinitialiser": {
+      "name": "Geleerde gegevens wissen",
+      "description": "Wist de geleerde metingen (van alle zones of van één zone). Alleen gebruiken als ze niet meer kloppen: thermometer verplaatst, verbouwing. Vraagt om bevestiging.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Zone waarvan je de gegevens wist; leeg voor alle zones."
+        },
+        "quoi": {
+          "name": "Wat je wist",
+          "description": "Alles, of alleen het warmteverlies, de zon of de verwarming."
+        },
+        "confirmer": {
+          "name": "Bevestigen",
+          "description": "Moet aanstaan, anders wordt er niets gewist."
+        }
+      }
+    },
+    "apprentissage_amorcer_solaire": {
+      "name": "Beginwaarde voor de zonnewinst instellen",
+      "description": "Gebruikt een bekende zonnewinst als beginpunt voor het leren. Die weegt licht mee, zodat de echte metingen hem snel corrigeren.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Zone waarvoor dit geldt."
+        },
+        "gain": {
+          "name": "Zonnewinst",
+          "description": "Bekende zonnewinst, in graden per uur bij volle zon."
+        },
+        "poids": {
+          "name": "Gewicht",
+          "description": "Aantal fictieve metingen (standaard 20)."
+        }
+      }
+    },
+    "modele_dalle_ecarter": {
+      "name": "Cycli niet meetellen bij het leren",
+      "description": "Laat de cycli sinds een bepaalde datum niet meetellen bij het leren, bijvoorbeeld na een storing die je pas later ontdekt. Alleen gebruiken op uitdrukkelijk verzoek.",
+      "fields": {
+        "depuis": {
+          "name": "Sinds",
+          "description": "Vanaf deze datum tellen de cycli niet mee."
+        },
+        "raison": {
+          "name": "Reden",
+          "description": "Reden die bij de geleerde gegevens wordt genoteerd."
+        }
+      }
+    },
+    "gaz_importer_heures": {
+      "name": "Draaiuren van de cv-ketel importeren",
+      "description": "Neemt eenmalig de eerdere draaiuren over. De opgegeven dagen vervangen de dagen die al bekend zijn.",
+      "fields": {
+        "heures": {
+          "name": "Uren",
+          "description": "Draaiuren per dag, in JSON-formaat: een datum JJJJ-MM-DD en het aantal uren."
+        }
+      }
+    },
+    "piles_importer": {
+      "name": "Batterijgeschiedenis importeren",
+      "description": "Neemt eenmalig een batterijgeschiedenis over: plaatsingsdatums, tellers, eerdere levensduur.",
+      "fields": {
+        "donnees": {
+          "name": "Gegevens",
+          "description": "Batterijgeschiedenis."
+        },
+        "forcer": {
+          "name": "Forceren",
+          "description": "Begint opnieuw, ook als er al een geschiedenis is overgenomen."
+        }
+      }
+    },
+    "recalculer": {
+      "name": "Nu herberekenen",
+      "description": "Berekent de verwarming meteen opnieuw, zonder op de volgende ronde te wachten."
+    },
+    "lire_etat": {
+      "name": "De status van de integratie lezen",
+      "description": "Geeft de volledige interne status van de integratie terug (alleen antwoord, voor controle en probleemoplossing)."
+    },
+    "signaler_suivi": {
+      "name": "Status van de controle melden",
+      "description": "Geeft de status van de automatische controle aan (bezig, ok, fout, afgerond).",
+      "fields": {
+        "etat": {
+          "name": "Status",
+          "description": "Status van de controle."
+        }
+      }
+    },
+    "programme_enregistrer": {
+      "name": "Het programma van een zone opslaan",
+      "description": "Slaat het weekrooster van een zone op en schrijft het in de agenda van het programma. Je eigen agenda's worden nooit gewijzigd.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Agendacode van de zone (bijvoorbeeld Z1)."
+        },
+        "grille": {
+          "name": "Rooster",
+          "description": "De 48 halve uren van elke dag. Aangevinkt vakje: Comfort. Leeg vakje: Eco."
+        }
+      }
+    },
+    "programme_lire": {
+      "name": "Het programma lezen",
+      "description": "Geeft de zones, hun weekrooster en de status van de agenda van het programma terug (alleen antwoord)."
+    },
+    "fonctions_lire": {
+      "name": "De optionele functies lezen",
+      "description": "Geeft voor elke optionele functie de status, wat er nodig is om die aan te zetten en wat er is gevonden (alleen antwoord)."
+    },
+    "fonction_regler": {
+      "name": "Een functie aan- of uitzetten",
+      "description": "Zet een optionele functie van de verwarming aan of uit. De integratie wordt opnieuw geladen. De geleerde gegevens en de geschiedenis blijven bewaard.",
+      "fields": {
+        "cle": {
+          "name": "Functie",
+          "description": "De functie die je instelt: gas, rolluiken, vochtigheid, batterijen, tests, buitenthermometer of meldingen."
+        },
+        "active": {
+          "name": "Aan",
+          "description": "Aan: de functie werkt. Uit: de functie stopt."
+        },
+        "reglages": {
+          "name": "Instellingen",
+          "description": "Wat je moet kiezen om de functie aan te zetten, bijvoorbeeld de gassensor en de prijs per kWh."
+        }
+      }
+    }
+  },
+  "issues": {
+    "configuration_invalide": {
+      "title": "De configuratie klopt niet",
+      "description": "De integratie kan niet rekenen zolang de configuratie fouten bevat. Dit klopt niet:\n\n{erreurs}\n\n**Te doen:** open de integratie, kies “Configureren” en dan het juiste scherm, en verbeter het veld."
+    },
+    "calendrier_absent": {
+      "title": "Geen agenda gekozen",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Geen agenda gekozen",
+            "description": "De integratie heeft een agenda nodig om te weten wanneer er verwarmd moet worden. Kies er hieronder een. Heb je er nog geen, [voeg dan eerst een “Lokale agenda” toe]({lien}) en kom hier terug.",
+            "data": {
+              "calendrier": "Agenda"
+            }
+          }
+        }
+      }
+    },
+    "calendrier_disparu": {
+      "title": "De agenda bestaat niet meer",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "De agenda bestaat niet meer",
+            "description": "De gebruikte agenda is verwijderd of heeft een andere naam. Daardoor worden wijzigingen van de stand niet meer gelezen. Kies de agenda die je wilt gebruiken, of [voeg een “Lokale agenda” toe]({lien}) en kom hier terug.",
+            "data": {
+              "calendrier": "Agenda"
+            }
+          }
+        }
+      }
+    },
+    "entite_disparue": {
+      "title": "Een apparaat is verdwenen",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Een apparaat is verdwenen",
+            "description": "Home Assistant vindt {usage} niet meer. Heb je het apparaat vervangen, kies dan hieronder het nieuwe: de configuratie wordt overal bijgewerkt. Komt het vanzelf weer terug, wacht dan een paar minuten: deze reparatie verdwijnt dan vanzelf.",
+            "data": {
+              "remplacement": "Vervangend apparaat"
+            }
+          }
+        }
+      }
+    },
+    "piece_sans_zone": {
+      "title": "Een kamer zit in geen enkele zone",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Een kamer zit in geen enkele zone",
+            "description": "De kamer “{piece}” zit in geen enkele zone. Daardoor wordt de stand voor deze kamer nooit uit de agenda gelezen. Zet de kamer in een bestaande zone, of maak een aparte zone.",
+            "data": {
+              "zone": "Zone"
+            }
+          }
+        }
+      }
+    },
+    "zone_sans_piece": {
+      "title": "Een zone is leeg",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Een zone is leeg",
+            "description": "In de zone “{zone}” zit geen enkele kamer: de afspraken in de agenda doen dus niets. Verwijder de zone (de geleerde metingen blijven bewaard), of voeg een kamer toe via de configuratie van die kamer.",
+            "submit": "Zone verwijderen"
+          }
+        }
+      }
+    },
+    "zone_piece_inconnue": {
+      "title": "Een zone bevat een verwijderde kamer",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Een zone bevat een verwijderde kamer",
+            "description": "De zone “{zone}” bevat een kamer die niet meer bestaat. Haal die uit de zone, dan is de configuratie weer geldig.",
+            "submit": "Uit de zone halen"
+          }
+        }
+      }
+    },
+    "piece_plusieurs_zones": {
+      "title": "Een kamer zit in meerdere zones",
+      "description": "De kamer “{piece}” zit in meerdere zones ({zones}), maar kan maar één programma volgen. **Te doen:** open de integratie en laat de kamer in één zone staan."
+    },
+    "code_zone_double": {
+      "title": "Twee zones hebben dezelfde agendacode",
+      "description": "Twee zones gebruiken “{code}” in de agenda. **Te doen:** wijzig de agendacode van een van de twee (configureer de zone opnieuw) en pas dan de titels van je afspraken aan."
+    },
+    "code_zone_invalide": {
+      "title": "De agendacode van een zone kan niet worden gebruikt",
+      "description": "“{code}” kan niet: alleen hoofdletters zonder accent, cijfers of “_”, hooguit 20 tekens (bijvoorbeeld DAG). **Te doen:** configureer de zone opnieuw."
+    },
+    "cle_piece_double": {
+      "title": "Een kamer komt twee keer voor",
+      "description": "De kamer “{piece}” komt twee keer voor. **Te doen:** verwijder een van de twee in de integratie."
+    },
+    "moteur_pyscript_actif": {
+      "title": "Twee systemen sturen tegelijk de verwarming aan",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Twee systemen sturen tegelijk de verwarming aan",
+            "description": "Een ander verwarmingssysteem was het afgelopen uur nog actief terwijl “Echt aansturen” aanstond: dan zouden er twee tegelijk aansturen. “Echt aansturen” is uitgezet; de simulatie gaat door. **Te doen:** stop het andere systeem (of zet het terug op simulatie) en zet dan “Echt aansturen” weer aan.",
+            "submit": "Begrepen"
+          }
+        }
+      }
+    },
+    "memoire_protegee": {
+      "title": "De geleerde gegevens zijn onleesbaar",
+      "description": "Wat de verwarming heeft geleerd, is onleesbaar ({detail}). Het bestand blijft zoals het is en de verwarming begint opnieuw zonder deze gegevens. **Te doen:** open in de integratie Configureren en dan Geleerde gegevens. Zet daar de kopie van gisteren of een bewaarde diagnose terug."
+    },
+    "calendrier_exceptions_muet": {
+      "title": "Je agenda reageert niet meer",
+      "description": "{nom} reageert al een paar minuten niet. De verwarming volgt nu alleen het weekprogramma, zonder je uitzonderingen (vakantie, feestdagen, gasten). **Te doen:** controleer of deze agenda in Home Assistant weer bereikbaar is. Deze waarschuwing verdwijnt zodra de agenda reageert."
+    },
+    "calendrier_programme_muet": {
+      "title": "De agenda van het programma reageert niet meer",
+      "description": "{nom} reageert al een paar minuten niet. De verwarming volgt nu alleen je agenda voor uitzonderingen, zonder het weekprogramma. **Te doen:** laad de integratie opnieuw of controleer of de lokale agenda van het programma nog bestaat. Deze waarschuwing verdwijnt zodra de agenda reageert."
+    },
+    "reglage_sous_conseil": {
+      "title": "Een instelling staat lager dan aanbevolen",
+      "description": "Deze instellingen staan lager dan de aanbevolen waarde:\n\n{liste}\n\nAlles blijft gewoon werken. **Te doen:** is het niet de bedoeling, zet de waarde dan hoger op de pagina Instellingen of op de pagina van de integratie. Deze waarschuwing verdwijnt zodra de aanbevolen waarde is bereikt."
+    },
+    "tableau_indisponible": {
+      "title": "De pagina Dooi kon niet worden gemaakt",
+      "description": "De pagina “Dooi” kon niet worden toegevoegd (dit hangt af van de versie van Home Assistant). Alles werkt: zet de entiteiten waar je wilt."
+    },
+    "redemarrage_necessaire": {
+      "title": "Herstart nodig",
+      "description": "Er is een update van de integratie geïnstalleerd. Herstart Home Assistant om die te gebruiken. Tot dan blijft de oude versie werken."
+    },
+    "ordres_radio_total": {
+      "title": "De integratie stuurt veel radiocommando's",
+      "description": "De integratie heeft het afgelopen uur {nombre} commando's naar de apparaten gestuurd. Dat belast het Zigbee-netwerk.\n\n**Te doen:** controleer of de apparaten reageren (batterijen, signaal). Op de pagina “Batterijen en signaal” van Dooi zie je welke apparaten de meeste commando's krijgen en hoe goed hun signaal is."
+    },
+    "ordres_radio_appareil": {
+      "title": "Veel commando's naar één apparaat",
+      "description": "De integratie stuurt veel commando's naar {appareil}: {nombre} in het afgelopen uur. Controleer of het reageert (batterij, signaal).\n\n**Te doen:** kijk op de pagina “Batterijen en signaal” van Dooi (batterijniveau en signaal van dit apparaat). De waarschuwing verdwijnt vanzelf als het aantal commando's weer normaal is."
+    },
+    "chauffage_arrete": {
+      "title": "De integratie draait niet meer",
+      "description": "De integratie draait niet meer: de cv-ketel is voor de veiligheid uitgezet.\n\n**Te doen:** zet de integratie weer aan bij Instellingen, Apparaten & diensten, of bedien de cv-ketel zelf."
+    },
+    "verrou_securite": {
+      "title": "De verwarming is voor de veiligheid geblokkeerd",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "De verwarming is voor de veiligheid geblokkeerd",
+            "description": "{schema}\nDe verwarming is {nombre} keer achter elkaar gestart zonder dat de temperatuur steeg (de laatste keer {quand}). Daarom is de cv-ketel uitgezet.\nControleer de cv-ketel, de kranen en de thermometers.\nIs alles in orde? Druk op “Deblokkeren”: de hoofdschakelaar van de verwarming gaat uit en weer aan.",
+            "submit": "Deblokkeren"
+          }
+        },
+        "abort": {
+          "observation": "Bij observeren wordt er niets geblokkeerd: je hoeft niets te deblokkeren.",
+          "moteur_arrete": "De verwarming is niet gestart: probeer het over een minuut opnieuw.",
+          "rearmement_echoue": "Het deblokkeren is niet gelukt: de verwarming reageerde niet op tijd of blijft geblokkeerd. Controleer de cv-ketel, de kranen en de thermometers en probeer het opnieuw.",
+          "general_eteint": "De hoofdschakelaar van de verwarming staat uit. Zet je hem weer aan, dan is de blokkering opgeheven."
+        }
+      }
+    },
+    "pause_securite": {
+      "title": "De verwarming pauzeert uit voorzorg",
+      "description": "{schema}\nToen er de laatste keer werd verwarmd, steeg de temperatuur niet: de cv-ketel blijft nog {minutes} min uit.\nDe verwarming start daarna vanzelf weer. Na drie mislukte pogingen op rij blokkeert ze en moet jij haar deblokkeren.\nJe kunt nu al de cv-ketel, de kranen en de thermometers controleren."
+    },
+    "moteur_en_erreur": {
+      "title": "Een deel van de berekening werkt niet meer",
+      "description": "Dit wordt niet meer berekend: {partie} ({nombre} fouten in minder dan een uur).\nDe rest gaat door, maar beslissingen die ervan afhangen, veranderen niet meer. Alles wat is geleerd, blijft bewaard.\nHulp nodig? Download de diagnose op de pagina van de integratie."
+    },
+    "moteur_muet": {
+      "title": "De berekening draait niet meer",
+      "description": "Er is al {minutes} min niets berekend, terwijl dat elke 5 minuten hoort te gebeuren.\nDe commando's die al zijn gestuurd, blijven gelden, maar niets past ze nog aan.\nLaad de integratie opnieuw op haar pagina. Blijft het zo, download dan de diagnose en vraag om hulp."
+    },
+    "minuterie_refusee": {
+      "title": "Het relais weigert de nooduitschakeling",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Het relais weigert de nooduitschakeling",
+            "description": "{schema}\nHet relais heeft de automatische nooduitschakeling meerdere keren geweigerd: de software van het relais is waarschijnlijk te oud.\nDe verwarming werkt, maar zonder deze beveiliging als Home Assistant stopt.\nDruk op “Uitschakelen” om de nooduitschakeling niet meer te gebruiken, of werk het relais bij en zet haar weer aan.",
+            "submit": "Uitschakelen"
+          }
+        }
+      }
+    },
+    "apprentissage_en_pause": {
+      "title": "Het leren staat al te lang gepauzeerd",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Het leren staat al te lang gepauzeerd",
+            "description": "{schema}\nDe schakelaar “Verstoorde metingen” staat al {depuis} aan: Dooi leert niets meer.\nEr wordt nu niets verwarmd, en de komende 2 uur ook niet: een goed moment om te hervatten.\nDruk op “Hervatten”.",
+            "submit": "Hervatten"
+          }
+        },
+        "abort": {
+          "moteur_arrete": "De verwarming is niet gestart: probeer het over een minuut opnieuw.",
+          "chauffe_proche": "Er wordt een kamer verwarmd, of dat gebeurt binnen 2 uur. Hervat later, als er niets meer wordt verwarmd."
+        }
+      }
+    },
+    "apprentissage_en_pause_chauffe": {
+      "title": "Het leren staat al te lang gepauzeerd",
+      "description": "{schema}\nDe schakelaar “Verstoorde metingen” staat al {depuis} aan: Dooi leert niets meer.\nEen kamer wordt verwarmd, nu of binnenkort ({quand}). Nu hervatten zou het leren verstoren.\nZet de schakelaar later uit, als er niets meer wordt verwarmd."
+    },
+    "commande_concurrente": {
+      "title": "Een automatisering gebruikt de cv-ketel of de thermostaatkranen",
+      "description": "{schema}\nDeze automatiseringen of scripts gebruiken de cv-ketel of een thermostaatkraan:\n{liste}\nSturen ze die aan, dan werken ze de integratie tegen: schakel ze uit of haal deze commando's eruit. Er wordt niets automatisch gewijzigd."
+    },
+    "fuseau_different": {
+      "title": "De tijdzone van het systeem verschilt van die van Home Assistant",
+      "description": "De tijd van het systeem ({systeme}) is niet die van je regio in Home Assistant ({ha}).\nDe integratie volgt de tijd van het systeem: er zou op de verkeerde tijden worden verwarmd.\nStel de tijdzone van het systeem in en herstart dan Home Assistant."
+    },
+    "tete_echouee": {
+      "title": "Een thermostaatkraan is niet door de test gekomen",
+      "description": "{schema}\nDe thermostaatkraan “{tete}” is niet door de test gekomen: {raison}\nZolang je dit niet hebt bevestigd, blijft “Echt aansturen” onmogelijk.\n**Te doen:** doe de test opnieuw, of kies “Configureren” en dan “Ingebruikname” om toch door te gaan."
+    },
+    "detection": {
+      "title": "Een apparaat in de kamer “{piece}” is veranderd",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Een apparaat in de kamer “{piece}” is veranderd",
+            "description": "De integratie heeft deze verandering gevonden:\n{changements}\n\nDruk op “Bijwerken” om de kamer aan te passen. Zolang je niet bevestigt, verandert er niets.",
+            "submit": "Bijwerken"
+          }
+        },
+        "abort": {
+          "piece_absente": "Deze kamer bestaat niet meer.",
+          "mise_a_jour_invalide": "Door deze wijziging zou de configuratie ongeldig worden, of zou een thermostaatkraan zijn externe sensor verliezen. Open de kamer in de integratie en configureer die opnieuw."
+        }
+      }
+    },
+    "volets_autre_pilote": {
+      "title": "Een ander systeem stuurt je rolluiken al aan",
+      "description": "{schema}\nEen ander systeem stuurt de rolluiken al aan. De integratie kijkt alleen mee: ze noteert wat ze zou hebben gedaan, maar stuurt niets aan. “Rolluiken echt aansturen” blijft uit."
+    },
+    "volets_commande_concurrente": {
+      "title": "Een automatisering stuurt ook een rolluik van Dooi aan",
+      "description": "{schema}\nDeze automatiseringen of scripts gebruiken een rolluik dat de integratie aanstuurt:\n{liste}\nSturen ze het aan, dan kunnen ze de integratie tegenwerken. Er wordt niets automatisch gewijzigd. Je kunt ze aanpassen, bijvoorbeeld door hun acties te negeren als “Rolluik in beweging” aanstaat."
+    },
+    "tete_echouee_electrique": {
+      "title": "Een radiator is niet door de test gekomen",
+      "description": "{schema}\nDe radiator “{tete}” is niet door de test gekomen: {raison}\nZolang je dit niet hebt bevestigd, blijft “Echt aansturen” onmogelijk.\n**Te doen:** doe de test opnieuw, of kies “Configureren” en dan “Ingebruikname” om toch door te gaan."
+    },
+    "commande_concurrente_electrique": {
+      "title": "Een automatisering gebruikt een radiatorrelais",
+      "description": "Deze automatiseringen of scripts gebruiken een radiatorrelais:\n{liste}\nSturen ze het aan, dan werken ze de integratie tegen: schakel ze uit of haal deze commando's eruit. Er wordt niets automatisch gewijzigd."
+    },
+    "chauffage_arrete_electrique": {
+      "title": "De integratie draait niet meer",
+      "description": "De integratie draait niet meer: de radiatoren zijn voor de veiligheid uitgezet.\n\n**Te doen:** zet de integratie weer aan bij Instellingen, Apparaten & diensten, of bedien de radiatoren zelf."
+    },
+    "tete_echouee_pac": {
+      "title": "Een unit is niet door de test gekomen",
+      "description": "{schema}\nDe unit “{tete}” is niet door de test gekomen: {raison}\nZolang je dit niet hebt bevestigd, blijft “Echt aansturen” onmogelijk.\n**Te doen:** doe de test opnieuw, of kies “Configureren” en dan “Ingebruikname” om toch door te gaan."
+    },
+    "commande_concurrente_pac": {
+      "title": "Een automatisering gebruikt een unit van de warmtepomp",
+      "description": "Deze automatiseringen of scripts gebruiken een unit:\n{liste}\nSturen ze die aan, dan werken ze Dooi tegen: schakel ze uit of haal deze commando's eruit. Er wordt niets automatisch gewijzigd."
+    },
+    "chauffage_arrete_pac": {
+      "title": "Dooi stuurt je units niet meer aan",
+      "description": "De integratie draait niet meer. Je units houden hun laatste instelling: ze blijven verwarmen of koelen.\n\n**Te doen:** zet de integratie weer aan bij Instellingen, Apparaten & diensten, of stel de units zelf in."
+    },
+    "pac_ne_suit_pas": {
+      "title": "Een unit volgt de commando's niet",
+      "description": "Het commando is twee keer verstuurd, zonder effect: {unites}.\nDooi probeert het elk uur opnieuw.\n\n**Te doen:** probeer de afstandsbediening. Reageert de unit, controleer dan de verbinding met Home Assistant en met internet. Controleer ook of er geen timer actief is in de app van de fabrikant."
+    },
+    "pac_injoignable": {
+      "title": "Een unit is al meer dan een uur onbereikbaar",
+      "description": "Home Assistant ziet deze niet meer: {unites}.\nDe laatste instelling blijft gelden. Dooi gaat verder zodra de verbinding terug is.\n\n**Te doen:** controleer de wifi en de stroom van de unit. Zijn alle units verdwenen, dan ligt het waarschijnlijk aan de verbinding van de fabrikant: kijk bij die integratie in Home Assistant."
+    },
+    "pac_modes_opposes": {
+      "title": "Twee units staan in tegengestelde standen",
+      "description": "Iemand heeft de ene unit met de hand op verwarmen gezet en een andere op koelen. Ze zitten op dezelfde buitenunit: een van de twee wacht, met een knipperend lampje.\n\n**Te doen:** zet ze in dezelfde stand, of zet een van de twee uit. Dooi wacht."
+    },
+    "pac_limite_ordres": {
+      "title": "Maximumaantal commando's voor vandaag bereikt",
+      "description": "Vandaag zijn er al {nombre} commando's naar je units gegaan. Dooi bewaart de laatste om units uit te zetten en tegen vorst te beschermen. Om middernacht gaat alles weer verder.\n\n**Te doen:** vandaag niets. Gebeurt het vaker, controleer dan of er geen timer of automatisering is die dezelfde units instelt."
+    },
+    "pac_arret_oublie": {
+      "title": "Een kamer blijft koud door een unit die met de hand is ingesteld",
+      "description": "De kamer heeft al meer dan 24 uur verwarming nodig, en deze unit heb je zelf ingesteld: {unites}.\nDooi respecteert die keuze.\n\n**Te doen:** zet de unit weer op verwarmen, of druk op **Dooi laten overnemen** op de pagina Warmtepomp. Heeft niemand iets ingesteld, zoek dan naar een timer op de afstandsbediening: het oranje lampje brandt dan."
+    },
+    "pac_vacances": {
+      "title": "De vakantiestand van de fabrikant staat aan",
+      "description": "Dooi stuurt geen commando's meer naar: {unites}.\n\n**Te doen:** zet de vakantiestand uit in de app van de fabrikant. Ben je weg, gebruik dan **Afwezig** in je programma."
+    },
+    "pac_froid_sans_effet": {
+      "title": "De airco draait zonder de kamer te koelen",
+      "description": "De temperatuur daalt al meer dan anderhalf uur niet: {unites}.\n\n**Te doen:** sluit de ramen en deuren. Controleer daarna de ventilator, en of Econo en Intelligent Eye uitstaan."
+    },
+    "pac_programmation": {
+      "title": "Een timer van de fabrikant staat aan",
+      "description": "Die stuurt dezelfde units aan als Dooi: {unites}. Dooi zou denken dat jij die wijzigingen maakt.\n\n**Te doen:** zet de timer uit in de app van de fabrikant. Je programma stel je in Dooi in."
+    },
+    "delestage_compteur_muet": {
+      "title": "De vermogensbegrenzing ziet het verbruik niet meer",
+      "description": "De meter geeft al meer dan 10 minuten geen vermogen meer door. De radiatoren volgen je programma, zonder vermogensbegrenzing.\n\n**Te doen:** controleer de meter in Home Assistant. De vermogensbegrenzing werkt weer zodra de meter terug is."
+    }
+  },
+  "exceptions": {
+    "moteur_absent": {
+      "message": "De integratie is niet ingesteld of nog niet geladen."
+    },
+    "confirmation_requise": {
+      "message": "Hiermee wis je geleerde metingen: zet “Bevestigen” aan om door te gaan."
+    },
+    "programme_calendrier_absent": {
+      "message": "De agenda van het programma bestaat nog niet. Druk opnieuw op Opslaan."
+    },
+    "programme_calendrier_refuse": {
+      "message": "Dit is niet de agenda van het programma. Om je agenda's te beschermen, schrijft Dooi er niets in."
+    },
+    "programme_calendrier_indisponible": {
+      "message": "De agenda van het programma reageert op dit moment niet. Probeer het over een minuut opnieuw of laad de integratie opnieuw."
+    },
+    "programme_creation_impossible": {
+      "message": "De agenda kon niet worden gemaakt. Controleer of de integratie “Lokale agenda” beschikbaar is en probeer het opnieuw."
+    },
+    "programme_zone_inconnue": {
+      "message": "De zone {zone} bestaat niet. Kies een zone uit de lijst."
+    },
+    "programme_grille_invalide": {
+      "message": "Het programma klopt niet: {detail} Open de pagina Programma opnieuw en begin opnieuw."
+    },
+    "volets_autre_pilote": {
+      "message": "Een ander systeem stuurt je rolluiken al aan: “Echt aansturen” blijft uit."
+    },
+    "pilotage_reel_autre_moteur": {
+      "message": "Een ander verwarmingssysteem is actief: stop het voordat je “Echt aansturen” aanzet."
+    },
+    "radiateur_observation": {
+      "message": "Bij observeren wordt er niets aangestuurd: ga over op simulatie om deze radiator te bedienen."
+    },
+    "radiateur_indisponible": {
+      "message": "Het relais van deze radiator reageert niet: het commando is niet verstuurd."
+    },
+    "fonction_inconnue": {
+      "message": "Deze functie bestaat niet: {cle}."
+    },
+    "fonction_indisponible": {
+      "message": "{fonction} bestaat niet voor jouw type verwarming."
+    },
+    "fonction_gaz_sans_capteur": {
+      "message": "Er is geen GrDF Gazpar-sensor gevonden. Installeer de integratie GrDF Gazpar via de Marketplace van Home Assistant (Instellingen, Marketplace), voeg je GRDF-account toe en begin opnieuw."
+    },
+    "fonction_gaz_choix": {
+      "message": "Er zijn meerdere gassensoren gevonden: kies de jouwe in de lijst en begin opnieuw."
+    },
+    "fonction_gaz_prix": {
+      "message": "Vul de prijs per kWh in, tussen {mini} en {maxi} euro, zonder vaste kosten."
+    },
+    "fonction_gaz_debut": {
+      "message": "Het begin van de gasdag moet tussen 0 en 23 uur liggen."
+    },
+    "fonction_volets_sans_fenetre": {
+      "message": "Geen enkel raam heeft een rolluik. Open de pagina van de integratie, kies de kamer en dan de ramen, en geef bij elk raam het rolluik op."
+    },
+    "fonction_humidite_sans_capteur": {
+      "message": "Geen enkele kamer heeft een vochtigheidssensor. Open de pagina van de integratie, kies de kamer en geef de sensor op."
+    },
+    "fonction_exterieur_choix": {
+      "message": "Kies een buitenthermometer in de lijst. De thermometer van een kamer kan niet."
+    },
+    "fonction_notifications_choix": {
+      "message": "Kies minstens één apparaat in de lijst om meldingen naartoe te sturen."
+    },
+    "fonction_configuration_invalide": {
+      "message": "{fonction} kan niet aan met de huidige configuratie. Controleer de configuratie van de integratie."
+    },
+    "volets_aucun_choisi_interrupteur": {
+      "message": "Kies eerst welke rolluiken Dooi mag aansturen: Configureren, dan Rolluiken."
+    },
+    "unite_observation": {
+      "message": "Bij observeren wordt er niets aangestuurd: ga over op simulatie."
+    },
+    "clim_sans_unite": {
+      "message": "Geen enkele unit meldt aan Home Assistant dat die kan koelen. Controleer of ze reageren en probeer het opnieuw."
+    },
+    "fonction_presence_sans_appareil": {
+      "message": "Kies eerst een sensor of een apparaat: Configureren, dan Aanwezigheid."
+    },
+    "fonction_delestage_a_regler": {
+      "message": "Kies eerst de meter en het maximale vermogen: Configureren, dan Vermogensbegrenzing."
+    },
+    "heure_prevision": {
+      "message": "De voorspelling komt tussen 17:00 en 23:00. Kies een tijd daartussen."
+    }
+  }
+}

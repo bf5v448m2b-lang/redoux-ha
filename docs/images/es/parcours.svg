@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" font-family="sans-serif">
+<title>Del material al control real</title>
+<desc>Siete etapas en orden: comprar y colocar el material, instalar la integración, responder al asistente (15 minutos), ajustar la semana, dejar simular (3 días), hacer las pruebas, pasar al control real.</desc>
+<rect x="0" y="0" width="360" height="450" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Del material al control real</text>
+<rect x="14" y="52" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<circle cx="40" cy="74" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="40" y="79" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">1</text>
+<text x="62" y="72" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Comprar y colocar el material</text>
+<text x="62" y="89" font-size="13" text-anchor="start" fill="#222">a tu ritmo</text>
+<line x1="40" y1="96" x2="40" y2="108" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<rect x="14" y="109" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<circle cx="40" cy="131" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="40" y="136" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">2</text>
+<text x="62" y="129" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Instalar la integración</text>
+<text x="62" y="146" font-size="13" text-anchor="start" fill="#222">unos minutos</text>
+<line x1="40" y1="153" x2="40" y2="165" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<rect x="14" y="166" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<circle cx="40" cy="188" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="40" y="193" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">3</text>
+<text x="62" y="186" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Responder al asistente</text>
+<text x="62" y="203" font-size="13" text-anchor="start" fill="#222">15 minutos</text>
+<line x1="40" y1="210" x2="40" y2="222" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<rect x="14" y="223" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<circle cx="40" cy="245" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="40" y="250" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">4</text>
+<text x="62" y="243" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Ajustar la semana</text>
+<text x="62" y="260" font-size="13" text-anchor="start" fill="#222">unos minutos</text>
+<line x1="40" y1="267" x2="40" y2="279" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<rect x="14" y="280" width="332" height="44" rx="12" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<circle cx="40" cy="302" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="40" y="307" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">5</text>
+<text x="62" y="300" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Dejar que simule</text>
+<text x="62" y="317" font-size="13" text-anchor="start" fill="#222">3 días</text>
+<line x1="40" y1="324" x2="40" y2="336" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<rect x="14" y="337" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<circle cx="40" cy="359" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="40" y="364" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">6</text>
+<text x="62" y="357" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Hacer las pruebas</text>
+<text x="62" y="374" font-size="13" text-anchor="start" fill="#222">en casa</text>
+<line x1="40" y1="381" x2="40" y2="393" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+<rect x="14" y="394" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<circle cx="40" cy="416" r="13" fill="#2F7FC1" stroke="#2F7FC1" stroke-width="1"/>
+<text x="40" y="421" font-size="15" text-anchor="middle" fill="#FFFFFF" font-weight="bold">7</text>
+<text x="62" y="414" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Pasar al control real</text>
+<text x="62" y="431" font-size="13" text-anchor="start" fill="#222">cuando todo está listo</text>
+</svg>

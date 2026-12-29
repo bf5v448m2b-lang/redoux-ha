@@ -91,13 +91,13 @@ async def etape_memoire(flux, user_input=None):
 def _menu(flux, etat, erreurs=None):
     options = []
     libelles = {"telecharger": "Sauvegarder (télécharger)", "fichier": "Restaurer depuis un fichier",
-                "veille": "Restaurer la copie de la veille", "pyscript": "Reprendre depuis l'ancien chauffage",
+                "veille": "Restaurer la copie de la veille", "pyscript": "Reprendre depuis l'ancien système de chauffage",
                 "retour": "Retour"}
     for a in PHASES_ACTIONS:
         options.append(selector.SelectOptionDict(value=a, label=libelles[a]))
     champs = {vol.Required("action", default="telecharger"): selector.SelectSelector(
         selector.SelectSelectorConfig(options=options, mode=selector.SelectSelectorMode.LIST))}
-    return _ecran(flux, etat, "Mémoire du chauffage",
+    return _ecran(flux, etat, "Mémoire apprise",
                   "La mémoire contient ce que le chauffage a appris de votre maison. Elle n'est jamais effacée : "
                   "toute restauration archive d'abord l'ancienne.", champs, erreurs, schemas.image("memoire"))
 
@@ -175,7 +175,7 @@ async def _pyscript(flux, etat):
     except ErreurImport:
         return _menu(flux, etat, {"base": "moteur_pyscript_incompatible"})
     # Reprise de l'ancien moteur : le compte des 7 jours avant la prise de main du modèle de l'émetteur repart d'aujourd'hui.
-    return await _proposer(flux, etat, transfert_memoire.repartir_compte_jours(memoire), "de l'ancien chauffage")
+    return await _proposer(flux, etat, transfert_memoire.repartir_compte_jours(memoire), "de l'ancien système de chauffage")
 
 
 async def _proposer(flux, etat, memoire, source):
@@ -222,7 +222,7 @@ def appareils_connus(entry):
 
 
 async def _rapprocher_appareils(flux, etat, user_input):
-    """Écran « Appareils à rapprocher » : un appareil du suivi des piles sans équivalent par écran, la proposition (par
+    """Écran « Appareils à faire correspondre » : un appareil du suivi des piles sans équivalent par écran, la proposition (par
     pièce et par rang, puis par nom) est présélectionnée ; puis renommage des clés d'appareils."""
     connus = appareils_connus(flux.config_entry)
     choix = etat["appareils_choix"]
@@ -251,14 +251,13 @@ async def _rapprocher_appareils(flux, etat, user_input):
     champs = {vol.Required("appareil_correspond", default=defaut): selector.SelectSelector(
         selector.SelectSelectorConfig(options=options, mode=selector.SelectSelectorMode.LIST))}
     nom = etat["appareils_libelles"].get(courant) or courant.replace("_", " ")
-    texte = ("Le suivi des piles de la mémoire contient « %s », qui n'existe pas sous ce nom dans votre configuration. "
-             "Avec quel appareil correspond-il ? Un choix est déjà proposé d'après la pièce et le nom. "
-             "(appareil %d sur %d)" % (nom, len(choix) + 1, len(inconnus)))
-    return _ecran(flux, etat, "Appareils à rapprocher", texte, champs)
+    texte = (("Le suivi des piles de la mémoire contient « %s », qui n'existe pas sous ce nom dans votre configuration. À quel "
+              "appareil correspond-il ? Un choix est déjà proposé d'après la pièce et le nom. (appareil %d sur %d)") % (nom, len(choix) + 1, len(inconnus)))
+    return _ecran(flux, etat, "Appareils à faire correspondre", texte, champs)
 
 
 async def _rapprocher(flux, etat, user_input):
-    """Écran « Pièces à rapprocher » : une pièce inconnue de la mémoire par écran, puis renommage des clés."""
+    """Écran « Pièces à faire correspondre » : une pièce inconnue de la mémoire par écran, puis renommage des clés."""
     connues = pieces_connues(flux.config_entry)
     choix = etat["rapprochements"]
     if user_input is not None:
@@ -282,7 +281,7 @@ async def _rapprocher(flux, etat, user_input):
         selector.SelectSelectorConfig(options=options, mode=selector.SelectSelectorMode.LIST))}
     texte = ("La mémoire contient une pièce nommée « %s », qui n'existe pas dans votre configuration. "
              "À quelle pièce correspond-elle ? (pièce %d sur %d)" % (courante, len(choix) + 1, len(etat["inconnues"])))
-    return _ecran(flux, etat, "Pièces à rapprocher", texte, champs)
+    return _ecran(flux, etat, "Pièces à faire correspondre", texte, champs)
 
 
 async def _confirmer(flux, etat, user_input):

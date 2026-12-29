@@ -6,6 +6,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
 from . import decouverte, flux_pur, schemas
+from .ecrans_traduits import EcransTraduits
 from .const import DOMAIN
 from .schemas_flux import construire_schema, erreurs_vers_formulaire
 
@@ -115,7 +116,7 @@ def activer_retour(classe):
     return classe
 
 
-class FormulaireMixin:
+class FormulaireMixin(EcransTraduits):
     """Affichage d'un formulaire décrit par `flux_pur` (champs, erreurs rattachées, textes d'aide)."""
 
     SCHEMAS_ECRAN = None          # table propre au flux (écran -> schéma) ; sinon `schemas.SCHEMA_ECRAN`
@@ -218,7 +219,7 @@ def lire_fichier_importe(hass_executor_args):
     except Exception as erreur:        # fichier absent, encodage ou YAML illisible : message simple
         return None, str(erreur)[:120]
     if not isinstance(brut, dict):
-        return None, "le fichier ne contient pas une fiche"
+        return None, "le fichier ne contient pas une configuration de chauffage"
     return brut, None
 
 

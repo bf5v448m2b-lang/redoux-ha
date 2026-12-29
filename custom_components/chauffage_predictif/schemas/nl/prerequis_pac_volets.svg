@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" role="img" font-family="sans-serif">
+<title>Wat je nodig hebt</title>
+<desc>Altijd nodig: een Zigbee-stick en een thermometer per kamer. Voor een lucht-luchtwarmtepomp heb je units nodig die met Home Assistant zijn verbonden, en in elke kamer een thermometer naast die van de unit. Rolluiken die Dooi aanstuurt, moeten in Home Assistant staan en hun stand melden.</desc>
+<rect x="0" y="0" width="360" height="380" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Wat je nodig hebt</text>
+<rect x="16" y="46" width="328" height="52" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="68" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Altijd nodig: een Zigbee-stick</text>
+<text x="180" y="88" font-size="14" text-anchor="middle" fill="#222">en een thermometer per kamer</text>
+<rect x="16" y="112" width="158" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="95" y="138" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Warmte-</text>
+<text x="95" y="157" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">pomp</text>
+<rect x="26" y="180" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="95.0" y="214.0" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Units verbonden</text>
+<text x="95.0" y="234.0" font-size="14" text-anchor="middle" fill="#222">Home Assistant</text>
+<rect x="26" y="270" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="95.0" y="304.0" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Thermometer</text>
+<text x="95.0" y="324.0" font-size="14" text-anchor="middle" fill="#222">in de kamer</text>
+<rect x="186" y="112" width="158" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="265" y="138" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Rolluiken</text>
+<text x="265" y="157" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">aangestuurd</text>
+<rect x="196" y="180" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="265.0" y="214.0" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Rolluiken in</text>
+<text x="265.0" y="234.0" font-size="14" text-anchor="middle" fill="#222">Home Assistant</text>
+<rect x="196" y="270" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="265.0" y="304.0" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Stand</text>
+<text x="265.0" y="324.0" font-size="14" text-anchor="middle" fill="#222">gemeld</text>
+</svg>

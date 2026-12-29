@@ -21,7 +21,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.loader import async_get_integration
 from homeassistant.util import dt as dt_util
 
-from . import const, descriptions, pac, pac_pur, reparations
+from . import const, descriptions, messages_ha, pac, pac_pur, reparations
 from .const import CLE_MODE, CLE_SANS_RECHARGEMENT, DOMAIN, MODE_ACTIF
 from .entite import pieces_de
 
@@ -119,7 +119,7 @@ class PilotePac:
         if self.moteur.observation:
             return "observation seule"
         if descriptions.autre_moteur_recent(self.hass):
-            return "un autre chauffage est en service"
+            return "un autre système de chauffage est en service"
         if str(self.moteur.valeur(NOM_PILOTAGE_REEL)) != "on":
             return "simulation : le pilotage réel est éteint"
         return ""
@@ -447,9 +447,9 @@ class PilotePac:
         etats = self.etats()
         lignes = "\n".join("- %s : %s" % (u.nom, pac.texte_etat(etats[u.entite]["mode"], etats[u.entite]["consigne"])) for u in self.unites)
         pac_pur.journaliser(self.memoire, maintenant, "Fin du pilotage réel : vos unités restent dans leur état")
-        persistent_notification.async_create(
+        messages_ha.afficher(
             self.hass, "Redoux ne commande plus vos unités. Elles restent dans leur état :\n%s\n\nRéglez-les vous-même si besoin."
-            % lignes, title=const.TITRE, notification_id=NOTIFICATION_ARRET)
+            % lignes, const.TITRE, NOTIFICATION_ARRET)
 
     # ------------------------------------------------------------------ apprentissage du moteur
     def _proteger_apprentissage(self, zones, reel, maintenant):

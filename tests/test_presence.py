@@ -140,7 +140,7 @@ check(m.fin() is None, "zone sans programme : rien ne se déclenche")
 absent = semaine() + [ev("Z1", "Absent", a(0), a(48))]
 m = Maison(absent).jusqu(10)
 m.geste()
-check(m.fin() is None, "absence au programme : un voisin qui passe ne lance pas le chauffage")
+check(m.fin() is None, "absence prévue : un voisin qui passe ne lance pas le chauffage")
 m = Maison(absent, {"meme_absent": True}).jusqu(10)
 m.geste()
 m.jusqu(15)

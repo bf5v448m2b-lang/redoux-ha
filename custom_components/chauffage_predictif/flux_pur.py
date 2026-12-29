@@ -439,10 +439,10 @@ def f_pac_regroupement(unites, groupes=None):
 def texte_trouve(electrique, unites=False):
     """Phrase de l'écran d'une pièce : ce que l'intégration retrouve seule."""
     if unites:
-        return "son thermomètre est retrouvé seul. Vérifiez les unités de la pièce."
+        return "son thermomètre est trouvé automatiquement. Vérifiez les unités de la pièce."
     if electrique:
-        return "son thermomètre est retrouvé seul. Indiquez les relais de ses radiateurs."
-    return "son thermomètre et ses têtes sont retrouvés seuls."
+        return "son thermomètre est trouvé automatiquement. Indiquez les relais de ses radiateurs."
+    return "son thermomètre et ses têtes sont trouvés automatiquement."
 
 
 def f_zones_choix():
@@ -546,8 +546,8 @@ def pieces_avec_tetes_rattachees(base, zones, rattaches):
 
 MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
            "décembre"]
-PHRASE_REPRISE_PYSCRIPT = ("Vous pourrez aussi reprendre la mémoire de votre ancien chauffage après l'installation "
-                           "(Configurer, Mémoire apprise).")
+PHRASE_REPRISE_PYSCRIPT = (("Vous pourrez aussi reprendre la mémoire de votre ancien système de chauffage après l'installation (Configurer, "
+                            "Mémoire apprise)."))
 
 
 def date_lisible(instant):
@@ -590,10 +590,8 @@ def texte_suivie_par(suivantes):
     if not noms:
         return ""
     if len(noms) == 1:
-        sujet, verbe = noms[0], "suit"
-    else:
-        sujet, verbe = ", ".join(noms[:-1]) + " et " + noms[-1], "suivent"
-    return "\n\n%s %s cette pièce : rien à régler ici." % (sujet, verbe)
+        return "\n\n%s suit cette pièce : rien à régler ici." % noms[0]
+    return "\n\n%s et %s suivent cette pièce : rien à régler ici." % (", ".join(noms[:-1]), noms[-1])
 
 
 def texte_fenetres_enregistrees(nombre):
@@ -976,7 +974,7 @@ def constat_tetes(commun):
     """Constat affiché sur l'écran « Têtes » (une phrase)."""
     role = "la tête reçoit une température cible" if commun["role"] == "consigne" else "la tête s'ouvre ou se ferme"
     conf = ("les têtes indiquent si elles chauffent" if commun["confirmation"] == "hvac_action"
-            else "la confirmation d'ouverture n'est pas possible (sécurité réduite)")
+            else "les têtes ne disent pas si elles chauffent (sécurité réduite)")
     return "Trouvé : %s ; %s." % (role, conf)
 
 

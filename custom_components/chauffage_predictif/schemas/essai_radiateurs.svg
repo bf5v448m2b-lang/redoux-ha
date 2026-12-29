@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="360" height="460" role="img" font-family="sans-serif">
 <title>Essai des radiateurs</title>
-<desc>On allume le radiateur : Home Assistant ferme le relais. Le relais doit répondre en moins de 3 minutes, puis on le remet dans son état d'origine. Restez près des radiateurs.</desc>
+<desc>Home Assistant allume le relais, qui met le radiateur en marche. Le relais doit répondre en moins de 3 minutes, puis on le remet dans son état d'origine. Restez près des radiateurs.</desc>
 <rect x="0" y="0" width="360" height="460" rx="14" fill="#F7F7F5"/>
 <text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Essai des radiateurs</text>
 <rect x="16" y="52" width="328" height="92" rx="12" fill="#FFFFFF" stroke="#E8833A" stroke-width="2"/>
 <circle cx="44" cy="80" r="13" fill="#E8833A" stroke="#E8833A" stroke-width="1"/>
 <text x="44" y="85" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">1</text>
 <text x="66" y="86" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Allumer le radiateur</text>
-<text x="36" y="110" font-size="14" text-anchor="start" fill="#222">Home Assistant ferme</text>
+<text x="36" y="110" font-size="14" text-anchor="start" fill="#222">Home Assistant allume</text>
 <text x="36" y="128" font-size="14" text-anchor="start" fill="#222">le relais</text>
 <g transform="translate(300 98) scale(0.85)"><rect x="-24" y="-15" width="48" height="30" rx="5" fill="#FFFFFF" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-13" cy="5" r="3.5" fill="#333" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="5" r="3.5" fill="#333" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="-13" y1="5" x2="9" y2="-8" stroke="#E8833A" stroke-width="4" stroke-linecap="round"/></g>
 <line x1="180" y1="144" x2="180.0" y2="149.0" stroke="#333" stroke-width="3" stroke-linecap="round"/>

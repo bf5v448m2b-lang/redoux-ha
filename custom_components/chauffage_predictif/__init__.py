@@ -6,7 +6,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
-from . import carte_grille, delestage_ha, descriptions, file_radio_ha, moteur_ha, pac_ha, presence_ha, programme, radiateurs_electriques, reparations, schemas, services_ha, signal_ha, tableau, version_code, volets_ha
+from . import aeration_ha, carte_grille, delestage_ha, descriptions, file_radio_ha, langues, messages_ha, moteur_ha, pac_ha, presence_ha, programme, radiateurs_electriques, reparations, schemas, services_ha, signal_ha, tableau, version_code, volets_ha
 from .const import (ANCIEN_TITRE, CLE_CHANGEMENT_FONCTION, CLE_RECHARGEMENT, CLE_SANS_RECHARGEMENT, DOMAIN, PLATEFORMES,
                     TITRE)
 from .moteur_ha import MoteurConfigEntry, MoteurHA
@@ -34,6 +34,7 @@ def plateformes_de(entry):
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Services du domaine (déclarés une seule fois ; ils s'adressent à l'entrée chargée)."""
+    await langues.preparer(hass, DOMAIN)              # textes composés par le code, dans la langue de Home Assistant
     services_ha.enregistrer(hass)
     # S2 : les schémas illustrés (fichiers SVG) sont servis par le serveur web de HA ; sans serveur, rien à faire.
     await schemas.async_enregistrer(hass)
@@ -49,6 +50,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 async def async_setup_entry(hass: HomeAssistant, entry: MoteurConfigEntry) -> bool:
     if entry.title == ANCIEN_TITRE:                   # installé avant le nouveau nom ; aucune écoute posée : pas de rechargement
         hass.config_entries.async_update_entry(entry, title=TITRE)
+    await langues.preparer(hass, DOMAIN)
     hass.data.get(CLE_RECHARGEMENT, set()).discard(entry.entry_id)     # un rechargement non déchargé ne bloque pas le suivant
     hass.data.pop(CLE_CHANGEMENT_FONCTION, None)      # le changement de fonction demandé depuis le panneau est pris en compte
     moteur = MoteurHA(hass, entry)
@@ -68,11 +70,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoteurConfigEntry) -> bo
 async def _installer(hass: HomeAssistant, entry: MoteurConfigEntry, moteur: MoteurHA) -> bool:
     moteur.presence = presence_ha.PilotePresence(hass, entry, moteur)      # Confort temporaire : complète le programme lu par le moteur
     await moteur.presence.async_charger()
+    moteur.messages = messages_ha.PiloteMessages(hass, entry)             # avant le démarrage : le moteur peut prévenir dès son premier passage
+    await moteur.messages.async_charger()
     await moteur.async_demarrer()
     entry.runtime_data = moteur
     await moteur.presence.async_demarrer()
     moteur.volets = volets_ha.creer(hass, entry, moteur)     # pilotage des volets (entités créées si l'option est cochée)
     await moteur.volets.async_demarrer()                     # mémoire lue avant les entités ; déclencheurs si actif
+    moteur.aeration = aeration_ha.PiloteAeration(hass, entry, moteur)         # fenêtres à ouvrir, et saison affichée
+    await moteur.aeration.async_demarrer()
     moteur.pac = pac_ha.creer(hass, entry, moteur)           # pilote de la pompe à chaleur air/air (None pour les autres types)
     if moteur.pac is not None:
         await moteur.pac.async_demarrer()

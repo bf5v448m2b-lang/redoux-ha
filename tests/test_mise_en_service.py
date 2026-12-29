@@ -79,7 +79,7 @@ check("1 h" in " ".join(e["reste_a_faire"]), "reste annoncé : 1 h")
 e = mes.etat(o, T0 + dt.timedelta(hours=72), TETES)
 check(e["etape"] == "pret", "72 h : prêt")
 e = mes.etat(o, T0 + dt.timedelta(hours=72), TETES, autre_moteur=True)
-check(e["etape"] == "a_completer" and "Arrêtez l'autre chauffage avant le pilotage réel." in e["reste_a_faire"],
+check(e["etape"] == "a_completer" and "Arrêtez l'autre système de chauffage avant le pilotage réel." in e["reste_a_faire"],
       "autre moteur : pas de pilotage réel, phrase dans « reste à faire »")
 e = mes.etat(o, T0 + dt.timedelta(hours=30), TETES, autre_moteur=True)
 check(e["etape"] == "simulation" and "encore 42 h" in " ".join(e["reste_a_faire"]),
@@ -137,7 +137,7 @@ print("--- Radiateurs électriques ---")
 elec = {"mode": "actif", "type_chauffage": "electrique", "emetteur": "radiateurs", "chaudiere": {"commande": "aucune"}}
 check(mes.cases_requises(elec) == ["relais_radiateurs"], "électrique : la case des relais des radiateurs")
 phrases = " ".join(p for p in mes.etat(elec, tetes=[{"entite": "climate.a", "nom": "radiateur du séjour"}])["reste_a_faire"])
-check("relais des radiateurs" in phrases and "Essai des radiateurs" in phrases and "tête" not in phrases.lower(),
+check("Relais des radiateurs" in phrases and "Essai des radiateurs" in phrases and "tête" not in phrases.lower(),
       "électrique : reste à faire sans tête")
 elec_ok = mes.appliquer(elec, {"relais_radiateurs": True}, None, [])
 check(elec_ok["mise_en_service"]["relais_radiateurs"] is True and "relais_radiateurs" not in
@@ -148,10 +148,10 @@ check("relais_radiateurs" in t["options"]["step"]["mise_en_service_electrique"][
 
 print("--- Semaine non enregistrée ---")
 e = mes.etat(opts(tous_reussis), APRES, TETES, False, ["Jour"])
-check(e["reste_a_faire"] == ["Enregistrez la semaine de Jour dans l'onglet Programme."], "une zone : ligne « Enregistrez la semaine »")
+check(e["reste_a_faire"] == ["Enregistrez la semaine de Jour dans la page Programme."], "une zone : ligne « Enregistrez la semaine »")
 check(e["etape"] == "pret" and mes.liste_validee(opts(tous_reussis), APRES, TETES), "la ligne ne bloque ni l'étape ni la liste validée")
 e = mes.etat(opts(tous_reussis), APRES, TETES, False, ["Jour", "Nuit", "Cuisine"])
-check(e["reste_a_faire"] == ["Enregistrez la semaine de Jour, Nuit et Cuisine dans l'onglet Programme."], "plusieurs zones nommées")
+check(e["reste_a_faire"] == ["Enregistrez la semaine de Jour, Nuit et Cuisine dans la page Programme."], "plusieurs zones nommées")
 e = mes.etat(opts(tous_reussis, mode="observation"), APRES, TETES, False, ["Jour"])
 check(e["etape"] == "observation" and len(e["reste_a_faire"]) == 2 and "Programme" in e["reste_a_faire"][1], "ajoutée aussi en observation")
 check(mes.etat(opts(tous_reussis), APRES, TETES, False, [])["reste_a_faire"] == [], "toutes enregistrées : rien à dire")

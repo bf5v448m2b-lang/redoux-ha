@@ -26,7 +26,7 @@ from homeassistant.helpers.start import async_at_started
 from homeassistant.util import dt as dt_util
 from homeassistant.util.async_ import run_callback_threadsafe
 
-from . import decalage_tetes, decalage_tetes_ha, decisions, file_radio_ha, programme, reparations, version_code
+from . import decalage_tetes, decalage_tetes_ha, decisions, file_radio_ha, messages_ha, programme, reparations, version_code
 from .const import (BOUTON_RECALCULER, CLE_MODE, DELAI_APPEL_S, DOMAIN, ATTENTE_DECHARGEMENT_S, ETATS_SUIVI, MODE_ACTIF,
                     MODE_OBSERVATION, SEUIL_CALCUL_LONG_S, SERVICES_MOTEUR, TAILLE_JOURNAL_ERREURS)
 from .memoire import Memoire
@@ -169,6 +169,8 @@ class MoteurHA:
         self.decalages = decalage_tetes_ha.creer(hass, entry, self)     # décalage des têtes appris (Store dédié)
         self.pac = None                             # pilote de la pompe à chaleur air/air (posé par `__init__._installer`)
         self.presence = None                        # présence et Confort temporaire (posé par `__init__._installer`)
+        self.aeration = None                        # conseils d'aération et saison affichée (idem)
+        self.messages = None                        # réglages des messages du téléphone (idem)
         self.delestage = None                       # délestage des radiateurs électriques (idem ; None pour les autres types)
         self.commandes_retenues = decisions.Anneau()
         self.pilotage_reel_coupe_autre_moteur = False   # pilotage réel éteint car un autre moteur est réapparu
@@ -513,6 +515,11 @@ class MoteurHA:
             self.commandes_retenues.ajouter(decisions.entree_commande(self.horloge(), domaine, service, donnees))
             _LOGGER.debug("observation : commande retenue %s.%s", domaine, service)
             return None
+        if self.messages is not None:                                # téléphone : aucun, normal, urgent, ou plus tard
+            donnees = self.messages.traiter(domaine, service, donnees)
+            if donnees is None:
+                return None
+        donnees = messages_ha.traduits(self.hass, domaine, donnees)
         if self._dans_la_boucle():
             raise RuntimeError("appel de service du moteur depuis la boucle de HA")
         programme_cal = None

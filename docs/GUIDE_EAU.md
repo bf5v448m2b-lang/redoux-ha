@@ -29,7 +29,7 @@ Redoux commande votre chauffage. Il ne remplace pas les sécurités de votre ins
 Vous installez et utilisez cette intégration sous votre responsabilité, sans garantie. En cas de doute sur votre chaudière, demandez conseil à un chauffagiste.
 
 - Branchez le relais à la place du thermostat d'ambiance, sur l'entrée prévue par le fabricant (contact sec). Jamais sur l'alimentation électrique de la chaudière.
-- Choisissez un relais qui reste ouvert au retour du courant.
+- Choisissez un relais qui reste éteint (contact ouvert) au retour du courant.
 - Plancher chauffant : eau de départ limitée vers 35 °C, sur la chaudière ou par une vanne de mélange. Remettez le thermostat de sécurité du plancher en série avec le relais.
 - Laissez la chaudière régler sa température d'eau et ses sécurités. Pas de marche forcée manuelle pendant le pilotage.
 - Un circulateur qui pompe contre des vannes toutes fermées s'use et peut chauffer. Il faut une soupape de dérivation (by-pass) ou un radiateur sans tête, sauf si la chaudière arrête sa pompe d'elle-même.
@@ -42,7 +42,7 @@ Dans **Paramètres, Marketplace**, ajoutez le dépôt depuis un lien : `https://
 
 ## 3. Répondre à l'assistant
 
-**Paramètres, Appareils et services, Ajouter une intégration**, « Redoux » : 15 minutes. Chaque écran permet de revenir en arrière.
+**Paramètres, Appareils et services, Ajouter une intégration**, « Warm Spell (Redoux) » : 15 minutes. Chaque écran permet de revenir en arrière.
 
 Certains écrans expliquent : lisez, puis validez. Sur ceux-ci, vous avez un choix à faire :
 
@@ -57,19 +57,19 @@ Certains écrans expliquent : lisez, puis validez. Sur ceux-ci, vous avez un cho
 9. « Pièce 1 sur N », puis les suivantes : nom, thermomètre, têtes, fenêtres.
 10. « Vos zones de chauffage » : prenez **Une zone pour toutes les pièces** si l'horaire est le même partout.
 11. « Calendrier des exceptions » : **Créer un calendrier « Chauffage » pour vos exceptions (recommandé)**.
-12. « Options » : gardez les choix proposés. Tout se change ensuite dans l'onglet **Fonctions**.
+12. « Options » : gardez les choix proposés. Tout se change ensuite dans la page **Fonctions**.
 
-![Le relais ferme le contact qui met la chaudière en marche](../custom_components/chauffage_predictif/schemas/chaudiere.svg)
+![Le relais allumé ferme son contact et la chaudière se met en marche](../custom_components/chauffage_predictif/schemas/chaudiere.svg)
 
-C'est bon quand **Chauffage** apparaît dans la barre latérale.
+C'est bon quand **Redoux** apparaît dans la barre latérale.
 
 ## 4. Régler la semaine
 
-1. Ouvrez **Chauffage** dans la barre latérale, onglet **Programme**. Une semaine est déjà proposée.
+1. Ouvrez **Redoux** dans la barre latérale, page **Programme**. Une semaine est déjà proposée.
 2. Touchez les demi-heures où vous voulez avoir chaud, ou glissez dessus. Orange : Confort. Le reste : Éco.
 3. Appuyez sur **Enregistrer**. Sans cela, la maison reste en hors-gel.
 
-C'est bon quand « Où en êtes-vous ? », dans l'onglet **Maison**, ne vous demande plus d'enregistrer la semaine.
+C'est bon quand « Où en êtes-vous ? », dans la page **Accueil**, ne vous demande plus d'enregistrer la semaine.
 
 ## 5. Laissez simuler 3 jours
 
@@ -85,25 +85,25 @@ Sur la page de l'intégration, ouvrez **Configurer**, puis **Mode de marche**, e
 
 Sur place, dans une maison chauffée.
 
-1. Relais ouvert, une tête ouverte : la chaudière ne chauffe pas.
-2. Relais fermé, une tête ouverte : la chaudière démarre en quelques minutes et le tuyau de la pièce devient chaud.
-3. Juste après une chauffe, relais ouvert et toutes les têtes fermées : si le circulateur tourne encore plus de quelques minutes, vérifiez que l'eau peut passer (by-pass ou radiateur sans tête).
-4. Coupez le courant du relais puis remettez-le : il doit revenir ouvert.
+1. Relais éteint (contact ouvert), une tête ouverte : la chaudière ne chauffe pas.
+2. Relais allumé (contact fermé), une tête ouverte : la chaudière démarre en quelques minutes et le tuyau de la pièce devient chaud.
+3. Juste après une chauffe, relais éteint et toutes les têtes fermées : si le circulateur tourne encore au bout de quelques minutes, vérifiez que l'eau peut passer (by-pass ou radiateur sans tête).
+4. Coupez le courant du relais puis remettez-le : le relais doit rester éteint.
 5. Plancher : pendant une chauffe, l'eau de départ ne dépasse pas la limite réglée.
-6. Si votre relais a une minuterie interne, activez la coupure de secours du relais (Configurer, Chaudière), puis arrêtez Home Assistant pendant une chauffe : le relais doit s'ouvrir seul dans le délai réglé.
+6. Si votre relais a une minuterie interne, activez la coupure de secours du relais (Configurer, Chaudière), puis arrêtez Home Assistant pendant une chauffe : le relais doit s'éteindre seul dans le délai réglé.
 
 L'essai des têtes se fait ensuite depuis Configurer, Essai des têtes. Cochez **Je suis près des radiateurs et je peux les toucher**, choisissez les têtes, validez. Chacune doit chauffer en moins de 3 minutes, puis se refermer.
 
 ![On ouvre la tête, elle doit chauffer en moins de 3 minutes, puis on la remet dans son état d'origine](../custom_components/chauffage_predictif/schemas/essai_tetes.svg)
 
-Puis vérifiez 30 minutes qu'aucune tête ne se referme seule, radiateur chaud. Ne faites pas cet essai dans une maison froide. Avec un décalage de −6 °C, une tête à 11 °C croit être à 5 °C et ne se ferme plus.
+Puis, pendant 30 minutes, vérifiez qu'aucune tête ne se referme seule quand le radiateur est chaud. Ne faites pas cet essai dans une maison froide : avec un décalage de température de −6 °C, une tête à 11 °C croit être à 5 °C et ne se ferme plus.
 
 ## 7. Passer en pilotage réel
 
 Arrêtez d'abord votre ancien système.
 
-1. **Configurer**, **Mise en service** : l'essai et les 3 jours sont mesurés. Cochez le reste seulement si c'est vrai.
-2. Onglet **Maison** : allumez **Pilotage réel**.
+1. **Configurer**, **Mise en service** : l'essai et les 3 jours sont vérifiés automatiquement. Cochez le reste seulement si c'est vrai.
+2. Page **Réglages** : allumez **Pilotage réel**.
 
 ![Quatre conditions avant le pilotage réel](../custom_components/chauffage_predictif/schemas/mise_en_service.svg)
 

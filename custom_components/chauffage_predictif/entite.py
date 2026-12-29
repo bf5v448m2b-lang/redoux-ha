@@ -12,7 +12,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo, Entity
 from homeassistant.helpers.event import async_call_later
 
-from . import config_modele, decouverte, descriptions, pac
+from . import config_modele, decouverte, descriptions, langues, pac
 from .const import DOMAIN, TITRE
 from .moteur import chauffage_fiche
 from .moteur_ha import fiche_depuis_entree
@@ -46,15 +46,23 @@ def appareil_piece(entry, cle, titre, donnees):
                       manufacturer=FABRICANT, model="Pièce", **extra)
 
 
+def appareil_traduit(appareil, traduire):
+    """Appareil au nom et au modèle dans la langue de Home Assistant ; le nom d'une pièce ne change pas."""
+    if not traduire.actif:
+        return appareil
+    return DeviceInfo(**dict(appareil, **{c: traduire(appareil[c]) for c in ("name", "manufacturer", "model")
+                                          if appareil.get(c) and (c != "name" or appareil[c] == TITRE)}))
+
+
 def associer_pieces_ha(hass, entry):
     """Range l'appareil d'une pièce, à sa création, dans la pièce de Home Assistant du même nom. Un appareil existant
     n'est jamais déplacé."""
     from homeassistant.helpers import area_registry as ar, device_registry as dr
     areas = [{"area_id": a.id, "name": a.name} for a in ar.async_get(hass).async_list_areas()]
-    registre = dr.async_get(hass)
+    registre, traduire = dr.async_get(hass), langues.de(hass, DOMAIN)
     principal = registre.async_get_or_create(config_entry_id=entry.entry_id,
-                                             identifiers={descriptions.identifiants_appareil(entry.entry_id)}, name=TITRE,
-                                             manufacturer=FABRICANT, model="Chauffage prédictif",
+                                             identifiers={descriptions.identifiants_appareil(entry.entry_id)}, name=traduire(TITRE),
+                                             manufacturer=traduire(FABRICANT), model=traduire("Chauffage prédictif"),
                                              entry_type=DeviceEntryType.SERVICE)
     _ID_PRINCIPAL[entry.entry_id] = principal.id
     for sous_id, cle, titre, donnees in pieces_de(entry):
@@ -65,7 +73,7 @@ def associer_pieces_ha(hass, entry):
         if area_id is None:
             continue
         appareil = registre.async_get_or_create(config_entry_id=entry.entry_id, config_subentry_id=sous_id,
-                                                identifiers={ident}, name=titre, manufacturer=FABRICANT, model="Pièce")
+                                                identifiers={ident}, name=titre, manufacturer=traduire(FABRICANT), model=traduire("Pièce"))
         registre.async_update_device(appareil.id, area_id=area_id)
 
 
@@ -166,13 +174,23 @@ class EntiteChauffage(Entity):
     _attr_has_entity_name = True
     _attr_should_poll = False
 
+    def __init_subclass__(cls, **details):
+        """Les attributs, écrits en français, sont publiés dans la langue de Home Assistant."""
+        super().__init_subclass__(**details)
+        attributs = cls.__dict__.get("extra_state_attributes")
+        if isinstance(attributs, property):
+            cls.extra_state_attributes = property(lambda self: self.traduire.tout(attributs.fget(self)))
+
     def __init__(self, entry, moteur, plateforme, suffixe, cle_trad, appareil, categorie=None, icone=None):
         self.entry = entry
         self.moteur = moteur
+        self.traduire = langues.de(moteur.hass, DOMAIN)
+        if self.traduire.actif and isinstance(getattr(self, "_attr_native_unit_of_measurement", None), str):
+            self._attr_native_unit_of_measurement = self.traduire(self._attr_native_unit_of_measurement)
         self.entity_id = descriptions.entity_id(plateforme, suffixe)
         self._attr_unique_id = descriptions.unique_id(entry.entry_id, suffixe)
         self._attr_translation_key = cle_trad
-        self._attr_device_info = appareil
+        self._attr_device_info = appareil if appareil is None else appareil_traduit(appareil, self.traduire)
         if categorie == descriptions.CONFIG:
             from homeassistant.const import EntityCategory
             self._attr_entity_category = EntityCategory.CONFIG

@@ -14,6 +14,7 @@ moteur_importable.moteur()
 P = "custom_components.chauffage_predictif"
 descriptions = importlib.import_module(P + ".descriptions")
 tableau = importlib.import_module(P + ".tableau")
+messages_pur = importlib.import_module(P + ".messages_pur")
 config_modele = importlib.import_module(P + ".config_modele")
 chauffage_fiche = moteur_importable.chauffage_fiche()
 import rejouer
@@ -117,7 +118,7 @@ check(descriptions.valeur_consigne(vide, "x") is None, "pièce inconnue : consig
 check(descriptions.valeur_etat_piece(vide, "x") == "inconnu", "pièce inconnue : état « inconnu »")
 check(descriptions.valeur_confiance(vide, "x") == 0, "pièce inconnue : confiance 0")
 check(descriptions.valeur_etat(vide) is None and descriptions.valeur_zones_en_chauffe(vide) == 0, "moteur muet : états vides")
-for source, attendu in [("sonde", "S"), ("derniere_mesure", "Dernière mesure connue (sonde muette)"),
+for source, attendu in [("sonde", "S"), ("derniere_mesure", "Dernière mesure connue (le thermomètre ne répond plus)"),
                         ("estimation_autres_zones", "Estimée d'après les autres pièces"), (None, "Aucune mesure")]:
     check(descriptions.texte_source_temperature(source, "S") == attendu, "source de température : %s" % source)
 modele = Source(attrs={descriptions.interne("modele"): {"zones": {"a": {"k": 0.03, "constante_temps_h": 33.3, "g_solaire": 1.2,
@@ -178,7 +179,9 @@ for nom in ["plancher_5_pieces", "radiateurs_3_pieces", "mixte_relais"]:
     existants |= {descriptions.entity_id("binary_sensor", "renommage_en_attente"),
                   descriptions.entity_id("button", "renommer_evenements"),
                   descriptions.entity_id("switch", "suivi_piles"),
-                  descriptions.entity_id("number", "prix_kwh")}      # prix du kWh : onglet Gaz
+                  descriptions.entity_id("number", "prix_kwh"),      # prix du kWh : page Gaz
+                  descriptions.entity_id("select", "saison"), descriptions.entity_id("switch", "aeration"),
+                  descriptions.entity_id("sensor", "aeration")}
     pieces = []
     zones = []
     for s in sous:
@@ -188,6 +191,10 @@ for nom in ["plancher_5_pieces", "radiateurs_3_pieces", "mixte_relais"]:
             zones.append(s["data"]["code"])
     existants |= {descriptions.entity_id("switch", "confort_temporaire_" + code.lower()) for code in zones} | {
         descriptions.entity_id("number", "confort_temporaire_duree")}
+    if (options.get("notifications") or {}).get("services"):      # réglages des messages du téléphone
+        existants |= {descriptions.entity_id(p, "messages_" + c) for p, c in (
+            [("select", c) for c in ("alertes", "infos", "ouvrir", "fermer")] + [("switch", c) for c in ("prevision",) + messages_pur.INTERRUPTEURS]
+            + [("time", c) for c in messages_pur.HEURES])}
     fiche, _e = chauffage_fiche.charger(brut(nom))
     conf = tableau.configuration_tableau({"options": options}, pieces, zones, chauffage_fiche.appareils_piles(fiche))
     types = tableau.types_de_cartes(conf)
@@ -207,13 +214,13 @@ for nom in ["plancher_5_pieces", "radiateurs_3_pieces", "mixte_relais"]:
     inconnus = [e for e in propres if e not in existants]
     check(len(propres) > 20 and not inconnus, nom + " : %d entités du tableau, toutes existantes %s" % (len(propres), inconnus[:3]))
     titres = [v["title"] for v in conf["views"]]
-    check(titres[:2] == ["Maison", "Programme"] and "Calendrier" not in titres and titres.index("Pièces") + 1 == titres.index("Modèle")
+    check(titres[:3] == ["Accueil", "Pièces", "Programme"] and "Calendrier" not in titres and titres.index("Modèle") > titres.index("Réglages")
           and ("Piles et signal" in titres) == bool(options.get("options", {}).get("piles")),
           nom + " : vues " + ", ".join(titres))
     texte = str(conf)
     check("Chambres" in texte or not zones or True, "rappel des titres")
 vide_conf = tableau.configuration_tableau({"options": {}}, [], [])
-check([v["title"] for v in vide_conf["views"]] == ["Maison", "Programme", "Pièces", "Modèle", "Fonctions", "Aide"],
+check([v["title"] for v in vide_conf["views"]] == ["Accueil", "Pièces", "Programme", "Suivi", "Réglages", "Modèle", "Fonctions", "Aide"],
       "tableau sans pièce ni option : 6 vues (Maison, Programme, Pièces, Modèle, Fonctions, Aide)")
 check("« Jour - Confort »" in tableau._rappel_calendrier(["JOUR", "NUIT"]) and "« Nuit - Éco »" in tableau._rappel_calendrier(["JOUR", "NUIT"]),
       "rappel des titres exacts du calendrier (plusieurs zones)")
@@ -252,10 +259,10 @@ check(all(d["unite"] in ("kWh", "€") for d in descriptions.descriptions_princi
 cal_opts = {"options": {"gaz": {"gazpar": "sensor.x", "prix_kwh": 0.1}}, "calendrier": {"entite": "calendar.exemple", "programme": "calendar.programme"}}
 cg_ = tableau.configuration_tableau({"options": cal_opts}, [], ["SALON"])
 titres_ = [v["title"] for v in cg_["views"]]
-check(titres_ == ["Maison", "Programme", "Pièces", "Modèle", "Gaz", "Fonctions", "Aide"], "vues dans l'ordre : " + ", ".join(titres_))
+check(titres_ == ["Accueil", "Pièces", "Programme", "Suivi", "Réglages", "Gaz", "Modèle", "Fonctions", "Aide"], "vues dans l'ordre : " + ", ".join(titres_))
 vcal = [v for v in cg_["views"] if v["title"] == "Programme"][0]
 check(vcal["path"] == "programme" and vcal["icon"] == "mdi:calendar-clock"
-      and [c["type"] for c in vcal["cards"]] == ["heading", "markdown", "custom:chauffage-predictif-grille", "heading", "markdown", "calendar", "button", "markdown"],
+      and [c["type"] for c in vcal["cards"]] == ["heading", "markdown", "custom:chauffage-predictif-grille", "heading", "markdown", "calendar", "button", "markdown", "heading", "entities"],
       "vue Programme : semaine habituelle (titre, aide, grille) puis exceptions (titre, texte, calendrier, bouton, titres)")
 check(vcal["cards"][0]["heading"] == "Semaine habituelle" and vcal["cards"][3]["heading"] == "Exceptions", "vue Programme : titres des deux parties")
 check(vcal["cards"][5]["entities"] == ["calendar.exemple"] and vcal["cards"][5]["initial_view"] == "listWeek", "vue Programme : seulement le calendrier des exceptions, liste de la semaine")
@@ -268,10 +275,10 @@ dist = [v for v in tableau.configuration_tableau({"options": cal_opts, "calendri
 check(dist["cards"][4]["content"] == tableau.TEXTE_CALENDRIER_DISTANT and "téléphone" in dist["cards"][4]["content"]
       and tableau.calendrier_distant("caldav") and not tableau.calendrier_distant("local_calendar") and not tableau.calendrier_distant(None),
       "calendrier CalDAV : ligne « se modifie depuis votre téléphone »")
-maison_ = [v for v in cg_["views"] if v["title"] == "Maison"][0]
+maison_ = [v for v in cg_["views"] if v["title"] == "Accueil"][0]
 check(not [c for c in maison_["cards"] if c.get("type") == "calendar" or "Titres" in str(c.get("title"))], "vue Maison : plus de calendrier ni de titres")
 sans_cal = [v for v in tableau.configuration_tableau({"options": {}}, [], ["SALON"])["views"] if v["title"] == "Programme"][0]
-check(sans_cal["cards"][-1]["type"] == "markdown" and "Calendrier à lire" in sans_cal["cards"][-1]["content"] and "calendar" not in [c["type"] for c in sans_cal["cards"]],
+check(sans_cal["cards"][-3]["type"] == "markdown" and "Calendrier à lire" in sans_cal["cards"][-3]["content"] and "calendar" not in [c["type"] for c in sans_cal["cards"]],
       "vue Programme sans calendrier choisi : une carte courte")
 vg = [v for v in cg_["views"] if v["title"] == "Gaz"][0]
 check([c["type"] for c in vg["cards"]] == ["markdown", "entities", "calendar", "markdown", "entities"],

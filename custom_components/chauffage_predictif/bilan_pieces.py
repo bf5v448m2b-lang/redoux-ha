@@ -70,5 +70,5 @@ def phrase(b):
         return "Pas encore assez de Confort mesuré sur 24 heures."
     texte = "Sur %d h de Confort : écart habituel %s, au plus %s au-dessus de la consigne" % (round(b["confort_h"]), _degres(b["ecart"]), _degres(b["depassement"]))
     if b["sous_h"] >= 0.25:
-        texte += ", et %s h à plus de 1 °C dessous" % ("%g" % b["sous_h"]).replace(".", ",")
+        texte += ", et %s h à plus de 1 °C en dessous" % ("%g" % b["sous_h"]).replace(".", ",")
     return texte + "."

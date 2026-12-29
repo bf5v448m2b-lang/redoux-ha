@@ -1,4 +1,4 @@
-name: Signaler un problème
+name: Signaler un problème (français)
 description: Le chauffage ne fait pas ce que vous attendez.
 body:
   - type: markdown

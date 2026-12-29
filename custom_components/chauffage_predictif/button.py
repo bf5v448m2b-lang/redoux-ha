@@ -57,7 +57,7 @@ class BoutonChauffage(EntiteChauffage, ButtonEntity):
         self.nom_moteur = nom_moteur
         if libelle is not None:
             self._attr_translation_key = None
-            self._attr_name = libelle
+            self._attr_name = self.traduire(libelle)
 
     async def async_press(self):
         await self.moteur.appuyer(self.nom_moteur)

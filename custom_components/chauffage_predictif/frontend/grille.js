@@ -4,6 +4,13 @@
  * celle de `grille.py` ; elle est exportée par `module.exports` pour les tests croisés (`tests/grille_cas.js`).
  * Carte : `type: custom:chauffage-predictif-grille`. */
 
+/* ------------------------------------------------------------------ langue */
+// Phrases traduites, reçues du tableau de bord (`textes` de la carte : {français: traduction}) ; vide en français.
+const TEXTES = {};
+function T(texte, ...valeurs) {
+  return (TEXTES[texte] || texte).replace(/\{(\d)\}/g, (_tout, i) => String(valeurs[Number(i)]));
+}
+
 /* ------------------------------------------------------------------ logique pure (miroir de grille.py) */
 const JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 const NOMS_COURTS = {lundi: "Lun", mardi: "Mar", mercredi: "Mer", jeudi: "Jeu", vendredi: "Ven", samedi: "Sam", dimanche: "Dim"};
@@ -98,7 +105,7 @@ function creer(balise, classe, texte) {
 // Phrase d'erreur lisible : les erreurs de HA arrivent en objet {message} ou en texte.
 function phraseErreur(erreur) {
   const texte = erreur && (erreur.message || erreur.error || String(erreur));
-  return "Ça n'a pas marché : " + (texte || "erreur inconnue") + ". Réessayez dans un instant.";
+  return T("Ça n'a pas marché : {0}", texte || T("erreur inconnue")) + ". " + T("Réessayez dans un instant.");
 }
 
 if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined") {
@@ -120,6 +127,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
 
     setConfig(config) {
       this._config = config || {};
+      Object.assign(TEXTES, this._config.textes || {});
     }
 
     getCardSize() {
@@ -173,12 +181,12 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
       const carte = creer("ha-card");
       racine.appendChild(carte);
       if (!this._lecture) {
-        carte.appendChild(creer("p", "", this._message || "Chargement du programme…"));
+        carte.appendChild(creer("p", "", this._message || T("Chargement du programme…")));
         return;
       }
       const zones = this._lecture.zones || [];
       if (!zones.length) {
-        carte.appendChild(creer("p", "", "Aucune zone n'est réglée. Ajoutez une zone depuis la page de l'intégration."));
+        carte.appendChild(creer("p", "", T("Aucune zone n'est réglée. Ajoutez une zone depuis la page de l'intégration.")));
         return;
       }
       const onglets = creer("div", "onglets");
@@ -196,24 +204,23 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
       const pas_enregistree = (this._lecture.non_enregistrees || []).indexOf(this._zone) >= 0;
       const proposee = (this._lecture.proposees || []).indexOf(this._zone) >= 0;
       if (grille && grille.modele_de && pas_enregistree) {
-        carte.appendChild(creer("div", "bandeau", "Copie du programme de " + this._nomZone(grille.modele_de) + " : modifiez-le si besoin."));
+        carte.appendChild(creer("div", "bandeau", T("Copie du programme de {0} : modifiez-le si besoin.", this._nomZone(grille.modele_de))));
       } else if (grille && proposee && pas_enregistree) {
-        carte.appendChild(creer("div", "bandeau", "Semaine proposée : modifiez-la si besoin, puis appuyez sur Enregistrer."));
+        carte.appendChild(creer("div", "bandeau", T("Semaine proposée : modifiez-la si besoin, puis appuyez sur Enregistrer.")));
       }
       if (grille) carte.appendChild(this._construireGrille(grille));
       const actions = creer("div", "actions");
-      const annuler = creer("button", "bouton", "Annuler");
+      const annuler = creer("button", "bouton", T("Annuler"));
       annuler.disabled = this._occupe;
       annuler.addEventListener("click", () => this._charger());
-      const enregistrer = creer("button", "bouton plein", "Enregistrer");
+      const enregistrer = creer("button", "bouton plein", T("Enregistrer"));
       enregistrer.disabled = this._occupe || !grille;
       enregistrer.addEventListener("click", () => this._enregistrer());
       actions.appendChild(annuler);
       actions.appendChild(enregistrer);
       carte.appendChild(actions);
       this._ajouterMessage(carte);
-      carte.appendChild(creer("div", "aide", "Case orange = Confort. Le reste du temps = Éco. " +
-        "Une absence posée dans votre calendrier passe avant ce programme."));
+      carte.appendChild(creer("div", "aide", T("Case orange = Confort. Le reste du temps = Éco. Une absence posée dans votre calendrier passe avant ce programme.")));
     }
 
     _nomZone(code) {
@@ -230,12 +237,12 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
       for (const jour of JOURS) {
         const bloc = creer("div", "jour");
         const entete = creer("div", "entete");
-        entete.appendChild(creer("span", "nom", NOMS_COURTS[jour]));
+        entete.appendChild(creer("span", "nom", T(NOMS_COURTS[jour])));
         const etiquette = creer("span", "etiquette");
         etiquette.dataset.etiquette = jour;
         entete.appendChild(etiquette);
         if (jour in REFERENCE) {
-          const lien = creer("button", "lien", "suivre " + REFERENCE[jour]);
+          const lien = creer("button", "lien", T("suivre " + REFERENCE[jour]));
           lien.dataset.lien = jour;
           lien.addEventListener("click", () => {
             this._travail[this._zone] = resuivre(this._travail[this._zone], jour);
@@ -246,7 +253,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
         bloc.appendChild(entete);
         for (let moitie = 0; moitie < 2; moitie++) {
           const heures = creer("div", "heures");
-          for (let h = 0; h < 12; h += 2) heures.appendChild(creer("span", "", (moitie * 12 + h) + " h"));
+          for (let h = 0; h < 12; h += 2) heures.appendChild(creer("span", "", (moitie * 12 + h) + (Object.keys(TEXTES).length ? ":00" : " h")));
           bloc.appendChild(heures);
           const ligne = creer("div", "ligne");
           for (let k = 0; k < CASES_PAR_LIGNE; k++) {
@@ -278,7 +285,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
         const etiquette = this._grilleDom.querySelector('[data-etiquette="' + jour + '"]');
         const lien = this._grilleDom.querySelector('[data-lien="' + jour + '"]');
         const suit = grille.suit[jour];
-        etiquette.textContent = suit ? "comme " + REFERENCE[jour] : "modifié";
+        etiquette.textContent = suit ? T("comme " + REFERENCE[jour]) : T("modifié");
         lien.style.display = suit ? "none" : "";
       }
     }
@@ -315,7 +322,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
 
     async _enregistrer() {
       this._occupe = true;
-      this._message = "Enregistrement…";
+      this._message = T("Enregistrement…");
       this._erreur = false;
       this._afficher();
       try {
@@ -324,7 +331,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
         this._travail[this._zone] = copie(r.grille || this._travail[this._zone]);
         this._reference[this._zone] = JSON.stringify(this._travail[this._zone]);
         this._lecture.non_enregistrees = (this._lecture.non_enregistrees || []).filter((c) => c !== this._zone);
-        this._message = "Programme enregistré : " + r.evenements + " événements";
+        this._message = T("Programme enregistré : {0} événements", r.evenements);
         this._erreur = false;
       } catch (e) {
         this._occupe = false;
@@ -339,8 +346,8 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
     customElements.define("chauffage-predictif-grille", ChauffageGrilleCarte);
   }
   window.customCards = window.customCards || [];
-  window.customCards.push({type: "chauffage-predictif-grille", name: "Programme du chauffage",
-    description: "Grille horaire de la semaine, par zone."});
+  window.customCards.push({type: "chauffage-predictif-grille", name: "Warm Spell (Redoux) : programme / schedule",
+    description: "Semaine par zone. Weekly schedule by zone."});
 }
 
 if (typeof module !== "undefined" && module.exports) {

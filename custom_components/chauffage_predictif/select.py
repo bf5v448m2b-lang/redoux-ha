@@ -1,9 +1,9 @@
 """Listes de choix de réglage : zone de chaque pièce (changer = déplacer la pièce, mémoire apprise intacte)."""
 from homeassistant.components.select import SelectEntity
 
-from . import descriptions, reglages, volets_pur
+from . import descriptions, entites_messages, reglages, saison, volets_pur
 from . import reglages_pur as rp
-from .entite import EntiteChauffage, appareil_piece, nettoyer_registre, pieces_de
+from .entite import EntiteChauffage, appareil_piece, appareil_principal, nettoyer_registre, pieces_de
 from .entites_volets import EntiteReglageVolets, reglages_volets_voulus
 
 
@@ -13,7 +13,7 @@ class SelectionZonePiece(EntiteChauffage, SelectEntity):
                          descriptions.CONFIG, "mdi:floor-plan")
         self._cle = cle
         self._attr_translation_key = None
-        self._attr_name = "Zone de %s" % titre
+        self._attr_name = self.traduire("Zone de %s" % titre)
 
     @property
     def options(self):
@@ -50,9 +50,34 @@ class SelectionPeriodeVolets(EntiteReglageVolets, SelectEntity):
         self.async_write_ha_state()
 
 
+class SelectionSaison(EntiteChauffage, SelectEntity):
+    """Ce que montre la page Redoux : le chauffage ou la protection contre la chaleur. La régulation n'en dépend pas."""
+    _attr_options = list(saison.CHOIX)
+
+    def __init__(self, entry, moteur):
+        super().__init__(entry, moteur, "select", "saison", "saison", appareil_principal(entry), descriptions.CONFIG, "mdi:sun-snowflake-variant")
+
+    async def async_added_to_hass(self):
+        self.async_on_remove(self.moteur.aeration.abonner(self.async_write_ha_state))
+
+    @property
+    def current_option(self):
+        return self.moteur.aeration.choix_saison
+
+    @property
+    def extra_state_attributes(self):
+        return {"en_cours": self.moteur.aeration.saison}
+
+    async def async_select_option(self, option):
+        self.moteur.aeration.choisir_saison(option)
+
+
 async def async_setup_entry(hass, entry, async_add_entities):
     moteur = entry.runtime_data
-    voulus = set()
+    messages = entites_messages.creer(entites_messages.Importance, entry, moteur, entites_messages.IMPORTANCES)
+    messages.append(SelectionSaison(entry, moteur))
+    voulus = set(e._attr_unique_id for e in messages)
+    async_add_entities(messages)
     if reglages_volets_voulus(entry, moteur):
         e = SelectionPeriodeVolets(entry, moteur)
         voulus.add(e._attr_unique_id)

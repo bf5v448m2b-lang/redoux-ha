@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" role="img" font-family="sans-serif">
 <title>Mise en service</title>
-<desc>Trois conditions avant le pilotage réel : l'essai des radiateurs et trois jours de simulation sont mesurés, les relais des radiateurs posés et essayés sont à cocher.</desc>
+<desc>Trois conditions avant le pilotage réel : l'essai des radiateurs et trois jours de simulation sont vérifiés automatiquement, les relais des radiateurs posés et essayés sont à cocher.</desc>
 <rect x="0" y="0" width="360" height="380" rx="14" fill="#F7F7F5"/>
 <text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Avant de piloter pour de vrai</text>
 <rect x="16" y="52" width="328" height="58" rx="12" fill="#FFFFFF" stroke="#3A9D5D" stroke-width="2"/>

@@ -80,7 +80,7 @@ for type_, options in (("eau", EAU), ("électrique", ELEC)):
             check(libelle in noms and len(libelle) <= 26, "%s, %s : réglage fin « %s » dans le panneau" % (type_, nb, libelle))
         check("Nom" in noms and ("Repère calendrier" in noms) == (len(zones) > 1),
               "%s, %s : lignes « Nom » et « Repère calendrier » (repère masqué avec une seule zone)" % (type_, nb))
-        cartes_zone = [c for v in conf["views"] if v["title"] == "Maison" for c in v["cards"] if c.get("title") in (LONG, "Jour")]
+        cartes_zone = [c for v in conf["views"] if v["title"] == "Réglages" for c in v["cards"] if c.get("title") in (LONG, "Jour")]
         check(len(cartes_zone) >= 1, "%s, %s : une carte titrée par le nom de la zone" % (type_, nb))
         modele = [v for v in conf["views"] if v["title"] == "Modèle"][0]
         check(not any(l.get("name") == "Pertes k" for c in modele["cards"] for l in c.get("entities", []) if isinstance(l, dict)), "Modèle : « Pertes k » n'existe plus")
@@ -106,7 +106,7 @@ check(FR["config"]["error"]["securite_non_cochee"] == "Cochez la case pour conti
 check("journées de gaz" not in FR["issues"]["fuseau_different"]["description"], "fuseau_different sans « journées de gaz »")
 check(FR["config"]["step"]["zones_choix"]["data_description"]["mode"] == "Chaque zone a sa propre semaine dans la grille.", "zones_choix : aide")
 check(FR["options"]["step"]["mode"]["data_description"]["actif"] == "Cochée : l'intégration calcule sans rien commander. Un autre système peut continuer à piloter.", "mode de marche : aide")
-check(FR["issues"]["moteur_pyscript_actif"]["title"] == "Deux chauffages commandent en même temps", "titre de la réparation à deux chauffages")
+check(FR["issues"]["moteur_pyscript_actif"]["title"] == "Deux systèmes commandent le chauffage en même temps", "titre de la réparation à deux chauffages")
 check(textes_info.INTRO_DONNEES == "Des réponses exactes donnent des heures d'allumage justes."
       and "Toutes les décisions partent de cette mesure." in textes_info.LIGNE_THERMOMETRE, "textes des données demandées")
 check("calendrier" not in FR["config"]["step"] and "{regle}" in FR["config"]["step"]["calendrier_choix"]["description"],

@@ -142,36 +142,49 @@ def titres(options, type_="radiateurs", **extra):
     return opts
 
 
-def vues(opts, reglages=None):
-    conf = tableau.configuration_tableau({"options": opts}, PIECES, ["JOUR"], {}, reglages or {"volets": ["cover.test_a"]})
+def vues(opts, reglages=None, quand="chauffage"):
+    conf = tableau.configuration_tableau({"options": opts}, PIECES, ["JOUR"], {}, reglages or {"volets": ["cover.test_a"]}, quand)
     return conf, [v["title"] for v in conf["views"]]
 
 
 _c, t = vues(titres({}))
-check(t == ["Maison", "Programme", "Pièces", "Modèle", "Fonctions", "Aide"], "aucune fonction active : " + ", ".join(t))
+check(t == ["Accueil", "Pièces", "Programme", "Suivi", "Réglages", "Modèle", "Fonctions", "Aide"], "aucune fonction active : " + ", ".join(t))
 _c, t = vues(titres({"gaz": {"gazpar": "sensor.g", "prix_kwh": 0.1}, "volets": True, "humidite": True, "piles": True, "essais": True}))
-check(t == ["Maison", "Programme", "Pièces", "Modèle", "Gaz", "Volets", "Piles et signal", "Essais", "Fonctions", "Aide"],
+check(t == ["Accueil", "Pièces", "Programme", "Volets", "Suivi", "Réglages", "Gaz", "Piles et signal", "Essais", "Modèle", "Fonctions", "Aide"],
       "toutes actives : onglets dans l'ordre, puis Fonctions, puis Aide : " + ", ".join(t))
 for cle, titre_ in (("gaz", "Gaz"), ("volets", "Volets"), ("piles", "Piles et signal"), ("essais", "Essais")):
     valeur = {"gazpar": "sensor.g", "prix_kwh": 0.1} if cle == "gaz" else True
     _c, t = vues(titres({cle: valeur}))
-    check(titre_ in t and len(t) == 7, "%s : l'onglet n'existe que si la fonction est active" % cle)
+    check(titre_ in t and len(t) == 9, "%s : l'onglet n'existe que si la fonction est active" % cle)
     _c, t = vues(titres({cle: False if cle != "gaz" else None}))
     check(titre_ not in t, "%s : onglet absent quand la fonction est inactive" % cle)
 _c, t = vues(titres({"humidite": True}))
-check(len(t) == 6 and "Humidité" not in t and "humidite" not in fonctions.ONGLETS, "humidité active : aucun onglet propre, elle se règle dans Fonctions")
+check(len(t) == 8 and "Humidité" not in t and "humidite" not in fonctions.ONGLETS, "humidité active : aucun onglet propre, elle se règle dans Fonctions")
 _c, t = vues(titres({"gaz": {"gazpar": "sensor.g", "prix_kwh": 0.1}}, "electrique"))
 check("Gaz" not in t, "électrique : jamais d'onglet Gaz")
 conf, t = vues(titres({"volets": True, "humidite": True, "essais": True}))
 par_titre = {v["title"]: v for v in conf["views"]}
 check(par_titre["Fonctions"]["path"] == "fonctions" and par_titre["Fonctions"]["icon"] == "mdi:puzzle-outline"
-      and par_titre["Fonctions"]["cards"] == [{"type": "custom:chauffage-fonctions"}], "vue Fonctions : une seule carte, adresse et icône voulues")
+      and par_titre["Fonctions"]["subview"] is True and par_titre["Fonctions"]["cards"] == [{"type": "custom:chauffage-fonctions"}], "vue Fonctions : une seule carte, adresse et icône voulues")
 check(tableau.types_de_cartes(conf) <= set(tableau.TYPES_CARTES), "types de cartes connus")
 volets = json.dumps(par_titre["Volets"], ensure_ascii=False)
-check("cover.test_a" in volets and "Configurer, Volets roulants" in volets and "Réglages détaillés (heures, plafonds, choix des volets, chaînes)" in volets
+check("cover.test_a" in volets and "Configurer, Volets roulants" in volets and "Réglages détaillés (heures, température maximale, choix des volets, règles d'ouverture et de fermeture)" in volets
       and "pilotage_reel_volets" not in volets, "vue Volets : position des volets, renvoi vers Configurer, pas de pilotage tant qu'il est coupé")
 pilotes = {"options": {"volets": True}, "volets_pilotage": {"actif": True, "volets": ["cover.test_a"]}}
-conf_p, _t = vues(pilotes)
+conf_h, _t = vues(pilotes)
+volets_h = json.dumps([v for v in conf_h["views"] if v["title"] == "Volets"][0], ensure_ascii=False)
+check("Horaires du jour" in volets_h and not [x for x in ("Période en cours", "volets_periode", "plafond_chaud", "fonction_solaire", "chaleur") if x in volets_h],
+      "vue Volets en chauffage : les horaires, rien sur la protection")
+_c, t = vues({"options": {"volets": True, "piles": True, "essais": True, "gaz": {"gazpar": "sensor.g"}}, "volets_pilotage": pilotes["volets_pilotage"]}, quand="protection")
+check(t == ["Accueil", "Volets", "Suivi", "Réglages", "Gaz", "Piles et signal", "Fonctions", "Aide"] and [v["title"] for v in _c["views"] if not v.get("subview")] == t[:4],
+      "protection : quatre pages, rien du chauffage : " + ", ".join(t))
+check(_c["views"][0]["cards"][0]["heading"] == "Prochaine aération", "protection : l'aération en tout premier")
+boutons = {c["tap_action"]["navigation_path"].rsplit("/", 1)[1] for v in _c["views"] for c in v["cards"] if c.get("type") == "button"}
+check(boutons == {v["path"] for v in _c["views"] if v.get("subview")} and all(v["back_path"].startswith("/chauffage-predictif/") for v in _c["views"] if v.get("subview")),
+      "chaque page secondaire a son bouton et son retour")
+for ailleurs in ("Consignes", "Confort temporaire", "Pilotage réel\"", "Chauffage général"):
+    check(ailleurs not in json.dumps([v for v in _c["views"] if v["title"] in ("Accueil", "Réglages", "Suivi")], ensure_ascii=False), "protection : pas de « %s »" % ailleurs.strip('"\\'))
+conf_p, _t = vues(pilotes, quand="protection")
 volets_p = json.dumps([v for v in conf_p["views"] if v["title"] == "Volets"][0], ensure_ascii=False)
 check("switch.chauffage_predictif_pilotage_reel_volets" in volets_p and "sensor.chauffage_predictif_volets" in volets_p
       and "binary_sensor.chauffage_predictif_commande_volets" in volets_p, "vue Volets : interrupteur du pilotage réel quand le pilotage est actif")
@@ -181,14 +194,14 @@ titres_cartes = [c.get("title") for c in vue_p["cards"]]
 check(titres_cartes[1:4] == ["Réglages", "Horaires du jour", "Période en cours"] and titres_cartes.index("Réglages") < titres_cartes.index("Vos volets"),
       "vue Volets : Réglages en haut, horaires du jour et période juste dessous : %s" % titres_cartes)
 lignes_reglages = [e["name"] for e in vue_p["cards"][1]["entities"]]
-check(lignes_reglages == ["Période", "Ouverture pièces de vie", "Ouverture chambres", "Fermeture si absence (min)", "Activation solaire (°C)",
+check(lignes_reglages == ["Période", "Ouverture pièces de vie", "Ouverture chambres", "Fermer avant coucher (min)", "Température maximale (°C)",
                           "Pilotage réel des volets"] and all(len(n) <= 26 for n in lignes_reglages), "carte Réglages : noms courts, pilotage réel dedans")
 check("select.chauffage_predictif_volets_periode" in json.dumps(vue_p) and "time.chauffage_predictif_volets_heure_vie" in json.dumps(vue_p)
       and "number.chauffage_predictif_volets_plafond_chaud" in json.dumps(vue_p), "réglages : entités select, time et number")
 essais = json.dumps(par_titre["Essais"], ensure_ascii=False)
 check("switch.chauffage_predictif_essais" in essais and "number.chauffage_predictif_essais_budget_h" in essais
       and "sensor.chauffage_predictif_essais_etat" in essais, "vue Essais : interrupteur, budget, état")
-maison = json.dumps(par_titre["Maison"], ensure_ascii=False)
+maison = json.dumps(par_titre["Accueil"], ensure_ascii=False)
 check("prix_kwh" not in maison and "suivi_piles" not in maison, "vue Maison : plus de prix du kWh ni de suivi des piles")
 aide = json.dumps(par_titre["Aide"], ensure_ascii=False)
 check("Changer une pile" not in aide and "Essais pendant une absence" in aide, "Aide : rien sur les piles tant qu'elles ne sont pas suivies")
@@ -200,13 +213,13 @@ cles_refus = ("fonction_inconnue", "fonction_indisponible", "fonction_gaz_sans_c
               "fonction_gaz_debut", "fonction_volets_sans_fenetre", "fonction_humidite_sans_capteur", "fonction_exterieur_choix",
               "fonction_notifications_choix", "fonction_configuration_invalide", "fonction_presence_sans_appareil", "fonction_delestage_a_regler")
 check(all(fr["exceptions"].get(c, {}).get("message") for c in cles_refus), "un message pour chaque refus")
-check(en == {"exceptions": fr["exceptions"], "selector": fr["selector"]}, "en.json : les mêmes messages")
+check(set(en["exceptions"]) == set(fr["exceptions"]) and set(en["selector"]) == set(fr["selector"]), "en.json : les mêmes messages, en anglais")
 source = open(os.path.join(INTEGRATION, "fonctions.py"), encoding="utf-8").read() + open(os.path.join(INTEGRATION, "fonctions_ha.py"), encoding="utf-8").read()
 utilisees = set(re.findall(r'"(fonction_[a-z_]+)"', source))
 check(utilisees <= set(cles_refus), "toutes les clés de refus du code sont traduites %s" % sorted(utilisees - set(cles_refus)))
-phrase = "Vous pourrez activer ces fonctions plus tard depuis l'onglet Fonctions du panneau Chauffage."
+phrase = "Vous pourrez activer ces fonctions plus tard dans Redoux, page Réglages, bouton Fonctions."
 check(textes_info.PHRASE_FONCTIONS_PLUS_TARD == phrase and phrase in fr["config"]["step"]["options"]["description"]
-      and phrase in fr["options"]["step"]["options"]["description"], "écrans d'options : la phrase vers l'onglet Fonctions")
+      and phrase in fr["options"]["step"]["options"]["description"], "écrans d'options : la phrase vers la page Fonctions")
 check(not any(interdit.search(m["message"]) for m in fr["exceptions"].values()), "messages : ni tiret cadratin ni identifiant")
 
 print("--- Carte JavaScript ---")

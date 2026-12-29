@@ -22,7 +22,7 @@ from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from . import config_modele, const, decisions, descriptions, file_radio, file_radio_ha, fil_ha, flux_pur, pac, protection_solaire, reparations, volets_pur
+from . import config_modele, const, decisions, descriptions, file_radio, file_radio_ha, fil_ha, flux_pur, langues, pac, protection_solaire, reparations, volets_pur
 from .const import CLE_MODE, CLE_SANS_RECHARGEMENT, DOMAIN, MODE_ACTIF
 
 _LOGGER = logging.getLogger(__name__)
@@ -316,8 +316,8 @@ class PilotageVolets:
         if cle == "plafond_chaud":
             minimum = self.plafond_minimum()
             if minimum is not None and float(valeur) < minimum - 1e-9:
-                raise ServiceValidationError("La température d'activation doit être d'au moins %s °C : 2 °C au-dessus de la "
-                                             "température Confort." % volets_pur.texte_degres(minimum))
+                phrase = ("La température maximale doit être d'au moins %s °C : 2 °C au-dessus de la température Confort.") % volets_pur.texte_degres(minimum)
+                raise ServiceValidationError(langues.de(self.hass, DOMAIN)(phrase))
         options = copy.deepcopy(dict(self.entry.options))
         pilotage = dict(options.get(CLE_OPTIONS) or {})
         pilotage[cle] = valeur

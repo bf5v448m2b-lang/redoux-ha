@@ -110,6 +110,7 @@ async def test_ecran_options_avec_sections(hass, services_simules, covers):
 
 async def test_onglet_volets_du_panneau(hass, services_simules, covers):
     entree, moteur, volets = await monter(hass, "actif", services_simules, covers)
+    moteur.aeration.choisir_saison("protection")              # en chauffage, la page ne montre que les horaires
     conf = tableau.configuration_depuis_entree(entree, moteur)
     vue = [v for v in conf["views"] if v["title"] == "Volets"][0]
     texte = str(vue)
@@ -146,7 +147,7 @@ async def test_chaine_du_matin_declenchee_par_une_personne_seulement(hass, servi
                                                    {SEJOUR: "closed", CHAMBRE: "closed"})
     await geste(hass, moteur, ete(7, 0), {CHAMBRE: "open"})                       # la personne ouvre la chambre
     assert [c.data["entity_id"] for c in covers["open"]] == [SEJOUR]
-    assert any("chaîne du matin" in t for t in volets.journal)
+    assert any("règle du matin" in t for t in volets.journal)
     assert hass.states.get("binary_sensor.chauffage_predictif_commande_volets").state == "on"
     covers["open"].clear()
     await geste(hass, moteur, ete(7, 1), {SEJOUR: "open"})                        # le volet a obéi : pas un geste de la personne
@@ -161,7 +162,7 @@ async def test_chaine_du_matin_en_simulation_journal_seulement(hass, services_si
                                                    {SEJOUR: "closed", CHAMBRE: "closed"})
     await geste(hass, moteur, ete(7, 0), {CHAMBRE: "open"})
     assert covers["open"] == []
-    assert any("Aurait ouvert" in t and "chaîne du matin" in t for t in volets.journal)
+    assert any("Aurait ouvert" in t and "règle du matin" in t for t in volets.journal)
     await hass.config_entries.async_unload(entree.entry_id)
 
 
@@ -176,5 +177,5 @@ async def test_chaine_du_soir_verification_periodique(hass, services_simules, co
     await volets.async_cycle()
     await hass.async_block_till_done()
     assert [c.data["entity_id"] for c in covers["close"]] == [CHAMBRE]
-    assert any("chaîne du soir" in t and "vérification" in t for t in volets.journal)
+    assert any("règle du soir" in t and "vérification" in t for t in volets.journal)
     await hass.config_entries.async_unload(entree.entry_id)

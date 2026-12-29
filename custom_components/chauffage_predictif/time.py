@@ -1,9 +1,9 @@
-"""Heures de réglage des volets : ouverture des pièces de vie et des chambres (jamais avant cette heure le matin)."""
+"""Heures de réglage : ouverture des volets (pièces de vie, chambres) et plages des messages du téléphone."""
 import datetime as dt
 
 from homeassistant.components.time import TimeEntity
 
-from . import volets_pur
+from . import entites_messages, messages_pur, volets_pur
 from .entite import nettoyer_registre
 from .entites_volets import EntiteReglageVolets, reglages_volets_voulus
 
@@ -31,5 +31,6 @@ async def async_setup_entry(hass, entry, async_add_entities):
     entites = []
     if reglages_volets_voulus(entry, moteur):
         entites = [HeureVolets(entry, moteur, cle, icone) for cle, icone in HEURES_VOLETS]
+    entites += entites_messages.creer(entites_messages.Heure, entry, moteur, messages_pur.HEURES)
     async_add_entities(entites)
     nettoyer_registre(hass, entry, "time", set(e._attr_unique_id for e in entites))

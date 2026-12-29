@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" role="img" font-family="sans-serif">
 <title>Deux rôles pour une tête</title>
-<desc>Rôle vanne : la tête s'ouvre ou se ferme et le thermomètre de la pièce décide. Rôle consigne : la tête règle elle-même, avec une sonde déportée facultative.</desc>
+<desc>Rôle vanne : la tête s'ouvre ou se ferme et le thermomètre de la pièce décide. Rôle consigne : la tête règle elle-même son ouverture, avec une sonde externe facultative.</desc>
 <rect x="0" y="0" width="360" height="480" rx="14" fill="#F7F7F5"/>
 <text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Deux rôles pour une tête</text>
 <rect x="16" y="52" width="328" height="200" rx="12" fill="#DCEAF7" stroke="#2F7FC1" stroke-width="2"/>
@@ -22,7 +22,7 @@
 <text x="64" y="400" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">La tête</text>
 <text x="64" y="418" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">règle seule</text>
 <text x="294" y="388" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">sonde</text>
-<text x="294" y="403" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">déportée</text>
+<text x="294" y="403" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">externe</text>
 <text x="294" y="418" font-size="13" text-anchor="middle" fill="#222">facultative</text>
 <text x="180" y="452" font-size="14" text-anchor="middle" fill="#A8470F" font-weight="bold">La tête règle selon la sonde</text>
 </svg>

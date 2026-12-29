@@ -57,7 +57,7 @@ async def test_capteurs_et_calendrier_gaz(hass, services_simules, freezer, monke
     evenements = await entite.async_get_events(hass, debut, debut + dt.timedelta(days=31))
     assert [e.summary for e in evenements] == ["12,3 kWh · 1,23 €", "20,0 kWh · 2,00 €", "8,0 kWh · 0,80 €"]
     assert evenements[0].start == dt.date(2043, 1, 1) and evenements[0].end == dt.date(2043, 1, 2)
-    assert evenements[0].description.startswith("Journée gazière du ") and evenements[0].description.endswith(" 6 h au lendemain 6 h. Prix hors abonnement.")
+    assert evenements[0].description.startswith("Gaz consommé du ") and evenements[0].description.endswith(" à 6 h au lendemain à 6 h. Prix hors abonnement.")
     un_jour = await entite.async_get_events(hass, dt.datetime(2043, 1, 2, tzinfo=dt.timezone.utc), dt.datetime(2043, 1, 3, tzinfo=dt.timezone.utc))
     assert [e.summary for e in un_jour] == ["20,0 kWh · 2,00 €"]
     assert await hass.config_entries.async_unload(entree.entry_id)

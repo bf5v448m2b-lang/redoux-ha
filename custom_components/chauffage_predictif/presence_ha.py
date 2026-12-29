@@ -2,7 +2,9 @@
 complète le programme que lit le moteur (`completer`, appelé à chaque lecture du calendrier). Aucun calendrier n'est modifié.
 
 Un geste sur place est un changement d'état que personne n'a commandé par Home Assistant : ni compte utilisateur, ni automatisation,
-ni appel de service récent vers cet appareil (écran, application, assistant vocal, volets pilotés). Dans le doute, ce n'est pas un geste.
+ni appel de service récent vers cet appareil (écran, assistant vocal, volets pilotés, autre intégration), même par un groupe, une scène
+ou un bouton du même appareil. La fin d'une course n'en est jamais un. Dans le doute, ce n'est pas un geste. Limite : un ordre donné par
+l'application du fabricant ne passe pas par Home Assistant, rien ne le distingue d'une main.
 
 Zone d'un geste : celle de la pièce dont le volet est déclaré ; pour les autres appareils, celle de la pièce de Home Assistant où
 l'appareil est rangé. Avec une seule zone, tout lui revient."""
@@ -34,6 +36,8 @@ ENTRE_GESTES_S = 180                   # une course de volet donne plusieurs cha
 ECART_POSITION = 5
 NOMS_GESTES = {"cover": "volet manœuvré", "light": "lumière", "switch": "interrupteur", "event": "bouton", "binary_sensor": "ouverture"}
 DOMAINES_APPAREILS = tuple(NOMS_GESTES)
+EN_COURSE = ("opening", "closing")
+DOMAINES_ORDRES = DOMAINES_APPAREILS + ("homeassistant", "button", "select", "number")      # une cible large de ceux-ci vaut pour tous
 
 
 def section(options):
@@ -210,24 +214,42 @@ class PilotePresence:
         self._change(presence_pur.passer(self.memoire, dt_util.now(), self.programme(), dict(self.zones), reglages_purs(self.entry.options),
                                          actifs, self._quelqu_un()))
 
+    def _physique(self, entite):
+        ligne = er.async_get(self.hass).async_get(entite)
+        return ligne.device_id if ligne is not None else None
+
+    def _vises(self, entite, vus):
+        """Appareils suivis que fait bouger un ordre à cette entité : elle-même, les membres d'un groupe, et ceux du même appareil
+        physique, que son bouton « position favorite » déplace aussi."""
+        if entite in vus:
+            return set()
+        vus.add(entite)
+        res = {entite} if entite in self._appareils else set()
+        physique = self._physique(entite)
+        if physique:
+            res.update(e for e in self._appareils if self._physique(e) == physique)
+        etat = self.hass.states.get(entite)
+        membres = etat.attributes.get("entity_id") if etat is not None else None
+        for membre in membres if isinstance(membres, (list, tuple, set)) else []:
+            res |= self._vises(membre, vus)
+        return res
+
     @callback
     def _sur_appel(self, evenement):
-        """Tout ordre passé par Home Assistant met ses appareils de côté. Une cible qui n'est pas une liste d'entités vaut pour tous."""
+        """Tout ordre passé par Home Assistant met ses appareils de côté. Une cible qui n'est pas une liste d'entités vaut pour tous,
+        une scène aussi : celle d'une box ne dit pas ce qu'elle fait bouger."""
         donnees = evenement.data.get("service_data") or {}
         domaine, maintenant = evenement.data.get("domain"), dt_util.utcnow()
         cibles = donnees.get("entity_id")
-        cibles = [cibles] if isinstance(cibles, str) else list(cibles or [])
-        if "all" in cibles or any(donnees.get(c) for c in ("area_id", "device_id", "label_id", "floor_id")):
-            if domaine in NOMS_GESTES or domaine == "homeassistant":
-                self._tous = maintenant
-        for entite in cibles:
-            if entite in self._appareils:
+        cibles = cibles.split(",") if isinstance(cibles, str) else list(cibles or [])
+        cibles = [c.strip().lower() for c in cibles if isinstance(c, str)]
+        large = "all" in cibles or any(donnees.get(c) for c in ("area_id", "device_id", "label_id", "floor_id"))
+        if domaine == "scene" or any(c.startswith("scene.") for c in cibles) or (large and domaine in DOMAINES_ORDRES):
+            self._tous = maintenant
+        vus = set()
+        for cible in cibles:
+            for entite in self._vises(cible, vus):
                 self._appels[entite] = maintenant
-            elif isinstance(entite, str):              # un groupe : ses membres bougent aussi
-                etat = self.hass.states.get(entite)
-                for membre in (etat.attributes.get("entity_id") or []) if etat is not None else []:
-                    if membre in self._appareils:
-                        self._appels[membre] = maintenant
 
     def _geste(self, entite, ancien, nouveau, maintenant):
         """Le changement d'état est-il un geste fait sur place ?"""
@@ -242,6 +264,8 @@ class PilotePresence:
                 return False
         if nouveau.context.user_id is not None or nouveau.context.parent_id is not None:
             self._appels[entite] = maintenant
+            return False
+        if ancien.state in EN_COURSE:                # la suite d'une course : seul son départ dit qui l'a lancée
             return False
         for quand, delai in ((self._appels.get(entite), APRES_APPEL_S), (self._tous, APRES_APPEL_S), (self._retours.get(entite), APRES_RETOUR_S),
                              (self._gestes.get(entite), ENTRE_GESTES_S)):

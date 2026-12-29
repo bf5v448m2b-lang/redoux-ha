@@ -1,5 +1,5 @@
 """Banc de l'automate d'essai des têtes (essai_tetes.py, lot 8) : tête qui suit, muette, sans hvac_action, rôle consigne,
-sonde déportée, refus en observation, état d'avant toujours rétabli (y compris sur abandon), jamais le relais."""
+sonde externe, refus en observation, état d'avant toujours rétabli (y compris sur abandon), jamais le relais."""
 import asyncio
 import copy
 import importlib
@@ -173,14 +173,14 @@ print("--- Sonde déportée ---")
 m = Monde()
 avant = etat_initial(m)
 r, _ = jouer(m, tete("consigne", True))
-check(r["etat"] == "reussi" and "sonde déportée est prise en compte" in r["raison"], "sonde déportée prise en compte (%s)" % r["raison"])
+check(r["etat"] == "reussi" and "sonde externe est prise en compte" in r["raison"], "sonde externe prise en compte (%s)" % r["raison"])
 check(any(a[1] == "set_value" and a[2]["value"] == 18.0 for a in m.appels), "valeur 3 °C sous la pièce envoyée")
 check(etat_initial(m) == avant, "sonde, choix de sonde, mode et consigne rétablis")
-check(all(a[2]["entity_id"] != RELAIS for a in m.appels), "jamais le relais (sonde déportée)")
+check(all(a[2]["entity_id"] != RELAIS for a in m.appels), "jamais le relais (sonde externe)")
 m = Monde("ignore_sonde")
 avant = etat_initial(m)
 r, _ = jouer(m, tete("consigne", True))
-check(r["etat"] == "echoue" and "sonde déportée" in r["raison"], "tête qui ignore la sonde : échec expliqué")
+check(r["etat"] == "echoue" and "sonde externe" in r["raison"], "tête qui ignore la sonde : échec expliqué")
 check(etat_initial(m) == avant, "état d'avant rétabli après échec de la sonde")
 
 print("--- Observation : refus ---")

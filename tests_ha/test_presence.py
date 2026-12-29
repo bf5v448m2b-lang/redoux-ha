@@ -91,11 +91,36 @@ async def test_volet_manoeuvre_sur_place_met_la_zone_en_confort(hass, maison):
     await b.fermer()
 
 
-@pytest.mark.parametrize("cas", ["automatisation", "application", "service", "service_groupe", "retour", "trop_peu"])
+CAS_PAS_UN_GESTE = ["automatisation", "application", "service", "service_groupe", "retour", "trop_peu", "course_reelle", "course_lente",
+                    "liste_en_texte", "groupe_de_groupes", "scene", "scene_allumee", "bouton_du_volet", "bouton_par_piece"]
+
+
+def ranger_volet_et_bouton(hass):
+    """Le volet et son bouton « position favorite » : deux entités du même appareil, comme avec TaHoma."""
+    from homeassistant.helpers import device_registry as dr
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    autre = MockConfigEntry(domain="tahoma")
+    autre.add_to_hass(hass)
+    appareil = dr.async_get(hass).async_get_or_create(config_entry_id=autre.entry_id, identifiers={("tahoma", "volet")})
+    hass.states.async_remove(VOLET)                                              # le registre refuse un nom déjà pris par un état
+    for domaine, nom in (("cover", "sejour"), ("button", "sejour_favorite")):
+        ligne = er.async_get(hass).async_get_or_create(domaine, "tahoma", nom, suggested_object_id=nom, device_id=appareil.id, config_entry=autre)
+        assert ligne.entity_id == "%s.%s" % (domaine, nom)
+    hass.states.async_set(VOLET, "closed", {"current_position": 0})
+
+
+@pytest.mark.parametrize("cas", CAS_PAS_UN_GESTE)
 async def test_ce_qui_n_est_pas_un_geste(hass, maison, cas):
     b = await installer(maison, {"active": True})
     hass.states.async_set("cover.tous", "closed", {"entity_id": [VOLET]})
-    hass.services.async_register("cover", "open_cover", lambda appel: None)
+    hass.states.async_set("cover.toute_la_maison", "closed", {"entity_id": ["cover.tous"]})
+    for domaine, service in (("cover", "open_cover"), ("scene", "turn_on"), ("homeassistant", "turn_on"), ("button", "press")):
+        hass.services.async_register(domaine, service, lambda appel: None)
+
+    async def ordre(domaine, service, donnees):
+        """Ordre sans compte ni parent, comme ceux d'une automatisation horaire ou d'une autre intégration."""
+        await hass.services.async_call(domaine, service, donnees, blocking=True, context=Context())
+        b.freezer.tick(dt.timedelta(seconds=2))
     if cas == "automatisation":
         geste(b, contexte=Context(parent_id="x"))
     elif cas == "application":
@@ -112,13 +137,43 @@ async def test_ce_qui_n_est_pas_un_geste(hass, maison, cas):
         geste(b)
         b.freezer.tick(dt.timedelta(seconds=30))
         geste(b, "closed", 0)
+    elif cas == "course_reelle":                                                 # relevé d'un vrai volet : un nouveau contexte à chaque état
+        await ordre("cover", "open_cover", {"entity_id": VOLET})
+        for attente, etat, position in ((0, "opening", 0), (20, "opening", 60), (2, "open", 100)):
+            b.freezer.tick(dt.timedelta(seconds=attente))
+            geste(b, etat, position)
+    elif cas == "course_lente":                                                  # la fin de course arrive plus de 5 minutes après l'ordre
+        await ordre("cover", "open_cover", {"entity_id": VOLET})
+        geste(b, "opening", 0)
+        b.freezer.tick(dt.timedelta(minutes=6))
+        geste(b, "opening", 50)
+        geste(b, "open", 100)
+    elif cas == "liste_en_texte":
+        await ordre("cover", "open_cover", {"entity_id": "cover.autre, " + VOLET})
+        geste(b)
+    elif cas == "groupe_de_groupes":
+        await ordre("cover", "open_cover", {"entity_id": "cover.toute_la_maison"})
+        geste(b)
+    elif cas == "scene":                                                         # scène de la box : elle ne dit pas quels volets bougent
+        await ordre("scene", "turn_on", {"entity_id": "scene.matin"})
+        geste(b)
+    elif cas == "scene_allumee":
+        await ordre("homeassistant", "turn_on", {"entity_id": "scene.matin"})
+        geste(b)
+    elif cas == "bouton_du_volet":
+        ranger_volet_et_bouton(hass)
+        await ordre("button", "press", {"entity_id": "button.sejour_favorite"})
+        geste(b, "open", 40)
+    elif cas == "bouton_par_piece":
+        await ordre("button", "press", {"area_id": "sejour"})
+        geste(b, "open", 40)
     else:
         geste(b, "closed", 3)
     await hass.async_block_till_done(wait_background_tasks=True)
     await b.moteur.async_attendre_repos()
     assert mode(b) == "ECO" and hass.states.get(CONFORT_Z1).state == "off"
     b.freezer.tick(dt.timedelta(minutes=10))
-    geste(b, "open", 60)                                                         # dix minutes plus tard, une vraie main
+    geste(b, "closing", 100)                                                     # dix minutes plus tard, une vraie main
     await hass.async_block_till_done(wait_background_tasks=True)
     assert hass.states.get(CONFORT_Z1).state == "on"
     await b.fermer()

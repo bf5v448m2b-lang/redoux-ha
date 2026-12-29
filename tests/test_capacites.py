@@ -72,7 +72,7 @@ for nom, reg, source, pref in (("ZHA", ZHA, "zha", "sensor.sejour_signal_strengt
     check((sj["min_temp"], sj["max_temp"], sj["pas"]) == (5.0, 30.0, 0.5), "bornes et pas lus")
     ch = cap.tete("d_cha_tete", reg)
     check(ch["sonde_deportee"] == "number.chambre_trv_external_temperature" or ch["sonde_deportee"] == "number.chambre_trv_external_temperature_input",
-          "tête Sonoff : sonde déportée (nombre)")
+          "tête Sonoff : sonde externe (nombre)")
     if nom == "ZHA":
         check(ch["sonde_deportee_choix"] == "switch.chambre_trv_external_temperature_sensor" and ch["type_choix"] == "switch"
               and ch["sonde_utilisable"], "Sonoff ZHA : interrupteur de choix")
@@ -141,7 +141,7 @@ for nom, reg, source, pref in (("ZHA", ZHA, "zha", "sensor.sejour_signal_strengt
     # Bilan
     b = cap.bilan_piece("Bureau", cap.thermometre("d_bur_th", reg, lent), [bu])
     textes = [x["texte"] for x in b]
-    check("Thermomètre de « Bureau » : relevé toutes les 50 min (repère : 15 min)" in textes
+    check("Thermomètre de « Bureau » : une mesure toutes les 50 min (conseillé : 15 min au plus)" in textes
           and any(x["texte"].startswith("Tête bureau : ne dit pas si elle chauffe") for x in b), "bilan du bureau : deux points orange")
     check(all(x["niveau"] == "a_verifier" and x["action"] for x in b), "chaque ligne orange a une action")
     b = cap.bilan_piece("Chambre", cap.thermometre("d_cha_th", reg, vif), [ch])

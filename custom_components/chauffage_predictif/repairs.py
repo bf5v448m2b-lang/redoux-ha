@@ -16,6 +16,7 @@ from homeassistant.util import dt as dt_util
 
 from . import capacites, config_modele, controles, exploitation, flux_pur
 from .const import DOMAIN
+from .ecrans_traduits import EcransTraduits
 from .moteur import chauffage_fiche, correspondance
 
 NOUVELLE_ZONE = "__nouvelle__"
@@ -34,7 +35,7 @@ def _sous_entree(entry, type_, champ, valeur):
     return None
 
 
-class _Flux(RepairsFlow):
+class _Flux(EcransTraduits, RepairsFlow):
     def __init__(self, entry, data):
         self.entry = entry
         self.reparation = data

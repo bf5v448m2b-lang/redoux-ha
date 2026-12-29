@@ -1,0 +1,2775 @@
+{
+  "title": "Odwilż",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Witamy",
+        "description": "{schema}\nUstawmy twoje ogrzewanie. Zajmie to około 15 minut.\n\n'<details><summary>'Opcjonalnie: dodaj, jeśli masz'</summary>'\n\n- Termometr zewnętrzny: mierzy rzeczywistą temperaturę na zewnątrz.\n- Rolety: od nich zależy, ile słońca wpada do środka.\n- Okna (szerokość, wysokość, kierunek): pozwalają oszacować, ile słońca wpada. Wskazówka: stań twarzą do szyby, a kompas w telefonie poda kąt.\n- Czujnik wilgotności: wykrywa prysznic i obecność w nocy.\n- Licznik gazu i cena kWh (ogrzewanie gazowe): pozwalają obliczyć koszt.\n- Czujnik zachmurzenia lub UV: dokładniej ocenia słońce.\n- Monitorowanie baterii: ostrzega, zanim urządzenie przestanie działać.\n\n'</details>'{avertissement}{erreurs}",
+        "data": {
+          "observation": "Zacznij od obserwacji (zalecane)"
+        },
+        "data_description": {
+          "observation": "Integracja niczym nie steruje: najpierw sprawdzasz obliczenia, a dopiero potem włączasz sterowanie ogrzewaniem."
+        }
+      },
+      "chaudiere": {
+        "title": "Kocioł",
+        "description": "{schema}\nWskaż, jak uruchamia się kocioł: przez przekaźnik czy samodzielnie.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "commande": "Sterowanie kotłem",
+          "relais": "Przekaźnik kotła",
+          "marche": "Czujnik pracy kotła (opcjonalnie)"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "commande": "„Przekaźnik steruje kotłem”: integracja go włącza. „Kocioł działa sam”: uruchamia się bez udziału integracji.",
+          "relais": "Przełącznik, który włącza kocioł. Przykład: Przekaźnik kotła.",
+          "marche": "Opcjonalnie, jeśli kocioł uruchamia się sam: czujnik, który pokazuje, że kocioł grzeje."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Awaryjne wyłączanie przekaźnika",
+            "description": "Przekaźnik wyłącza się sam, jeśli integracja przestaje wysyłać mu polecenia.",
+            "data": {
+              "minuterie": "Włącz awaryjne wyłączanie",
+              "minuterie_minutes": "Czas do wyłączenia (minuty)"
+            },
+            "data_description": {
+              "minuterie": "Przekaźnik wyłącza się sam, jeśli Home Assistant przestaje odpowiadać; urządzenie jest rozpoznawane automatycznie.",
+              "minuterie_minutes": "Od 6 do 109 minut; polecenie jest ponawiane co 5 minut. Przykład: 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Głowice termostatyczne",
+        "description": "{schema}\n{constat}\n\nTe wartości pochodzą z twoich urządzeń: zatwierdź je lub zmień.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "consigne_ouverture": "Temperatura otwarcia (°C)",
+          "consigne_fermeture": "Temperatura zamknięcia (°C)",
+          "decalage": "Korekta temperatury głowic (°C)"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "consigne_ouverture": "Temperatura wysyłana do głowicy, aby całkowicie ją otworzyć. Przykład: 30.",
+          "consigne_fermeture": "Temperatura wysyłana do głowicy, aby ją zamknąć. Przykład: 5.",
+          "decalage": "Liczba stopni dodawana do temperatury, którą mierzy głowica; liczba ujemna ją obniża. Zostaw puste, aby zachować obecne ustawienie głowic."
+        },
+        "sections": {
+          "avance": {
+            "name": "Zaawansowane",
+            "description": "Zmieniaj tylko wtedy, gdy propozycja nie pasuje.",
+            "data": {
+              "confirmation": "Skąd wiadomo, że głowica grzeje",
+              "role": "Działanie głowic"
+            },
+            "data_description": {
+              "confirmation": "Zwykły wybór: głowica sama podaje, czy grzeje.",
+              "role": "Zawór: Odwilż otwiera lub zamyka głowicę. Temperatura zadana: głowica dostaje temperaturę i sama reguluje swoje otwarcie."
+            }
+          }
+        }
+      },
+      "consignes": {
+        "title": "Temperatury początkowe",
+        "description": "Wybierz temperatury początkowe; później zmienisz je na stronie Program.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "confort": "Komfort (°C)",
+          "eco": "Eko (°C)",
+          "absent": "Nieobecność (°C)",
+          "hors_gel": "Ochrona przed mrozem (°C)"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "confort": "Temperatura docelowa w godzinach obecności. Przykład: 20.",
+          "eco": "Temperatura docelowa w nocy lub podczas krótkiej nieobecności. Przykład: 17.",
+          "absent": "Temperatura docelowa, gdy w domu nikogo nie ma. Przykład: 14.",
+          "hors_gel": "Minimalna temperatura, która chroni dom. Przykład: 10."
+        }
+      },
+      "pieces_trouvees": {
+        "title": "Znalezione pokoje",
+        "description": "{schema}\nKażdy obszar Home Assistant, który ma termometr, staje się ogrzewanym pokojem: odznacz te, które chcesz dodać później.{incompletes}\n\n{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "pieces": "Pokoje"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "pieces": "Przykład: Salon, Sypialnia."
+        }
+      },
+      "piece": {
+        "title": "Pokój {numero} z {total}",
+        "description": "Nazwij pokój; {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "nom": "Nazwa pokoju",
+          "zone_ha": "Obszar w Home Assistant",
+          "appareil_sonde": "Urządzenie z termometrem",
+          "appareils_tetes": "Urządzenia głowic termostatycznych",
+          "relais": "Przekaźniki grzejników w tym pokoju"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "nom": "Nazwa wyświetlana w aplikacji. Przykład: Salon.",
+          "zone_ha": "Termometr i głowice z tego obszaru Home Assistant zostaną znalezione automatycznie.",
+          "appareil_sonde": "Opcjonalnie, jeśli wybrano obszar Home Assistant. Nie wybieraj urządzenia głowicy.",
+          "appareils_tetes": "Opcjonalnie, jeśli wybrano obszar Home Assistant. Urządzenie może należeć tylko do jednego pokoju.",
+          "relais": "Jeden przekaźnik na każdy grzejnik: pokój może mieć ich kilka, ale przekaźnik może należeć tylko do jednego pokoju."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Okna pokoju (nasłonecznienie)",
+            "description": "Słońce wpadające przez okna ogrzewa pokój. Podaj każde okno lub przeszklenie: szerokość, wysokość, kierunek i roletę, jeśli jest.",
+            "data": {
+              "fenetres": "Okna"
+            },
+            "data_description": {
+              "fenetres": "Dla każdego okna użyj przycisku Dodaj. Przykład: 120 × 140 cm, dokładnie na południe. Opcjonalnie: okna można dodać później."
+            }
+          },
+          "options_piece": {
+            "name": "Opcje pokoju",
+            "description": "Rzadko potrzebne: zmieniaj tylko w razie potrzeby.",
+            "data": {
+              "douche": "Pokój z prysznicem",
+              "occupation_nuit": "Pokój używany w nocy",
+              "chaudiere_seule_limitee": "Mały pokój: nigdy nie włączaj kotła tylko dla niego",
+              "ouverte_sur": "Ogrzewaj ten pokój razem z większym sąsiednim",
+              "tolerance_ouverte": "Dopuszczalna różnica (°C)"
+            },
+            "data_description": {
+              "douche": "Wymaga czujnika wilgotności i opcji „Wilgotność”.",
+              "occupation_nuit": "Wymaga czujnika wilgotności i opcji „Wilgotność”.",
+              "chaudiere_seule_limitee": "Jest ogrzewany, gdy działa już ogrzewanie innego pokoju, lub tuż przed tym.",
+              "ouverte_sur": "Ustaw to w małym pokoju: dla kuchni otwartej na salon wybierz salon. Kocioł nie włączy się tylko dla niego. „Brak”: pokój niezależny.",
+              "tolerance_ouverte": "Dopuszczalna różnica temperatury względem większego sąsiedniego pokoju."
+            }
+          },
+          "avance_piece": {
+            "name": "Zaawansowane: ręczny wybór czujników",
+            "description": "Używaj tylko wtedy, gdy wykrywanie się pomyliło: ten wybór zastępuje obszar Home Assistant i urządzenia.",
+            "data": {
+              "sonde": "Termometr pokoju",
+              "tetes": "Głowice termostatyczne",
+              "humidite": "Czujnik wilgotności (opcjonalnie)"
+            },
+            "data_description": {
+              "sonde": "Termometr pokoju, nigdy termometr głowicy.",
+              "tetes": "Głowice w tym pokoju.",
+              "humidite": "Potrzebny do opcji „Pokój z prysznicem” i „Pokój używany w nocy”."
+            }
+          }
+        }
+      },
+      "zones_choix": {
+        "title": "Twoje strefy ogrzewania",
+        "description": "{schema}\nStrefa to pokoje ogrzewane w tych samych godzinach.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "mode": "Jak pogrupować pokoje?"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "mode": "Każda strefa ma w siatce własny plan tygodnia."
+        }
+      },
+      "zone": {
+        "title": "Twoje strefy ogrzewania",
+        "description": "{schema}\nStrefa to pokoje ogrzewane w tych samych godzinach. Pokoje bez strefy: {restantes}.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "nom": "Nazwa strefy",
+          "pieces": "Pokoje tej strefy"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "nom": "Np. Strefa dzienna, Piętro północne.",
+          "pieces": "Zaznacz pokoje ogrzewane w tych samych godzinach."
+        }
+      },
+      "options": {
+        "title": "Opcje",
+        "description": "Wszystko jest opcjonalne. Te funkcje włączysz później w Odwilży, na stronie Ustawienia, przyciskiem Funkcje.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "humidite": "Wilgotność",
+          "volets": "Rolety",
+          "essais": "Próby podczas nieobecności",
+          "piles": "Monitorowanie baterii",
+          "notifications": "Powiadomienia"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "humidite": "Wykrywa prysznic i obecność w nocy w pokojach z czujnikiem wilgotności.",
+          "volets": "Uwzględnia położenie rolet przy obliczaniu, ile słońca wpada. Pole jest już zaznaczone, jeśli któreś okno ma roletę.",
+          "essais": "Pozwala na krótkie próby ogrzewania, gdy w domu nikogo nie ma.",
+          "piles": "Śledzi zużycie baterii w termometrach i innych urządzeniach bezprzewodowych.",
+          "notifications": "Dokąd wysyłać alerty. Przykład: aplikacja mobilna."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gaz",
+            "description": "Tylko jeśli śledzisz zużycie gazu za pomocą integracji GrDF Gazpar, którą zainstalujesz z Marketplace Home Assistant. Odczyty pojawiają się 2 do 3 dni po zużyciu.",
+            "data": {
+              "gazpar": "Czujnik zużycia gazu",
+              "prix_kwh": "Cena kWh (€)",
+              "debut_journee_h": "Godzina początku doby gazowej (h)"
+            },
+            "data_description": {
+              "gazpar": "Czujnik integracji GrDF Gazpar. Zostaw puste, jeśli nie śledzisz gazu.",
+              "prix_kwh": "Służy do obliczenia kosztu gazu, bez abonamentu.",
+              "debut_journee_h": "Godzina, o której u dostawcy zaczyna się nowa doba. Przykład: 6 dla GRDF."
+            }
+          }
+        }
+      },
+      "constat": {
+        "title": "Co znalazła integracja",
+        "description": "{schema}\n{constat}\n\n„Gotowe”: nic do zrobienia. „Do sprawdzenia”: integracja działa, ale jeden punkt wymaga uwagi. Wszystko można później zmienić.",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego."
+        }
+      },
+      "meteo": {
+        "title": "Serwis pogodowy",
+        "description": "Prognoza pogody pozwala z wyprzedzeniem uwzględnić zimno i słońce.\n\nOpcjonalnie. Termometr na zewnątrz, w cieniu, mierzy rzeczywistą temperaturę przy twoim domu; bez niego używana jest prognoza, mniej dokładna. Wskazówka: umieść go od północy, w miejscu osłoniętym od deszczu.{conseil}{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "previsions": "Prognozy pogody",
+          "nebulosite": "Prognoza zachmurzenia (opcjonalnie)",
+          "sonde_exterieure": "Termometr zewnętrzny (opcjonalnie)"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "previsions": "Pozwalają włączyć ogrzewanie wcześniej, gdy nadchodzi zimno.",
+          "nebulosite": "Przy bezchmurnym niebie słońce ogrzewa pokoje i ogrzewanie włącza się później. Wybierz źródło położone najbliżej domu. Bez niego Odwilż nie liczy na słońce.",
+          "sonde_exterieure": "Mierzy rzeczywistą temperaturę przy twoim domu."
+        },
+        "sections": {
+          "avance": {
+            "name": "Inne czujniki pogody",
+            "description": "Tylko jeśli masz te czujniki.",
+            "data": {
+              "nuages": "Czujnik zachmurzenia (opcjonalnie)",
+              "uv": "Czujnik promieniowania UV (opcjonalnie)"
+            },
+            "data_description": {
+              "nuages": "Mierzy zachmurzenie, aby lepiej ocenić ilość słońca.",
+              "uv": "Mierzy promieniowanie słoneczne, aby lepiej ocenić ilość słońca."
+            }
+          }
+        }
+      },
+      "zone_code": {
+        "title": "Kod strefy w kalendarzu",
+        "description": "{schema}\nKod strefy to początek tytułu wydarzeń w kalendarzu. Np. Z1 - Komfort.\n\nStrefa: {zone}{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "code": "Kod strefy"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "code": "Początek tytułu wydarzeń w kalendarzu, np. Z1 - Komfort."
+        }
+      },
+      "calendrier_choix": {
+        "title": "Kalendarz wyjątków",
+        "description": "{schema}\nTydzień ustawisz po instalacji, w siatce. Ten kalendarz służy do zapisywania wyjątków: wakacje, święto, goście.\n\n'<details><summary>'Jak zapisać wyjątek?'</summary>'\n\n- {regle}\n- Rozpoznawane tryby: Komfort, Eko, Nieobecność, Ochrona przed mrozem.\n- Wakacje: wydarzenie Nieobecność na cały ten czas.\n- Święto: wydarzenie Komfort w wybranych godzinach.\n- Wpisz godzinę, o której ma być ciepło, a nie godzinę włączenia ogrzewania.\n\n'</details>'",
+        "data": {
+          "mode": "Twój wybór",
+          "revenir": "← Wróć do poprzedniego ekranu"
+        },
+        "data_description": {
+          "mode": "Możesz to zmienić później przyciskiem Konfiguruj.",
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Twój kalendarz",
+        "description": "Wybierz kalendarz, z którego ma korzystać ogrzewanie. Nic nie zostanie w nim zapisane.",
+        "data": {
+          "calendrier": "Kalendarz",
+          "revenir": "← Wróć do poprzedniego ekranu"
+        },
+        "data_description": {
+          "calendrier": "Twój kalendarz pozostaje bez zmian: nic w nim nie jest dodawane ani zmieniane.",
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego."
+        }
+      },
+      "calendrier_creation": {
+        "title": "Nowy kalendarz",
+        "description": "Zostanie utworzony pusty kalendarz na twoje wyjątki.",
+        "data": {
+          "nom": "Nazwa kalendarza",
+          "revenir": "← Wróć do poprzedniego ekranu"
+        },
+        "data_description": {
+          "nom": "Pod tą nazwą znajdziesz go w Home Assistant. Np. Ogrzewanie.",
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego."
+        }
+      },
+      "memoire_trouvee": {
+        "title": "Znaleziono pamięć ogrzewania",
+        "description": "{schema}\nOdwilż znalazła pamięć poprzedniej instalacji: to, czego nauczyła się o twoim domu.\n\nOstatni zapis: {date}.\n\nZnane pokoje: {pieces}.\n\nJeśli zaczniesz od zera, pamięć trafi do archiwum: nic nie ginie.{reprise}{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "choix": "Co zrobić z tą pamięcią?"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "choix": "Skopiowanie jej jest bezpieczne. Jeśli zaczniesz od zera, pamięć trafi do archiwum, a ogrzewanie będzie uczyć się od nowa."
+        }
+      },
+      "tete_sans_thermometre": {
+        "title": "Głowica bez termometru",
+        "description": "{question}\n\nGłowice: {tetes}.\n\nObszar Home Assistant bez termometru nie staje się ogrzewanym pokojem: przypisz jego głowice do pokoju, który ogrzewają, albo je pomiń.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "piece": "Pokój tych głowic"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "piece": "Przykład: głowice przypisane w Home Assistant do obszaru „Jadalnia”, bez termometru, mogą ogrzewać salon."
+        }
+      },
+      "presentation": {
+        "title": "Co robi Odwilż",
+        "description": "{schema}\nWskazujesz, kiedy ma być ciepło. Odwilż uczy się, jak każdy pokój się nagrzewa i stygnie, śledzi pogodę, a potem włącza ogrzewanie dokładnie w porę. Nie grzeje wcześniej, niż trzeba, z korzyścią dla planety i rachunków.\n\n- **Wyprzedzanie.** Ogrzewanie włącza się wcześniej przy dużym mrozie, a później, gdy pomoże słońce. Wyłącza się przed końcem, gdy zgromadzone już ciepło wystarcza.\n- **Uczenie się.** Dla każdego pokoju integracja mierzy szybkość nagrzewania, czas reakcji ogrzewania, straty zależne od temperatury na zewnątrz i nasłonecznienie. Zaczyna od wartości średnich, a z tygodnia na tydzień je poprawia.\n- **Kalendarz.** Tydzień każdej strefy (Komfort lub Eko) ustawiasz w siatce godzinowej, a wyjątki, takie jak wakacje, w kalendarzu Home Assistant.\n- **Rolety (opcjonalnie).** Integracja odczytuje ich położenie, aby wiedzieć, ile słońca wpada. Może też nimi sterować: otwieranie rano, zamykanie wieczorem. Gdy w pokoju miałoby być za gorąco, zamyka rolety, zanim nadejdzie słońce, i otwiera je, gdy słońce odejdzie.\n- **Nadzór.** Każdy cykl grzania musi podnieść temperaturę. Jeśli tak nie jest, Odwilż wyłącza ogrzewanie i cię powiadamia.\n\nNa początku integracja niczym nie steruje: obserwuje i zapisuje, co by zrobiła. Rzeczywiste sterowanie włączysz później, gdy uznasz jej decyzje za trafne.",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego."
+        }
+      },
+      "besoins": {
+        "title": "Twoje oczekiwania",
+        "description": "{schema}\nDwa pytania, aby dopasować dalsze kroki. Sterowanie roletami zmienisz później przyciskiem Konfiguruj; zmiana typu ogrzewania wymaga ponownej instalacji integracji.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "type_chauffage": "Twoje ogrzewanie",
+          "volets_pilotes": "Otwieraj i zamykaj rolety automatycznie"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "type_chauffage": "Od tego wyboru zależy, z jakim wyprzedzeniem włącza się ogrzewanie: zastanów się dobrze.",
+          "volets_pilotes": "Rano, wieczorem, a w okresie gorącym także dla ochrony przed słońcem. Bez tego zaznaczenia integracja tylko odczytuje położenie rolet, aby obliczyć, ile słońca wpada."
+        }
+      },
+      "prerequis": {
+        "title": "Czego potrzebujesz",
+        "description": "{schema}\n{prerequis}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego."
+        }
+      },
+      "donnees": {
+        "title": "O co zapyta kreator i dlaczego",
+        "description": "{schema}\n{donnees}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego."
+        }
+      },
+      "securite": {
+        "title": "Bezpieczeństwo: przeczytaj, zanim przejdziesz dalej",
+        "description": "{schema}\n{securite}{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "securite_lue": "Znam te zasady i zachowuję zabezpieczenia mojej instalacji"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "securite_lue": "Zaznacz, aby kontynuować."
+        }
+      },
+      "volets": {
+        "title": "Rolety",
+        "description": "{schema}\nIntegracja otwiera wybrane rolety rano, zamyka je wieczorem oraz wtedy, gdy słońce za bardzo nagrzałoby dom. Dopóki „Rzeczywiste sterowanie roletami” jest wyłączone, tylko zapisuje, co by zrobiła.\n{texte}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "actif": "Steruj roletami",
+          "volets": "Sterowane rolety",
+          "chambres": "Sypialnie (późniejsze otwieranie)",
+          "heure_vie": "Otwieranie rolet w pokojach dziennych",
+          "heure_chambres": "Otwieranie rolet w sypialniach",
+          "soir_avant_min": "Zamykanie wieczorem: minuty przed zachodem słońca",
+          "periode": "Okres",
+          "plafond_chaud": "Temperatura maksymalna",
+          "ouverts_absence": "Otwarte także podczas nieobecności",
+          "presence": "Czujnik obecności (opcjonalnie)"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "actif": "Zaznacz, aby integracja obliczała ruchy rolet.",
+          "volets": "Integracja steruje tylko tymi roletami, innych nie rusza.",
+          "chambres": "W tych pokojach rolety otwierają się rano później.",
+          "heure_vie": "Godzina, przed którą rolety w pokojach dziennych nigdy się nie otwierają. Przykład: 07:30.",
+          "heure_chambres": "Godzina, przed którą rolety w sypialniach nigdy się nie otwierają. Przykład: 09:00.",
+          "soir_avant_min": "Zamknięcie raz na wieczór, tylko jeśli przez cały dzień nikogo nie było lub jeśli strefa jest w trybie Nieobecność. Przykład: 30. Przy liczbie ujemnej rolety zamykają się po zachodzie słońca.",
+          "periode": "Automatycznie: integracja przewiduje temperaturę każdego pokoju na dwa dni i zamyka tylko te rolety, które pomogą. Możesz narzucić okres gorący lub zimny.",
+          "plafond_chaud": "Temperatura, której latem nie należy przekraczać w żadnym pokoju. Jeśli prognoza ją przekracza, rolety zamykają się, zanim nadejdzie słońce. Co najmniej 2 °C powyżej temperatury Komfort. Przykład: 22,5 °C.",
+          "ouverts_absence": "Gdy strefa jest w trybie Nieobecność, tylko te rolety nadal się otwierają i zamykają. Reszta pozostaje zamknięta.",
+          "presence": "Jeśli wybierzesz czujnik, rolety zamkną się wieczorem tylko wtedy, gdy przez cały dzień nikogo nie wykrył."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Funkcje do włączenia",
+            "description": "Każda funkcja ma też swój przełącznik na stronie Rolety w Odwilży.",
+            "data": {
+              "matin": "Poranne otwieranie rolet",
+              "soir": "Wieczorne zamykanie rolet",
+              "solaire": "Ochrona przed słońcem",
+              "humain": "Nie cofaj ręcznych ruchów rolet",
+              "absence": "Tryb nieobecności",
+              "presence": "Czujnik obecności",
+              "chaine_matin": "Otwieraj wszystkie rolety",
+              "chaine_soir": "Zamykaj ostatnią roletę"
+            },
+            "data_description": {
+              "matin": "Otwiera rolety rano, po wschodzie słońca i nigdy przed wybraną godziną.",
+              "soir": "Zamyka rolety raz na wieczór, przed zachodem słońca, jeśli w ciągu dnia nikogo nie było lub jeśli strefa jest w trybie Nieobecność.",
+              "solaire": "Zamyka rolety, zanim nadejdzie słońce, jeśli w pokoju może zrobić się za gorąco, a potem otwiera je ponownie. Przy zimnej pogodzie zawsze wpuszcza słońce.",
+              "humain": "Po ręcznym ruchu zostawia roletę w spokoju na 2 h. Bez tej funkcji integracja może cofnąć ruch wykonany ręcznie.",
+              "absence": "Gdy strefa jest w trybie Nieobecność, tylko rolety zaznaczone w „Otwarte także podczas nieobecności” nadal się otwierają i zamykają. Reszta pozostaje zamknięta.",
+              "presence": "Jeśli czujnik obecności wykrył kogoś w ciągu dnia, rolety nie zamykają się wieczorem.",
+              "chaine_matin": "Rano, gdy otworzysz ręcznie jedną roletę, otwierają się też pozostałe. Rolety w sypialniach się nie ruszają, chyba że je wybierzesz. Rolety i godziny ustawisz poniżej.",
+              "chaine_soir": "Wieczorem, gdy wszystkie inne rolety są zamknięte, zamyka się też ostatnia. Rolety i godziny ustawisz w sekcji poniżej."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Otwieraj wszystkie rolety, reguła 1",
+            "description": "Gdy otworzysz jedną z rolet wyzwalających, integracja otworzy wskazane rolety.",
+            "data": {
+              "declencheurs": "Rolety wyzwalające",
+              "cibles": "Rolety do otwarcia",
+              "debut": "Godzina rozpoczęcia",
+              "fin": "Godzina zakończenia",
+              "jours": "Dni"
+            },
+            "data_description": {
+              "declencheurs": "Gdy otworzysz jedną z nich ręcznie, reguła zadziała.",
+              "cibles": "Te rolety się otwierają, chyba że w ciągu ostatnich 2 godzin ktoś ruszył nimi na miejscu.",
+              "debut": "Reguła obowiązuje dopiero od tej godziny. Przykład: 07:00.",
+              "fin": "Reguła przestaje obowiązywać od tej godziny. Przykład: 10:00.",
+              "jours": "Brak zaznaczonych dni: codziennie. Przykład: od poniedziałku do piątku."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Otwieraj wszystkie rolety, reguła 2",
+            "description": "Gdy otworzysz jedną z rolet wyzwalających, integracja otworzy wskazane rolety.",
+            "data": {
+              "declencheurs": "Rolety wyzwalające",
+              "cibles": "Rolety do otwarcia",
+              "debut": "Godzina rozpoczęcia",
+              "fin": "Godzina zakończenia",
+              "jours": "Dni"
+            },
+            "data_description": {
+              "declencheurs": "Gdy otworzysz jedną z nich ręcznie, reguła zadziała.",
+              "cibles": "Te rolety się otwierają, chyba że w ciągu ostatnich 2 godzin ktoś ruszył nimi na miejscu.",
+              "debut": "Reguła obowiązuje dopiero od tej godziny. Przykład: 07:00.",
+              "fin": "Reguła przestaje obowiązywać od tej godziny. Przykład: 10:00.",
+              "jours": "Brak zaznaczonych dni: codziennie. Przykład: od poniedziałku do piątku."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Otwieraj wszystkie rolety, reguła 3",
+            "description": "Gdy otworzysz jedną z rolet wyzwalających, integracja otworzy wskazane rolety.",
+            "data": {
+              "declencheurs": "Rolety wyzwalające",
+              "cibles": "Rolety do otwarcia",
+              "debut": "Godzina rozpoczęcia",
+              "fin": "Godzina zakończenia",
+              "jours": "Dni"
+            },
+            "data_description": {
+              "declencheurs": "Gdy otworzysz jedną z nich ręcznie, reguła zadziała.",
+              "cibles": "Te rolety się otwierają, chyba że w ciągu ostatnich 2 godzin ktoś ruszył nimi na miejscu.",
+              "debut": "Reguła obowiązuje dopiero od tej godziny. Przykład: 07:00.",
+              "fin": "Reguła przestaje obowiązywać od tej godziny. Przykład: 10:00.",
+              "jours": "Brak zaznaczonych dni: codziennie. Przykład: od poniedziałku do piątku."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Otwieraj wszystkie rolety, reguła 4",
+            "description": "Gdy otworzysz jedną z rolet wyzwalających, integracja otworzy wskazane rolety.",
+            "data": {
+              "declencheurs": "Rolety wyzwalające",
+              "cibles": "Rolety do otwarcia",
+              "debut": "Godzina rozpoczęcia",
+              "fin": "Godzina zakończenia",
+              "jours": "Dni"
+            },
+            "data_description": {
+              "declencheurs": "Gdy otworzysz jedną z nich ręcznie, reguła zadziała.",
+              "cibles": "Te rolety się otwierają, chyba że w ciągu ostatnich 2 godzin ktoś ruszył nimi na miejscu.",
+              "debut": "Reguła obowiązuje dopiero od tej godziny. Przykład: 07:00.",
+              "fin": "Reguła przestaje obowiązywać od tej godziny. Przykład: 10:00.",
+              "jours": "Brak zaznaczonych dni: codziennie. Przykład: od poniedziałku do piątku."
+            }
+          },
+          "chaine_soir": {
+            "name": "Zamykaj ostatnią roletę",
+            "description": "Gdy zamkniesz wszystkie nadzorowane rolety, zamyka się też ostatnia, jeśli jest jeszcze otwarta.",
+            "data": {
+              "surveilles": "Nadzorowane rolety",
+              "dernier": "Roleta do zamknięcia na końcu",
+              "debut": "Początek przedziału wieczornego",
+              "fin": "Koniec przedziału wieczornego",
+              "verif_debut": "Początek sprawdzania",
+              "verif_fin": "Koniec sprawdzania",
+              "verif_pas_min": "Odstęp między sprawdzeniami (minuty)"
+            },
+            "data_description": {
+              "surveilles": "Gdy zamkniesz wszystkie te rolety, zamyka się też ostatnia.",
+              "dernier": "Ta roleta zamyka się, gdy wszystkie nadzorowane rolety są zamknięte.",
+              "debut": "Reguła działa, gdy zamkniesz roletę o tej godzinie lub później. Przykład: 19:00.",
+              "fin": "Koniec działania reguły. Godzina może przypadać po północy. Przykład: 05:00.",
+              "verif_debut": "Od tej godziny integracja sprawdza ponownie, czy wszystkie nadzorowane rolety są zamknięte, na wypadek gdyby któraś błędnie przekazała swoje położenie. Przykład: 21:00.",
+              "verif_fin": "Koniec sprawdzania. Godzina może przypadać po północy. Przykład: 01:00.",
+              "verif_pas_min": "Przykład: 30, aby sprawdzać co 30 minut. 0: bez sprawdzania."
+            }
+          }
+        }
+      },
+      "piece_electrique": {
+        "title": "Pokój {numero} z {total}",
+        "description": "Nazwij pokój; {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "nom": "Nazwa pokoju",
+          "zone_ha": "Obszar w Home Assistant",
+          "appareil_sonde": "Urządzenie z termometrem",
+          "relais": "Przekaźniki grzejników w tym pokoju"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "nom": "Nazwa wyświetlana w aplikacji. Przykład: Salon.",
+          "zone_ha": "Jego termometr zostanie znaleziony automatycznie.",
+          "appareil_sonde": "Opcjonalnie, jeśli wybrano obszar Home Assistant.",
+          "relais": "Jeden przekaźnik na każdy grzejnik: pokój może mieć ich kilka, ale przekaźnik może należeć tylko do jednego pokoju."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Okna pokoju (nasłonecznienie)",
+            "description": "Słońce wpadające przez okna ogrzewa pokój. Podaj każde okno lub przeszklenie: szerokość, wysokość, kierunek i roletę, jeśli jest.",
+            "data": {
+              "fenetres": "Okna"
+            },
+            "data_description": {
+              "fenetres": "Dla każdego okna użyj przycisku Dodaj. Przykład: 120 × 140 cm, dokładnie na południe. Opcjonalnie: okna można dodać później."
+            }
+          },
+          "options_piece": {
+            "name": "Opcje pokoju",
+            "description": "Rzadko potrzebne: zmieniaj tylko w razie potrzeby.",
+            "data": {
+              "douche": "Pokój z prysznicem",
+              "occupation_nuit": "Pokój używany w nocy",
+              "ouverte_sur": "Ogrzewaj ten pokój razem z większym sąsiednim",
+              "tolerance_ouverte": "Dopuszczalna różnica (°C)"
+            },
+            "data_description": {
+              "douche": "Wymaga czujnika wilgotności i opcji „Wilgotność”.",
+              "occupation_nuit": "Wymaga czujnika wilgotności i opcji „Wilgotność”.",
+              "ouverte_sur": "Ustaw to w małym pokoju: dla kuchni otwartej na salon wybierz salon. Ogrzewanie nie włączy się tylko dla niego. „Brak”: pokój niezależny.",
+              "tolerance_ouverte": "Dopuszczalna różnica temperatury względem większego sąsiedniego pokoju."
+            }
+          },
+          "avance_piece": {
+            "name": "Zaawansowane: ręczny wybór czujników",
+            "description": "Używaj tylko wtedy, gdy wykrywanie się pomyliło: ten wybór zastępuje obszar Home Assistant i urządzenia.",
+            "data": {
+              "sonde": "Termometr pokoju",
+              "humidite": "Czujnik wilgotności (opcjonalnie)"
+            },
+            "data_description": {
+              "sonde": "Termometr pokoju.",
+              "humidite": "Potrzebny do opcji „Pokój z prysznicem” i „Pokój używany w nocy”."
+            }
+          }
+        }
+      },
+      "piece_pac": {
+        "title": "Pokój {numero} z {total}",
+        "description": "Nazwij pokój; {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "nom": "Nazwa pokoju",
+          "zone_ha": "Obszar w Home Assistant",
+          "appareil_sonde": "Urządzenie z termometrem",
+          "unites": "Jednostki wewnętrzne w tym pokoju",
+          "contacts": "Czujniki otwarcia okien (opcjonalnie)"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "nom": "Nazwa wyświetlana w aplikacji. Przykład: Salon.",
+          "zone_ha": "Jego termometr zostanie znaleziony automatycznie.",
+          "appareil_sonde": "Opcjonalnie, jeśli wybrano obszar Home Assistant.",
+          "unites": "Jednostki ścienne lub przypodłogowe w tym pokoju. Jednostka może należeć tylko do jednego pokoju.",
+          "contacts": "Jednostka wyłącza się 2 minuty po otwarciu okna i włącza się ponownie, gdy wszystkie okna są zamknięte."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Okna pokoju (nasłonecznienie)",
+            "description": "Słońce wpadające przez okna ogrzewa pokój. Podaj każde okno lub przeszklenie: szerokość, wysokość, kierunek i roletę, jeśli jest.",
+            "data": {
+              "fenetres": "Okna"
+            },
+            "data_description": {
+              "fenetres": "Dla każdego okna użyj przycisku Dodaj. Przykład: 120 × 140 cm, dokładnie na południe. Opcjonalnie: okna można dodać później."
+            }
+          },
+          "options_piece": {
+            "name": "Opcje pokoju",
+            "description": "Rzadko potrzebne: zmieniaj tylko w razie potrzeby.",
+            "data": {
+              "douche": "Pokój z prysznicem",
+              "occupation_nuit": "Pokój używany w nocy",
+              "ouverte_sur": "Ogrzewaj ten pokój razem z większym sąsiednim",
+              "tolerance_ouverte": "Dopuszczalna różnica (°C)"
+            },
+            "data_description": {
+              "douche": "Wymaga czujnika wilgotności i opcji „Wilgotność”.",
+              "occupation_nuit": "Wymaga czujnika wilgotności i opcji „Wilgotność”.",
+              "ouverte_sur": "Ustaw to w małym pokoju: dla kuchni otwartej na salon wybierz salon. Ogrzewanie nie włączy się tylko dla niego. „Brak”: pokój niezależny.",
+              "tolerance_ouverte": "Dopuszczalna różnica temperatury względem większego sąsiedniego pokoju."
+            }
+          },
+          "avance_piece": {
+            "name": "Zaawansowane: ręczny wybór czujników",
+            "description": "Używaj tylko wtedy, gdy wykrywanie się pomyliło: ten wybór zastępuje obszar Home Assistant i urządzenia.",
+            "data": {
+              "sonde": "Termometr pokoju",
+              "humidite": "Czujnik wilgotności (opcjonalnie)"
+            },
+            "data_description": {
+              "sonde": "Termometr pokoju.",
+              "humidite": "Potrzebny do opcji „Pokój z prysznicem” i „Pokój używany w nocy”."
+            }
+          }
+        }
+      },
+      "pac_groupes": {
+        "title": "Jednostka zewnętrzna",
+        "description": "{schema}\nWszystkie jednostki wewnętrzne są podłączone do tej samej jednostki zewnętrznej? Zostaw pole niezaznaczone.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "plusieurs_groupes": "Mam kilka jednostek zewnętrznych"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "plusieurs_groupes": "Jednostki wewnętrzne podłączone do tej samej jednostki zewnętrznej grzeją lub chłodzą razem: Odwilż musi wiedzieć, które to są."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Podział między jednostki zewnętrzne",
+        "description": "{schema}\nJednostki wewnętrzne, których tu nie podasz, należą do pierwszej jednostki zewnętrznej.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "groupe_2": "Podłączone do drugiej jednostki zewnętrznej",
+          "groupe_3": "Podłączone do trzeciej jednostki zewnętrznej",
+          "groupe_4": "Podłączone do czwartej jednostki zewnętrznej"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "groupe_2": "Prześledź przebieg rur albo zapytaj instalatora.",
+          "groupe_3": "Zostaw puste, jeśli masz tylko dwie jednostki zewnętrzne.",
+          "groupe_4": "Zostaw puste, jeśli nie masz czwartej."
+        }
+      }
+    },
+    "error": {
+      "champ_invalide": "Popraw wartość wskazaną na górze formularza.",
+      "code_invalide": "Ten kod strefy jest nieprawidłowy: tylko wielkie litery, cyfry i _, najwyżej 20 znaków.",
+      "code_en_double": "Ten kod jest już zajęty przez inną strefę: wybierz inny.",
+      "zone_sans_piece": "Zaznacz co najmniej jeden pokój.",
+      "liste_invalide": "Wpisz liczby oddzielone przecinkami.",
+      "sonde_introuvable": "Nie znaleziono termometru: wybierz obszar Home Assistant lub urządzenie z termometrem.",
+      "sonde_est_une_tete": "To urządzenie jest głowicą: wybierz prawdziwy termometr.",
+      "tetes_introuvables": "Nie znaleziono głowicy: wybierz obszar Home Assistant lub urządzenia głowic.",
+      "fenetre_invalide": "Opis okna jest niepełny: podaj kierunek (lub kąt od 0 do 360), szerokość i wysokość (od 10 do 1000 cm).",
+      "nom_manquant": "Podaj nazwę.",
+      "calendrier_introuvable": "Nie znaleziono tego kalendarza.",
+      "nom_vide": "Wpisz nazwę.",
+      "creation_impossible": "Nie udało się utworzyć kalendarza. Sprawdź, czy integracja „Kalendarz lokalny” jest dostępna.",
+      "archivage_impossible": "Nie udało się zarchiwizować starej pamięci: nie została usunięta. Wybierz „Skopiuj ją” lub spróbuj ponownie.",
+      "securite_non_cochee": "Zaznacz pole, aby kontynuować.",
+      "relais_manquants": "Wybierz co najmniej jeden przekaźnik: jeden na każdy grzejnik w pokoju.",
+      "relais_deja_utilise": "Jeden z tych przekaźników jest już przypisany do innego pokoju: przekaźnik może należeć tylko do jednego pokoju.",
+      "volets_plafond_trop_bas": "Temperatura maksymalna musi wynosić co najmniej {minimum} °C: 2 °C powyżej temperatury Komfort.",
+      "volets_aucun_choisi": "Wybierz co najmniej jedną roletę albo odznacz „Steruj roletami”.",
+      "nom_reserve": "Ta nazwa jest zarezerwowana dla programu tygodniowego: wybierz inną.",
+      "volets_chaine_incomplete": "W regule porannego otwierania brakuje rolet do otwarcia albo rolet wyzwalających.",
+      "volets_chaine_soir_incomplete": "„Zamykaj ostatnią roletę” wymaga nadzorowanych rolet i rolety do zamknięcia na końcu.",
+      "volets_chaine_dernier_surveille": "Roleta do zamknięcia na końcu nie może należeć do rolet nadzorowanych.",
+      "unite_deux_groupes": "Jedna jednostka wewnętrzna jest podana dwa razy: może być podłączona tylko do jednej jednostki zewnętrznej.",
+      "unites_manquantes": "Wybierz co najmniej jedną jednostkę wewnętrzną w tym pokoju.",
+      "unite_deja_utilisee": "Jedna z tych jednostek jest już przypisana do innego pokoju: jednostka może należeć tylko do jednego pokoju.",
+      "unite_sans_chauffage": "Jedno z tych urządzeń nie ma w Home Assistant trybu ogrzewania: wybierz jednostkę, która może grzać."
+    },
+    "abort": {
+      "already_configured": "Integracja jest już skonfigurowana."
+    },
+    "create_entry": {
+      "default": "{schema}\nIntegracja jest zainstalowana. Ostatni krok: otwórz „Odwilż” w pasku bocznym, na stronie Program. Sprawdź proponowany tydzień każdej strefy, a potem naciśnij Zapisz. Wyjątki dodasz jako wydarzenia niżej, na tej samej stronie Program."
+    }
+  },
+  "config_subentries": {
+    "piece": {
+      "step": {
+        "user": {
+          "title": "Dodaj pokój",
+          "description": "{schema}\nWybierz pokój rozpoznany już przez Home Assistant albo opisz go ręcznie.{erreurs}",
+          "data": {
+            "choix": "Pokój do dodania"
+          },
+          "data_description": {
+            "choix": "Proponowane pokoje mają już termometr."
+          }
+        },
+        "piece": {
+          "title": "Pokój",
+          "description": "Nazwij pokój; {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Nazwa pokoju",
+            "zone_ha": "Obszar w Home Assistant",
+            "appareil_sonde": "Urządzenie z termometrem",
+            "appareils_tetes": "Urządzenia głowic termostatycznych",
+            "zone": "Strefa ogrzewania",
+            "relais": "Przekaźniki grzejników w tym pokoju"
+          },
+          "data_description": {
+            "nom": "Nazwa wyświetlana w aplikacji. Przykład: Salon.",
+            "zone_ha": "Termometr i głowice z tego obszaru Home Assistant zostaną znalezione automatycznie.",
+            "appareil_sonde": "Opcjonalnie, jeśli wybrano obszar Home Assistant. Nie wybieraj urządzenia głowicy.",
+            "appareils_tetes": "Opcjonalnie, jeśli wybrano obszar Home Assistant. Urządzenie może należeć tylko do jednego pokoju.",
+            "zone": "Strefa, której program obowiązuje w tym pokoju. Przykład: Dzień.",
+            "relais": "Jeden przekaźnik na każdy grzejnik: pokój może mieć ich kilka, ale przekaźnik może należeć tylko do jednego pokoju."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Okna pokoju (nasłonecznienie)",
+              "description": "Słońce wpadające przez okna ogrzewa pokój. Podaj każde okno lub przeszklenie: szerokość, wysokość, kierunek i roletę, jeśli jest.",
+              "data": {
+                "fenetres": "Okna"
+              },
+              "data_description": {
+                "fenetres": "Dla każdego okna użyj przycisku Dodaj. Przykład: 120 × 140 cm, dokładnie na południe. Opcjonalnie: okna można dodać później."
+              }
+            },
+            "options_piece": {
+              "name": "Opcje pokoju",
+              "description": "Rzadko potrzebne: zmieniaj tylko w razie potrzeby.",
+              "data": {
+                "douche": "Pokój z prysznicem",
+                "occupation_nuit": "Pokój używany w nocy",
+                "chaudiere_seule_limitee": "Mały pokój: nigdy nie włączaj kotła tylko dla niego",
+                "ouverte_sur": "Ogrzewaj ten pokój razem z większym sąsiednim",
+                "tolerance_ouverte": "Dopuszczalna różnica (°C)"
+              },
+              "data_description": {
+                "douche": "Wymaga czujnika wilgotności i opcji „Wilgotność”.",
+                "occupation_nuit": "Wymaga czujnika wilgotności i opcji „Wilgotność”.",
+                "chaudiere_seule_limitee": "Jest ogrzewany, gdy działa już ogrzewanie innego pokoju, lub tuż przed tym.",
+                "ouverte_sur": "Ustaw to w małym pokoju: dla kuchni otwartej na salon wybierz salon. Kocioł nie włączy się tylko dla niego. „Brak”: pokój niezależny.",
+                "tolerance_ouverte": "Dopuszczalna różnica temperatury względem większego sąsiedniego pokoju."
+              }
+            },
+            "avance_piece": {
+              "name": "Zaawansowane: ręczny wybór czujników",
+              "description": "Używaj tylko wtedy, gdy wykrywanie się pomyliło: ten wybór zastępuje obszar Home Assistant i urządzenia.",
+              "data": {
+                "sonde": "Termometr pokoju",
+                "tetes": "Głowice termostatyczne",
+                "humidite": "Czujnik wilgotności (opcjonalnie)"
+              },
+              "data_description": {
+                "sonde": "Termometr pokoju, nigdy termometr głowicy.",
+                "tetes": "Głowice w tym pokoju.",
+                "humidite": "Potrzebny do opcji „Pokój z prysznicem” i „Pokój używany w nocy”."
+              }
+            }
+          }
+        },
+        "tete": {
+          "title": "Głowica {numero} z {total}",
+          "description": "{schema}\nCzujniki baterii i sygnału są odnajdywane automatycznie. Otwieraj „Zaawansowane” tylko po to, aby poprawić wykrywanie.{erreurs}",
+          "data": {
+            "nom": "Nazwa głowicy"
+          },
+          "data_description": {
+            "nom": "Nazwa wyświetlana w aplikacji. Przykład: Sypialnia."
+          },
+          "sections": {
+            "avance": {
+              "name": "Zaawansowane",
+              "description": "Zmieniaj tylko wtedy, gdy wykrywanie się pomyliło.",
+              "data": {
+                "choix_externe": "Opcja „czujnik zewnętrzny”",
+                "choix_interne": "Opcja „czujnik wewnętrzny”",
+                "sonde_deportee": "Temperatura wysyłana do głowicy",
+                "sonde_deportee_choix": "Wybór czujnika",
+                "decalage_entite": "Korekta temperatury głowicy"
+              },
+              "data_description": {
+                "choix_externe": "Opcja z listy urządzenia, która włącza czujnik zewnętrzny.",
+                "choix_interne": "Opcja, która przywraca głowicy jej czujnik wewnętrzny.",
+                "sonde_deportee": "Służy do wysyłania do głowicy temperatury zmierzonej w pokoju.",
+                "sonde_deportee_choix": "Przełącznik lub lista, która włącza zewnętrzny czujnik głowicy.",
+                "decalage_entite": "Ustawienie korekty temperatury głowicy, jeśli istnieje."
+              }
+            }
+          }
+        },
+        "fenetres": {
+          "title": "Okna: {piece}",
+          "description": "{schema}\nZostaw powierzchnię pustą, aby pominąć. Odznacz „Dodaj kolejne okno”, aby zakończyć.{erreurs}",
+          "data": {
+            "surface": "Powierzchnia okna (m²)",
+            "orientation": "Kierunek",
+            "volet": "Roleta (opcjonalnie)",
+            "autre": "Dodaj kolejne okno"
+          },
+          "data_description": {
+            "surface": "W m². Przykład: 1,5. Zostaw puste, aby pominąć.",
+            "orientation": "Strona, w którą zwrócona jest szyba. Przykład: Południe.",
+            "volet": "Opcjonalnie: pozwala uwzględnić zamkniętą roletę.",
+            "autre": "Zaznacz, aby opisać kolejne okno tego pokoju."
+          }
+        },
+        "constat": {
+          "title": "Co znalazła integracja",
+          "description": "{schema}\n{constat}\n\n„Gotowe”: nic do zrobienia. „Do sprawdzenia”: integracja działa, ale jeden punkt wymaga uwagi. Wszystko można później zmienić."
+        },
+        "piece_electrique": {
+          "title": "Pokój",
+          "description": "Nazwij pokój; {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Nazwa pokoju",
+            "zone_ha": "Obszar w Home Assistant",
+            "appareil_sonde": "Urządzenie z termometrem",
+            "zone": "Strefa ogrzewania",
+            "relais": "Przekaźniki grzejników w tym pokoju"
+          },
+          "data_description": {
+            "nom": "Nazwa wyświetlana w aplikacji. Przykład: Salon.",
+            "zone_ha": "Jego termometr zostanie znaleziony automatycznie.",
+            "appareil_sonde": "Opcjonalnie, jeśli wybrano obszar Home Assistant.",
+            "zone": "Strefa, której program obowiązuje w tym pokoju. Przykład: Dzień.",
+            "relais": "Jeden przekaźnik na każdy grzejnik: pokój może mieć ich kilka, ale przekaźnik może należeć tylko do jednego pokoju."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Okna pokoju (nasłonecznienie)",
+              "description": "Słońce wpadające przez okna ogrzewa pokój. Podaj każde okno lub przeszklenie: szerokość, wysokość, kierunek i roletę, jeśli jest.",
+              "data": {
+                "fenetres": "Okna"
+              },
+              "data_description": {
+                "fenetres": "Dla każdego okna użyj przycisku Dodaj. Przykład: 120 × 140 cm, dokładnie na południe. Opcjonalnie: okna można dodać później."
+              }
+            },
+            "options_piece": {
+              "name": "Opcje pokoju",
+              "description": "Rzadko potrzebne: zmieniaj tylko w razie potrzeby.",
+              "data": {
+                "douche": "Pokój z prysznicem",
+                "occupation_nuit": "Pokój używany w nocy",
+                "ouverte_sur": "Ogrzewaj ten pokój razem z większym sąsiednim",
+                "tolerance_ouverte": "Dopuszczalna różnica (°C)"
+              },
+              "data_description": {
+                "douche": "Wymaga czujnika wilgotności i opcji „Wilgotność”.",
+                "occupation_nuit": "Wymaga czujnika wilgotności i opcji „Wilgotność”.",
+                "ouverte_sur": "Ustaw to w małym pokoju: dla kuchni otwartej na salon wybierz salon. Ogrzewanie nie włączy się tylko dla niego. „Brak”: pokój niezależny.",
+                "tolerance_ouverte": "Dopuszczalna różnica temperatury względem większego sąsiedniego pokoju."
+              }
+            },
+            "avance_piece": {
+              "name": "Zaawansowane: ręczny wybór czujników",
+              "description": "Używaj tylko wtedy, gdy wykrywanie się pomyliło: ten wybór zastępuje obszar Home Assistant i urządzenia.",
+              "data": {
+                "sonde": "Termometr pokoju",
+                "humidite": "Czujnik wilgotności (opcjonalnie)"
+              },
+              "data_description": {
+                "sonde": "Termometr pokoju.",
+                "humidite": "Potrzebny do opcji „Pokój z prysznicem” i „Pokój używany w nocy”."
+              }
+            }
+          }
+        },
+        "piece_pac": {
+          "title": "Pokój",
+          "description": "Nazwij pokój; {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Nazwa pokoju",
+            "zone_ha": "Obszar w Home Assistant",
+            "appareil_sonde": "Urządzenie z termometrem",
+            "zone": "Strefa ogrzewania",
+            "unites": "Jednostki wewnętrzne w tym pokoju",
+            "contacts": "Czujniki otwarcia okien (opcjonalnie)"
+          },
+          "data_description": {
+            "nom": "Nazwa wyświetlana w aplikacji. Przykład: Salon.",
+            "zone_ha": "Jego termometr zostanie znaleziony automatycznie.",
+            "appareil_sonde": "Opcjonalnie, jeśli wybrano obszar Home Assistant.",
+            "zone": "Strefa, której program obowiązuje w tym pokoju. Przykład: Dzień.",
+            "unites": "Jednostki ścienne lub przypodłogowe w tym pokoju. Jednostka może należeć tylko do jednego pokoju.",
+            "contacts": "Jednostka wyłącza się 2 minuty po otwarciu okna i włącza się ponownie, gdy wszystkie okna są zamknięte."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Okna pokoju (nasłonecznienie)",
+              "description": "Słońce wpadające przez okna ogrzewa pokój. Podaj każde okno lub przeszklenie: szerokość, wysokość, kierunek i roletę, jeśli jest.",
+              "data": {
+                "fenetres": "Okna"
+              },
+              "data_description": {
+                "fenetres": "Dla każdego okna użyj przycisku Dodaj. Przykład: 120 × 140 cm, dokładnie na południe. Opcjonalnie: okna można dodać później."
+              }
+            },
+            "options_piece": {
+              "name": "Opcje pokoju",
+              "description": "Rzadko potrzebne: zmieniaj tylko w razie potrzeby.",
+              "data": {
+                "douche": "Pokój z prysznicem",
+                "occupation_nuit": "Pokój używany w nocy",
+                "ouverte_sur": "Ogrzewaj ten pokój razem z większym sąsiednim",
+                "tolerance_ouverte": "Dopuszczalna różnica (°C)"
+              },
+              "data_description": {
+                "douche": "Wymaga czujnika wilgotności i opcji „Wilgotność”.",
+                "occupation_nuit": "Wymaga czujnika wilgotności i opcji „Wilgotność”.",
+                "ouverte_sur": "Ustaw to w małym pokoju: dla kuchni otwartej na salon wybierz salon. Ogrzewanie nie włączy się tylko dla niego. „Brak”: pokój niezależny.",
+                "tolerance_ouverte": "Dopuszczalna różnica temperatury względem większego sąsiedniego pokoju."
+              }
+            },
+            "avance_piece": {
+              "name": "Zaawansowane: ręczny wybór czujników",
+              "description": "Używaj tylko wtedy, gdy wykrywanie się pomyliło: ten wybór zastępuje obszar Home Assistant i urządzenia.",
+              "data": {
+                "sonde": "Termometr pokoju",
+                "humidite": "Czujnik wilgotności (opcjonalnie)"
+              },
+              "data_description": {
+                "sonde": "Termometr pokoju.",
+                "humidite": "Potrzebny do opcji „Pokój z prysznicem” i „Pokój używany w nocy”."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Popraw wartość wskazaną na górze formularza.",
+        "liste_invalide": "Wpisz liczby oddzielone przecinkami.",
+        "sonde_introuvable": "Nie znaleziono termometru: wybierz obszar Home Assistant lub urządzenie z termometrem.",
+        "sonde_est_une_tete": "To urządzenie jest głowicą: wybierz prawdziwy termometr.",
+        "tetes_introuvables": "Nie znaleziono głowicy: wybierz obszar Home Assistant lub urządzenia głowic.",
+        "fenetre_invalide": "Opis okna jest niepełny: podaj kierunek (lub kąt od 0 do 360), szerokość i wysokość (od 10 do 1000 cm).",
+        "relais_manquants": "Wybierz co najmniej jeden przekaźnik: jeden na każdy grzejnik w pokoju.",
+        "relais_deja_utilise": "Jeden z tych przekaźników jest już przypisany do innego pokoju: przekaźnik może należeć tylko do jednego pokoju.",
+        "unites_manquantes": "Wybierz co najmniej jedną jednostkę wewnętrzną w tym pokoju.",
+        "unite_deja_utilisee": "Jedna z tych jednostek jest już przypisana do innego pokoju: jednostka może należeć tylko do jednego pokoju.",
+        "unite_sans_chauffage": "Jedno z tych urządzeń nie ma w Home Assistant trybu ogrzewania: wybierz jednostkę, która może grzać."
+      },
+      "initiate_flow": {
+        "user": "Dodaj pokój",
+        "reconfigure": "Skonfiguruj ponownie"
+      },
+      "entry_type": "Pokój"
+    },
+    "zone": {
+      "step": {
+        "zone": {
+          "title": "Strefa ogrzewania",
+          "description": "{schema}\nStrefa to pokoje ogrzewane w tych samych godzinach.{avertissement}\n\nTytuły w kalendarzu: {titres}{erreurs}",
+          "data": {
+            "nom": "Nazwa strefy",
+            "code": "Kod strefy",
+            "pieces": "Pokoje tej strefy"
+          },
+          "data_description": {
+            "nom": "Np. Strefa dzienna, Piętro północne.",
+            "code": "Początek tytułu wydarzeń w kalendarzu, np. Z1 - Komfort. Zostaw puste, aby użyć inicjałów nazwy.",
+            "pieces": "Jeśli zaznaczysz pokój z innej strefy, zostanie z niej automatycznie usunięty."
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Popraw wartość wskazaną na górze formularza.",
+        "code_invalide": "Ten kod strefy jest nieprawidłowy: tylko wielkie litery, cyfry i _, najwyżej 20 znaków.",
+        "code_en_double": "Ten kod jest już zajęty przez inną strefę: wybierz inny.",
+        "zone_sans_piece": "Zaznacz co najmniej jeden pokój."
+      },
+      "abort": {
+        "zone_modifiee": "{message}"
+      },
+      "initiate_flow": {
+        "user": "Dodaj strefę",
+        "reconfigure": "Skonfiguruj ponownie"
+      },
+      "entry_type": "Strefa"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Odwilż",
+        "description": "Co chcesz ustawić?",
+        "menu_options": {
+          "constat": "Co znalazła integracja",
+          "chaudiere": "Kocioł",
+          "tetes": "Głowice termostatyczne",
+          "meteo": "Serwis pogodowy i termometr zewnętrzny",
+          "calendrier": "Kalendarz do odczytu",
+          "options": "Opcje i powiadomienia",
+          "avance": "Ustawienia zaawansowane",
+          "mode": "Tryb działania",
+          "mise_en_service": "Uruchomienie",
+          "memoire": "Wyuczona pamięć",
+          "importer_fiche": "Importuj konfigurację (zaawansowane)",
+          "essai_tetes": "Próba głowic",
+          "volets": "Rolety",
+          "essai_radiateurs": "Próba grzejników",
+          "pac_groupes": "Jednostki zewnętrzne",
+          "essai_pac": "Próba jednostek",
+          "presence": "Obecność",
+          "delestage": "Ograniczanie mocy"
+        }
+      },
+      "chaudiere": {
+        "title": "Kocioł",
+        "description": "{schema}\nWybierz, jak sterowany jest kocioł.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "commande": "Sterowanie kotłem",
+          "relais": "Przekaźnik kotła",
+          "marche": "Czujnik pracy kotła (opcjonalnie)",
+          "piece_securite": "Pokój odniesienia dla bezpieczeństwa"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "commande": "„Przekaźnik steruje kotłem”: integracja go włącza. „Kocioł działa sam”: uruchamia się bez udziału integracji.",
+          "relais": "Przełącznik, który włącza kocioł. Przykład: Przekaźnik kotła.",
+          "marche": "Opcjonalnie, jeśli kocioł uruchamia się sam: czujnik, który pokazuje, że kocioł grzeje.",
+          "piece_securite": "Pokój, w którym głowice otwierają się, gdy włączysz przekaźnik ręcznie, aby woda mogła krążyć. „Automatycznie”: salon lub pokój dzienny, a jeśli ich nie ma, pokój z największymi oknami albo pierwszy z listy."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Awaryjne wyłączanie przekaźnika",
+            "description": "Przekaźnik wyłącza się sam, jeśli integracja przestaje wysyłać mu polecenia.",
+            "data": {
+              "minuterie": "Włącz awaryjne wyłączanie",
+              "minuterie_minutes": "Czas do wyłączenia (minuty)"
+            },
+            "data_description": {
+              "minuterie": "Przekaźnik wyłącza się sam, jeśli Home Assistant przestaje odpowiadać; urządzenie jest rozpoznawane automatycznie.",
+              "minuterie_minutes": "Od 6 do 109 minut; polecenie jest ponawiane co 5 minut. Przykład: 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Głowice termostatyczne",
+        "description": "{schema}\n{constat}{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "consigne_ouverture": "Temperatura otwarcia (°C)",
+          "consigne_fermeture": "Temperatura zamknięcia (°C)",
+          "decalage": "Korekta temperatury głowic (°C)",
+          "apprendre_decalage": "Automatycznie ustalaj korektę głowic"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "consigne_ouverture": "Temperatura wysyłana do głowicy, aby całkowicie ją otworzyć. Przykład: 30.",
+          "consigne_fermeture": "Temperatura wysyłana do głowicy, aby ją zamknąć. Przykład: 5.",
+          "decalage": "Liczba stopni dodawana do temperatury, którą mierzy głowica; liczba ujemna ją obniża. Zostaw puste, aby zachować obecne ustawienie głowic.",
+          "apprendre_decalage": "Pod koniec okresu Komfort porównuje temperaturę odczytaną przez każdą głowicę z temperaturą jej pokoju i na tej podstawie ustala korektę. Domyślnie zaznaczone."
+        },
+        "sections": {
+          "avance": {
+            "name": "Zaawansowane",
+            "description": "Zmieniaj tylko wtedy, gdy propozycja nie pasuje.",
+            "data": {
+              "confirmation": "Skąd wiadomo, że głowica grzeje",
+              "role": "Działanie głowic"
+            },
+            "data_description": {
+              "confirmation": "Zwykły wybór: głowica sama podaje, czy grzeje.",
+              "role": "Zawór: Odwilż otwiera lub zamyka głowicę. Temperatura zadana: głowica dostaje temperaturę i sama reguluje swoje otwarcie."
+            }
+          }
+        }
+      },
+      "options": {
+        "title": "Opcje i powiadomienia",
+        "description": "Te funkcje włączysz później w Odwilży, na stronie Ustawienia, przyciskiem Funkcje.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "humidite": "Wilgotność",
+          "volets": "Rolety",
+          "essais": "Próby podczas nieobecności",
+          "piles": "Monitorowanie baterii",
+          "notifications": "Powiadomienia"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "humidite": "Wykrywa prysznic i obecność w nocy w pokojach z czujnikiem wilgotności.",
+          "volets": "Uwzględnia położenie rolet przy obliczaniu, ile słońca wpada.",
+          "essais": "Pozwala na krótkie próby ogrzewania, gdy w domu nikogo nie ma.",
+          "piles": "Śledzi zużycie baterii w termometrach i innych urządzeniach bezprzewodowych.",
+          "notifications": "Dokąd wysyłać alerty. Przykład: aplikacja mobilna."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gaz",
+            "description": "Tylko jeśli śledzisz zużycie gazu za pomocą integracji GrDF Gazpar, którą zainstalujesz z Marketplace Home Assistant. Odczyty pojawiają się 2 do 3 dni po zużyciu.",
+            "data": {
+              "gazpar": "Czujnik zużycia gazu",
+              "prix_kwh": "Cena kWh (€)",
+              "debut_journee_h": "Godzina początku doby gazowej (h)"
+            },
+            "data_description": {
+              "gazpar": "Czujnik integracji GrDF Gazpar. Zostaw puste, jeśli nie śledzisz gazu.",
+              "prix_kwh": "Służy do obliczenia kosztu gazu, bez abonamentu.",
+              "debut_journee_h": "Godzina, o której u dostawcy zaczyna się nowa doba. Przykład: 6 dla GRDF."
+            }
+          }
+        }
+      },
+      "avance": {
+        "title": "Ustawienia zaawansowane",
+        "description": "{schema}\nTe ustawienia poprawiają dokładność obliczeń. Zostaw pole puste, aby zachować wartość dla twojego typu ogrzewania: zmieniaj je tylko wtedy, gdy wiesz po co.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "RETARD_REPONSE_DEFAUT_H": "Opóźnienie ogrzewania, wartość początkowa (h)",
+          "VITESSE_MONTEE_DEFAUT": "Szybkość nagrzewania, wartość początkowa (°C/h)",
+          "DALLE_FROIDE_MIN": "Zimny start: minimalny czas bez grzania (min)",
+          "RESTITUTION_DALLE_MIN": "Czas oddawania zgromadzonego ciepła po wyłączeniu (min)",
+          "DERIVE_FENETRE_MIN": "Temperatura rosnąca jeszcze po wyłączeniu: czas minimalny (min)",
+          "DERIVE_FENETRE_MAX_MIN": "Temperatura rosnąca jeszcze po wyłączeniu: czas maksymalny (min)",
+          "DERIVE_PLATEAU_MIN": "Koniec wzrostu po wyłączeniu: czas bez nowego maksimum (min)",
+          "DERIVE_VITESSE_MAX": "Najszybszy dopuszczalny wzrost po wyłączeniu (°C/h)",
+          "VITESSE_MAX": "Maksymalna wiarygodna szybkość nagrzewania (°C/h)",
+          "CHAUFFE_SANS_PROGRES_H": "Czas grzania bez wzrostu temperatury przed alertem (h)",
+          "MARGE_PROGRES_APRES_RETARD_H": "Czas dodawany do opóźnienia ogrzewania przed alertem (h)",
+          "SAUT_BRUSQUE_C": "Nagły skok temperatury (°C)",
+          "PRECHAUFFE_MAX_H": "Maksymalny czas wstępnego nagrzewania (h)",
+          "DALLE_BORNE_H": "Największa różnica między godzinami włączenia według obu modeli (h)",
+          "GRILLE_Q": "Dokładny model: sprawdzane szybkości nagrzewania (lista, °C/h)",
+          "GRILLE_TAU": "Dokładny model: sprawdzane czasy nagrzewania (lista, h)",
+          "GRILLE_THETA": "Dokładny model: sprawdzane opóźnienia (lista, co 5 min)",
+          "FENETRE_APRES_ARRET_MIN": "Dokładny model: czas obserwacji po wyłączeniu (min)",
+          "RELANCE_CLOT_APRES_MIN": "Dokładny model: przerwa po wyłączeniu, po której grzanie liczy się osobno (min)",
+          "INITIALISATION_MIN": "Dokładny model: oczekiwanie po uruchomieniu integracji (min)",
+          "DALLE_VIDE_H": "Czas bez grzania, po którym zgromadzone ciepło się wyczerpuje (h)",
+          "VITESSE_MAX_SANS_SOURCE": "Przy szybszym wzroście ciepło pochodzi z innego źródła: piekarnik, płyta kuchenna (°C/h)",
+          "HORIZON_SIMULATION_H": "Horyzont symulacji (h)",
+          "MARGE_ARRIVEE_MIN": "Zapas dodawany do obliczonego wstępnego nagrzewania (min)",
+          "ARRIVEE_ERREUR_MAX_MIN": "Dokładny model: dopuszczalny błąd godziny osiągnięcia temperatury (min)",
+          "MARCHE_CONTINUE_ALERTE_H": "Czas ciągłej pracy przed alertem (h)",
+          "OSCILLATION_DEMARRAGES": "Liczba włączeń w ciągu 2 godzin przed alertem",
+          "DEMARRAGES_JOUR_ALERTE": "Liczba włączeń na dobę przed alertem",
+          "TOLERANCE_ARRIVEE": "Dopuszczalny brak ciepła o ustalonej godzinie (°C)",
+          "MARCHE_JOUR_ALERTE_H": "Czas pracy na dobę przed alertem (h)",
+          "JOURS_APPRENTISSAGE_MIN": "Dni nauki przed użyciem dokładnego modelu"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "RETARD_REPONSE_DEFAUT_H": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "VITESSE_MONTEE_DEFAUT": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "DALLE_FROIDE_MIN": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "RESTITUTION_DALLE_MIN": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "DERIVE_FENETRE_MIN": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "DERIVE_FENETRE_MAX_MIN": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "DERIVE_PLATEAU_MIN": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "DERIVE_VITESSE_MAX": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "VITESSE_MAX": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "CHAUFFE_SANS_PROGRES_H": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "MARGE_PROGRES_APRES_RETARD_H": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "SAUT_BRUSQUE_C": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "PRECHAUFFE_MAX_H": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "DALLE_BORNE_H": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "GRILLE_Q": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania. Liczby oddzielone przecinkami.",
+          "GRILLE_TAU": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania. Liczby oddzielone przecinkami.",
+          "GRILLE_THETA": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania. Liczby oddzielone przecinkami.",
+          "FENETRE_APRES_ARRET_MIN": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "RELANCE_CLOT_APRES_MIN": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "INITIALISATION_MIN": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "DALLE_VIDE_H": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "VITESSE_MAX_SANS_SOURCE": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "HORIZON_SIMULATION_H": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "MARGE_ARRIVEE_MIN": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "ARRIVEE_ERREUR_MAX_MIN": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "MARCHE_CONTINUE_ALERTE_H": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "OSCILLATION_DEMARRAGES": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "DEMARRAGES_JOUR_ALERTE": "Zostaw puste, aby zachować wartość dla twojego typu ogrzewania.",
+          "TOLERANCE_ARRIVEE": "O ile temperatura może być niższa od docelowej o ustalonej godzinie, od 0 do 1,5 °C. Puste: 0,5 °C. Im większa różnica, tym później włącza się ogrzewanie i tym mniej zużywa.",
+          "MARCHE_JOUR_ALERTE_H": "Liczba godzin grzania na dobę, która wywołuje alert (od 6 do 24). Puste: wartość domyślna.",
+          "JOURS_APPRENTISSAGE_MIN": "Liczba dni nauki (od 1 do 60), zanim dokładny model zacznie obliczać godzinę włączenia. Puste: wartość domyślna."
+        }
+      },
+      "mode": {
+        "title": "Tryb działania",
+        "description": "{schema}\nW trybie obserwacji integracja niczym nie steruje. Przejdź do symulacji, aby rozpocząć odliczanie 3 dni przed rzeczywistym sterowaniem.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "actif": "Przejdź do symulacji"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "actif": "Zaznaczone: integracja wykonuje obliczenia, ale niczym nie steruje. Inny system może nadal sterować."
+        }
+      },
+      "importer_fiche": {
+        "title": "Importuj konfigurację",
+        "description": "Zastępuje obecną konfigurację tą z pliku (.yaml). Wyuczona pamięć pozostaje bez zmian.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "fichier": "Plik konfiguracji"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "fichier": "Plik konfiguracji (.yaml) zapisany na twoim urządzeniu."
+        }
+      },
+      "importer_confirmer": {
+        "title": "Potwierdź import",
+        "description": "Liczba pokoi w pliku: {pieces}, liczba stref: {zones}.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "confirmer": "Potwierdzam zastąpienie"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "confirmer": "Obecne pokoje i strefy zostaną zastąpione; wyuczona pamięć pozostaje bez zmian."
+        }
+      },
+      "memoire": {
+        "title": "{titre}",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "action": "Co chcesz zrobić?",
+          "fichier": "Plik diagnostyczny (.json)",
+          "correspond": "Odpowiednik tego pokoju",
+          "appareil_correspond": "Odpowiednik tego urządzenia",
+          "confirmer": "Tak, zastąp pamięć",
+          "annuler": "Anuluj i wróć do menu"
+        }
+      },
+      "mise_en_service": {
+        "title": "Uruchomienie",
+        "description": "{schema}\n**Przed rzeczywistym sterowaniem zostało do zrobienia:**\n{reste}\n\nPróbę głowic i 3 dni symulacji integracja sprawdza sama: tych punktów nie trzeba zaznaczać.",
+        "data": {
+          "tetes_essayees": "Głowice zostały wypróbowane (otwierają się i zamykają)",
+          "relais_pose": "Przekaźnik kotła został zamontowany i sprawdzony przez osobę z odpowiednimi uprawnieniami",
+          "simulation_3j": "Przejrzano co najmniej 3 dni symulacji i decyzje wyglądają na trafne",
+          "securite_plancher": "Podłogówka: ograniczona temperatura zasilania (około 35 °C) i termostat bezpieczeństwa połączony szeregowo z przekaźnikiem, sprawdzone przez osobę z odpowiednimi uprawnieniami",
+          "tetes_acceptees": "Głowice, które nie przeszły próby"
+        },
+        "data_description": {
+          "relais_pose": "Zaznacz dopiero, gdy przekaźnik jest zamontowany i sprawdzony, na przykład przez instalatora lub elektryka.",
+          "securite_plancher": "Bez tego zabezpieczenia podłogówka może się zbytnio nagrzać: nie można włączyć rzeczywistego sterowania.",
+          "tetes_acceptees": "Zaznacz głowicę, aby kontynuować mimo nieudanej próby. Próbę możesz powtórzyć w każdej chwili."
+        }
+      },
+      "essai_tetes": {
+        "title": "Próba głowic",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Głowice do wypróbowania",
+          "proche": "Jestem blisko grzejników i mogę ich dotknąć"
+        },
+        "data_description": {
+          "tetes": "Zaznacz głowice do otwarcia, a potem zamknięcia.",
+          "proche": "Próba naprawdę otwiera głowice: bądź przy grzejnikach."
+        }
+      },
+      "essai_tetes_en_cours": {
+        "title": "Trwa próba głowic"
+      },
+      "essai_tetes_rapport": {
+        "title": "Wynik próby głowic",
+        "description": "{schema}\n{texte}\n\nZatwierdź, aby zapamiętać te wyniki. Jeśli jakaś głowica nie przeszła próby, na ekranie „Uruchomienie” możesz wybrać, że mimo to chcesz kontynuować."
+      },
+      "constat": {
+        "title": "Co znalazła integracja",
+        "description": "{schema}\n{constat}\n\nOto obecne urządzenia każdego pokoju. Nic tu nie jest zmieniane.",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego."
+        }
+      },
+      "meteo": {
+        "title": "Serwis pogodowy",
+        "description": "Prognoza pogody pozwala z wyprzedzeniem uwzględnić zimno i słońce.\n\nOpcjonalnie. Termometr na zewnątrz, w cieniu, mierzy rzeczywistą temperaturę przy twoim domu; bez niego używana jest prognoza, mniej dokładna. Wskazówka: umieść go od północy, w miejscu osłoniętym od deszczu.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "previsions": "Prognozy pogody",
+          "nebulosite": "Prognoza zachmurzenia (opcjonalnie)",
+          "sonde_exterieure": "Termometr zewnętrzny (opcjonalnie)"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "previsions": "Pozwalają włączyć ogrzewanie wcześniej, gdy nadchodzi zimno.",
+          "nebulosite": "Przy bezchmurnym niebie słońce ogrzewa pokoje i ogrzewanie włącza się później. Wybierz źródło położone najbliżej domu. Bez niego Odwilż nie liczy na słońce.",
+          "sonde_exterieure": "Mierzy rzeczywistą temperaturę przy twoim domu."
+        },
+        "sections": {
+          "avance": {
+            "name": "Inne czujniki pogody",
+            "description": "Tylko jeśli masz te czujniki.",
+            "data": {
+              "nuages": "Czujnik zachmurzenia (opcjonalnie)",
+              "uv": "Czujnik promieniowania UV (opcjonalnie)"
+            },
+            "data_description": {
+              "nuages": "Mierzy zachmurzenie, aby lepiej ocenić ilość słońca.",
+              "uv": "Mierzy promieniowanie słoneczne, aby lepiej ocenić ilość słońca."
+            }
+          }
+        }
+      },
+      "calendrier_choix": {
+        "title": "Kalendarz wyjątków",
+        "description": "{schema}\nTydzień ustawisz po instalacji, w siatce. Ten kalendarz służy do zapisywania wyjątków: wakacje, święto, goście.\n\n'<details><summary>'Jak zapisać wyjątek?'</summary>'\n\n- {regle}\n- Rozpoznawane tryby: Komfort, Eko, Nieobecność, Ochrona przed mrozem.\n- Wakacje: wydarzenie Nieobecność na cały ten czas.\n- Święto: wydarzenie Komfort w wybranych godzinach.\n- Wpisz godzinę, o której ma być ciepło, a nie godzinę włączenia ogrzewania.\n\n'</details>'",
+        "data": {
+          "mode": "Twój wybór",
+          "revenir": "← Wróć do poprzedniego ekranu"
+        },
+        "data_description": {
+          "mode": "Możesz to zmienić później przyciskiem Konfiguruj.",
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Twój kalendarz",
+        "description": "Wybierz kalendarz, z którego ma korzystać ogrzewanie. Nic nie zostanie w nim zapisane.",
+        "data": {
+          "calendrier": "Kalendarz",
+          "revenir": "← Wróć do poprzedniego ekranu"
+        },
+        "data_description": {
+          "calendrier": "Twój kalendarz pozostaje bez zmian: nic w nim nie jest dodawane ani zmieniane.",
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego."
+        }
+      },
+      "calendrier_creation": {
+        "title": "Nowy kalendarz",
+        "description": "Zostanie utworzony pusty kalendarz na twoje wyjątki.",
+        "data": {
+          "nom": "Nazwa kalendarza",
+          "revenir": "← Wróć do poprzedniego ekranu"
+        },
+        "data_description": {
+          "nom": "Pod tą nazwą znajdziesz go w Home Assistant. Np. Ogrzewanie.",
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego."
+        }
+      },
+      "volets": {
+        "title": "Rolety",
+        "description": "{schema}\nIntegracja otwiera wybrane rolety rano, zamyka je wieczorem oraz wtedy, gdy słońce za bardzo nagrzałoby dom. Dopóki „Rzeczywiste sterowanie roletami” jest wyłączone, tylko zapisuje, co by zrobiła.\n{texte}",
+        "data": {
+          "actif": "Steruj roletami",
+          "volets": "Sterowane rolety",
+          "chambres": "Sypialnie (późniejsze otwieranie)",
+          "heure_vie": "Otwieranie rolet w pokojach dziennych",
+          "heure_chambres": "Otwieranie rolet w sypialniach",
+          "soir_avant_min": "Zamykanie wieczorem: minuty przed zachodem słońca",
+          "periode": "Okres",
+          "plafond_chaud": "Temperatura maksymalna",
+          "ouverts_absence": "Otwarte także podczas nieobecności",
+          "presence": "Czujnik obecności (opcjonalnie)"
+        },
+        "data_description": {
+          "actif": "Zaznacz, aby integracja obliczała ruchy rolet.",
+          "volets": "Integracja steruje tylko tymi roletami, innych nie rusza.",
+          "chambres": "W tych pokojach rolety otwierają się rano później.",
+          "heure_vie": "Godzina, przed którą rolety w pokojach dziennych nigdy się nie otwierają. Przykład: 07:30.",
+          "heure_chambres": "Godzina, przed którą rolety w sypialniach nigdy się nie otwierają. Przykład: 09:00.",
+          "soir_avant_min": "Zamknięcie raz na wieczór, tylko jeśli przez cały dzień nikogo nie było lub jeśli strefa jest w trybie Nieobecność. Przykład: 30. Przy liczbie ujemnej rolety zamykają się po zachodzie słońca.",
+          "periode": "Automatycznie: integracja przewiduje temperaturę każdego pokoju na dwa dni i zamyka tylko te rolety, które pomogą. Możesz narzucić okres gorący lub zimny.",
+          "plafond_chaud": "Temperatura, której latem nie należy przekraczać w żadnym pokoju. Jeśli prognoza ją przekracza, rolety zamykają się, zanim nadejdzie słońce. Co najmniej 2 °C powyżej temperatury Komfort. Przykład: 22,5 °C.",
+          "ouverts_absence": "Gdy strefa jest w trybie Nieobecność, tylko te rolety nadal się otwierają i zamykają. Reszta pozostaje zamknięta.",
+          "presence": "Jeśli wybierzesz czujnik, rolety zamkną się wieczorem tylko wtedy, gdy przez cały dzień nikogo nie wykrył."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Funkcje do włączenia",
+            "description": "Każda funkcja ma też swój przełącznik na stronie Rolety w Odwilży.",
+            "data": {
+              "matin": "Poranne otwieranie rolet",
+              "soir": "Wieczorne zamykanie rolet",
+              "solaire": "Ochrona przed słońcem",
+              "humain": "Nie cofaj ręcznych ruchów rolet",
+              "absence": "Tryb nieobecności",
+              "presence": "Czujnik obecności",
+              "chaine_matin": "Otwieraj wszystkie rolety",
+              "chaine_soir": "Zamykaj ostatnią roletę"
+            },
+            "data_description": {
+              "matin": "Otwiera rolety rano, po wschodzie słońca i nigdy przed wybraną godziną.",
+              "soir": "Zamyka rolety raz na wieczór, przed zachodem słońca, jeśli w ciągu dnia nikogo nie było lub jeśli strefa jest w trybie Nieobecność.",
+              "solaire": "Zamyka rolety, zanim nadejdzie słońce, jeśli w pokoju może zrobić się za gorąco, a potem otwiera je ponownie. Przy zimnej pogodzie zawsze wpuszcza słońce.",
+              "humain": "Po ręcznym ruchu zostawia roletę w spokoju na 2 h. Bez tej funkcji integracja może cofnąć ruch wykonany ręcznie.",
+              "absence": "Gdy strefa jest w trybie Nieobecność, tylko rolety zaznaczone w „Otwarte także podczas nieobecności” nadal się otwierają i zamykają. Reszta pozostaje zamknięta.",
+              "presence": "Jeśli czujnik obecności wykrył kogoś w ciągu dnia, rolety nie zamykają się wieczorem.",
+              "chaine_matin": "Rano, gdy otworzysz ręcznie jedną roletę, otwierają się też pozostałe. Rolety w sypialniach się nie ruszają, chyba że je wybierzesz. Rolety i godziny ustawisz poniżej.",
+              "chaine_soir": "Wieczorem, gdy wszystkie inne rolety są zamknięte, zamyka się też ostatnia. Rolety i godziny ustawisz w sekcji poniżej."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Otwieraj wszystkie rolety, reguła 1",
+            "description": "Gdy otworzysz jedną z rolet wyzwalających, integracja otworzy wskazane rolety.",
+            "data": {
+              "declencheurs": "Rolety wyzwalające",
+              "cibles": "Rolety do otwarcia",
+              "debut": "Godzina rozpoczęcia",
+              "fin": "Godzina zakończenia",
+              "jours": "Dni"
+            },
+            "data_description": {
+              "declencheurs": "Gdy otworzysz jedną z nich ręcznie, reguła zadziała.",
+              "cibles": "Te rolety się otwierają, chyba że w ciągu ostatnich 2 godzin ktoś ruszył nimi na miejscu.",
+              "debut": "Reguła obowiązuje dopiero od tej godziny. Przykład: 07:00.",
+              "fin": "Reguła przestaje obowiązywać od tej godziny. Przykład: 10:00.",
+              "jours": "Brak zaznaczonych dni: codziennie. Przykład: od poniedziałku do piątku."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Otwieraj wszystkie rolety, reguła 2",
+            "description": "Gdy otworzysz jedną z rolet wyzwalających, integracja otworzy wskazane rolety.",
+            "data": {
+              "declencheurs": "Rolety wyzwalające",
+              "cibles": "Rolety do otwarcia",
+              "debut": "Godzina rozpoczęcia",
+              "fin": "Godzina zakończenia",
+              "jours": "Dni"
+            },
+            "data_description": {
+              "declencheurs": "Gdy otworzysz jedną z nich ręcznie, reguła zadziała.",
+              "cibles": "Te rolety się otwierają, chyba że w ciągu ostatnich 2 godzin ktoś ruszył nimi na miejscu.",
+              "debut": "Reguła obowiązuje dopiero od tej godziny. Przykład: 07:00.",
+              "fin": "Reguła przestaje obowiązywać od tej godziny. Przykład: 10:00.",
+              "jours": "Brak zaznaczonych dni: codziennie. Przykład: od poniedziałku do piątku."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Otwieraj wszystkie rolety, reguła 3",
+            "description": "Gdy otworzysz jedną z rolet wyzwalających, integracja otworzy wskazane rolety.",
+            "data": {
+              "declencheurs": "Rolety wyzwalające",
+              "cibles": "Rolety do otwarcia",
+              "debut": "Godzina rozpoczęcia",
+              "fin": "Godzina zakończenia",
+              "jours": "Dni"
+            },
+            "data_description": {
+              "declencheurs": "Gdy otworzysz jedną z nich ręcznie, reguła zadziała.",
+              "cibles": "Te rolety się otwierają, chyba że w ciągu ostatnich 2 godzin ktoś ruszył nimi na miejscu.",
+              "debut": "Reguła obowiązuje dopiero od tej godziny. Przykład: 07:00.",
+              "fin": "Reguła przestaje obowiązywać od tej godziny. Przykład: 10:00.",
+              "jours": "Brak zaznaczonych dni: codziennie. Przykład: od poniedziałku do piątku."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Otwieraj wszystkie rolety, reguła 4",
+            "description": "Gdy otworzysz jedną z rolet wyzwalających, integracja otworzy wskazane rolety.",
+            "data": {
+              "declencheurs": "Rolety wyzwalające",
+              "cibles": "Rolety do otwarcia",
+              "debut": "Godzina rozpoczęcia",
+              "fin": "Godzina zakończenia",
+              "jours": "Dni"
+            },
+            "data_description": {
+              "declencheurs": "Gdy otworzysz jedną z nich ręcznie, reguła zadziała.",
+              "cibles": "Te rolety się otwierają, chyba że w ciągu ostatnich 2 godzin ktoś ruszył nimi na miejscu.",
+              "debut": "Reguła obowiązuje dopiero od tej godziny. Przykład: 07:00.",
+              "fin": "Reguła przestaje obowiązywać od tej godziny. Przykład: 10:00.",
+              "jours": "Brak zaznaczonych dni: codziennie. Przykład: od poniedziałku do piątku."
+            }
+          },
+          "chaine_soir": {
+            "name": "Zamykaj ostatnią roletę",
+            "description": "Gdy zamkniesz wszystkie nadzorowane rolety, zamyka się też ostatnia, jeśli jest jeszcze otwarta.",
+            "data": {
+              "surveilles": "Nadzorowane rolety",
+              "dernier": "Roleta do zamknięcia na końcu",
+              "debut": "Początek przedziału wieczornego",
+              "fin": "Koniec przedziału wieczornego",
+              "verif_debut": "Początek sprawdzania",
+              "verif_fin": "Koniec sprawdzania",
+              "verif_pas_min": "Odstęp między sprawdzeniami (minuty)"
+            },
+            "data_description": {
+              "surveilles": "Gdy zamkniesz wszystkie te rolety, zamyka się też ostatnia.",
+              "dernier": "Ta roleta zamyka się, gdy wszystkie nadzorowane rolety są zamknięte.",
+              "debut": "Reguła działa, gdy zamkniesz roletę o tej godzinie lub później. Przykład: 19:00.",
+              "fin": "Koniec działania reguły. Godzina może przypadać po północy. Przykład: 05:00.",
+              "verif_debut": "Od tej godziny integracja sprawdza ponownie, czy wszystkie nadzorowane rolety są zamknięte, na wypadek gdyby któraś błędnie przekazała swoje położenie. Przykład: 21:00.",
+              "verif_fin": "Koniec sprawdzania. Godzina może przypadać po północy. Przykład: 01:00.",
+              "verif_pas_min": "Przykład: 30, aby sprawdzać co 30 minut. 0: bez sprawdzania."
+            }
+          }
+        }
+      },
+      "essai_radiateurs": {
+        "title": "Próba grzejników",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Grzejniki do wypróbowania",
+          "proche": "Jestem blisko grzejników i mogę ich dotknąć"
+        },
+        "data_description": {
+          "tetes": "Zaznacz grzejniki do włączenia, a potem wyłączenia.",
+          "proche": "Próba naprawdę włącza grzejniki: bądź w pobliżu."
+        }
+      },
+      "essai_radiateurs_en_cours": {
+        "title": "Trwa próba grzejników"
+      },
+      "essai_radiateurs_rapport": {
+        "title": "Wynik próby grzejników",
+        "description": "{schema}\n{texte}\n\nZatwierdź, aby zapamiętać te wyniki. Jeśli jakiś grzejnik nie przeszedł próby, na ekranie „Uruchomienie” możesz wybrać, że mimo to chcesz kontynuować."
+      },
+      "mise_en_service_electrique": {
+        "title": "Uruchomienie",
+        "description": "{schema}\n**Przed rzeczywistym sterowaniem zostało do zrobienia:**\n{reste}\n\nPróbę grzejników i 3 dni symulacji integracja sprawdza sama: tych punktów nie trzeba zaznaczać.",
+        "data": {
+          "relais_radiateurs": "Przekaźniki grzejników zostały zamontowane i sprawdzone przez osobę z odpowiednimi uprawnieniami",
+          "tetes_acceptees": "Grzejniki, które nie przeszły próby"
+        },
+        "data_description": {
+          "relais_radiateurs": "Zaznacz po wykonaniu prób ze strony Bezpieczeństwo. Grzejnik jest zimny przy wyłączonym przekaźniku i gorący przy włączonym. Po powrocie prądu przekaźnik jest wyłączony, a po godzinie pracy najwyżej letni.",
+          "tetes_acceptees": "Zaznacz grzejnik, aby kontynuować mimo nieudanej próby. Próbę możesz powtórzyć w każdej chwili."
+        }
+      },
+      "pac_groupes": {
+        "title": "Jednostka zewnętrzna",
+        "description": "{schema}\nWszystkie jednostki wewnętrzne są podłączone do tej samej jednostki zewnętrznej? Zostaw pole niezaznaczone.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "plusieurs_groupes": "Mam kilka jednostek zewnętrznych"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "plusieurs_groupes": "Jednostki wewnętrzne podłączone do tej samej jednostki zewnętrznej grzeją lub chłodzą razem: Odwilż musi wiedzieć, które to są."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Podział między jednostki zewnętrzne",
+        "description": "{schema}\nJednostki wewnętrzne, których tu nie podasz, należą do pierwszej jednostki zewnętrznej.{erreurs}",
+        "data": {
+          "revenir": "← Wróć do poprzedniego ekranu",
+          "groupe_2": "Podłączone do drugiej jednostki zewnętrznej",
+          "groupe_3": "Podłączone do trzeciej jednostki zewnętrznej",
+          "groupe_4": "Podłączone do czwartej jednostki zewnętrznej"
+        },
+        "data_description": {
+          "revenir": "Zaznacz, aby wrócić do poprzedniego ekranu bez zatwierdzania tego.",
+          "groupe_2": "Prześledź przebieg rur albo zapytaj instalatora.",
+          "groupe_3": "Zostaw puste, jeśli masz tylko dwie jednostki zewnętrzne.",
+          "groupe_4": "Zostaw puste, jeśli nie masz czwartej."
+        }
+      },
+      "essai_pac": {
+        "title": "Próba jednostek",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Jednostki do wypróbowania",
+          "proche": "Jestem blisko jednostek"
+        },
+        "data_description": {
+          "tetes": "Zaznacz jednostki, które mają grzać przez kilka minut.",
+          "proche": "Próba naprawdę włącza grzanie: bądź przy jednostkach, aby poczuć ciepłe powietrze."
+        }
+      },
+      "essai_pac_en_cours": {
+        "title": "Trwa próba jednostek"
+      },
+      "essai_pac_rapport": {
+        "title": "Wynik próby jednostek",
+        "description": "{schema}\n{texte}\n\nZatwierdź, aby zapamiętać te wyniki. Jeśli jakaś jednostka nie przeszła próby, na ekranie „Uruchomienie” możesz wybrać, że mimo to chcesz kontynuować."
+      },
+      "mise_en_service_pac": {
+        "title": "Uruchomienie",
+        "description": "{schema}\n**Przed rzeczywistym sterowaniem zostało do zrobienia:**\n{reste}\n\nPróbę jednostek i 3 dni symulacji integracja sprawdza sama: tych punktów nie trzeba zaznaczać.",
+        "data": {
+          "programmations_eteintes": "Harmonogramy są wyłączone i żadna jednostka nie ma pierwszeństwa",
+          "tetes_acceptees": "Jednostki, które nie przeszły próby"
+        },
+        "data_description": {
+          "programmations_eteintes": "Aplikacja producenta, piloty i funkcja „priorytet pomieszczenia” (zapytaj instalatora): wszystko musi być wyłączone.",
+          "tetes_acceptees": "Zaznacz jednostkę, aby kontynuować mimo nieudanej próby. Próbę możesz powtórzyć w każdej chwili."
+        }
+      },
+      "presence": {
+        "title": "Obecność",
+        "description": "Ktoś jest w domu poza godzinami Komfort? Jego strefa przechodzi na Komfort: rano do początku popołudnia, potem do wieczornego Komfortu. Integracja śledzi już twoje rolety: wystarczy ruszyć nimi na miejscu.",
+        "data": {
+          "active": "Wykrywaj obecność",
+          "capteurs": "Czujniki obecności (opcjonalnie)",
+          "appareils": "Inne urządzenia obsługiwane na miejscu (opcjonalnie)",
+          "personnes": "Osoby w domu (opcjonalnie)",
+          "pivot": "Początek popołudnia",
+          "marge_min": "Przerwa po okresie Komfort",
+          "meme_absent": "Wykrywaj także podczas zaplanowanej nieobecności"
+        },
+        "data_description": {
+          "active": "Nawet bez tej funkcji tymczasowy Komfort na stronie Start pozostaje dostępny.",
+          "capteurs": "Obecność, zajętość lub ruch. Krótkie przejście się nie liczy: potrzeba 5 minut albo dwóch wykryć w ciągu pół godziny.",
+          "appareils": "Przełączniki, światła, przyciski lub czujniki otwarcia. Każde urządzenie dotyczy strefy pokoju, do którego należy w Home Assistant. Polecenie z aplikacji lub automatyzacji się nie liczy.",
+          "personnes": "Gdy wszystkie są poza domem od kwadransa, wraca zwykły program, a wykrywanie zatrzymuje się do ich powrotu.",
+          "pivot": "Między 11:00 a 17:00. Obecność wykryta mniej niż godzinę wcześniej liczy się już na popołudnie.",
+          "marge_min": "Ruchy przed wyjściem, tuż po porannym okresie Komfort, się nie liczą.",
+          "meme_absent": "Lepiej nie włączaj, jeśli ktoś przychodzi podlewać rośliny: strefa przeszłaby na Komfort."
+        }
+      },
+      "delestage": {
+        "title": "Ograniczanie mocy",
+        "description": "Gdy dom przekracza tę moc, Odwilż wstrzymuje niektóre grzejniki, a potem włącza je po kolei. Jedynym zabezpieczeniem twojej instalacji pozostaje bezpiecznik.",
+        "data": {
+          "active": "Włącz ograniczanie mocy",
+          "compteur": "Moc pobierana przez cały dom",
+          "limite_w": "Moc, której nie wolno przekraczać",
+          "puissance_w": "Moc jednego grzejnika"
+        },
+        "data_description": {
+          "active": "Bez ograniczania mocy grzejniki działają tylko według programu.",
+          "compteur": "Czujnik twojego licznika, aktualizowany co najmniej raz na minutę.",
+          "limite_w": "Trochę mniej niż twoja moc umowna. Przykład: 8000 W przy 9 kVA.",
+          "puissance_w": "Średnia wartość na początek. Odwilż pozna potem moc każdego grzejnika."
+        }
+      }
+    },
+    "error": {
+      "champ_invalide": "Popraw wartość wskazaną na górze formularza.",
+      "fichier_illisible": "Nie udało się odczytać tego pliku.",
+      "fiche_invalide": "Plik zawiera błędy: zobacz na górze formularza.",
+      "liste_invalide": "Wpisz liczby oddzielone przecinkami.",
+      "fichier_refuse": "Nie można użyć tego pliku: zobacz szczegóły powyżej.",
+      "memoire_autre_maison": "Ta pamięć nie odpowiada żadnemu pokojowi w twojej konfiguracji: nie można jej skopiować.",
+      "confirmation_requise": "Zaznacz pole, aby potwierdzić zastąpienie.",
+      "pas_de_copie_veille": "Nie ma jeszcze kopii z poprzedniego dnia: pojawi się po jednym dniu działania.",
+      "copie_veille_illisible": "Kopia z poprzedniego dnia jest nieczytelna.",
+      "pas_de_moteur_pyscript": "Nie znaleziono innego systemu ogrzewania.",
+      "moteur_pyscript_incompatible": "Pamięć tego drugiego systemu ogrzewania nie jest zgodna z tą wersją.",
+      "essai_tetes_rien": "Wybierz co najmniej jedną głowicę do wypróbowania.",
+      "essai_tetes_pas_pres": "Podejdź do grzejników, a potem zaznacz pole: próba naprawdę otwiera i zamyka głowice.",
+      "fenetre_invalide": "Opis okna jest niepełny: podaj kierunek (lub kąt od 0 do 360), szerokość i wysokość (od 10 do 1000 cm).",
+      "nom_manquant": "Podaj nazwę.",
+      "calendrier_introuvable": "Nie znaleziono tego kalendarza.",
+      "nom_vide": "Wpisz nazwę.",
+      "creation_impossible": "Nie udało się utworzyć kalendarza. Sprawdź, czy integracja „Kalendarz lokalny” jest dostępna.",
+      "volets_plafond_trop_bas": "Temperatura maksymalna musi wynosić co najmniej {minimum} °C: 2 °C powyżej temperatury Komfort.",
+      "volets_aucun_choisi": "Wybierz co najmniej jedną roletę albo odznacz „Steruj roletami”.",
+      "essai_radiateurs_rien": "Wybierz co najmniej jeden grzejnik do wypróbowania.",
+      "essai_radiateurs_pas_pres": "Podejdź do grzejników, a potem zaznacz pole: próba naprawdę włącza grzejniki.",
+      "nom_reserve": "Ta nazwa jest zarezerwowana dla programu tygodniowego: wybierz inną.",
+      "volets_chaine_incomplete": "W regule porannego otwierania brakuje rolet do otwarcia albo rolet wyzwalających.",
+      "volets_chaine_soir_incomplete": "„Zamykaj ostatnią roletę” wymaga nadzorowanych rolet i rolety do zamknięcia na końcu.",
+      "volets_chaine_dernier_surveille": "Roleta do zamknięcia na końcu nie może należeć do rolet nadzorowanych.",
+      "unite_deux_groupes": "Jedna jednostka wewnętrzna jest podana dwa razy: może być podłączona tylko do jednej jednostki zewnętrznej.",
+      "essai_pac_rien": "Wybierz co najmniej jedną jednostkę do wypróbowania.",
+      "essai_pac_pas_pres": "Podejdź do jednostek, a potem zaznacz pole: próba naprawdę włącza grzanie.",
+      "presence_sans_piece": "Najpierw przypisz te urządzenia do obszaru Home Assistant, który zna Odwilż: {appareils}.",
+      "presence_pivot": "Wybierz godzinę między 11:00 a 17:00.",
+      "presence_sans_appareil": "Wybierz co najmniej jeden czujnik lub urządzenie: w opisie twoich okien nie ma żadnej rolety.",
+      "delestage_compteur": "Ten czujnik nie podaje teraz mocy. Wybierz inny albo spróbuj ponownie."
+    },
+    "abort": {
+      "bientot_disponible": "Ten ekran nie jest jeszcze dostępny.",
+      "import_annule": "Import anulowany.",
+      "moteur_non_charge": "Ogrzewanie nie jest uruchomione: najpierw rozwiąż problemy zgłoszone w Ustawienia, Naprawy, a potem spróbuj ponownie.",
+      "mise_en_service_observation": "Uruchomienie ma sens dopiero po przejściu do symulacji: najpierw otwórz „Tryb działania”.",
+      "essai_tetes_observation": "Próba naprawdę otwiera i zamyka głowice: najpierw przejdź do symulacji („Tryb działania”).",
+      "essai_tetes_pilotage_actif": "Rzeczywiste sterowanie jest włączone: najpierw je wyłącz, bo inaczej ogrzewanie i próba sterowałyby tymi samymi głowicami.",
+      "essai_tetes_aucune": "Żadna głowica nie jest skonfigurowana.",
+      "essai_tetes_perdu": "Próba już nie trwa. Uruchom ją ponownie z menu.",
+      "essai_tetes_vide": "Żadnej głowicy nie udało się wypróbować: nic nie zapamiętano.",
+      "constat_fait": "Nic nie zostało zmienione.",
+      "volets_aucun_declare": "Żadne okno nie ma rolety. Dodaj roletę okna na ekranie jego pokoju, a potem wróć tutaj.",
+      "essai_radiateurs_observation": "Próba naprawdę włącza grzejniki: najpierw przejdź do symulacji („Tryb działania”).",
+      "essai_radiateurs_pilotage_actif": "Rzeczywiste sterowanie jest włączone: najpierw je wyłącz, bo inaczej ogrzewanie i próba sterowałyby tymi samymi grzejnikami.",
+      "essai_radiateurs_aucune": "Żaden grzejnik nie jest skonfigurowany.",
+      "essai_radiateurs_perdu": "Próba już nie trwa. Uruchom ją ponownie z menu.",
+      "essai_radiateurs_vide": "Żadnego grzejnika nie udało się wypróbować: nic nie zapamiętano.",
+      "essai_pac_observation": "Próba naprawdę włącza grzanie: najpierw przejdź do symulacji („Tryb działania”).",
+      "essai_pac_pilotage_actif": "Rzeczywiste sterowanie jest włączone: najpierw je wyłącz, bo inaczej Odwilż i próba sterowałyby tymi samymi jednostkami.",
+      "essai_pac_aucune": "Żadna jednostka nie jest skonfigurowana.",
+      "essai_pac_perdu": "Próba już nie trwa. Uruchom ją ponownie z menu.",
+      "essai_pac_vide": "Żadnej jednostki nie udało się wypróbować: nic nie zapamiętano.",
+      "essai_pac_mode_oppose": "Jedna z jednostek pracuje w trybie chłodzenia, osuszania lub automatycznym. Zatrzymaj ją, a potem powtórz próbę: wszystkie jednostki mają wspólny tryb.",
+      "essai_pac_trop_chaud": "Na zewnątrz jest ponad 24 °C: pompa ciepła nie może grzać. Powtórz próbę wcześnie rano albo w chłodniejszy dzień."
+    },
+    "progress": {
+      "essai": "{texte}\n\nNie opuszczaj tego ekranu: jeśli go zamkniesz, próba się zatrzyma, a głowice wrócą do poprzednich ustawień.",
+      "essai_radiateurs": "{texte}\n\nNie opuszczaj tego ekranu: jeśli go zamkniesz, próba się zatrzyma, a grzejniki wrócą do poprzedniego stanu.",
+      "essai_pac": "{texte}\n\nNie opuszczaj tego ekranu: jeśli go zamkniesz, próba się zatrzyma, a jednostka wróci do poprzedniego stanu."
+    }
+  },
+  "selector": {
+    "apprentissage_quoi": {
+      "options": {
+        "tout": "Wszystko",
+        "pertes": "Straty",
+        "solaire": "Słońce",
+        "chauffe": "Ogrzewanie"
+      }
+    },
+    "suivi_etat": {
+      "options": {
+        "en_cours": "W toku",
+        "ok": "Zakończone bez problemu",
+        "erreur": "Błąd",
+        "termine": "Monitoring zakończony"
+      }
+    },
+    "volets_periode": {
+      "options": {
+        "auto": "Automatycznie",
+        "chaude": "Zawsze gorący",
+        "froide": "Zawsze zimny"
+      }
+    },
+    "volets_jours": {
+      "options": {
+        "mon": "Poniedziałek",
+        "tue": "Wtorek",
+        "wed": "Środa",
+        "thu": "Czwartek",
+        "fri": "Piątek",
+        "sat": "Sobota",
+        "sun": "Niedziela"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "signal_zigbee": {
+        "name": "Sygnał urządzeń"
+      },
+      "ordres_radio": {
+        "name": "Polecenia radiowe (ostatnia godzina)"
+      },
+      "etat": {
+        "name": "Ogrzewanie",
+        "state": {
+          "simulation": "Symulacja (bez poleceń)",
+          "reel": "Rzeczywiste sterowanie",
+          "suspendu": "Wstrzymane (całe ogrzewanie wyłączone)",
+          "fiche_invalide": "Nieprawidłowa konfiguracja"
+        }
+      },
+      "zones_en_chauffe": {
+        "name": "Ogrzewane teraz pokoje"
+      },
+      "temps_chauffe_jour": {
+        "name": "Czas ogrzewania dzisiaj"
+      },
+      "source_planning": {
+        "name": "Źródło harmonogramu"
+      },
+      "source_exterieure": {
+        "name": "Źródło temperatury zewnętrznej"
+      },
+      "defauts": {
+        "name": "Cykle grzania bez efektu"
+      },
+      "verrou": {
+        "name": "Blokada bezpieczeństwa",
+        "state": {
+          "libre": "Nieaktywna",
+          "verrouillee": "Aktywna"
+        }
+      },
+      "configuration": {
+        "name": "Konfiguracja",
+        "state": {
+          "ok": "Prawidłowa",
+          "erreur": "Błąd"
+        }
+      },
+      "modele": {
+        "name": "Pokoje z wyuczonym modelem"
+      },
+      "modele_dalle": {
+        "name": "Dni nauki dokładnego modelu"
+      },
+      "garde_fou": {
+        "name": "Zabezpieczenie"
+      },
+      "essais_etat": {
+        "name": "Próby ogrzewania"
+      },
+      "commandes_retenues": {
+        "name": "Niewysłane polecenia"
+      },
+      "dernier_calcul": {
+        "name": "Ostatnie obliczenie"
+      },
+      "gaz_jour_kwh": {
+        "name": "Gaz z ostatniego znanego dnia"
+      },
+      "gaz_jour_euros": {
+        "name": "Koszt gazu z ostatniego znanego dnia"
+      },
+      "gaz_semaine_kwh": {
+        "name": "Gaz w tym tygodniu"
+      },
+      "gaz_semaine_euros": {
+        "name": "Koszt gazu w tym tygodniu"
+      },
+      "gaz_mois_kwh": {
+        "name": "Gaz w tym miesiącu"
+      },
+      "gaz_mois_euros": {
+        "name": "Koszt gazu w tym miesiącu"
+      },
+      "gaz_annee_kwh": {
+        "name": "Gaz w tym roku"
+      },
+      "gaz_annee_euros": {
+        "name": "Koszt gazu w tym roku"
+      },
+      "piles_prochaine": {
+        "name": "Następna wymiana baterii"
+      },
+      "piles_minimum": {
+        "name": "Najniższy poziom baterii"
+      },
+      "piles_appareil_bas": {
+        "name": "Urządzenie z najsłabszą baterią"
+      },
+      "mode_zone": {
+        "name": "Tryb strefy {zone}",
+        "state": {
+          "confort": "Komfort",
+          "eco": "Eko",
+          "absent": "Nieobecność",
+          "hors_gel": "Ochrona przed mrozem"
+        }
+      },
+      "consigne": {
+        "name": "Temperatura zadana"
+      },
+      "etat_piece": {
+        "name": "Stan"
+      },
+      "source_temperature": {
+        "name": "Źródło temperatury"
+      },
+      "apport_solaire": {
+        "name": "Ciepło od słońca"
+      },
+      "k": {
+        "name": "Straty"
+      },
+      "tau": {
+        "name": "Stała czasowa"
+      },
+      "gain_solaire": {
+        "name": "Zysk słoneczny"
+      },
+      "confiance": {
+        "name": "Wiarygodność modelu"
+      },
+      "erreur_1h": {
+        "name": "Błąd prognozy na 1 h"
+      },
+      "vitesse_montee": {
+        "name": "Szybkość nagrzewania"
+      },
+      "retard": {
+        "name": "Opóźnienie ogrzewania"
+      },
+      "arret_avant_cible": {
+        "name": "Wyłączenie przed celem"
+      },
+      "mise_en_service": {
+        "name": "Uruchomienie",
+        "state": {
+          "observation": "Obserwacja",
+          "simulation": "Symulacja",
+          "a_completer": "Symulacja: lista do dokończenia",
+          "pret": "Gotowe do sterowania",
+          "reel": "Sterowanie"
+        }
+      },
+      "volets": {
+        "name": "Rolety",
+        "state": {
+          "simulation": "Symulacja (bez poleceń)",
+          "reel": "Rzeczywiste sterowanie"
+        }
+      },
+      "decalages_tetes": {
+        "name": "Głowice z ustaloną korektą"
+      },
+      "pac": {
+        "name": "Pompa ciepła",
+        "state": {
+          "arret": "Wyłączona",
+          "chauffage": "Ogrzewanie",
+          "climatisation": "Klimatyzacja",
+          "mixte": "Osobny tryb każdej jednostki zewnętrznej"
+        }
+      },
+      "bilan": {
+        "name": "Bilans pokoi z 24 godzin"
+      },
+      "presence": {
+        "name": "Strefy z tymczasowym Komfortem"
+      },
+      "delestage": {
+        "name": "Ograniczanie mocy"
+      },
+      "aeration": {
+        "name": "Następne wietrzenie",
+        "state": {
+          "rien": "Nic nie zaplanowano",
+          "prevue": "Zaplanowane",
+          "maintenant": "Właśnie teraz"
+        }
+      }
+    },
+    "binary_sensor": {
+      "relais_souhaite": {
+        "name": "Żądanie ogrzewania"
+      },
+      "fenetre_detectee": {
+        "name": "Wykryto otwarte okno"
+      },
+      "pile_a_remplacer": {
+        "name": "Bateria do wymiany"
+      },
+      "observation": {
+        "name": "Tylko obserwacja"
+      },
+      "chauffe": {
+        "name": "Trwa ogrzewanie"
+      },
+      "renommage_en_attente": {
+        "name": "Kalendarz do aktualizacji"
+      },
+      "commande_volets": {
+        "name": "Roleta w ruchu"
+      }
+    },
+    "number": {
+      "confort": {
+        "name": "Temperatura: Komfort"
+      },
+      "eco": {
+        "name": "Temperatura: Eko"
+      },
+      "absent": {
+        "name": "Temperatura: Nieobecność"
+      },
+      "hors_gel": {
+        "name": "Temperatura: Ochrona przed mrozem"
+      },
+      "cycle_min": {
+        "name": "Minimalny czas cyklu"
+      },
+      "fenetre_delta": {
+        "name": "Otwarte okno: spadek temperatury"
+      },
+      "fenetre_duree": {
+        "name": "Otwarte okno: czas spadku"
+      },
+      "attente_solaire": {
+        "name": "Oczekiwanie na słońce"
+      },
+      "essais_budget_h": {
+        "name": "Budżet prób ogrzewania"
+      },
+      "prix_kwh": {
+        "name": "Cena kWh"
+      },
+      "volets_soir_avant_min": {
+        "name": "Zamknij przed zachodem (min)"
+      },
+      "volets_plafond_chaud": {
+        "name": "Temperatura maksymalna"
+      },
+      "clim_confort": {
+        "name": "Klimatyzacja: Komfort"
+      },
+      "clim_eco": {
+        "name": "Klimatyzacja: Eko"
+      },
+      "confort_temporaire_duree": {
+        "name": "Czas tymczasowego Komfortu"
+      }
+    },
+    "select": {
+      "volets_periode": {
+        "name": "Okres dla rolet",
+        "state": {
+          "auto": "Automatycznie",
+          "chaude": "Zawsze gorący",
+          "froide": "Zawsze zimny"
+        }
+      },
+      "messages_alertes": {
+        "name": "Powiadomienie o awarii lub zagrożeniu",
+        "state": {
+          "non": "Wyłączone",
+          "normale": "Zwykłe",
+          "urgente": "Pilne"
+        }
+      },
+      "messages_infos": {
+        "name": "Powiadomienie informacyjne",
+        "state": {
+          "non": "Wyłączone",
+          "normale": "Zwykłe",
+          "urgente": "Pilne"
+        }
+      },
+      "messages_ouvrir": {
+        "name": "Powiadomienie, by otworzyć okna",
+        "state": {
+          "non": "Wyłączone",
+          "normale": "Zwykłe",
+          "urgente": "Pilne"
+        }
+      },
+      "messages_fermer": {
+        "name": "Powiadomienie, by zamknąć okna",
+        "state": {
+          "non": "Wyłączone",
+          "normale": "Zwykłe",
+          "urgente": "Pilne"
+        }
+      },
+      "saison": {
+        "name": "Wyświetlana pora roku",
+        "state": {
+          "auto": "Automatycznie",
+          "chauffage": "Ogrzewanie",
+          "protection": "Ochrona"
+        }
+      }
+    },
+    "time": {
+      "volets_heure_vie": {
+        "name": "Otwieranie rolet w pokojach dziennych"
+      },
+      "volets_heure_chambres": {
+        "name": "Otwieranie rolet w sypialniach"
+      },
+      "messages_calme_debut": {
+        "name": "Zwykłe wyłączone od"
+      },
+      "messages_calme_fin": {
+        "name": "Zwykłe wyłączone do"
+      },
+      "messages_sourdine_debut": {
+        "name": "Pilne wyłączone od"
+      },
+      "messages_sourdine_fin": {
+        "name": "Pilne wyłączone do"
+      },
+      "messages_jour_debut": {
+        "name": "Pilne wyłączone także od"
+      },
+      "messages_jour_fin": {
+        "name": "Pilne wyłączone także do"
+      },
+      "messages_prevision_heure": {
+        "name": "Godzina prognozy wieczornej"
+      }
+    },
+    "switch": {
+      "general": {
+        "name": "Całe ogrzewanie"
+      },
+      "pilotage_reel": {
+        "name": "Rzeczywiste sterowanie"
+      },
+      "apprentissage": {
+        "name": "Uczenie się cech cieplnych domu"
+      },
+      "mesures_perturbees": {
+        "name": "Zakłócone pomiary"
+      },
+      "essais": {
+        "name": "Próby ogrzewania"
+      },
+      "suivi_piles": {
+        "name": "Monitorowanie baterii"
+      },
+      "pilotage_reel_volets": {
+        "name": "Rzeczywiste sterowanie roletami"
+      },
+      "volets_fonction_matin": {
+        "name": "Poranne otwieranie rolet"
+      },
+      "volets_fonction_soir": {
+        "name": "Wieczorne zamykanie rolet"
+      },
+      "volets_fonction_solaire": {
+        "name": "Ochrona przed słońcem"
+      },
+      "volets_fonction_humain": {
+        "name": "Nie cofaj ręcznych ruchów rolet"
+      },
+      "volets_fonction_absence": {
+        "name": "Tryb nieobecności"
+      },
+      "volets_fonction_presence": {
+        "name": "Czujnik obecności"
+      },
+      "volets_fonction_chaine_matin": {
+        "name": "Otwieraj wszystkie rolety"
+      },
+      "volets_fonction_chaine_soir": {
+        "name": "Zamykaj ostatnią roletę"
+      },
+      "piloter_volets": {
+        "name": "Steruj roletami"
+      },
+      "pac_clim_auto": {
+        "name": "Automatyczne włączanie klimatyzacji"
+      },
+      "pac_reprise_confort": {
+        "name": "Wznów przy następnym Komforcie po ręcznym wyłączeniu"
+      },
+      "pac_nuit_discrete": {
+        "name": "Cicha praca wentylatora w nocy"
+      },
+      "messages_calme": {
+        "name": "Powiadomienia zwykłe o każdej porze"
+      },
+      "messages_discret": {
+        "name": "Zastąp powiadomienia pilne zwykłymi"
+      },
+      "messages_prevision": {
+        "name": "Prognoza wieczorna"
+      },
+      "messages_sourdine": {
+        "name": "Powiadomienia pilne o każdej porze"
+      },
+      "messages_jour": {
+        "name": "Druga pora bez powiadomień pilnych"
+      },
+      "aeration": {
+        "name": "Porady dotyczące wietrzenia"
+      },
+      "aeration_anticiper": {
+        "name": "Przygotuj dom na upały"
+      }
+    },
+    "calendar": {
+      "gaz_consommation": {
+        "name": "Zużycie gazu"
+      }
+    },
+    "button": {
+      "recalculer": {
+        "name": "Przelicz teraz"
+      },
+      "piles_annuler": {
+        "name": "Cofnij ostatnie zerowanie baterii"
+      },
+      "renommer_evenements": {
+        "name": "Zmień nazwy wydarzeń"
+      },
+      "pac_rendre_main": {
+        "name": "Oddaj sterowanie Odwilży"
+      }
+    }
+  },
+  "services": {
+    "essai_programmer": {
+      "name": "Zaplanuj próbę ogrzewania",
+      "description": "Planuje próbę ogrzewania podczas nieobecności: strefa, tryb i przedział godzin. Próba jest odrzucana, jeśli próby są wyłączone, budżet jest wyczerpany lub kalendarz przewiduje już Komfort albo Eko.",
+      "fields": {
+        "zone": {
+          "name": "Strefa",
+          "description": "Kod strefy w kalendarzu (na przykład DZIEN)."
+        },
+        "mode": {
+          "name": "Tryb",
+          "description": "Sprawdzany tryb: Komfort lub Eko."
+        },
+        "debut": {
+          "name": "Początek",
+          "description": "Początek próby."
+        },
+        "fin": {
+          "name": "Koniec",
+          "description": "Koniec próby."
+        },
+        "motif": {
+          "name": "Powód",
+          "description": "Co próba ma zmierzyć (opcjonalnie)."
+        }
+      }
+    },
+    "essai_annuler": {
+      "name": "Anuluj próby ogrzewania",
+      "description": "Anuluje próby przyszłe lub trwające: wszystkie, jednej strefy albo jedną.",
+      "fields": {
+        "zone": {
+          "name": "Strefa",
+          "description": "Ogranicza anulowanie do tej strefy (opcjonalnie)."
+        },
+        "identifiant": {
+          "name": "Identyfikator",
+          "description": "Anuluje jedną próbę (opcjonalnie)."
+        }
+      }
+    },
+    "apprentissage_reinitialiser": {
+      "name": "Zresetuj uczenie się",
+      "description": "Usuwa wyuczone pomiary (wszystkie strefy lub jedną). Używaj tylko wtedy, gdy przestały być prawdziwe: przeniesiony termometr, remont. Wymaga potwierdzenia.",
+      "fields": {
+        "zone": {
+          "name": "Strefa",
+          "description": "Strefa do zresetowania; puste dla wszystkich."
+        },
+        "quoi": {
+          "name": "Co zostanie usunięte",
+          "description": "Wszystko, tylko straty, tylko słońce albo tylko ogrzewanie."
+        },
+        "confirmer": {
+          "name": "Potwierdź",
+          "description": "Musi być włączone, aby usunięcie nastąpiło."
+        }
+      }
+    },
+    "apprentissage_amorcer_solaire": {
+      "name": "Ustaw początkowy zysk słoneczny",
+      "description": "Podaje znany zysk słoneczny jako punkt startowy nauki, z małą wagą, którą prawdziwe pomiary szybko skorygują.",
+      "fields": {
+        "zone": {
+          "name": "Strefa",
+          "description": "Strefa, której to dotyczy."
+        },
+        "gain": {
+          "name": "Zysk",
+          "description": "Znany zysk słoneczny, w stopniach na godzinę przy pełnym słońcu."
+        },
+        "poids": {
+          "name": "Waga",
+          "description": "Liczba pomiarów fikcyjnych (domyślnie 20)."
+        }
+      }
+    },
+    "modele_dalle_ecarter": {
+      "name": "Wyklucz cykle z nauki",
+      "description": "Wyklucza z nauki cykle zapisane od danej daty, na przykład po awarii zauważonej z opóźnieniem. Używaj tylko na wyraźną prośbę.",
+      "fields": {
+        "depuis": {
+          "name": "Od",
+          "description": "Data, od której cykle są wykluczane."
+        },
+        "raison": {
+          "name": "Powód",
+          "description": "Powód zapisany w pamięci."
+        }
+      }
+    },
+    "gaz_importer_heures": {
+      "name": "Importuj godziny pracy kotła",
+      "description": "Jednorazowo kopiuje historię godzin pracy: podane dni zastępują już znane.",
+      "fields": {
+        "heures": {
+          "name": "Godziny",
+          "description": "Godziny pracy na dobę, w formacie JSON: data RRRR-MM-DD i jej godziny."
+        }
+      }
+    },
+    "piles_importer": {
+      "name": "Importuj historię baterii",
+      "description": "Jednorazowo kopiuje historię baterii: daty wymiany, liczniki, poprzednie okresy użytkowania.",
+      "fields": {
+        "donnees": {
+          "name": "Dane",
+          "description": "Historia baterii."
+        },
+        "forcer": {
+          "name": "Wymuś",
+          "description": "Zaczyna od nowa, nawet jeśli historia została już skopiowana."
+        }
+      }
+    },
+    "recalculer": {
+      "name": "Przelicz teraz",
+      "description": "Natychmiast przelicza ogrzewanie, bez czekania na następne obliczenia."
+    },
+    "lire_etat": {
+      "name": "Odczytaj stan integracji",
+      "description": "Zwraca pełny stan wewnętrzny integracji (tylko odpowiedź, na potrzeby monitoringu i diagnostyki)."
+    },
+    "signaler_suivi": {
+      "name": "Zgłoś stan monitoringu",
+      "description": "Podaje stan automatycznej kontroli (w toku, ok, błąd, zakończona).",
+      "fields": {
+        "etat": {
+          "name": "Stan",
+          "description": "Stan kontroli."
+        }
+      }
+    },
+    "programme_enregistrer": {
+      "name": "Zapisz program strefy",
+      "description": "Zapisuje siatkę godzinową strefy i wpisuje ją do kalendarza programu. Twoje własne kalendarze nigdy nie są zmieniane.",
+      "fields": {
+        "zone": {
+          "name": "Strefa",
+          "description": "Kod strefy w kalendarzu (na przykład Z1)."
+        },
+        "grille": {
+          "name": "Siatka",
+          "description": "48 półgodzin każdego dnia. Zaznaczone pole: Komfort. Puste pole: Eko."
+        }
+      }
+    },
+    "programme_lire": {
+      "name": "Odczytaj program",
+      "description": "Zwraca strefy, ich siatkę godzinową i stan kalendarza programu (tylko odpowiedź)."
+    },
+    "fonctions_lire": {
+      "name": "Odczytaj funkcje opcjonalne",
+      "description": "Zwraca dla każdej funkcji opcjonalnej jej stan, warunki włączenia i to, co znaleziono (tylko odpowiedź)."
+    },
+    "fonction_regler": {
+      "name": "Włącz lub wyłącz funkcję",
+      "description": "Włącza lub wyłącza opcjonalną funkcję ogrzewania. Integracja się przeładowuje; wyuczona pamięć i historia pozostają bez zmian.",
+      "fields": {
+        "cle": {
+          "name": "Funkcja",
+          "description": "Funkcja do ustawienia: gaz, rolety, wilgotność, baterie, próby, termometr zewnętrzny lub powiadomienia."
+        },
+        "active": {
+          "name": "Włączona",
+          "description": "Włącz, aby uruchomić funkcję, wyłącz, aby ją zatrzymać."
+        },
+        "reglages": {
+          "name": "Ustawienia",
+          "description": "Wybory potrzebne do włączenia funkcji, na przykład czujnik gazu i cena kWh."
+        }
+      }
+    }
+  },
+  "issues": {
+    "configuration_invalide": {
+      "title": "Konfiguracja jest nieprawidłowa",
+      "description": "Integracja nie może wykonywać obliczeń, dopóki konfiguracja nie zostanie poprawiona. Oto, co jest nie tak:\n\n{erreurs}\n\n**Do zrobienia:** otwórz integrację, wybierz „Konfiguruj”, potem odpowiedni ekran i popraw pole."
+    },
+    "calendrier_absent": {
+      "title": "Nie wybrano kalendarza",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Nie wybrano kalendarza",
+            "description": "Integracja potrzebuje kalendarza, aby wiedzieć, kiedy grzać. Wybierz go poniżej; jeśli żaden nie istnieje, [najpierw dodaj „Kalendarz lokalny”]({lien}), a potem wróć tutaj.",
+            "data": {
+              "calendrier": "Kalendarz"
+            }
+          }
+        }
+      }
+    },
+    "calendrier_disparu": {
+      "title": "Kalendarz już nie istnieje",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Kalendarz już nie istnieje",
+            "description": "Używany kalendarz został usunięty lub zmieniono jego nazwę: zmiany trybu nie są już odczytywane. Wybierz kalendarz do użycia albo [dodaj „Kalendarz lokalny”]({lien}) i wróć tutaj.",
+            "data": {
+              "calendrier": "Kalendarz"
+            }
+          }
+        }
+      }
+    },
+    "entite_disparue": {
+      "title": "Urządzenie zniknęło",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Urządzenie zniknęło",
+            "description": "Home Assistant nie znajduje już: {usage}. Jeśli urządzenie zostało wymienione, wybierz poniżej nowe: konfiguracja zostanie zaktualizowana wszędzie. Jeśli ma wrócić samo, poczekaj kilka minut: ta naprawa zniknie sama.",
+            "data": {
+              "remplacement": "Urządzenie zastępcze"
+            }
+          }
+        }
+      }
+    },
+    "piece_sans_zone": {
+      "title": "Pokój nie należy do żadnej strefy",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Pokój nie należy do żadnej strefy",
+            "description": "Pokój „{piece}” nie należy do żadnej strefy: jego tryb nigdy nie będzie odczytany z kalendarza. Przypisz go do istniejącej strefy albo utwórz strefę tylko dla niego.",
+            "data": {
+              "zone": "Strefa"
+            }
+          }
+        }
+      }
+    },
+    "zone_sans_piece": {
+      "title": "Strefa jest pusta",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Strefa jest pusta",
+            "description": "Strefa „{zone}” nie zawiera żadnego pokoju: jej wydarzenia w kalendarzu są bezużyteczne. Usuń ją (zapisane pomiary pozostaną bez zmian) albo dodaj do niej pokój w konfiguracji tego pokoju.",
+            "submit": "Usuń strefę"
+          }
+        }
+      }
+    },
+    "zone_piece_inconnue": {
+      "title": "Strefa wskazuje usunięty pokój",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Strefa wskazuje usunięty pokój",
+            "description": "Strefa „{zone}” zawiera pokój, który już nie istnieje. Usuń go ze strefy, aby konfiguracja znów była prawidłowa.",
+            "submit": "Usuń ze strefy"
+          }
+        }
+      }
+    },
+    "piece_plusieurs_zones": {
+      "title": "Pokój należy do kilku stref",
+      "description": "Pokój „{piece}” należy do kilku stref ({zones}), a może mieć tylko jeden program. **Do zrobienia:** otwórz integrację i zostaw go tylko w jednej strefie."
+    },
+    "code_zone_double": {
+      "title": "Dwie strefy mają ten sam kod",
+      "description": "Dwie strefy używają w kalendarzu kodu „{code}”. **Do zrobienia:** zmień kod jednej z nich (skonfiguruj strefę ponownie), a potem dostosuj tytuły swoich wydarzeń."
+    },
+    "code_zone_invalide": {
+      "title": "Nieprawidłowy kod strefy",
+      "description": "Kod „{code}” jest nieprawidłowy: dozwolone są wielkie litery bez polskich znaków, cyfry lub „_”, najwyżej 20 znaków (na przykład DZIEN). **Do zrobienia:** skonfiguruj strefę ponownie."
+    },
+    "cle_piece_double": {
+      "title": "Pokój występuje dwa razy",
+      "description": "Pokój „{piece}” występuje dwa razy. **Do zrobienia:** usuń jeden z nich w integracji."
+    },
+    "moteur_pyscript_actif": {
+      "title": "Dwa systemy sterują ogrzewaniem jednocześnie",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Dwa systemy sterują ogrzewaniem jednocześnie",
+            "description": "Inny system ogrzewania działał w ciągu ostatniej godziny, a rzeczywiste sterowanie było włączone: oba wysyłałyby polecenia jednocześnie. Rzeczywiste sterowanie zostało wyłączone; symulacja trwa nadal. **Do zrobienia:** zatrzymaj drugi system (albo przełącz go z powrotem na symulację), a potem ponownie włącz rzeczywiste sterowanie.",
+            "submit": "Rozumiem"
+          }
+        }
+      }
+    },
+    "memoire_protegee": {
+      "title": "Pamięć jest nieczytelna",
+      "description": "Nie można odczytać tego, czego nauczyło się ogrzewanie ({detail}). Plik został zachowany bez zmian, a ogrzewanie działa dalej bez tej pamięci. **Do zrobienia:** w integracji otwórz Konfiguruj, potem Wyuczona pamięć i przywróć kopię z poprzedniego dnia lub zapisany plik diagnostyczny."
+    },
+    "calendrier_exceptions_muet": {
+      "title": "Twój kalendarz już nie odpowiada",
+      "description": "{nom} nie odpowiada od kilku minut. Ogrzewanie działa tylko według programu tygodniowego, bez twoich wyjątków (wakacje, święta, goście). **Do zrobienia:** sprawdź, czy ten kalendarz jest znów dostępny w Home Assistant. Ten alert zniknie, gdy tylko kalendarz odpowie."
+    },
+    "calendrier_programme_muet": {
+      "title": "Kalendarz programu już nie odpowiada",
+      "description": "{nom} nie odpowiada od kilku minut. Ogrzewanie działa tylko według twojego kalendarza wyjątków, bez programu tygodniowego. **Do zrobienia:** przeładuj integrację lub sprawdź, czy lokalny kalendarz programu nadal istnieje. Ten alert zniknie, gdy tylko kalendarz odpowie."
+    },
+    "reglage_sous_conseil": {
+      "title": "Ustawienie jest niższe niż zalecane",
+      "description": "Te ustawienia są niższe niż zalecana wartość:\n\n{liste}\n\nNie blokuje to działania. **Do zrobienia:** jeśli to niezamierzone, podnieś wartość na stronie Ustawienia lub na stronie integracji. Ten alert zniknie, gdy osiągnięta zostanie zalecana wartość."
+    },
+    "tableau_indisponible": {
+      "title": "Nie udało się utworzyć strony Odwilż",
+      "description": "Nie udało się dodać strony „Odwilż” (zależy to od wersji Home Assistant). Wszystko działa: umieść encje, gdzie chcesz."
+    },
+    "redemarrage_necessaire": {
+      "title": "Wymagane ponowne uruchomienie",
+      "description": "Zainstalowano aktualizację integracji. Uruchom ponownie Home Assistant, aby ją zastosować; do tego czasu działa stara wersja."
+    },
+    "ordres_radio_total": {
+      "title": "Integracja wysyła dużo poleceń radiowych",
+      "description": "Integracja wysłała do urządzeń dużo poleceń w ciągu ostatniej godziny ({nombre}), co obciąża sieć Zigbee.\n\n**Do zrobienia:** sprawdź, czy urządzenia odpowiadają (baterie, sygnał). Strona „Baterie i sygnał” w panelu Odwilż pokazuje najbardziej obciążone urządzenia i jakość ich sygnału."
+    },
+    "ordres_radio_appareil": {
+      "title": "Dużo poleceń wysłanych do urządzenia",
+      "description": "Integracja wysyła dużo poleceń do urządzenia {appareil}: {nombre} w ciągu ostatniej godziny. Sprawdź, czy odpowiada (bateria, sygnał).\n\n**Do zrobienia:** zajrzyj na stronę „Baterie i sygnał” w panelu Odwilż (poziom baterii i sygnał tego urządzenia). Ostrzeżenie zniknie samo, gdy liczba poleceń wróci do normy."
+    },
+    "chauffage_arrete": {
+      "title": "Integracja już nie działa",
+      "description": "Integracja już nie działa: kocioł został wyłączony ze względów bezpieczeństwa.\n\n**Do zrobienia:** włącz integrację ponownie w Ustawienia, Urządzenia oraz usługi albo steruj kotłem samodzielnie."
+    },
+    "verrou_securite": {
+      "title": "Ogrzewanie zablokowane ze względów bezpieczeństwa",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Ogrzewanie zablokowane ze względów bezpieczeństwa",
+            "description": "{schema}\nTemperatura nie wzrosła mimo kolejnych włączeń ogrzewania (liczba włączeń: {nombre}, ostatnie {quand}): kocioł jest wyłączony.\nSprawdź kocioł, zawory i termometry.\nWszystko w porządku? Naciśnij „Odblokuj”: całe ogrzewanie wyłączy się, a potem włączy.",
+            "submit": "Odblokuj"
+          }
+        },
+        "abort": {
+          "observation": "W trybie obserwacji nic nie jest zablokowane: nie ma czego odblokowywać.",
+          "moteur_arrete": "Ogrzewanie nie jest uruchomione: spróbuj ponownie za minutę.",
+          "rearmement_echoue": "Odblokowanie się nie udało: ogrzewanie nie odpowiedziało na czas albo nadal jest zablokowane. Sprawdź kocioł, zawory i termometry, a potem spróbuj ponownie.",
+          "general_eteint": "Całe ogrzewanie jest wyłączone: blokada zniknie, gdy włączysz je ponownie."
+        }
+      }
+    },
+    "pause_securite": {
+      "title": "Ogrzewanie wstrzymane z ostrożności",
+      "description": "{schema}\nOstatnie grzanie nie podniosło temperatury: kocioł będzie wyłączony jeszcze przez {minutes} min.\nOgrzewanie wznowi się samo; po trzech niepowodzeniach z rzędu zablokuje się i trzeba będzie je odblokować.\nJuż teraz możesz sprawdzić kocioł, zawory i termometry."
+    },
+    "moteur_en_erreur": {
+      "title": "Część obliczeń już nie działa",
+      "description": "Nie działa obliczanie: {partie} (liczba błędów w ciągu niecałej godziny: {nombre}).\nReszta działa dalej, ale decyzje, których to dotyczy, się nie zmieniają; nic z tego, czego nauczyła się integracja, nie przepada.\nAby uzyskać pomoc, pobierz diagnostykę ze strony integracji."
+    },
+    "moteur_muet": {
+      "title": "Obliczenia się zatrzymały",
+      "description": "Od {minutes} min nic nie zostało obliczone, a obliczenia powinny się odbywać co 5 minut.\nWysłane już polecenia pozostają w mocy, ale nic ich nie dostosowuje.\nPrzeładuj integrację na jej stronie; jeśli to nie pomoże, pobierz diagnostykę, aby poprosić o pomoc."
+    },
+    "minuterie_refusee": {
+      "title": "Przekaźnik nie przyjmuje awaryjnego wyłączania",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Przekaźnik nie przyjmuje awaryjnego wyłączania",
+            "description": "{schema}\nPrzekaźnik kilka razy odrzucił awaryjne wyłączanie: jego oprogramowanie jest prawdopodobnie zbyt stare.\nOgrzewanie działa, ale bez tego zabezpieczenia na wypadek zatrzymania Home Assistant.\nNaciśnij „Wyłącz”, aby z niego zrezygnować, albo zaktualizuj przekaźnik i włącz je ponownie.",
+            "submit": "Wyłącz"
+          }
+        }
+      }
+    },
+    "apprentissage_en_pause": {
+      "title": "Uczenie się jest wstrzymane od zbyt dawna",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Uczenie się jest wstrzymane od zbyt dawna",
+            "description": "{schema}\nPrzełącznik „Zakłócone pomiary” jest włączony od {depuis}: Odwilż niczego się już nie uczy.\nOgrzewanie nie działa i nie włączy się w ciągu 2 najbliższych godzin: to dobry moment na wznowienie.\nNaciśnij „Wznów”.",
+            "submit": "Wznów"
+          }
+        },
+        "abort": {
+          "moteur_arrete": "Ogrzewanie nie jest uruchomione: spróbuj ponownie za minutę.",
+          "chauffe_proche": "Ogrzewanie działa lub włączy się w ciągu 2 najbliższych godzin. Wznów później, gdy nie będzie działać w żadnym pokoju."
+        }
+      }
+    },
+    "apprentissage_en_pause_chauffe": {
+      "title": "Uczenie się jest wstrzymane od zbyt dawna",
+      "description": "{schema}\nPrzełącznik „Zakłócone pomiary” jest włączony od {depuis}: Odwilż niczego się już nie uczy.\nJeden z pokoi jest lub będzie ogrzewany {quand}: wznowienie teraz zafałszowałoby uczenie się.\nWyłącz przełącznik później, gdy ogrzewanie nie będzie działać w żadnym pokoju."
+    },
+    "commande_concurrente": {
+      "title": "Automatyzacja steruje kotłem lub głowicami",
+      "description": "{schema}\nTe automatyzacje lub skrypty używają kotła albo głowicy:\n{liste}\nJeśli nimi sterują, działają wbrew integracji: wyłącz je lub usuń z nich te polecenia. Nic nie jest zmieniane automatycznie."
+    },
+    "fuseau_different": {
+      "title": "Strefa czasowa systemu jest inna niż w Home Assistant",
+      "description": "Czas systemu ({systeme}) nie jest czasem twojego regionu w Home Assistant ({ha}).\nIntegracja korzysta z czasu systemu: ogrzewanie działałoby o niewłaściwych godzinach.\nUstaw strefę czasową systemu, a potem uruchom ponownie Home Assistant."
+    },
+    "tete_echouee": {
+      "title": "Głowica nie przeszła próby",
+      "description": "{schema}\nGłowica „{tete}” nie przeszła próby: {raison}\nNie można włączyć rzeczywistego sterowania, dopóki tego nie potwierdzisz.\n**Do zrobienia:** powtórz próbę albo wybierz „Konfiguruj”, a potem „Uruchomienie”, aby mimo to kontynuować."
+    },
+    "detection": {
+      "title": "Urządzenie w pokoju „{piece}” się zmieniło",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Urządzenie w pokoju „{piece}” się zmieniło",
+            "description": "Integracja zauważyła tę zmianę:\n{changements}\n\nNaciśnij „Zaktualizuj”, aby zastosować ją w pokoju. Nic się nie zmieni, dopóki nie potwierdzisz.",
+            "submit": "Zaktualizuj"
+          }
+        },
+        "abort": {
+          "piece_absente": "Ten pokój już nie istnieje.",
+          "mise_a_jour_invalide": "Po tej zmianie konfiguracja byłaby nieprawidłowa albo głowica straciłaby czujnik zewnętrzny: otwórz pokój w integracji, aby skonfigurować go ponownie."
+        }
+      }
+    },
+    "volets_autre_pilote": {
+      "title": "Inny system już steruje twoimi roletami",
+      "description": "{schema}\nInny system już steruje roletami. Integracja tylko obserwuje: zapisuje, co by zrobiła, ale niczym nie steruje. Rzeczywiste sterowanie roletami pozostaje wyłączone."
+    },
+    "volets_commande_concurrente": {
+      "title": "Automatyzacja steruje tą samą roletą co integracja",
+      "description": "{schema}\nTe automatyzacje lub skrypty używają rolety, którą steruje integracja:\n{liste}\nJeśli nią sterują, mogą działać wbrew integracji. Nic nie jest zmieniane automatycznie: możesz je dostosować, na przykład tak, by ignorowały jej ruchy, gdy „Roleta w ruchu” jest włączona."
+    },
+    "tete_echouee_electrique": {
+      "title": "Grzejnik nie przeszedł próby",
+      "description": "{schema}\nGrzejnik „{tete}” nie przeszedł próby: {raison}\nNie można włączyć rzeczywistego sterowania, dopóki tego nie potwierdzisz.\n**Do zrobienia:** powtórz próbę albo wybierz „Konfiguruj”, a potem „Uruchomienie”, aby mimo to kontynuować."
+    },
+    "commande_concurrente_electrique": {
+      "title": "Automatyzacja steruje przekaźnikiem grzejnika",
+      "description": "Te automatyzacje lub skrypty używają przekaźnika grzejnika:\n{liste}\nJeśli nim sterują, działają wbrew integracji: wyłącz je lub usuń z nich te polecenia. Nic nie jest zmieniane automatycznie."
+    },
+    "chauffage_arrete_electrique": {
+      "title": "Integracja już nie działa",
+      "description": "Integracja już nie działa: grzejniki zostały wyłączone ze względów bezpieczeństwa.\n\n**Do zrobienia:** włącz integrację ponownie w Ustawienia, Urządzenia oraz usługi albo steruj grzejnikami samodzielnie."
+    },
+    "tete_echouee_pac": {
+      "title": "Jednostka nie przeszła próby",
+      "description": "{schema}\nJednostka „{tete}” nie przeszła próby: {raison}\nNie można włączyć rzeczywistego sterowania, dopóki tego nie potwierdzisz.\n**Do zrobienia:** powtórz próbę albo wybierz „Konfiguruj”, a potem „Uruchomienie”, aby mimo to kontynuować."
+    },
+    "commande_concurrente_pac": {
+      "title": "Automatyzacja steruje jednostką pompy ciepła",
+      "description": "Te automatyzacje lub skrypty używają jednostki wewnętrznej:\n{liste}\nJeśli nią sterują, działają wbrew Odwilży: wyłącz je lub usuń z nich te polecenia. Nic nie jest zmieniane automatycznie."
+    },
+    "chauffage_arrete_pac": {
+      "title": "Odwilż już nie steruje twoimi jednostkami",
+      "description": "Integracja już nie działa. Twoje jednostki zachowują ostatnie ustawienie: nadal grzeją lub chłodzą.\n\n**Do zrobienia:** włącz integrację ponownie w Ustawienia, Urządzenia oraz usługi albo ustaw jednostki samodzielnie."
+    },
+    "pac_ne_suit_pas": {
+      "title": "Jednostka nie wykonuje poleceń",
+      "description": "Polecenie zostało wysłane dwa razy bez efektu: {unites}.\nOdwilż ponawia próbę co godzinę.\n\n**Do zrobienia:** wypróbuj pilota. Jeśli jednostka na niego reaguje, sprawdź jej połączenie z Home Assistant i z internetem. Sprawdź też, czy w aplikacji producenta nie jest aktywny żaden harmonogram."
+    },
+    "pac_injoignable": {
+      "title": "Jednostka jest niedostępna od ponad godziny",
+      "description": "Home Assistant już nie widzi: {unites}.\nJednostka zachowuje ostatnie ustawienie. Odwilż wznowi sterowanie, gdy tylko łączność wróci.\n\n**Do zrobienia:** sprawdź Wi-Fi i zasilanie jednostki. Jeśli zniknęły wszystkie jednostki, przyczyną jest zapewne łączność z serwerem producenta: sprawdź jego integrację w Home Assistant."
+    },
+    "pac_modes_opposes": {
+      "title": "Dwie jednostki są ustawione w przeciwnych trybach",
+      "description": "Jedna jednostka została ręcznie ustawiona na ogrzewanie, a druga na chłodzenie. Mają wspólną jednostkę zewnętrzną: jedna z nich czeka, a jej kontrolka miga.\n\n**Do zrobienia:** ustaw je w tym samym trybie albo wyłącz jedną z nich. Odwilż czeka."
+    },
+    "pac_limite_ordres": {
+      "title": "Osiągnięto dzienny limit poleceń",
+      "description": "Liczba poleceń wysłanych dziś do twoich jednostek: {nombre}. Odwilż zachowuje ostatnie na wyłączanie i ochronę przed mrozem. O północy wszystko wraca do normy.\n\n**Do zrobienia:** dziś nic. Jeśli to się powtarza, sprawdź, czy żaden harmonogram ani automatyzacja nie ustawia tych samych jednostek."
+    },
+    "pac_arret_oublie": {
+      "title": "Przez ręczne ustawienie jednostki w pokoju jest zimno",
+      "description": "Pokój od ponad 24 godzin wymaga ogrzewania, a te jednostki ustawiono ręcznie: {unites}.\nOdwilż szanuje ten wybór.\n\n**Do zrobienia:** ustaw jednostkę z powrotem na ogrzewanie albo naciśnij **Oddaj sterowanie Odwilży** na stronie Pompa ciepła. Jeśli nikt nie zmieniał ustawień, sprawdź na pilocie, czy nie działa timer: świeci wtedy jego pomarańczowa kontrolka."
+    },
+    "pac_vacances": {
+      "title": "Tryb wakacyjny producenta jest włączony",
+      "description": "Odwilż nie wysyła już poleceń do: {unites}.\n\n**Do zrobienia:** wyłącz tryb wakacyjny w aplikacji producenta. Na czas swojej nieobecności używaj w programie trybu **Nieobecność**."
+    },
+    "pac_froid_sans_effet": {
+      "title": "Klimatyzacja pracuje, a pokój się nie chłodzi",
+      "description": "Od ponad półtorej godziny temperatura już nie spada: {unites}.\n\n**Do zrobienia:** zamknij okna i drzwi. Potem sprawdź nawiew oraz to, czy funkcja Econo i czujnik ruchu („inteligentne oko”) są wyłączone."
+    },
+    "pac_programmation": {
+      "title": "Harmonogram producenta jest włączony",
+      "description": "Steruje tymi samymi jednostkami co Odwilż: {unites}. Odwilż uzna jego zmiany za twoje.\n\n**Do zrobienia:** wyłącz go w aplikacji producenta. Swój program ustawiasz w Odwilży."
+    },
+    "delestage_compteur_muet": {
+      "title": "Ograniczanie mocy nie widzi już zużycia",
+      "description": "Licznik nie podaje mocy od ponad 10 minut. Grzejniki działają według twojego programu, bez ograniczania mocy.\n\n**Do zrobienia:** sprawdź licznik w Home Assistant. Ograniczanie mocy wróci, gdy tylko licznik znów zacznie ją podawać."
+    }
+  },
+  "exceptions": {
+    "moteur_absent": {
+      "message": "Integracja nie jest skonfigurowana albo nie została jeszcze załadowana."
+    },
+    "confirmation_requise": {
+      "message": "Ta operacja usuwa pomiary, na których uczy się integracja: włącz „Potwierdź”, aby ją uruchomić."
+    },
+    "programme_calendrier_absent": {
+      "message": "Kalendarz programu jeszcze nie istnieje. Naciśnij Zapisz jeszcze raz."
+    },
+    "programme_calendrier_refuse": {
+      "message": "Ten kalendarz nie jest kalendarzem programu: aby chronić twoje kalendarze, nic nie zostało w nim zapisane."
+    },
+    "programme_calendrier_indisponible": {
+      "message": "Kalendarz programu na razie nie odpowiada. Spróbuj ponownie za minutę albo przeładuj integrację."
+    },
+    "programme_creation_impossible": {
+      "message": "Nie udało się utworzyć kalendarza. Sprawdź, czy integracja „Kalendarz lokalny” jest dostępna, a potem spróbuj ponownie."
+    },
+    "programme_zone_inconnue": {
+      "message": "Strefa {zone} nie istnieje. Wybierz strefę z listy."
+    },
+    "programme_grille_invalide": {
+      "message": "Program jest nieprawidłowy: {detail} Otwórz stronę Program ponownie i zacznij od nowa."
+    },
+    "volets_autre_pilote": {
+      "message": "Inny system już steruje twoimi roletami: rzeczywiste sterowanie pozostaje wyłączone."
+    },
+    "pilotage_reel_autre_moteur": {
+      "message": "Działa inny system ogrzewania: zatrzymaj go, zanim włączysz rzeczywiste sterowanie."
+    },
+    "radiateur_observation": {
+      "message": "W trybie obserwacji integracja niczym nie steruje: przejdź do symulacji, aby sterować tym grzejnikiem."
+    },
+    "radiateur_indisponible": {
+      "message": "Przekaźnik tego grzejnika nie odpowiada: polecenie nie zostało wysłane."
+    },
+    "fonction_inconnue": {
+      "message": "Ta funkcja nie istnieje: {cle}."
+    },
+    "fonction_indisponible": {
+      "message": "Funkcja niedostępna dla twojego typu ogrzewania: {fonction}."
+    },
+    "fonction_gaz_sans_capteur": {
+      "message": "Nie znaleziono czujnika GrDF Gazpar. Zainstaluj integrację GrDF Gazpar z Marketplace Home Assistant (Ustawienia, Marketplace), dodaj swoje konto GRDF, a potem spróbuj ponownie."
+    },
+    "fonction_gaz_choix": {
+      "message": "Możliwych jest kilka czujników gazu: wybierz swój z listy, a potem spróbuj ponownie."
+    },
+    "fonction_gaz_prix": {
+      "message": "Podaj cenę kWh, od {mini} do {maxi} euro, bez abonamentu."
+    },
+    "fonction_gaz_debut": {
+      "message": "Godzina początku doby gazowej musi mieścić się między 0 a 23."
+    },
+    "fonction_volets_sans_fenetre": {
+      "message": "Żadne okno nie ma rolety. Otwórz stronę integracji, wybierz odpowiedni pokój, potem jego okna i wskaż roletę każdego okna."
+    },
+    "fonction_humidite_sans_capteur": {
+      "message": "Żaden pokój nie ma czujnika wilgotności. Otwórz stronę integracji, wybierz odpowiedni pokój i wskaż jego czujnik."
+    },
+    "fonction_exterieur_choix": {
+      "message": "Wybierz termometr zewnętrzny z listy. Nie może to być termometr pokoju."
+    },
+    "fonction_notifications_choix": {
+      "message": "Wybierz z listy co najmniej jedno miejsce docelowe."
+    },
+    "fonction_configuration_invalide": {
+      "message": "Przy obecnej konfiguracji nie można włączyć tej funkcji: {fonction}. Sprawdź konfigurację integracji."
+    },
+    "volets_aucun_choisi_interrupteur": {
+      "message": "Najpierw wybierz rolety do sterowania: Konfiguruj, potem Rolety."
+    },
+    "unite_observation": {
+      "message": "W trybie obserwacji integracja niczym nie steruje: przejdź do symulacji."
+    },
+    "clim_sans_unite": {
+      "message": "Żadna z twoich jednostek nie zgłasza w Home Assistant trybu chłodzenia. Sprawdź, czy odpowiadają, a potem spróbuj ponownie."
+    },
+    "fonction_presence_sans_appareil": {
+      "message": "Najpierw wybierz czujnik lub urządzenie: Konfiguruj, potem Obecność."
+    },
+    "fonction_delestage_a_regler": {
+      "message": "Najpierw wybierz licznik i moc, której nie wolno przekraczać: Konfiguruj, potem Ograniczanie mocy."
+    },
+    "heure_prevision": {
+      "message": "Prognoza jest wysyłana między 17:00 a 23:00. Wybierz godzinę z tego przedziału."
+    }
+  }
+}

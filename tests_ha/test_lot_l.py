@@ -365,7 +365,7 @@ async def test_reprise_des_appareils_des_piles(hass, services_simules):
     flux = FauxFlux(hass, entree)
     etat = fm._etat(flux)
     r = await fm._proposer(flux, etat, ancienne, "de l'ancien moteur")
-    assert r["description_placeholders"]["titre"] == "Appareils à rapprocher"
+    assert r["description_placeholders"]["titre"] == "Appareils à faire correspondre"
     assert "Tête sejour gauche" in r["description_placeholders"]["texte"]
     schema = {str(k): k for k in r["data_schema"].schema}
     assert schema["appareil_correspond"].default() == "tete_sejour_1"                 # proposition : même pièce, rang 1

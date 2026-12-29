@@ -56,7 +56,7 @@ manifest = charger_json(os.path.join(INTEGRATION, "manifest.json"))
 for cle in ["domain", "name", "version", "codeowners", "config_flow", "single_config_entry", "integration_type", "iot_class",
             "requirements", "dependencies", "after_dependencies", "documentation", "issue_tracker"]:
     check(cle in manifest, "manifest : clé " + cle)
-check(manifest["domain"] == "chauffage_predictif" and manifest["name"] == "Redoux" and manifest["version"] == "0.4.1",
+check(manifest["domain"] == "chauffage_predictif" and manifest["name"] == "Warm Spell (Redoux)" and manifest["version"] == "0.5.0",
       "manifest : domaine, titre, version")
 check(manifest["requirements"] == [] and manifest["single_config_entry"] is True and manifest["iot_class"] == "calculated",
       "manifest : sans bibliothèque externe, une seule entrée, calculé")
@@ -64,7 +64,7 @@ check(manifest["dependencies"] == ["frontend", "http", "lovelace", "file_upload"
       manifest["after_dependencies"] == ["calendar", "weather", "zha", "recorder"], "manifest : dépendances")
 check(manifest["documentation"] == "https://github.com/bf5v448m2b-lang/redoux-ha", "manifest : adresse du dépôt")
 hacs = charger_json(os.path.join(RACINE, "hacs.json"))
-check(hacs == {"name": "Redoux", "homeassistant": "20" + "26.12.0", "render_readme": True}, "hacs.json")
+check(hacs == {"name": "Warm Spell (Redoux)", "homeassistant": "20" + "26.12.0", "render_readme": True}, "hacs.json")
 
 print("--- Traductions, services, icônes ---")
 fr = charger_json(os.path.join(INTEGRATION, "translations", "fr.json"))

@@ -18,25 +18,35 @@ SCHEMAS = {
     "trois_temps_simulation": "Trois étapes : observer, simuler, piloter. Étape actuelle : simuler.",
     "trois_temps_reel": "Trois étapes : observer, simuler, piloter. Étape actuelle : piloter.",
     "emetteurs": "Un plancher chauffant réagit lentement, après plusieurs heures. Un radiateur réagit en moins d'une heure.",
-    "chaudiere": "Le relais ferme un contact qui met la chaudière en marche. Un capteur de marche, facultatif, confirme qu'elle chauffe.",
-    "minuterie": "Le relais reçoit un ordre régulièrement. Si l'ordre n'est plus renouvelé, il s'ouvre tout seul après le délai réglé, 10 minutes par défaut.",
-    "tetes_roles": "Rôle vanne : la tête s'ouvre ou se ferme et le thermomètre de la pièce décide. Rôle consigne : la tête règle elle-même, avec une sonde déportée facultative.",
+    "chaudiere": ("Quand le relais est allumé, son contact se ferme et la chaudière se met en marche. Un capteur de marche, "
+                  "facultatif, confirme qu'elle chauffe."),
+    "minuterie": ("Le relais reçoit un ordre régulièrement. Si l'ordre n'est plus renouvelé, il s'éteint tout seul après le délai "
+                  "réglé, 10 minutes par défaut."),
+    "tetes_roles": ("Rôle vanne : la tête s'ouvre ou se ferme et le thermomètre de la pièce décide. Rôle consigne : la tête règle "
+                    "elle-même son ouverture, avec une sonde externe facultative."),
     "decouverte": "Chaque pièce de Home Assistant qui a un thermomètre devient une pièce du chauffage. Les pièces sont ensuite regroupées en zones. Le thermomètre intégré à la tête est ignoré.",
     "orientation": "Une rose des vents : choisissez la direction vers laquelle la vitre est tournée.",
     "zones": "Les pièces sont regroupées en zones, par exemple Jour et Nuit. Le titre d'un événement du calendrier commence par le repère calendrier de la zone, puis le mode.",
     "semaine": "En haut, la semaine habituelle se règle dans la grille : Confort dans les cases cochées, Éco ailleurs. Au milieu, le calendrier note les exceptions, par exemple Absent pendant des vacances. En bas, le résultat : Absent passe avant la grille.",
-    "prechauffe": "Le chauffage démarre avant l'heure Confort, selon le retard de l'émetteur, pour arriver à la bonne température. Il s'arrête avant la fin pour profiter de la chaleur restante.",
+    "prechauffe": ("Le chauffage démarre avant l'heure Confort, selon son temps de réaction, pour arriver à la bonne température. Il "
+                   "s'arrête avant la fin pour profiter de la chaleur restante."),
     "essai_tetes": "On ouvre la tête, elle doit répondre qu'elle chauffe en moins de 3 minutes, puis on la remet dans son état d'origine.",
-    "securite_relais": "Trois règles : jamais de relais sans tête confirmée ; à l'arrêt, le relais d'abord puis les vannes ; un relais fermé à la main reste fermé 5 minutes.",
-    "mise_en_service": "Quatre conditions avant le pilotage réel : l'essai des têtes et trois jours de simulation sont mesurés, le relais posé et la sécurité du plancher sont à cocher.",
+    "securite_relais": ("Trois règles : le relais ne s'allume jamais sans tête confirmée ouverte ; à l'arrêt, le relais s'éteint d'abord, "
+                        "puis les têtes se ferment ; un relais allumé à la main reste allumé 5 minutes."),
+    "mise_en_service": ("Quatre conditions avant le pilotage réel : l'essai des têtes et trois jours de simulation sont vérifiés "
+                        "automatiquement, le relais posé et la sécurité du plancher sont à cocher."),
     "chauffe_sans_effet": "Si la chauffe ne fait pas monter la température, le chauffage fait une pause. Après trois fois, il est bloqué jusqu'à ce que vous appuyiez sur Réarmer.",
     "pause_apprentissage": "On met l'apprentissage en pause en cas de panne du chauffage ou d'essai manuel. On le reprend quand rien ne chauffe et qu'aucune préchauffe n'est prévue dans les 2 heures.",
     "piles": "Après un changement de pile, appuyez sur Pile changée : les mesures de la période sont mises de côté et la tête est reprogrammée.",
     "memoire": "On peut sauvegarder la mémoire dans un fichier et la restaurer. L'ancienne mémoire est archivée, jamais effacée.",
-    "volets": "Période chaude, quand une pièce risque d'avoir trop chaud : sa fenêtre est fermée avant l'arrivée du soleil, puis rouverte quand il est passé. Période froide : le soleil entre et aucun volet ne se ferme pour lui.",
+    "volets": ("Période chaude, quand une pièce risque d'avoir trop chaud : le volet se ferme avant l'arrivée du soleil, puis se "
+               "rouvre quand il est passé. Période froide : le soleil entre et aucun volet ne se ferme pour lui."),
     "essais_absence": "Pendant une absence, le système peut faire de courts essais Confort ou Éco, dans la limite d'un budget d'heures.",
     "presentation": "Une journée en frise : à 7 h on veut 19 degrés, la courbe de température arrive pile à cette heure, et le départ de la chauffe est calculé nettement avant. Quand le soleil aide, le départ est plus tard.",
-    "prerequis": "Trois colonnes : le chauffage à eau a besoin d'une tête thermostatique par radiateur et d'un relais pour la chaudière ; le chauffage électrique, d'un relais Zigbee par radiateur et d'un thermomètre dans la pièce ; les volets, d'être des volets de Home Assistant qui indiquent leur position. Dans tous les cas : une clé Zigbee et un thermomètre par pièce.",
+    "prerequis": ("Trois colonnes : le chauffage à eau a besoin d'une tête thermostatique par radiateur et d'un relais pour la "
+                  "chaudière ; le chauffage électrique, d'un relais Zigbee par radiateur et d'un thermomètre dans la pièce ; les "
+                  "volets doivent être dans Home Assistant et indiquer leur position. Dans tous les cas : une clé Zigbee et un "
+                  "thermomètre par pièce."),
     "prerequis_plancher": "Pour tous : une clé Zigbee et un thermomètre par pièce. Le plancher chauffant a besoin d'une tête thermostatique par boucle et d'un relais pour la chaudière.",
     "prerequis_plancher_volets": "Pour tous : une clé Zigbee et un thermomètre par pièce. Le plancher chauffant a besoin d'une tête thermostatique par boucle et d'un relais pour la chaudière. Les volets pilotés doivent être des volets de Home Assistant qui indiquent leur position.",
     "prerequis_radiateurs": "Pour tous : une clé Zigbee et un thermomètre par pièce. Les radiateurs à eau ont besoin d'une tête thermostatique par radiateur et d'un relais pour la chaudière.",
@@ -46,15 +56,18 @@ SCHEMAS = {
     "principe_electrique": "La mesure de température va de la pièce à Home Assistant puis à Redoux, qui envoie ses ordres aux relais des radiateurs.",
     "securite_electrique": "Home Assistant envoie un ordre au relais, qui allume ou coupe le radiateur. Le thermostat du radiateur, réglé à une température fixe comme 23 degrés, reste la sécurité. Si Home Assistant s'arrête, le thermostat du radiateur limite la chauffe.",
     "decouverte_simple": "Chaque pièce de Home Assistant qui a un thermomètre devient une pièce du chauffage. Ici la pièce Séjour a un thermomètre : elle est trouvée. Les pièces sont ensuite regroupées en zones.",
-    "mise_en_service_electrique": "Trois conditions avant le pilotage réel : l'essai des radiateurs et trois jours de simulation sont mesurés, les relais des radiateurs posés et essayés sont à cocher.",
-    "essai_radiateurs": "On allume le radiateur : Home Assistant ferme le relais. Le relais doit répondre en moins de 3 minutes, puis on le remet dans son état d'origine. Restez près des radiateurs.",
+    "mise_en_service_electrique": ("Trois conditions avant le pilotage réel : l'essai des radiateurs et trois jours de simulation sont vérifiés "
+                                   "automatiquement, les relais des radiateurs posés et essayés sont à cocher."),
+    "essai_radiateurs": ("Home Assistant allume le relais, qui met le radiateur en marche. Le relais doit répondre en moins de 3 minutes, "
+                         "puis on le remet dans son état d'origine. Restez près des radiateurs."),
     "piles_electrique": "Après un changement de pile, appuyez sur Pile changée : les mesures de la période sont mises de côté.",
     "prerequis_pac": "Pour tous : une clé Zigbee et un thermomètre par pièce. La pompe à chaleur air/air a besoin d'unités reliées à Home Assistant et d'un thermomètre dans chaque pièce, en plus de celui de l'unité.",
     "prerequis_pac_volets": "Pour tous : une clé Zigbee et un thermomètre par pièce. La pompe à chaleur air/air a besoin d'unités reliées à Home Assistant et d'un thermomètre dans chaque pièce, en plus de celui de l'unité. Les volets pilotés doivent être des volets de Home Assistant qui indiquent leur position.",
     "principe_pac": "La mesure de température va de la pièce à Home Assistant puis à Redoux, qui envoie ses ordres à chaque unité. Toutes les unités d'un même groupe extérieur chauffent ou rafraîchissent ensemble, jamais l'un et l'autre.",
     "securite_pac": "Home Assistant envoie des ordres aux unités, comme une télécommande. Les sécurités restent dans la pompe à chaleur. Si Home Assistant s'arrête, chaque unité garde son dernier réglage et la télécommande fonctionne toujours.",
     "essai_pac": "On demande à l'unité de chauffer un peu plus que la pièce. Elle doit montrer l'ordre reçu, chauffe quelques minutes, puis retrouve son état d'avant. Aucune unité ne doit être en climatisation pendant l'essai.",
-    "mise_en_service_pac": "Trois conditions avant le pilotage réel : l'essai des unités et trois jours de simulation sont mesurés ; les programmations de l'application et des télécommandes éteintes sont à cocher.",
+    "mise_en_service_pac": ("Trois conditions avant le pilotage réel : l'essai des unités et trois jours de simulation sont vérifiés "
+                            "automatiquement ; les programmations de l'application et des télécommandes éteintes sont à cocher."),
     "securite": "La chaudière garde sa sécurité interne. Le thermostat de sécurité du plancher est en série avec le relais, que Home Assistant commande. Si Home Assistant s'arrête, les sécurités de la chaudière restent.",
 }
 

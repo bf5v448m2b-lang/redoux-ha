@@ -7,11 +7,11 @@ Chaque choix en une ou deux phrases : ce que fait l'intégration, et pourquoi.
 Les quatre premiers points concernent le chauffage à eau.
 
 - **Thermomètres de pièce séparés, jamais la mesure des têtes.** Posée sur un tuyau chaud, une tête mesure sa chaleur, pas celle de la pièce.
-- **Têtes en tout ou rien (30 °C ouvert, 5 °C fermé).** Un seul régulateur module. La régulation interne d'une tête entrerait en conflit avec lui.
+- **Têtes en tout ou rien (30 °C ouvert, 5 °C fermé).** Redoux décide seul quand chauffer. La régulation interne d'une tête entrerait en conflit avec lui.
 - **Un relais plutôt que la régulation de la chaudière.** Un seul chef d'orchestre, qui connaît la maison, évite deux régulations qui se contredisent.
-- **Jamais de relais sans tête confirmée ouverte.** Un circulateur qui tourne contre des vannes fermées s'use. À l'arrêt, le relais s'ouvre d'abord.
+- **Jamais de relais allumé sans tête confirmée ouverte.** Un circulateur qui tourne contre des vannes fermées s'use. À l'arrêt, le relais s'éteint d'abord.
 - **État confirmé, pas consigne affichée.** Une commande perdue ne se voit que par l'état réel de l'appareil.
-- **Minuterie interne du relais (facultative).** Si Home Assistant plante, le relais se coupe seul au lieu de laisser le chauffage allumé.
+- **Minuterie interne du relais (facultative).** Si Home Assistant plante, le relais s'éteint seul au lieu de laisser le chauffage allumé.
 - **Simulation par défaut.** On lit les décisions pendant plusieurs jours avant de laisser l'intégration commander.
 
 ## Calendrier et préchauffe
@@ -25,7 +25,7 @@ Les quatre premiers points concernent le chauffage à eau.
 
 ## Apprentissage
 
-- **Mesurer ou écarter.** Une position de volet supposée introduit un biais invisible. Mieux vaut ne pas parier.
+- **Mesurer ou écarter.** Une position de volet supposée fausse les calculs sans que cela se voie. Mieux vaut ne pas parier.
 - **Oubli lent et exclusions.** Les saisons changent, la maison aussi. Une fenêtre ouverte ou une cuisson fausserait les pertes.
 - **Inertie utilisée dès la première mesure.** Attendre dix cycles gâche les premiers jours. Le mélange avec les valeurs de départ donne un résultat utile tout de suite.
 - **Le modèle apprend, le code reste stable.** L'inertie selon la météo, le soleil et les volets se déduit des mesures.
@@ -35,14 +35,14 @@ Les quatre premiers points concernent le chauffage à eau.
 
 ## Soleil et météo
 
-- **Attente du soleil bornée.** Sans limite, un ciel qui se couvre laisserait la pièce froide.
-- **Volets lus, pas supposés.** Un volet fermé retient l'essentiel de l'apport.
-- **Seconde source de nébulosité.** Les prévisions de soleil seules sont trop optimistes.
+- **Attente du soleil limitée.** Sans limite, un ciel qui se couvre laisserait la pièce froide.
+- **Volets lus, pas supposés.** Un volet fermé arrête presque toute la chaleur du soleil.
+- **Une seconde source pour les nuages.** Les prévisions de soleil seules sont trop optimistes.
 
 ## Pannes et sécurité
 
-- **Panne partielle, jamais d'aveuglement.** Thermomètre muet, extérieur remplacé par la météo, calendrier précédent gardé. Le chauffage ne doit ni se bloquer ni tourner à l'aveugle.
-- **Chauffe sans effet comptée depuis le minimum.** Une pièce qui descend d'abord un peu ne doit pas être punie.
+- **Continuer malgré une panne partielle.** Une pièce dont le thermomètre ne répond plus n'est plus chauffée, les autres continuent. La météo remplace le thermomètre extérieur. Le dernier calendrier lu est gardé.
+- **Chauffe sans effet comptée depuis le minimum.** Une pièce qui refroidit encore un peu au début ne compte pas comme un échec.
 - **Un garde-fou qui alerte sans piloter.** Un second régulateur créerait un second chef.
 
 ## Pompe à chaleur
@@ -53,7 +53,7 @@ Les quatre premiers points concernent le chauffage à eau.
 
 ## Pièces et logiciel
 
-- **Pièces ouvertes sur une autre.** Chauffer une chaudière pour une petite pièce coûte plus qu'il ne rapporte.
-- **Journée gazière.** Le fournisseur relève sur sa propre journée : comparer sur minuit-minuit donne des écarts artificiels.
+- **Pièces ouvertes sur une autre.** Allumer la chaudière pour une petite pièce coûte plus que cela ne rapporte.
+- **Journée du gaz de 6 h à 6 h.** GRDF relève la consommation de 6 h à 6 h. Compter de minuit à minuit donnerait de faux écarts.
 - **Intégration native plutôt que scripts.** Une personne sans connaissance technique peut l'installer sans éditer de fichier. Le moteur est le même code que la version d'origine : des scénarios rejoués le prouvent.
 - **Constantes par type de chauffage.** Un plancher et un radiateur diffèrent d'un facteur 5 à 10. Des valeurs de départ de la bonne échelle évitent de mauvais premiers jours.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" font-family="sans-serif">
 <title>Les volets, période chaude et période froide</title>
-<desc>Période chaude, quand une pièce risque d'avoir trop chaud : sa fenêtre est fermée avant l'arrivée du soleil, puis rouverte quand il est passé. Période froide : le soleil entre et aucun volet ne se ferme pour lui.</desc>
+<desc>Période chaude, quand une pièce risque d'avoir trop chaud : le volet se ferme avant l'arrivée du soleil, puis se rouvre quand il est passé. Période froide : le soleil entre et aucun volet ne se ferme pour lui.</desc>
 <rect x="0" y="0" width="360" height="450" rx="14" fill="#F7F7F5"/>
 <text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Les volets selon la période</text>
 <text x="24" y="70" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Période chaude</text>

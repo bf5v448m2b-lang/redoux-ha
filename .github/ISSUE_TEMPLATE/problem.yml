@@ -1,0 +1,37 @@
+name: Report a problem
+description: The heating does not do what you expect.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English, French or your own language. **Do not paste any token, password or private address.**
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+      description: Shown in Settings, Devices & services, Warm Spell.
+    validations:
+      required: true
+  - type: dropdown
+    id: heating
+    attributes:
+      label: Type of heating
+      options:
+        - Hot water (boiler and radiator thermostats)
+        - Electric radiators
+        - Air-to-air heat pump
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens
+      description: What you see, what you expected, since when. Copy the reason shown on the page, if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Download the integration's diagnostics, read them through, then attach the file or paste the useful parts here.

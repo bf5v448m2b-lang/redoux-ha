@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" role="img" font-family="sans-serif">
 <title>Ce qu'il vous faut</title>
-<desc>Trois colonnes : le chauffage à eau a besoin d'une tête thermostatique par radiateur et d'un relais pour la chaudière ; le chauffage électrique, d'un relais Zigbee par radiateur et d'un thermomètre dans la pièce ; les volets, d'être des volets de Home Assistant qui indiquent leur position. Dans tous les cas : une clé Zigbee et un thermomètre par pièce.</desc>
+<desc>Trois colonnes : le chauffage à eau a besoin d'une tête thermostatique par radiateur et d'un relais pour la chaudière ; le chauffage électrique, d'un relais Zigbee par radiateur et d'un thermomètre dans la pièce ; les volets doivent être dans Home Assistant et indiquer leur position. Dans tous les cas : une clé Zigbee et un thermomètre par pièce.</desc>
 <rect x="0" y="0" width="360" height="380" rx="14" fill="#F7F7F5"/>
 <text x="180" y="32" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Ce qu'il vous faut</text>
 <rect x="16" y="46" width="328" height="52" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>

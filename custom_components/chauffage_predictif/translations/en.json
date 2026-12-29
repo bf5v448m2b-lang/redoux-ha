@@ -1,124 +1,2775 @@
 {
-  "exceptions": {
-    "moteur_absent": {
-      "message": "L'intégration n'est pas configurée ou n'est pas encore chargée."
+  "title": "Warm Spell",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Welcome",
+        "description": "{schema}\nLet's set up your heating. Allow 15 minutes.\n\n**Optional: add these if you have them**\n\n- Outdoor thermometer: measures how cold it really is.\n- Roller shutters: they change how much sun comes in.\n- Windows (width, height, orientation): used to estimate how much sun comes in. Tip: your phone's compass, held facing the glass, gives the angle.\n- Humidity sensor: for showers and nighttime.\n- Gas meter and price per kWh (gas heating): used to calculate the cost.\n- Cloud or UV sensor: makes the sun estimate more accurate.\n- Battery monitoring: warns you before a battery runs out.{avertissement}{erreurs}",
+        "data": {
+          "observation": "Start in observation mode (recommended)"
+        },
+        "data_description": {
+          "observation": "Nothing is controlled: you check the calculations before letting them control the heating."
+        }
+      },
+      "chaudiere": {
+        "title": "Boiler",
+        "description": "{schema}\nChoose how the boiler starts: through a relay, or on its own.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "commande": "Boiler control",
+          "relais": "Boiler relay",
+          "marche": "Sensor that shows the boiler is running (optional)"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "commande": "“A relay controls the boiler”: the integration turns it on. “The boiler runs on its own”: it starts by itself.",
+          "relais": "The switch that turns the boiler on. Example: Boiler relay.",
+          "marche": "Optional, if the boiler starts on its own: a sensor that shows when it is heating."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Relay fail-safe",
+            "description": "The relay turns off by itself if the integration stops sending it commands.",
+            "data": {
+              "minuterie": "Turn on the fail-safe",
+              "minuterie_minutes": "Turn the relay off after (minutes)"
+            },
+            "data_description": {
+              "minuterie": "The relay turns off by itself if Home Assistant stops responding; the device is recognized automatically.",
+              "minuterie_minutes": "Between 6 and 109 minutes; the command is renewed every 5 minutes. Example: 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Radiator thermostats (TRVs)",
+        "description": "{schema}\n{constat}\n\nThese values come from your devices: confirm or change them.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "consigne_ouverture": "Opening temperature (°C)",
+          "consigne_fermeture": "Closing temperature (°C)",
+          "decalage": "TRV temperature offset (°C)"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "consigne_ouverture": "Temperature sent to a TRV to open it fully. Example: 30.",
+          "consigne_fermeture": "Temperature sent to a TRV to close it. Example: 5.",
+          "decalage": "Number of degrees added to the temperature the TRV measures. A negative number subtracts. Leave empty to keep the TRVs' current setting."
+        },
+        "sections": {
+          "avance": {
+            "name": "Advanced",
+            "description": "Change only if the suggestion does not fit.",
+            "data": {
+              "confirmation": "How to tell when a TRV is heating",
+              "role": "How the TRVs work"
+            },
+            "data_description": {
+              "confirmation": "The usual choice: the TRV itself reports when it is heating.",
+              "role": "Valve: Warm Spell opens or closes the TRV. Target temperature: the TRV receives a temperature and adjusts its own valve."
+            }
+          }
+        }
+      },
+      "consignes": {
+        "title": "Starting temperatures",
+        "description": "Choose the starting temperatures; you can change them later on the Schedule page.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "confort": "Comfort (°C)",
+          "eco": "Eco (°C)",
+          "absent": "Away (°C)",
+          "hors_gel": "Frost protection (°C)"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "confort": "Target temperature when people are home. Example: 20.",
+          "eco": "Target temperature at night or during a short absence. Example: 17.",
+          "absent": "Target temperature when the house is empty. Example: 14.",
+          "hors_gel": "Minimum temperature that protects the house. Example: 10."
+        }
+      },
+      "pieces_trouvees": {
+        "title": "Rooms found",
+        "description": "{schema}\nEach Home Assistant area with a thermometer becomes a room in the heating: uncheck the ones you want to add later.{incompletes}\n\n{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "pieces": "Rooms"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "pieces": "Example: Living room, Bedroom."
+        }
+      },
+      "piece": {
+        "title": "Room {numero} of {total}",
+        "description": "Name the room: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "nom": "Room name",
+          "zone_ha": "Home Assistant area",
+          "appareil_sonde": "Thermometer device",
+          "appareils_tetes": "TRV devices",
+          "relais": "Relays for this room's radiators"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "nom": "The name shown in the app. Example: Living room.",
+          "zone_ha": "This Home Assistant area's thermometer and TRVs are found automatically.",
+          "appareil_sonde": "Optional if the Home Assistant area is chosen. Never a TRV device.",
+          "appareils_tetes": "Optional if the Home Assistant area is chosen. A device belongs to one room only.",
+          "relais": "One relay per radiator: a room can have several, but a relay belongs to one room only."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Room windows (for the sun)",
+            "description": "Sun coming in warms the room. Enter each window or glass door: width, height, orientation, and its shutter if it has one.",
+            "data": {
+              "fenetres": "Windows"
+            },
+            "data_description": {
+              "fenetres": "One Add button per window. Example: 120 × 140 cm, due south. Optional: you can add them later."
+            }
+          },
+          "options_piece": {
+            "name": "Room options",
+            "description": "Rarely needed. Change these only if you have to.",
+            "data": {
+              "douche": "Room with a shower",
+              "occupation_nuit": "Room occupied at night",
+              "chaudiere_seule_limitee": "Small room: never turn the boiler on just for this room",
+              "ouverte_sur": "This room follows a larger neighboring room",
+              "tolerance_ouverte": "Allowed difference (°C)"
+            },
+            "data_description": {
+              "douche": "Needs a humidity sensor and the “Humidity” option.",
+              "occupation_nuit": "Needs a humidity sensor and the “Humidity” option.",
+              "chaudiere_seule_limitee": "It is heated when another room is already heating, or just before.",
+              "ouverte_sur": "Set this in the small room: for a kitchen open to the living room, choose the living room. The small room never turns the boiler on by itself. “None”: independent room.",
+              "tolerance_ouverte": "Allowed temperature difference from the larger neighboring room."
+            }
+          },
+          "avance_piece": {
+            "name": "Advanced: choose the sensors yourself",
+            "description": "Use this only if the wrong devices were found: these choices replace the Home Assistant area and the devices.",
+            "data": {
+              "sonde": "Room thermometer",
+              "tetes": "Radiator thermostats (TRVs)",
+              "humidite": "Humidity sensor (optional)"
+            },
+            "data_description": {
+              "sonde": "The room thermometer, never a TRV's.",
+              "tetes": "This room's TRVs.",
+              "humidite": "Required for the shower and nighttime occupancy options."
+            }
+          }
+        }
+      },
+      "zones_choix": {
+        "title": "Your heating zones",
+        "description": "{schema}\nA zone is a group of rooms heated at the same times.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "mode": "How should your rooms be grouped?"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "mode": "Each zone has its own week in the grid."
+        }
+      },
+      "zone": {
+        "title": "Your heating zones",
+        "description": "{schema}\nA zone is a group of rooms heated at the same times. Rooms without a zone: {restantes}.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "nom": "Zone name",
+          "pieces": "Rooms in this zone"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "nom": "For example: Living area, Upstairs.",
+          "pieces": "Check the rooms that are heated at the same times."
+        }
+      },
+      "options": {
+        "title": "Options",
+        "description": "Everything is optional. You can turn these features on later in Warm Spell: Settings page, Features button.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "humidite": "Humidity",
+          "volets": "Roller shutters",
+          "essais": "Heating trials while you are away",
+          "piles": "Battery monitoring",
+          "notifications": "Notifications"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "humidite": "Detects showers and nighttime in rooms that have a humidity sensor.",
+          "volets": "Uses the position of your shutters to calculate how much sun comes in. Already checked if a window has a shutter.",
+          "essais": "Allows short heating trials while the house is empty.",
+          "piles": "Monitors the batteries of your thermometers and other wireless devices.",
+          "notifications": "Where to send alerts. Example: the mobile app."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gas",
+            "description": "Only if you track your gas use with the GrDF Gazpar integration, available from the Home Assistant Marketplace. Its readings arrive 2 to 3 days after the gas was used.",
+            "data": {
+              "gazpar": "Gas consumption sensor",
+              "prix_kwh": "Price per kWh (€)",
+              "debut_journee_h": "Hour the gas day starts"
+            },
+            "data_description": {
+              "gazpar": "The sensor from the GrDF Gazpar integration. Leave empty if you do not track gas.",
+              "prix_kwh": "Used to calculate the cost of gas, excluding the fixed monthly charge.",
+              "debut_journee_h": "The hour when your supplier's gas day starts. Example: 6 for GRDF."
+            }
+          }
+        }
+      },
+      "constat": {
+        "title": "What the integration found",
+        "description": "{schema}\n{constat}\n\n“Ready”: nothing to do. “Needs checking”: the integration works, but something needs your attention. You can still change everything.",
+        "data": {
+          "revenir": "← Back to the previous screen"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one."
+        }
+      },
+      "meteo": {
+        "title": "Weather",
+        "description": "The weather forecast is used to anticipate cold and sunshine.\n\nOptional: a thermometer outside, in the shade, measures how cold it really is at your home. Without one, the weather service is used, which is less accurate. Tip: place it on a north-facing wall, sheltered from the rain.{conseil}{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "previsions": "Weather forecast",
+          "nebulosite": "Cloud cover forecast (optional)",
+          "sonde_exterieure": "Outdoor thermometer (optional)"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "previsions": "Used to start the heating earlier when cold weather is coming.",
+          "nebulosite": "In clear weather, the sun warms the rooms and the heating starts later. Choose the source closest to your home. Without one, Warm Spell does not count on the sun.",
+          "sonde_exterieure": "Measures how cold it really is at your home."
+        },
+        "sections": {
+          "avance": {
+            "name": "Other weather sensors",
+            "description": "Only if you have these sensors.",
+            "data": {
+              "nuages": "Cloud cover sensor (optional)",
+              "uv": "UV sensor (optional)"
+            },
+            "data_description": {
+              "nuages": "Measures cloud cover, to better estimate how much sun comes in.",
+              "uv": "Measures the sun's radiation, to better estimate how much sun comes in."
+            }
+          }
+        }
+      },
+      "zone_code": {
+        "title": "Calendar tag for the zone",
+        "description": "{schema}\nThe calendar tag goes at the start of calendar event titles. For example: Z1 - Comfort.\n\nZone: {zone}{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "code": "Calendar tag"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "code": "Goes at the start of calendar event titles. For example: Z1 - Comfort."
+        }
+      },
+      "calendrier_choix": {
+        "title": "Calendar for exceptions",
+        "description": "{schema}\nYou set the regular week after installation, in the grid. This calendar is for your exceptions: vacations, public holidays, guests.\n\n**How do I add an exception?**\n\n- {regle}\n- Recognized modes: Comfort, Eco, Away, Frost protection.\n- Vacation: one Away event for the whole period.\n- Public holiday: a Comfort event at the times you want.\n- Enter the time you want to be warm, not the time the heating should start.",
+        "data": {
+          "mode": "Your choice",
+          "revenir": "← Back to the previous screen"
+        },
+        "data_description": {
+          "mode": "You can change it later in Configure.",
+          "revenir": "Check this to go back to the previous screen without saving this one."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Your calendar",
+        "description": "Choose the calendar the integration will read. Nothing will be written to it.",
+        "data": {
+          "calendrier": "Calendar",
+          "revenir": "← Back to the previous screen"
+        },
+        "data_description": {
+          "calendrier": "Your calendar stays as it is: nothing is added or changed.",
+          "revenir": "Check this to go back to the previous screen without saving this one."
+        }
+      },
+      "calendrier_creation": {
+        "title": "New calendar",
+        "description": "An empty calendar will be created for your exceptions.",
+        "data": {
+          "nom": "Calendar name",
+          "revenir": "← Back to the previous screen"
+        },
+        "data_description": {
+          "nom": "Used to find it in Home Assistant. For example: Heating.",
+          "revenir": "Check this to go back to the previous screen without saving this one."
+        }
+      },
+      "memoire_trouvee": {
+        "title": "Learned data found",
+        "description": "{schema}\nWarm Spell found data from a previous installation: what it had learned about your home.\n\nLast saved: {date}.\n\nKnown rooms: {pieces}.\n\nIf you start from scratch, this data is archived: nothing is lost.{reprise}{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "choix": "What do you want to do with this learned data?"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "choix": "Reusing it is risk-free. If you start from scratch, it is archived and the learning begins again."
+        }
+      },
+      "tete_sans_thermometre": {
+        "title": "TRV without a thermometer",
+        "description": "{question}\n\nTRV(s): {tetes}.\n\nA Home Assistant area without a thermometer does not become a room in the heating: assign its TRVs to the room they heat, or ignore them.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "piece": "Room these TRVs heat"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "piece": "Example: TRVs placed in the Home Assistant area “Dining room”, which has no thermometer, may actually heat the living room."
+        }
+      },
+      "presentation": {
+        "title": "What Warm Spell does",
+        "description": "{schema}\nYou say when you want to be warm. Warm Spell learns how each room heats up and cools down, follows the weather, then turns the heating on at just the right time. It avoids heating earlier than needed, for the planet as much as for your bill.\n\n- **Anticipation.** Heating starts earlier in very cold weather and later when the sun will help. It stops before the end when the heat already stored is enough.\n- **Learning.** For each room, the integration measures how fast it warms up, how long the heating takes to respond, how much heat is lost depending on the outdoor temperature, and how much sun comes in. It starts from average values, then refines them over the weeks.\n- **Calendar.** You set each zone's week (Comfort or Eco) in a schedule grid, and exceptions, such as vacations, in a Home Assistant calendar.\n- **Shutters (optional).** The integration reads their position to know how much sun comes in. It can also control them: open them in the morning, close them in the evening. When a room would get too hot, it closes that room's shutters before the sun arrives, then reopens them once it has passed.\n- **Monitoring.** Every heating run must raise the temperature. If one does not, Warm Spell stops the heating and alerts you.\n\nAt first, nothing is controlled: the integration observes and records what it would have done. You turn on live control later, when its decisions look right to you.",
+        "data": {
+          "revenir": "← Back to the previous screen"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one."
+        }
+      },
+      "besoins": {
+        "title": "What you want",
+        "description": "{schema}\nTwo questions to tailor the next steps. You can change shutter control later in Configure. To change the type of heating, you will have to reinstall the integration.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "type_chauffage": "Your heating",
+          "volets_pilotes": "Open and close the shutters automatically"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "type_chauffage": "The integration relies on this choice to work out when to start heating: choose carefully.",
+          "volets_pilotes": "In the morning, in the evening, and against the sun in hot weather. If unchecked, the shutters' position is only read, to calculate how much sun comes in."
+        }
+      },
+      "prerequis": {
+        "title": "What you need",
+        "description": "{schema}\n{prerequis}",
+        "data": {
+          "revenir": "← Back to the previous screen"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one."
+        }
+      },
+      "donnees": {
+        "title": "What you will be asked, and why",
+        "description": "{schema}\n{donnees}",
+        "data": {
+          "revenir": "← Back to the previous screen"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one."
+        }
+      },
+      "securite": {
+        "title": "Safety: read before continuing",
+        "description": "{schema}\n{securite}{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "securite_lue": "I have read these instructions and I am keeping my heating system's own safety devices in place"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "securite_lue": "Check the box to continue."
+        }
+      },
+      "volets": {
+        "title": "Roller shutters",
+        "description": "{schema}\nThe integration opens the chosen shutters in the morning. It closes them in the evening and when the sun would make it too hot. As long as “Live shutter control” is off, it only records what it would have done.\n{texte}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "actif": "Control the shutters",
+          "volets": "Controlled shutters",
+          "chambres": "Bedrooms (open later)",
+          "heure_vie": "Living area: opening time",
+          "heure_chambres": "Bedrooms: opening time",
+          "soir_avant_min": "Evening closing: minutes before sunset",
+          "periode": "Hot or cold period",
+          "plafond_chaud": "Temperature limit",
+          "ouverts_absence": "Also open while you are away",
+          "presence": "Presence sensor (optional)"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "actif": "Check this to let the integration calculate shutter movements.",
+          "volets": "Only these shutters are affected. No others are touched.",
+          "chambres": "The shutters in these rooms open later in the morning.",
+          "heure_vie": "Living area shutters never open before this time. Example: 07:30.",
+          "heure_chambres": "Bedroom shutters never open before this time. Example: 09:00.",
+          "soir_avant_min": "Closes once per evening, only if nobody was home all day or if a zone is set to Away. Example: 30. A negative number closes after sunset.",
+          "periode": "Automatic: each room's temperature is forecast over two days, and only the shutters that make a difference are closed. You can also force the hot or cold period.",
+          "plafond_chaud": "Temperature that no room should exceed in summer. If the forecast exceeds it, the shutters close before the sun arrives. At least 2 °C above the Comfort temperature. Example: 22.5 °C.",
+          "ouverts_absence": "When a zone is set to Away, only these shutters keep opening and closing. The others stay closed.",
+          "presence": "If you choose one, the shutters close in the evening only if nobody was detected during the day."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Features to turn on",
+            "description": "Each feature also has its own switch on the Shutters page of Warm Spell.",
+            "data": {
+              "matin": "Open shutters in the morning",
+              "soir": "Close shutters in the evening",
+              "solaire": "Sun protection",
+              "humain": "Leave shutters alone after I move them",
+              "absence": "Away mode",
+              "presence": "Presence sensor",
+              "chaine_matin": "Open all the shutters",
+              "chaine_soir": "Close the last shutter"
+            },
+            "data_description": {
+              "matin": "Opens the shutters in the morning, after sunrise and never before the chosen time.",
+              "soir": "Closes the shutters once per evening, before sunset, if nobody was home during the day or if a zone is set to Away.",
+              "solaire": "Closes the shutters before the sun arrives if the room is likely to get too hot, then reopens them. In cold weather, the sun is always let in.",
+              "humain": "Leaves a shutter alone for 2 hours after you move it by hand. If unchecked, the integration may undo what you did by hand.",
+              "absence": "When a zone is set to Away, only the shutters listed under “Also open while you are away” keep opening and closing. The others stay closed.",
+              "presence": "If the presence sensor detected someone during the day, the shutters do not close in the evening.",
+              "chaine_matin": "In the morning, when you open one shutter by hand, the others open too. Bedroom shutters do not move unless you chose them. Set the shutters and the times below.",
+              "chaine_soir": "In the evening, once all the other shutters are closed, the last one closes too. You choose the shutters and the times in the section below."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Open all the shutters, rule 1",
+            "description": "When you open one of the trigger shutters, those listed under “Shutters to open” open too.",
+            "data": {
+              "declencheurs": "Trigger shutters",
+              "cibles": "Shutters to open",
+              "debut": "Start time",
+              "fin": "End time",
+              "jours": "Days"
+            },
+            "data_description": {
+              "declencheurs": "When you open one of these by hand, the rule applies.",
+              "cibles": "These shutters open, unless you moved them in the last 2 hours.",
+              "debut": "The rule applies from this time on. Example: 07:00.",
+              "fin": "The rule stops applying at this time. Example: 10:00.",
+              "jours": "No day checked: every day. Example: Monday to Friday."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Open all the shutters, rule 2",
+            "description": "When you open one of the trigger shutters, those listed under “Shutters to open” open too.",
+            "data": {
+              "declencheurs": "Trigger shutters",
+              "cibles": "Shutters to open",
+              "debut": "Start time",
+              "fin": "End time",
+              "jours": "Days"
+            },
+            "data_description": {
+              "declencheurs": "When you open one of these by hand, the rule applies.",
+              "cibles": "These shutters open, unless you moved them in the last 2 hours.",
+              "debut": "The rule applies from this time on. Example: 07:00.",
+              "fin": "The rule stops applying at this time. Example: 10:00.",
+              "jours": "No day checked: every day. Example: Monday to Friday."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Open all the shutters, rule 3",
+            "description": "When you open one of the trigger shutters, those listed under “Shutters to open” open too.",
+            "data": {
+              "declencheurs": "Trigger shutters",
+              "cibles": "Shutters to open",
+              "debut": "Start time",
+              "fin": "End time",
+              "jours": "Days"
+            },
+            "data_description": {
+              "declencheurs": "When you open one of these by hand, the rule applies.",
+              "cibles": "These shutters open, unless you moved them in the last 2 hours.",
+              "debut": "The rule applies from this time on. Example: 07:00.",
+              "fin": "The rule stops applying at this time. Example: 10:00.",
+              "jours": "No day checked: every day. Example: Monday to Friday."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Open all the shutters, rule 4",
+            "description": "When you open one of the trigger shutters, those listed under “Shutters to open” open too.",
+            "data": {
+              "declencheurs": "Trigger shutters",
+              "cibles": "Shutters to open",
+              "debut": "Start time",
+              "fin": "End time",
+              "jours": "Days"
+            },
+            "data_description": {
+              "declencheurs": "When you open one of these by hand, the rule applies.",
+              "cibles": "These shutters open, unless you moved them in the last 2 hours.",
+              "debut": "The rule applies from this time on. Example: 07:00.",
+              "fin": "The rule stops applying at this time. Example: 10:00.",
+              "jours": "No day checked: every day. Example: Monday to Friday."
+            }
+          },
+          "chaine_soir": {
+            "name": "Close the last shutter",
+            "description": "Once you have closed all the monitored shutters, the last shutter closes too if it is still open.",
+            "data": {
+              "surveilles": "Monitored shutters",
+              "dernier": "Shutter to close last",
+              "debut": "Evening time range: start",
+              "fin": "Evening time range: end",
+              "verif_debut": "Checks: start",
+              "verif_fin": "Checks: end",
+              "verif_pas_min": "Minutes between checks"
+            },
+            "data_description": {
+              "surveilles": "Once you have closed all of these shutters, the last one closes.",
+              "dernier": "This shutter closes once all the monitored shutters are closed.",
+              "debut": "The rule applies when you close a shutter from this time on. Example: 19:00.",
+              "fin": "End of the rule. The time can be after midnight. Example: 05:00.",
+              "verif_debut": "From this time, the integration checks again that all the monitored shutters are closed, in case one did not report its position correctly. Example: 21:00.",
+              "verif_fin": "End of the checks. The time can be after midnight. Example: 01:00.",
+              "verif_pas_min": "Example: 30 to check every 30 minutes. 0: no checks."
+            }
+          }
+        }
+      },
+      "piece_electrique": {
+        "title": "Room {numero} of {total}",
+        "description": "Name the room: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "nom": "Room name",
+          "zone_ha": "Home Assistant area",
+          "appareil_sonde": "Thermometer device",
+          "relais": "Relays for this room's radiators"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "nom": "The name shown in the app. Example: Living room.",
+          "zone_ha": "Its thermometer is found automatically.",
+          "appareil_sonde": "Optional if the Home Assistant area is chosen.",
+          "relais": "One relay per radiator: a room can have several, but a relay belongs to one room only."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Room windows (for the sun)",
+            "description": "Sun coming in warms the room. Enter each window or glass door: width, height, orientation, and its shutter if it has one.",
+            "data": {
+              "fenetres": "Windows"
+            },
+            "data_description": {
+              "fenetres": "One Add button per window. Example: 120 × 140 cm, due south. Optional: you can add them later."
+            }
+          },
+          "options_piece": {
+            "name": "Room options",
+            "description": "Rarely needed. Change these only if you have to.",
+            "data": {
+              "douche": "Room with a shower",
+              "occupation_nuit": "Room occupied at night",
+              "ouverte_sur": "This room follows a larger neighboring room",
+              "tolerance_ouverte": "Allowed difference (°C)"
+            },
+            "data_description": {
+              "douche": "Needs a humidity sensor and the “Humidity” option.",
+              "occupation_nuit": "Needs a humidity sensor and the “Humidity” option.",
+              "ouverte_sur": "Set this in the small room: for a kitchen open to the living room, choose the living room. The small room is never heated on its own. “None”: independent room.",
+              "tolerance_ouverte": "Allowed temperature difference from the larger neighboring room."
+            }
+          },
+          "avance_piece": {
+            "name": "Advanced: choose the sensors yourself",
+            "description": "Use this only if the wrong devices were found: these choices replace the Home Assistant area and the devices.",
+            "data": {
+              "sonde": "Room thermometer",
+              "humidite": "Humidity sensor (optional)"
+            },
+            "data_description": {
+              "sonde": "The room thermometer.",
+              "humidite": "Required for the shower and nighttime occupancy options."
+            }
+          }
+        }
+      },
+      "piece_pac": {
+        "title": "Room {numero} of {total}",
+        "description": "Name the room: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "nom": "Room name",
+          "zone_ha": "Home Assistant area",
+          "appareil_sonde": "Thermometer device",
+          "unites": "Indoor units in this room",
+          "contacts": "Window sensors (optional)"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "nom": "The name shown in the app. Example: Living room.",
+          "zone_ha": "Its thermometer is found automatically.",
+          "appareil_sonde": "Optional if the Home Assistant area is chosen.",
+          "unites": "The wall-mounted units or floor consoles in this room. A unit belongs to one room only.",
+          "contacts": "The unit stops 2 minutes after a window is opened, and starts again once everything is closed."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Room windows (for the sun)",
+            "description": "Sun coming in warms the room. Enter each window or glass door: width, height, orientation, and its shutter if it has one.",
+            "data": {
+              "fenetres": "Windows"
+            },
+            "data_description": {
+              "fenetres": "One Add button per window. Example: 120 × 140 cm, due south. Optional: you can add them later."
+            }
+          },
+          "options_piece": {
+            "name": "Room options",
+            "description": "Rarely needed. Change these only if you have to.",
+            "data": {
+              "douche": "Room with a shower",
+              "occupation_nuit": "Room occupied at night",
+              "ouverte_sur": "This room follows a larger neighboring room",
+              "tolerance_ouverte": "Allowed difference (°C)"
+            },
+            "data_description": {
+              "douche": "Needs a humidity sensor and the “Humidity” option.",
+              "occupation_nuit": "Needs a humidity sensor and the “Humidity” option.",
+              "ouverte_sur": "Set this in the small room: for a kitchen open to the living room, choose the living room. The small room is never heated on its own. “None”: independent room.",
+              "tolerance_ouverte": "Allowed temperature difference from the larger neighboring room."
+            }
+          },
+          "avance_piece": {
+            "name": "Advanced: choose the sensors yourself",
+            "description": "Use this only if the wrong devices were found: these choices replace the Home Assistant area and the devices.",
+            "data": {
+              "sonde": "Room thermometer",
+              "humidite": "Humidity sensor (optional)"
+            },
+            "data_description": {
+              "sonde": "The room thermometer.",
+              "humidite": "Required for the shower and nighttime occupancy options."
+            }
+          }
+        }
+      },
+      "pac_groupes": {
+        "title": "Outdoor unit",
+        "description": "{schema}\nAre all your indoor units connected to the same outdoor unit? Leave the box unchecked.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "plusieurs_groupes": "I have several outdoor units"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "plusieurs_groupes": "Indoor units connected to the same outdoor unit all heat or all cool together: Warm Spell needs to know which ones belong together."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Indoor units on each outdoor unit",
+        "description": "{schema}\nAny indoor units you do not list here are on the first outdoor unit.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "groupe_2": "Indoor units on the second outdoor unit",
+          "groupe_3": "Indoor units on the third outdoor unit",
+          "groupe_4": "Indoor units on the fourth outdoor unit"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "groupe_2": "Follow the pipes, or ask your installer.",
+          "groupe_3": "Leave empty if you only have two.",
+          "groupe_4": "Leave empty if you do not have one."
+        }
+      }
     },
-    "confirmation_requise": {
-      "message": "Cette opération efface des mesures apprises : activez « Confirmer » pour la lancer."
+    "error": {
+      "champ_invalide": "Correct the value shown at the top of the form.",
+      "code_invalide": "This calendar tag is not valid: capital letters, digits and _ only, 20 characters at most.",
+      "code_en_double": "This calendar tag is already used by another zone: choose another one.",
+      "zone_sans_piece": "Check at least one room.",
+      "liste_invalide": "Enter numbers separated by commas.",
+      "sonde_introuvable": "No thermometer found: choose a Home Assistant area or a thermometer device.",
+      "sonde_est_une_tete": "This device is a TRV: choose a real thermometer.",
+      "tetes_introuvables": "No TRV found: choose a Home Assistant area or TRV devices.",
+      "fenetre_invalide": "A window is incomplete: orientation (or angle from 0 to 360), width and height (10 to 1000 cm).",
+      "nom_manquant": "Enter a name.",
+      "calendrier_introuvable": "This calendar cannot be found.",
+      "nom_vide": "Enter a name.",
+      "creation_impossible": "The calendar could not be created. Check that the “Local Calendar” integration is available.",
+      "archivage_impossible": "The old learned data could not be archived, so it was not removed. Choose “Reuse it” or try again.",
+      "securite_non_cochee": "Check the box to continue.",
+      "relais_manquants": "Choose at least one relay: one per radiator in the room.",
+      "relais_deja_utilise": "One of these relays is already used by another room: a relay belongs to one room only.",
+      "volets_plafond_trop_bas": "The temperature limit must be at least {minimum} °C: 2 °C above the Comfort temperature.",
+      "volets_aucun_choisi": "Choose at least one shutter, or uncheck “Control the shutters”.",
+      "nom_reserve": "This name is reserved for the weekly schedule: choose another one.",
+      "volets_chaine_incomplete": "A morning rule has trigger shutters but no shutters to open, or the other way around.",
+      "volets_chaine_soir_incomplete": "“Close the last shutter” needs monitored shutters and a shutter to close last.",
+      "volets_chaine_dernier_surveille": "The shutter to close last cannot be one of the monitored shutters.",
+      "unite_deux_groupes": "A unit is listed under two outdoor units: it can only be connected to one.",
+      "unites_manquantes": "Choose at least one unit for this room.",
+      "unite_deja_utilisee": "One of these units is already used by another room: a unit belongs to one room only.",
+      "unite_sans_chauffage": "One of these devices has no heating mode in Home Assistant: choose a unit that can heat."
     },
-    "programme_calendrier_absent": {
-      "message": "Le calendrier du programme n'existe pas encore. Appuyez de nouveau sur Enregistrer."
+    "abort": {
+      "already_configured": "The integration is already configured."
     },
-    "programme_calendrier_refuse": {
-      "message": "Ce calendrier n'est pas celui du programme : pour protéger vos agendas, rien n'y est écrit."
+    "create_entry": {
+      "default": "{schema}\nThe integration is installed. One last step: open “Warm Spell” in the sidebar, then the Schedule page. Check the week suggested for each zone, then press Save. To add an exception, add an event further down on the same page."
+    }
+  },
+  "config_subentries": {
+    "piece": {
+      "step": {
+        "user": {
+          "title": "Add a room",
+          "description": "{schema}\nChoose a room Home Assistant already knows, or enter it yourself.{erreurs}",
+          "data": {
+            "choix": "Room to add"
+          },
+          "data_description": {
+            "choix": "The rooms listed already have a thermometer."
+          }
+        },
+        "piece": {
+          "title": "Room",
+          "description": "Name the room: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Room name",
+            "zone_ha": "Home Assistant area",
+            "appareil_sonde": "Thermometer device",
+            "appareils_tetes": "TRV devices",
+            "zone": "Schedule zone",
+            "relais": "Relays for this room's radiators"
+          },
+          "data_description": {
+            "nom": "The name shown in the app. Example: Living room.",
+            "zone_ha": "This Home Assistant area's thermometer and TRVs are found automatically.",
+            "appareil_sonde": "Optional if the Home Assistant area is chosen. Never a TRV device.",
+            "appareils_tetes": "Optional if the Home Assistant area is chosen. A device belongs to one room only.",
+            "zone": "The calendar zone this room follows. Example: Day.",
+            "relais": "One relay per radiator: a room can have several, but a relay belongs to one room only."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Room windows (for the sun)",
+              "description": "Sun coming in warms the room. Enter each window or glass door: width, height, orientation, and its shutter if it has one.",
+              "data": {
+                "fenetres": "Windows"
+              },
+              "data_description": {
+                "fenetres": "One Add button per window. Example: 120 × 140 cm, due south. Optional: you can add them later."
+              }
+            },
+            "options_piece": {
+              "name": "Room options",
+              "description": "Rarely needed. Change these only if you have to.",
+              "data": {
+                "douche": "Room with a shower",
+                "occupation_nuit": "Room occupied at night",
+                "chaudiere_seule_limitee": "Small room: never turn the boiler on just for this room",
+                "ouverte_sur": "This room follows a larger neighboring room",
+                "tolerance_ouverte": "Allowed difference (°C)"
+              },
+              "data_description": {
+                "douche": "Needs a humidity sensor and the “Humidity” option.",
+                "occupation_nuit": "Needs a humidity sensor and the “Humidity” option.",
+                "chaudiere_seule_limitee": "It is heated when another room is already heating, or just before.",
+                "ouverte_sur": "Set this in the small room: for a kitchen open to the living room, choose the living room. The small room never turns the boiler on by itself. “None”: independent room.",
+                "tolerance_ouverte": "Allowed temperature difference from the larger neighboring room."
+              }
+            },
+            "avance_piece": {
+              "name": "Advanced: choose the sensors yourself",
+              "description": "Use this only if the wrong devices were found: these choices replace the Home Assistant area and the devices.",
+              "data": {
+                "sonde": "Room thermometer",
+                "tetes": "Radiator thermostats (TRVs)",
+                "humidite": "Humidity sensor (optional)"
+              },
+              "data_description": {
+                "sonde": "The room thermometer, never a TRV's.",
+                "tetes": "This room's TRVs.",
+                "humidite": "Required for the shower and nighttime occupancy options."
+              }
+            }
+          }
+        },
+        "tete": {
+          "title": "TRV {numero} of {total}",
+          "description": "{schema}\nThe battery and signal sensors are found automatically. Open “Advanced” only if the wrong sensors were found.{erreurs}",
+          "data": {
+            "nom": "TRV name"
+          },
+          "data_description": {
+            "nom": "The name shown in the app. Example: Bedroom."
+          },
+          "sections": {
+            "avance": {
+              "name": "Advanced",
+              "description": "Change this only if the wrong sensors were found.",
+              "data": {
+                "choix_externe": "“External sensor” option",
+                "choix_interne": "“Internal sensor” option",
+                "sonde_deportee": "Temperature sent to the TRV",
+                "sonde_deportee_choix": "Sensor selection",
+                "decalage_entite": "TRV temperature offset"
+              },
+              "data_description": {
+                "choix_externe": "The option in the device's list that selects the external sensor.",
+                "choix_interne": "The option that switches the TRV back to its internal sensor.",
+                "sonde_deportee": "Used to send the TRV the temperature measured in the room.",
+                "sonde_deportee_choix": "The switch or list that makes the TRV use an external sensor.",
+                "decalage_entite": "The TRV's temperature offset setting, if it has one."
+              }
+            }
+          }
+        },
+        "fenetres": {
+          "title": "{piece}: windows",
+          "description": "{schema}\nLeave the area empty to skip this step. Uncheck “Add another window” to finish.{erreurs}",
+          "data": {
+            "surface": "Window area (m²)",
+            "orientation": "Orientation",
+            "volet": "Roller shutter (optional)",
+            "autre": "Add another window"
+          },
+          "data_description": {
+            "surface": "In m². Example: 1.5. Leave empty to skip.",
+            "orientation": "The direction the glass faces. Example: South.",
+            "volet": "Optional: used to take the shutter into account when it is closed.",
+            "autre": "Check this to describe another window in this room."
+          }
+        },
+        "constat": {
+          "title": "What the integration found",
+          "description": "{schema}\n{constat}\n\n“Ready”: nothing to do. “Needs checking”: the integration works, but something needs your attention. You can still change everything."
+        },
+        "piece_electrique": {
+          "title": "Room",
+          "description": "Name the room: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Room name",
+            "zone_ha": "Home Assistant area",
+            "appareil_sonde": "Thermometer device",
+            "zone": "Schedule zone",
+            "relais": "Relays for this room's radiators"
+          },
+          "data_description": {
+            "nom": "The name shown in the app. Example: Living room.",
+            "zone_ha": "Its thermometer is found automatically.",
+            "appareil_sonde": "Optional if the Home Assistant area is chosen.",
+            "zone": "The calendar zone this room follows. Example: Day.",
+            "relais": "One relay per radiator: a room can have several, but a relay belongs to one room only."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Room windows (for the sun)",
+              "description": "Sun coming in warms the room. Enter each window or glass door: width, height, orientation, and its shutter if it has one.",
+              "data": {
+                "fenetres": "Windows"
+              },
+              "data_description": {
+                "fenetres": "One Add button per window. Example: 120 × 140 cm, due south. Optional: you can add them later."
+              }
+            },
+            "options_piece": {
+              "name": "Room options",
+              "description": "Rarely needed. Change these only if you have to.",
+              "data": {
+                "douche": "Room with a shower",
+                "occupation_nuit": "Room occupied at night",
+                "ouverte_sur": "This room follows a larger neighboring room",
+                "tolerance_ouverte": "Allowed difference (°C)"
+              },
+              "data_description": {
+                "douche": "Needs a humidity sensor and the “Humidity” option.",
+                "occupation_nuit": "Needs a humidity sensor and the “Humidity” option.",
+                "ouverte_sur": "Set this in the small room: for a kitchen open to the living room, choose the living room. The small room is never heated on its own. “None”: independent room.",
+                "tolerance_ouverte": "Allowed temperature difference from the larger neighboring room."
+              }
+            },
+            "avance_piece": {
+              "name": "Advanced: choose the sensors yourself",
+              "description": "Use this only if the wrong devices were found: these choices replace the Home Assistant area and the devices.",
+              "data": {
+                "sonde": "Room thermometer",
+                "humidite": "Humidity sensor (optional)"
+              },
+              "data_description": {
+                "sonde": "The room thermometer.",
+                "humidite": "Required for the shower and nighttime occupancy options."
+              }
+            }
+          }
+        },
+        "piece_pac": {
+          "title": "Room",
+          "description": "Name the room: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Room name",
+            "zone_ha": "Home Assistant area",
+            "appareil_sonde": "Thermometer device",
+            "zone": "Schedule zone",
+            "unites": "Indoor units in this room",
+            "contacts": "Window sensors (optional)"
+          },
+          "data_description": {
+            "nom": "The name shown in the app. Example: Living room.",
+            "zone_ha": "Its thermometer is found automatically.",
+            "appareil_sonde": "Optional if the Home Assistant area is chosen.",
+            "zone": "The calendar zone this room follows. Example: Day.",
+            "unites": "The wall-mounted units or floor consoles in this room. A unit belongs to one room only.",
+            "contacts": "The unit stops 2 minutes after a window is opened, and starts again once everything is closed."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Room windows (for the sun)",
+              "description": "Sun coming in warms the room. Enter each window or glass door: width, height, orientation, and its shutter if it has one.",
+              "data": {
+                "fenetres": "Windows"
+              },
+              "data_description": {
+                "fenetres": "One Add button per window. Example: 120 × 140 cm, due south. Optional: you can add them later."
+              }
+            },
+            "options_piece": {
+              "name": "Room options",
+              "description": "Rarely needed. Change these only if you have to.",
+              "data": {
+                "douche": "Room with a shower",
+                "occupation_nuit": "Room occupied at night",
+                "ouverte_sur": "This room follows a larger neighboring room",
+                "tolerance_ouverte": "Allowed difference (°C)"
+              },
+              "data_description": {
+                "douche": "Needs a humidity sensor and the “Humidity” option.",
+                "occupation_nuit": "Needs a humidity sensor and the “Humidity” option.",
+                "ouverte_sur": "Set this in the small room: for a kitchen open to the living room, choose the living room. The small room is never heated on its own. “None”: independent room.",
+                "tolerance_ouverte": "Allowed temperature difference from the larger neighboring room."
+              }
+            },
+            "avance_piece": {
+              "name": "Advanced: choose the sensors yourself",
+              "description": "Use this only if the wrong devices were found: these choices replace the Home Assistant area and the devices.",
+              "data": {
+                "sonde": "Room thermometer",
+                "humidite": "Humidity sensor (optional)"
+              },
+              "data_description": {
+                "sonde": "The room thermometer.",
+                "humidite": "Required for the shower and nighttime occupancy options."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Correct the value shown at the top of the form.",
+        "liste_invalide": "Enter numbers separated by commas.",
+        "sonde_introuvable": "No thermometer found: choose a Home Assistant area or a thermometer device.",
+        "sonde_est_une_tete": "This device is a TRV: choose a real thermometer.",
+        "tetes_introuvables": "No TRV found: choose a Home Assistant area or TRV devices.",
+        "fenetre_invalide": "A window is incomplete: orientation (or angle from 0 to 360), width and height (10 to 1000 cm).",
+        "relais_manquants": "Choose at least one relay: one per radiator in the room.",
+        "relais_deja_utilise": "One of these relays is already used by another room: a relay belongs to one room only.",
+        "unites_manquantes": "Choose at least one unit for this room.",
+        "unite_deja_utilisee": "One of these units is already used by another room: a unit belongs to one room only.",
+        "unite_sans_chauffage": "One of these devices has no heating mode in Home Assistant: choose a unit that can heat."
+      },
+      "initiate_flow": {
+        "user": "Add a room",
+        "reconfigure": "Reconfigure"
+      },
+      "entry_type": "Room"
     },
-    "programme_calendrier_indisponible": {
-      "message": "Le calendrier du programme ne répond pas pour l'instant. Réessayez dans une minute ou rechargez l'intégration."
+    "zone": {
+      "step": {
+        "zone": {
+          "title": "Heating zone",
+          "description": "{schema}\nA zone is a group of rooms heated at the same times.{avertissement}\n\nCalendar titles: {titres}{erreurs}",
+          "data": {
+            "nom": "Zone name",
+            "code": "Calendar tag",
+            "pieces": "Rooms in this zone"
+          },
+          "data_description": {
+            "nom": "For example: Living area, Upstairs.",
+            "code": "Goes at the start of calendar event titles. For example: Z1 - Comfort. If left empty, the initials of the name are used.",
+            "pieces": "If you check a room that belongs to another zone, it is automatically removed from that zone."
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Correct the value shown at the top of the form.",
+        "code_invalide": "This calendar tag is not valid: capital letters, digits and _ only, 20 characters at most.",
+        "code_en_double": "This calendar tag is already used by another zone: choose another one.",
+        "zone_sans_piece": "Check at least one room."
+      },
+      "abort": {
+        "zone_modifiee": "{message}"
+      },
+      "initiate_flow": {
+        "user": "Add a zone",
+        "reconfigure": "Reconfigure"
+      },
+      "entry_type": "Zone"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Warm Spell",
+        "description": "What do you want to change?",
+        "menu_options": {
+          "constat": "What the integration found",
+          "chaudiere": "Boiler",
+          "tetes": "Radiator thermostats (TRVs)",
+          "meteo": "Weather and outdoor thermometer",
+          "calendrier": "Calendar to read",
+          "options": "Options and notifications",
+          "avance": "Advanced settings",
+          "mode": "Operating mode",
+          "mise_en_service": "Steps to live control",
+          "memoire": "Learned data",
+          "importer_fiche": "Import a configuration (advanced)",
+          "essai_tetes": "TRV test",
+          "volets": "Roller shutters",
+          "essai_radiateurs": "Radiator test",
+          "pac_groupes": "Outdoor units",
+          "essai_pac": "Indoor unit test",
+          "presence": "Presence",
+          "delestage": "Power limit"
+        }
+      },
+      "chaudiere": {
+        "title": "Boiler",
+        "description": "{schema}\nChoose how the boiler is controlled.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "commande": "Boiler control",
+          "relais": "Boiler relay",
+          "marche": "Sensor that shows the boiler is running (optional)",
+          "piece_securite": "Reference room for safety"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "commande": "“A relay controls the boiler”: the integration turns it on. “The boiler runs on its own”: it starts by itself.",
+          "relais": "The switch that turns the boiler on. Example: Boiler relay.",
+          "marche": "Optional, if the boiler starts on its own: a sensor that shows when it is heating.",
+          "piece_securite": "Room whose TRVs open if you turn on the relay by hand, so that the water can flow. “Automatic”: the living room, otherwise the room with the most glass, otherwise the first room."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Relay fail-safe",
+            "description": "The relay turns off by itself if the integration stops sending it commands.",
+            "data": {
+              "minuterie": "Turn on the fail-safe",
+              "minuterie_minutes": "Turn the relay off after (minutes)"
+            },
+            "data_description": {
+              "minuterie": "The relay turns off by itself if Home Assistant stops responding; the device is recognized automatically.",
+              "minuterie_minutes": "Between 6 and 109 minutes; the command is renewed every 5 minutes. Example: 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Radiator thermostats (TRVs)",
+        "description": "{schema}\n{constat}{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "consigne_ouverture": "Opening temperature (°C)",
+          "consigne_fermeture": "Closing temperature (°C)",
+          "decalage": "TRV temperature offset (°C)",
+          "apprendre_decalage": "Learn the TRVs' temperature offset"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "consigne_ouverture": "Temperature sent to a TRV to open it fully. Example: 30.",
+          "consigne_fermeture": "Temperature sent to a TRV to close it. Example: 5.",
+          "decalage": "Number of degrees added to the temperature the TRV measures. A negative number subtracts. Leave empty to keep the TRVs' current setting.",
+          "apprendre_decalage": "At the end of a Comfort period, compares the temperature each TRV reads with the room temperature and works out its offset. On by default."
+        },
+        "sections": {
+          "avance": {
+            "name": "Advanced",
+            "description": "Change only if the suggestion does not fit.",
+            "data": {
+              "confirmation": "How to tell when a TRV is heating",
+              "role": "How the TRVs work"
+            },
+            "data_description": {
+              "confirmation": "The usual choice: the TRV itself reports when it is heating.",
+              "role": "Valve: Warm Spell opens or closes the TRV. Target temperature: the TRV receives a temperature and adjusts its own valve."
+            }
+          }
+        }
+      },
+      "options": {
+        "title": "Options and notifications",
+        "description": "You can turn these features on later in Warm Spell: Settings page, Features button.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "humidite": "Humidity",
+          "volets": "Roller shutters",
+          "essais": "Heating trials while you are away",
+          "piles": "Battery monitoring",
+          "notifications": "Notifications"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "humidite": "Detects showers and nighttime in rooms that have a humidity sensor.",
+          "volets": "Uses the position of your shutters to calculate how much sun comes in.",
+          "essais": "Allows short heating trials while the house is empty.",
+          "piles": "Monitors the batteries of your thermometers and other wireless devices.",
+          "notifications": "Where to send alerts. Example: the mobile app."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gas",
+            "description": "Only if you track your gas use with the GrDF Gazpar integration, available from the Home Assistant Marketplace. Its readings arrive 2 to 3 days after the gas was used.",
+            "data": {
+              "gazpar": "Gas consumption sensor",
+              "prix_kwh": "Price per kWh (€)",
+              "debut_journee_h": "Hour the gas day starts"
+            },
+            "data_description": {
+              "gazpar": "The sensor from the GrDF Gazpar integration. Leave empty if you do not track gas.",
+              "prix_kwh": "Used to calculate the cost of gas, excluding the fixed monthly charge.",
+              "debut_journee_h": "The hour when your supplier's gas day starts. Example: 6 for GRDF."
+            }
+          }
+        }
+      },
+      "avance": {
+        "title": "Advanced settings",
+        "description": "{schema}\nThese settings fine-tune the calculation. Leave a field empty to keep the value for your type of heating. Change one only if you know why.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "RETARD_REPONSE_DEFAUT_H": "Heating response delay, starting value (h)",
+          "VITESSE_MONTEE_DEFAUT": "Warm-up rate, starting value (°C/h)",
+          "DALLE_FROIDE_MIN": "Cold start: minimum time without heating (min)",
+          "RESTITUTION_DALLE_MIN": "How long stored heat keeps coming out after the heating stops (min)",
+          "DERIVE_FENETRE_MIN": "Temperature still rising after the heating stops: minimum duration (min)",
+          "DERIVE_FENETRE_MAX_MIN": "Temperature still rising after the heating stops: maximum duration (min)",
+          "DERIVE_PLATEAU_MIN": "End of the rise after the heating stops: time without a new maximum (min)",
+          "DERIVE_VITESSE_MAX": "Fastest rise allowed after the heating stops (°C/h)",
+          "VITESSE_MAX": "Highest plausible warm-up rate (°C/h)",
+          "CHAUFFE_SANS_PROGRES_H": "Heating with no progress before an alert (h)",
+          "MARGE_PROGRES_APRES_RETARD_H": "Time added to the heating response delay before the alert (h)",
+          "SAUT_BRUSQUE_C": "Sudden temperature jump (°C)",
+          "PRECHAUFFE_MAX_H": "Maximum preheat (h)",
+          "DALLE_BORNE_H": "Largest gap between the start times of the two models (h)",
+          "GRILLE_Q": "Detailed model: warm-up rates to try (list, °C/h)",
+          "GRILLE_TAU": "Detailed model: warm-up times to try (list, h)",
+          "GRILLE_THETA": "Detailed model: delays to try (list, in 5-minute steps)",
+          "FENETRE_APRES_ARRET_MIN": "Detailed model: tracking time after the heating stops (min)",
+          "RELANCE_CLOT_APRES_MIN": "Detailed model: time after a stop before a heating run counts separately (min)",
+          "INITIALISATION_MIN": "Detailed model: wait when the integration starts (min)",
+          "DALLE_VIDE_H": "Time without heating before the stored heat is used up (h)",
+          "VITESSE_MAX_SANS_SOURCE": "Above this rate, the heat comes from something else: oven, cooktop (°C/h)",
+          "HORIZON_SIMULATION_H": "Simulation: hours ahead (h)",
+          "MARGE_ARRIVEE_MIN": "Time added to the calculated preheating (min)",
+          "ARRIVEE_ERREUR_MAX_MIN": "Detailed model: error allowed on the arrival time (min)",
+          "MARCHE_CONTINUE_ALERTE_H": "Continuous running before an alert (h)",
+          "OSCILLATION_DEMARRAGES": "Starts within 2 hours before an alert",
+          "DEMARRAGES_JOUR_ALERTE": "Starts per day before an alert",
+          "TOLERANCE_ARRIVEE": "Arrival tolerance (°C)",
+          "MARCHE_JOUR_ALERTE_H": "Daily running time before an alert (h)",
+          "JOURS_APPRENTISSAGE_MIN": "Learning days before the detailed model is used"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "RETARD_REPONSE_DEFAUT_H": "Leave empty to keep the value for your type of heating.",
+          "VITESSE_MONTEE_DEFAUT": "Leave empty to keep the value for your type of heating.",
+          "DALLE_FROIDE_MIN": "Leave empty to keep the value for your type of heating.",
+          "RESTITUTION_DALLE_MIN": "Leave empty to keep the value for your type of heating.",
+          "DERIVE_FENETRE_MIN": "Leave empty to keep the value for your type of heating.",
+          "DERIVE_FENETRE_MAX_MIN": "Leave empty to keep the value for your type of heating.",
+          "DERIVE_PLATEAU_MIN": "Leave empty to keep the value for your type of heating.",
+          "DERIVE_VITESSE_MAX": "Leave empty to keep the value for your type of heating.",
+          "VITESSE_MAX": "Leave empty to keep the value for your type of heating.",
+          "CHAUFFE_SANS_PROGRES_H": "Leave empty to keep the value for your type of heating.",
+          "MARGE_PROGRES_APRES_RETARD_H": "Leave empty to keep the value for your type of heating.",
+          "SAUT_BRUSQUE_C": "Leave empty to keep the value for your type of heating.",
+          "PRECHAUFFE_MAX_H": "Leave empty to keep the value for your type of heating.",
+          "DALLE_BORNE_H": "Leave empty to keep the value for your type of heating.",
+          "GRILLE_Q": "Leave empty to keep the value for your type of heating. Numbers separated by commas.",
+          "GRILLE_TAU": "Leave empty to keep the value for your type of heating. Numbers separated by commas.",
+          "GRILLE_THETA": "Leave empty to keep the value for your type of heating. Numbers separated by commas.",
+          "FENETRE_APRES_ARRET_MIN": "Leave empty to keep the value for your type of heating.",
+          "RELANCE_CLOT_APRES_MIN": "Leave empty to keep the value for your type of heating.",
+          "INITIALISATION_MIN": "Leave empty to keep the value for your type of heating.",
+          "DALLE_VIDE_H": "Leave empty to keep the value for your type of heating.",
+          "VITESSE_MAX_SANS_SOURCE": "Leave empty to keep the value for your type of heating.",
+          "HORIZON_SIMULATION_H": "Leave empty to keep the value for your type of heating.",
+          "MARGE_ARRIVEE_MIN": "Leave empty to keep the value for your type of heating.",
+          "ARRIVEE_ERREUR_MAX_MIN": "Leave empty to keep the value for your type of heating.",
+          "MARCHE_CONTINUE_ALERTE_H": "Leave empty to keep the value for your type of heating.",
+          "OSCILLATION_DEMARRAGES": "Leave empty to keep the value for your type of heating.",
+          "DEMARRAGES_JOUR_ALERTE": "Leave empty to keep the value for your type of heating.",
+          "TOLERANCE_ARRIVEE": "How far below the target temperature is acceptable at arrival time, from 0 to 1.5 °C. Empty: 0.5 °C. The larger the value, the later the heating starts and the less energy it uses.",
+          "MARCHE_JOUR_ALERTE_H": "Hours of heating per day that trigger an alert (6 to 24). Empty: default value.",
+          "JOURS_APPRENTISSAGE_MIN": "Number of learning days (1 to 60) before the detailed model calculates the start time. Empty: default value."
+        }
+      },
+      "mode": {
+        "title": "Operating mode",
+        "description": "{schema}\nIn observation mode, nothing is controlled. Switch to simulation to start the 3-day count that comes before live control.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "actif": "Switch to simulation"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "actif": "If checked, the integration runs its calculations without controlling anything. Another system can stay in control."
+        }
+      },
+      "importer_fiche": {
+        "title": "Import a configuration",
+        "description": "Replaces the configuration with the one in a configuration file (.yaml). The learned data is kept.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "fichier": "Configuration file"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "fichier": "A configuration file (.yaml) saved on your device."
+        }
+      },
+      "importer_confirmer": {
+        "title": "Confirm the import",
+        "description": "The file contains {pieces} room(s) and {zones} zone(s).{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "confirmer": "Yes, replace the configuration"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "confirmer": "The current rooms and zones will be replaced. The learned data is kept."
+        }
+      },
+      "memoire": {
+        "title": "{titre}",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "action": "What do you want to do?",
+          "fichier": "Diagnostics file (.json)",
+          "correspond": "This room matches",
+          "appareil_correspond": "This device matches",
+          "confirmer": "Yes, replace the learned data",
+          "annuler": "Cancel and go back to the menu"
+        }
+      },
+      "mise_en_service": {
+        "title": "Steps to live control",
+        "description": "{schema}\n**Still to do before live control:**\n{reste}\n\nThe TRV tests and the 3 days of simulation are tracked automatically: no box to check for those.",
+        "data": {
+          "tetes_essayees": "The TRVs have been tested (they open and close)",
+          "relais_pose": "The boiler relay is installed and tested by a qualified person",
+          "simulation_3j": "At least 3 days of simulation have been reviewed and the decisions look right",
+          "securite_plancher": "Underfloor heating: water sent to the floor limited to about 35 °C, and a safety thermostat wired in series with the relay, both checked by a qualified person",
+          "tetes_acceptees": "TRVs that failed the test"
+        },
+        "data_description": {
+          "relais_pose": "Check this only once the relay has been installed and tested, for example by your heating installer or an electrician.",
+          "securite_plancher": "Without this protection, underfloor heating can get too hot, so live control stays unavailable.",
+          "tetes_acceptees": "Check a TRV to continue even though it failed. You can redo the test at any time."
+        }
+      },
+      "essai_tetes": {
+        "title": "TRV test",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "TRVs to test",
+          "proche": "I am near the radiators and can touch them"
+        },
+        "data_description": {
+          "tetes": "Check the TRVs to open and then close.",
+          "proche": "The test really opens the TRVs: stay near the radiators."
+        }
+      },
+      "essai_tetes_en_cours": {
+        "title": "TRV test in progress"
+      },
+      "essai_tetes_rapport": {
+        "title": "TRV test result",
+        "description": "{schema}\n{texte}\n\nConfirm to save these results. If a TRV failed, you can choose to continue anyway under “Steps to live control”."
+      },
+      "constat": {
+        "title": "What the integration found",
+        "description": "{schema}\n{constat}\n\nThese are the devices currently used in each room. Nothing is changed here.",
+        "data": {
+          "revenir": "← Back to the previous screen"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one."
+        }
+      },
+      "meteo": {
+        "title": "Weather",
+        "description": "The weather forecast is used to anticipate cold and sunshine.\n\nOptional: a thermometer outside, in the shade, measures how cold it really is at your home. Without one, the weather service is used, which is less accurate. Tip: place it on a north-facing wall, sheltered from the rain.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "previsions": "Weather forecast",
+          "nebulosite": "Cloud cover forecast (optional)",
+          "sonde_exterieure": "Outdoor thermometer (optional)"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "previsions": "Used to start the heating earlier when cold weather is coming.",
+          "nebulosite": "In clear weather, the sun warms the rooms and the heating starts later. Choose the source closest to your home. Without one, Warm Spell does not count on the sun.",
+          "sonde_exterieure": "Measures how cold it really is at your home."
+        },
+        "sections": {
+          "avance": {
+            "name": "Other weather sensors",
+            "description": "Only if you have these sensors.",
+            "data": {
+              "nuages": "Cloud cover sensor (optional)",
+              "uv": "UV sensor (optional)"
+            },
+            "data_description": {
+              "nuages": "Measures cloud cover, to better estimate how much sun comes in.",
+              "uv": "Measures the sun's radiation, to better estimate how much sun comes in."
+            }
+          }
+        }
+      },
+      "calendrier_choix": {
+        "title": "Calendar for exceptions",
+        "description": "{schema}\nYou set the regular week after installation, in the grid. This calendar is for your exceptions: vacations, public holidays, guests.\n\n**How do I add an exception?**\n\n- {regle}\n- Recognized modes: Comfort, Eco, Away, Frost protection.\n- Vacation: one Away event for the whole period.\n- Public holiday: a Comfort event at the times you want.\n- Enter the time you want to be warm, not the time the heating should start.",
+        "data": {
+          "mode": "Your choice",
+          "revenir": "← Back to the previous screen"
+        },
+        "data_description": {
+          "mode": "You can change it later in Configure.",
+          "revenir": "Check this to go back to the previous screen without saving this one."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Your calendar",
+        "description": "Choose the calendar the integration will read. Nothing will be written to it.",
+        "data": {
+          "calendrier": "Calendar",
+          "revenir": "← Back to the previous screen"
+        },
+        "data_description": {
+          "calendrier": "Your calendar stays as it is: nothing is added or changed.",
+          "revenir": "Check this to go back to the previous screen without saving this one."
+        }
+      },
+      "calendrier_creation": {
+        "title": "New calendar",
+        "description": "An empty calendar will be created for your exceptions.",
+        "data": {
+          "nom": "Calendar name",
+          "revenir": "← Back to the previous screen"
+        },
+        "data_description": {
+          "nom": "Used to find it in Home Assistant. For example: Heating.",
+          "revenir": "Check this to go back to the previous screen without saving this one."
+        }
+      },
+      "volets": {
+        "title": "Roller shutters",
+        "description": "{schema}\nThe integration opens the chosen shutters in the morning. It closes them in the evening and when the sun would make it too hot. As long as “Live shutter control” is off, it only records what it would have done.\n{texte}",
+        "data": {
+          "actif": "Control the shutters",
+          "volets": "Controlled shutters",
+          "chambres": "Bedrooms (open later)",
+          "heure_vie": "Living area: opening time",
+          "heure_chambres": "Bedrooms: opening time",
+          "soir_avant_min": "Evening closing: minutes before sunset",
+          "periode": "Hot or cold period",
+          "plafond_chaud": "Temperature limit",
+          "ouverts_absence": "Also open while you are away",
+          "presence": "Presence sensor (optional)"
+        },
+        "data_description": {
+          "actif": "Check this to let the integration calculate shutter movements.",
+          "volets": "Only these shutters are affected. No others are touched.",
+          "chambres": "The shutters in these rooms open later in the morning.",
+          "heure_vie": "Living area shutters never open before this time. Example: 07:30.",
+          "heure_chambres": "Bedroom shutters never open before this time. Example: 09:00.",
+          "soir_avant_min": "Closes once per evening, only if nobody was home all day or if a zone is set to Away. Example: 30. A negative number closes after sunset.",
+          "periode": "Automatic: each room's temperature is forecast over two days, and only the shutters that make a difference are closed. You can also force the hot or cold period.",
+          "plafond_chaud": "Temperature that no room should exceed in summer. If the forecast exceeds it, the shutters close before the sun arrives. At least 2 °C above the Comfort temperature. Example: 22.5 °C.",
+          "ouverts_absence": "When a zone is set to Away, only these shutters keep opening and closing. The others stay closed.",
+          "presence": "If you choose one, the shutters close in the evening only if nobody was detected during the day."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Features to turn on",
+            "description": "Each feature also has its own switch on the Shutters page of Warm Spell.",
+            "data": {
+              "matin": "Open shutters in the morning",
+              "soir": "Close shutters in the evening",
+              "solaire": "Sun protection",
+              "humain": "Leave shutters alone after I move them",
+              "absence": "Away mode",
+              "presence": "Presence sensor",
+              "chaine_matin": "Open all the shutters",
+              "chaine_soir": "Close the last shutter"
+            },
+            "data_description": {
+              "matin": "Opens the shutters in the morning, after sunrise and never before the chosen time.",
+              "soir": "Closes the shutters once per evening, before sunset, if nobody was home during the day or if a zone is set to Away.",
+              "solaire": "Closes the shutters before the sun arrives if the room is likely to get too hot, then reopens them. In cold weather, the sun is always let in.",
+              "humain": "Leaves a shutter alone for 2 hours after you move it by hand. If unchecked, the integration may undo what you did by hand.",
+              "absence": "When a zone is set to Away, only the shutters listed under “Also open while you are away” keep opening and closing. The others stay closed.",
+              "presence": "If the presence sensor detected someone during the day, the shutters do not close in the evening.",
+              "chaine_matin": "In the morning, when you open one shutter by hand, the others open too. Bedroom shutters do not move unless you chose them. Set the shutters and the times below.",
+              "chaine_soir": "In the evening, once all the other shutters are closed, the last one closes too. You choose the shutters and the times in the section below."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Open all the shutters, rule 1",
+            "description": "When you open one of the trigger shutters, those listed under “Shutters to open” open too.",
+            "data": {
+              "declencheurs": "Trigger shutters",
+              "cibles": "Shutters to open",
+              "debut": "Start time",
+              "fin": "End time",
+              "jours": "Days"
+            },
+            "data_description": {
+              "declencheurs": "When you open one of these by hand, the rule applies.",
+              "cibles": "These shutters open, unless you moved them in the last 2 hours.",
+              "debut": "The rule applies from this time on. Example: 07:00.",
+              "fin": "The rule stops applying at this time. Example: 10:00.",
+              "jours": "No day checked: every day. Example: Monday to Friday."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Open all the shutters, rule 2",
+            "description": "When you open one of the trigger shutters, those listed under “Shutters to open” open too.",
+            "data": {
+              "declencheurs": "Trigger shutters",
+              "cibles": "Shutters to open",
+              "debut": "Start time",
+              "fin": "End time",
+              "jours": "Days"
+            },
+            "data_description": {
+              "declencheurs": "When you open one of these by hand, the rule applies.",
+              "cibles": "These shutters open, unless you moved them in the last 2 hours.",
+              "debut": "The rule applies from this time on. Example: 07:00.",
+              "fin": "The rule stops applying at this time. Example: 10:00.",
+              "jours": "No day checked: every day. Example: Monday to Friday."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Open all the shutters, rule 3",
+            "description": "When you open one of the trigger shutters, those listed under “Shutters to open” open too.",
+            "data": {
+              "declencheurs": "Trigger shutters",
+              "cibles": "Shutters to open",
+              "debut": "Start time",
+              "fin": "End time",
+              "jours": "Days"
+            },
+            "data_description": {
+              "declencheurs": "When you open one of these by hand, the rule applies.",
+              "cibles": "These shutters open, unless you moved them in the last 2 hours.",
+              "debut": "The rule applies from this time on. Example: 07:00.",
+              "fin": "The rule stops applying at this time. Example: 10:00.",
+              "jours": "No day checked: every day. Example: Monday to Friday."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Open all the shutters, rule 4",
+            "description": "When you open one of the trigger shutters, those listed under “Shutters to open” open too.",
+            "data": {
+              "declencheurs": "Trigger shutters",
+              "cibles": "Shutters to open",
+              "debut": "Start time",
+              "fin": "End time",
+              "jours": "Days"
+            },
+            "data_description": {
+              "declencheurs": "When you open one of these by hand, the rule applies.",
+              "cibles": "These shutters open, unless you moved them in the last 2 hours.",
+              "debut": "The rule applies from this time on. Example: 07:00.",
+              "fin": "The rule stops applying at this time. Example: 10:00.",
+              "jours": "No day checked: every day. Example: Monday to Friday."
+            }
+          },
+          "chaine_soir": {
+            "name": "Close the last shutter",
+            "description": "Once you have closed all the monitored shutters, the last shutter closes too if it is still open.",
+            "data": {
+              "surveilles": "Monitored shutters",
+              "dernier": "Shutter to close last",
+              "debut": "Evening time range: start",
+              "fin": "Evening time range: end",
+              "verif_debut": "Checks: start",
+              "verif_fin": "Checks: end",
+              "verif_pas_min": "Minutes between checks"
+            },
+            "data_description": {
+              "surveilles": "Once you have closed all of these shutters, the last one closes.",
+              "dernier": "This shutter closes once all the monitored shutters are closed.",
+              "debut": "The rule applies when you close a shutter from this time on. Example: 19:00.",
+              "fin": "End of the rule. The time can be after midnight. Example: 05:00.",
+              "verif_debut": "From this time, the integration checks again that all the monitored shutters are closed, in case one did not report its position correctly. Example: 21:00.",
+              "verif_fin": "End of the checks. The time can be after midnight. Example: 01:00.",
+              "verif_pas_min": "Example: 30 to check every 30 minutes. 0: no checks."
+            }
+          }
+        }
+      },
+      "essai_radiateurs": {
+        "title": "Radiator test",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Radiators to test",
+          "proche": "I am near the radiators and can touch them"
+        },
+        "data_description": {
+          "tetes": "Check the radiators to turn on and then off.",
+          "proche": "The test really turns the radiators on: stay next to them."
+        }
+      },
+      "essai_radiateurs_en_cours": {
+        "title": "Radiator test in progress"
+      },
+      "essai_radiateurs_rapport": {
+        "title": "Radiator test result",
+        "description": "{schema}\n{texte}\n\nConfirm to save these results. If a radiator failed, you can choose to continue anyway under “Steps to live control”."
+      },
+      "mise_en_service_electrique": {
+        "title": "Steps to live control",
+        "description": "{schema}\n**Still to do before live control:**\n{reste}\n\nThe radiator tests and the 3 days of simulation are tracked automatically: no box to check for those.",
+        "data": {
+          "relais_radiateurs": "The radiator relays are installed and tested by a qualified person",
+          "tetes_acceptees": "Radiators that failed the test"
+        },
+        "data_description": {
+          "relais_radiateurs": "Check this once the tests on the Safety page are done. Relay off: the radiator is cold. Relay on: it heats. When the power comes back, the relay is off. After one hour of heating, the relay is no more than lukewarm.",
+          "tetes_acceptees": "Check a radiator to continue even though it failed. You can redo the test at any time."
+        }
+      },
+      "pac_groupes": {
+        "title": "Outdoor unit",
+        "description": "{schema}\nAre all your indoor units connected to the same outdoor unit? Leave the box unchecked.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "plusieurs_groupes": "I have several outdoor units"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "plusieurs_groupes": "Indoor units connected to the same outdoor unit all heat or all cool together: Warm Spell needs to know which ones belong together."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Indoor units on each outdoor unit",
+        "description": "{schema}\nAny indoor units you do not list here are on the first outdoor unit.{erreurs}",
+        "data": {
+          "revenir": "← Back to the previous screen",
+          "groupe_2": "Indoor units on the second outdoor unit",
+          "groupe_3": "Indoor units on the third outdoor unit",
+          "groupe_4": "Indoor units on the fourth outdoor unit"
+        },
+        "data_description": {
+          "revenir": "Check this to go back to the previous screen without saving this one.",
+          "groupe_2": "Follow the pipes, or ask your installer.",
+          "groupe_3": "Leave empty if you only have two.",
+          "groupe_4": "Leave empty if you do not have one."
+        }
+      },
+      "essai_pac": {
+        "title": "Indoor unit test",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Indoor units to test",
+          "proche": "I am near the indoor units"
+        },
+        "data_description": {
+          "tetes": "Check the indoor units to run in heating mode for a few minutes.",
+          "proche": "The test really turns the heating on: stay next to the units to feel the air."
+        }
+      },
+      "essai_pac_en_cours": {
+        "title": "Indoor unit test in progress"
+      },
+      "essai_pac_rapport": {
+        "title": "Indoor unit test result",
+        "description": "{schema}\n{texte}\n\nConfirm to save these results. If a unit failed, you can choose to continue anyway under “Steps to live control”."
+      },
+      "mise_en_service_pac": {
+        "title": "Steps to live control",
+        "description": "{schema}\n**Still to do before live control:**\n{reste}\n\nThe unit tests and the 3 days of simulation are tracked automatically: no box to check for those.",
+        "data": {
+          "programmations_eteintes": "All timers are off and no indoor unit has priority over the others",
+          "tetes_acceptees": "Units that failed the test"
+        },
+        "data_description": {
+          "programmations_eteintes": "Manufacturer's app, remote controls, and the “priority room” function (ask your installer): everything must be off.",
+          "tetes_acceptees": "Check a unit to continue even though it failed. You can redo the test at any time."
+        }
+      },
+      "presence": {
+        "title": "Presence",
+        "description": "Someone home outside Comfort hours? Their zone switches to Comfort: in the morning until the start of the afternoon, then until the evening Comfort period. Your shutters are already tracked: operating one by hand is enough.",
+        "data": {
+          "active": "Detect presence",
+          "capteurs": "Presence sensors (optional)",
+          "appareils": "Other devices operated by hand (optional)",
+          "personnes": "People in the house (optional)",
+          "pivot": "Start of the afternoon",
+          "marge_min": "Wait after a Comfort period",
+          "meme_absent": "Also detect during a scheduled absence"
+        },
+        "data_description": {
+          "active": "When this is off, temporary Comfort on the Home page still works.",
+          "capteurs": "Presence, occupancy or motion. Someone just passing through does not count: it takes 5 minutes, or two detections within half an hour.",
+          "appareils": "Switches, lights, buttons, or door and window sensors. Each one counts for the zone of its Home Assistant area. Commands from an app or an automation do not count.",
+          "personnes": "When everyone has been out for 15 minutes, the schedule resumes and detection stops until they come back.",
+          "pivot": "Between 11:00 and 17:00. If someone is detected in the hour before, it counts for the afternoon.",
+          "marge_min": "What you do as you get ready to leave, right after the morning Comfort period, does not count.",
+          "meme_absent": "Leave this off if someone comes by to water your plants: the zone would switch to Comfort."
+        }
+      },
+      "delestage": {
+        "title": "Power limit",
+        "description": "When the house uses more than this power, Warm Spell puts some radiators on hold, then turns them back on one by one. The circuit breaker is still your only protection.",
+        "data": {
+          "active": "Turn on the power limit",
+          "compteur": "Whole-house power",
+          "limite_w": "Maximum power",
+          "puissance_w": "Power of one radiator"
+        },
+        "data_description": {
+          "active": "When this is off, the radiators only follow the schedule.",
+          "compteur": "The power sensor of your electricity meter, updated at least once a minute.",
+          "limite_w": "A little less than your electricity contract allows. Example: 8000 W for 9 kVA.",
+          "puissance_w": "An average value to start with. Warm Spell then learns the power of each radiator."
+        }
+      }
     },
-    "programme_creation_impossible": {
-      "message": "Le calendrier n'a pas pu être créé. Vérifiez que l'intégration « Calendrier local » est disponible, puis réessayez."
+    "error": {
+      "champ_invalide": "Correct the value shown at the top of the form.",
+      "fichier_illisible": "This file could not be read.",
+      "fiche_invalide": "The file contains errors: see the top of the form.",
+      "liste_invalide": "Enter numbers separated by commas.",
+      "fichier_refuse": "This file cannot be imported: see the details above.",
+      "memoire_autre_maison": "This learned data does not match any room in your configuration: it cannot be reused.",
+      "confirmation_requise": "Check the box to confirm the replacement.",
+      "pas_de_copie_veille": "There is no copy from the previous day yet. One is made after a day of operation.",
+      "copie_veille_illisible": "The previous day's copy is unreadable.",
+      "pas_de_moteur_pyscript": "No other heating system was found.",
+      "moteur_pyscript_incompatible": "The learned data from this other heating system is not compatible with this version.",
+      "essai_tetes_rien": "Choose at least one TRV to test.",
+      "essai_tetes_pas_pres": "Go near the radiators, then check the box: the test really opens and closes the TRVs.",
+      "fenetre_invalide": "A window is incomplete: orientation (or angle from 0 to 360), width and height (10 to 1000 cm).",
+      "nom_manquant": "Enter a name.",
+      "calendrier_introuvable": "This calendar cannot be found.",
+      "nom_vide": "Enter a name.",
+      "creation_impossible": "The calendar could not be created. Check that the “Local Calendar” integration is available.",
+      "volets_plafond_trop_bas": "The temperature limit must be at least {minimum} °C: 2 °C above the Comfort temperature.",
+      "volets_aucun_choisi": "Choose at least one shutter, or uncheck “Control the shutters”.",
+      "essai_radiateurs_rien": "Choose at least one radiator to test.",
+      "essai_radiateurs_pas_pres": "Go near the radiators, then check the box: the test really turns the radiators on.",
+      "nom_reserve": "This name is reserved for the weekly schedule: choose another one.",
+      "volets_chaine_incomplete": "A morning rule has trigger shutters but no shutters to open, or the other way around.",
+      "volets_chaine_soir_incomplete": "“Close the last shutter” needs monitored shutters and a shutter to close last.",
+      "volets_chaine_dernier_surveille": "The shutter to close last cannot be one of the monitored shutters.",
+      "unite_deux_groupes": "A unit is listed under two outdoor units: it can only be connected to one.",
+      "essai_pac_rien": "Choose at least one unit to test.",
+      "essai_pac_pas_pres": "Go near the indoor units, then check the box: the test really turns the heating on.",
+      "presence_sans_piece": "First assign these devices to a Home Assistant area that Warm Spell uses: {appareils}.",
+      "presence_pivot": "Choose a time between 11:00 and 17:00.",
+      "presence_sans_appareil": "Choose at least one sensor or device: none of your windows has a shutter listed.",
+      "delestage_compteur": "This sensor is not reporting any power right now. Choose another one, or try again."
     },
-    "programme_zone_inconnue": {
-      "message": "La zone {zone} n'existe pas. Choisissez une zone de la liste."
+    "abort": {
+      "bientot_disponible": "This screen is not available yet.",
+      "import_annule": "Import canceled.",
+      "moteur_non_charge": "The heating is not running: first fix the problems shown in Settings, Repairs, then try again.",
+      "mise_en_service_observation": "These steps only apply once you have switched to simulation: open “Operating mode” first.",
+      "essai_tetes_observation": "The test really opens and closes the TRVs: switch to simulation first (“Operating mode”).",
+      "essai_tetes_pilotage_actif": "Live control is on. Turn it off first, otherwise the heating and the test would control the same TRVs.",
+      "essai_tetes_aucune": "No TRV is configured.",
+      "essai_tetes_perdu": "The test is no longer running. Start it again from the menu.",
+      "essai_tetes_vide": "No TRV could be tested: nothing was saved.",
+      "constat_fait": "Nothing was changed.",
+      "volets_aucun_declare": "None of your windows has a shutter. Add the shutter to a window on its room's screen, then come back here.",
+      "essai_radiateurs_observation": "The test really turns the radiators on: switch to simulation first (“Operating mode”).",
+      "essai_radiateurs_pilotage_actif": "Live control is on. Turn it off first, otherwise the heating and the test would control the same radiators.",
+      "essai_radiateurs_aucune": "No radiator is configured.",
+      "essai_radiateurs_perdu": "The test is no longer running. Start it again from the menu.",
+      "essai_radiateurs_vide": "No radiator could be tested: nothing was saved.",
+      "essai_pac_observation": "The test really turns the heating on: switch to simulation first (“Operating mode”).",
+      "essai_pac_pilotage_actif": "Live control is on. Turn it off first, otherwise Warm Spell and the test would control the same units.",
+      "essai_pac_aucune": "No unit is configured.",
+      "essai_pac_perdu": "The test is no longer running. Start it again from the menu.",
+      "essai_pac_vide": "No unit could be tested: nothing was saved.",
+      "essai_pac_mode_oppose": "A unit is running in cooling, dehumidifying or automatic mode. Stop it, then start the test again: all the units share the same mode.",
+      "essai_pac_trop_chaud": "It is above 24 °C outside, so the heat pump cannot heat. Redo the test early in the morning, or on a cooler day."
     },
-    "programme_grille_invalide": {
-      "message": "Le programme est incorrect : {detail} Rouvrez la page Programme et recommencez."
-    },
-    "volets_autre_pilote": {
-      "message": "Un autre système pilote déjà vos volets : le pilotage réel reste coupé."
-    },
-    "pilotage_reel_autre_moteur": {
-      "message": "Un autre chauffage est en service : arrêtez-le avant le pilotage réel."
-    },
-    "radiateur_observation": {
-      "message": "En observation, rien n'est commandé : passez à la simulation pour piloter ce radiateur."
-    },
-    "radiateur_indisponible": {
-      "message": "Le relais de ce radiateur ne répond pas : l'ordre n'est pas envoyé."
-    },
-    "fonction_inconnue": {
-      "message": "Cette fonction n'existe pas : {cle}."
-    },
-    "fonction_indisponible": {
-      "message": "{fonction} n'existe pas pour votre type de chauffage."
-    },
-    "fonction_gaz_sans_capteur": {
-      "message": "Aucun capteur GrDF Gazpar n'a été trouvé. Installez l'intégration GrDF Gazpar depuis le Marketplace de Home Assistant (Paramètres, Marketplace), ajoutez votre compte GRDF, puis recommencez."
-    },
-    "fonction_gaz_choix": {
-      "message": "Plusieurs capteurs de gaz sont possibles : choisissez le vôtre dans la liste, puis recommencez."
-    },
-    "fonction_gaz_prix": {
-      "message": "Indiquez le prix du kWh, entre {mini} et {maxi} euros, hors abonnement."
-    },
-    "fonction_gaz_debut": {
-      "message": "L'heure de début de journée du gaz doit être comprise entre 0 et 23."
-    },
-    "fonction_volets_sans_fenetre": {
-      "message": "Aucune fenêtre n'a de volet. Ouvrez la page de l'intégration, choisissez la pièce concernée, puis ses fenêtres, et indiquez le volet de chaque fenêtre."
-    },
-    "fonction_humidite_sans_capteur": {
-      "message": "Aucune pièce n'a de capteur d'humidité. Ouvrez la page de l'intégration, choisissez la pièce concernée et indiquez son capteur."
-    },
-    "fonction_exterieur_choix": {
-      "message": "Choisissez un thermomètre extérieur dans la liste. Ce ne peut pas être le thermomètre d'une pièce."
-    },
-    "fonction_notifications_choix": {
-      "message": "Choisissez au moins une destination dans la liste."
-    },
-    "fonction_configuration_invalide": {
-      "message": "{fonction} ne peut pas être activée avec la configuration actuelle. Vérifiez la configuration de l'intégration."
-    },
-    "volets_aucun_choisi_interrupteur": {
-      "message": "Choisissez d'abord les volets à piloter : Configurer, puis Volets roulants."
-    },
-    "unite_observation": {
-      "message": "En observation, rien n'est commandé : passez à la simulation."
-    },
-    "clim_sans_unite": {
-      "message": "Aucune de vos unités n'annonce la climatisation à Home Assistant. Vérifiez qu'elles répondent, puis réessayez."
-    },
-    "fonction_presence_sans_appareil": {
-      "message": "Choisissez d'abord un capteur ou un appareil : Configurer, puis Présence."
-    },
-    "fonction_delestage_a_regler": {
-      "message": "Choisissez d'abord le compteur et la puissance à ne pas dépasser : Configurer, puis Délestage."
+    "progress": {
+      "essai": "{texte}\n\nStay on this screen: if you close it, the test stops and the TRVs go back to their previous settings.",
+      "essai_radiateurs": "{texte}\n\nStay on this screen: if you close it, the test stops and the radiators go back to their previous state.",
+      "essai_pac": "{texte}\n\nStay on this screen: if you close it, the test stops and the unit goes back to its previous state."
     }
   },
   "selector": {
     "apprentissage_quoi": {
       "options": {
-        "tout": "Tout",
-        "pertes": "Pertes",
-        "solaire": "Solaire",
-        "chauffe": "Chauffe"
+        "tout": "All",
+        "pertes": "Heat loss",
+        "solaire": "Solar gain",
+        "chauffe": "Heating"
       }
     },
     "suivi_etat": {
       "options": {
-        "en_cours": "En cours",
-        "ok": "Terminé sans problème",
-        "erreur": "Erreur",
-        "termine": "Suivi terminé"
+        "en_cours": "In progress",
+        "ok": "Finished without problems",
+        "erreur": "Error",
+        "termine": "Monitoring finished"
       }
     },
     "volets_periode": {
       "options": {
-        "auto": "Automatique",
-        "chaude": "Toujours chaude",
-        "froide": "Toujours froide"
+        "auto": "Automatic",
+        "chaude": "Always hot",
+        "froide": "Always cold"
       }
     },
     "volets_jours": {
       "options": {
-        "mon": "Lundi",
-        "tue": "Mardi",
-        "wed": "Mercredi",
-        "thu": "Jeudi",
-        "fri": "Vendredi",
-        "sat": "Samedi",
-        "sun": "Dimanche"
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
       }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "signal_zigbee": {
+        "name": "Device signal"
+      },
+      "ordres_radio": {
+        "name": "Radio commands (last hour)"
+      },
+      "etat": {
+        "name": "Heating",
+        "state": {
+          "simulation": "Simulation (no commands)",
+          "reel": "Live control",
+          "suspendu": "Suspended (main heating off)",
+          "fiche_invalide": "Invalid configuration"
+        }
+      },
+      "zones_en_chauffe": {
+        "name": "Rooms being heated"
+      },
+      "temps_chauffe_jour": {
+        "name": "Heating time today"
+      },
+      "source_planning": {
+        "name": "Schedule in use"
+      },
+      "source_exterieure": {
+        "name": "Outdoor temperature source"
+      },
+      "defauts": {
+        "name": "Heating runs with no effect"
+      },
+      "verrou": {
+        "name": "Safety lock",
+        "state": {
+          "libre": "Not locked",
+          "verrouillee": "Locked"
+        }
+      },
+      "configuration": {
+        "name": "Configuration",
+        "state": {
+          "ok": "Valid",
+          "erreur": "Error"
+        }
+      },
+      "modele": {
+        "name": "Rooms with a learned model"
+      },
+      "modele_dalle": {
+        "name": "Learning days for the detailed model"
+      },
+      "garde_fou": {
+        "name": "Safeguard"
+      },
+      "essais_etat": {
+        "name": "Heating trials"
+      },
+      "commandes_retenues": {
+        "name": "Commands not sent"
+      },
+      "dernier_calcul": {
+        "name": "Last calculation"
+      },
+      "gaz_jour_kwh": {
+        "name": "Gas for the last known day"
+      },
+      "gaz_jour_euros": {
+        "name": "Gas cost for the last known day"
+      },
+      "gaz_semaine_kwh": {
+        "name": "Gas this week"
+      },
+      "gaz_semaine_euros": {
+        "name": "Gas cost this week"
+      },
+      "gaz_mois_kwh": {
+        "name": "Gas this month"
+      },
+      "gaz_mois_euros": {
+        "name": "Gas cost this month"
+      },
+      "gaz_annee_kwh": {
+        "name": "Gas this year"
+      },
+      "gaz_annee_euros": {
+        "name": "Gas cost this year"
+      },
+      "piles_prochaine": {
+        "name": "Next battery change"
+      },
+      "piles_minimum": {
+        "name": "Lowest battery level"
+      },
+      "piles_appareil_bas": {
+        "name": "Device with the lowest battery"
+      },
+      "mode_zone": {
+        "name": "Mode of zone {zone}",
+        "state": {
+          "confort": "Comfort",
+          "eco": "Eco",
+          "absent": "Away",
+          "hors_gel": "Frost protection"
+        }
+      },
+      "consigne": {
+        "name": "Target temperature"
+      },
+      "etat_piece": {
+        "name": "Status"
+      },
+      "source_temperature": {
+        "name": "Temperature source"
+      },
+      "apport_solaire": {
+        "name": "Current solar gain"
+      },
+      "k": {
+        "name": "Heat loss"
+      },
+      "tau": {
+        "name": "Time constant"
+      },
+      "gain_solaire": {
+        "name": "Learned solar gain"
+      },
+      "confiance": {
+        "name": "Model confidence"
+      },
+      "erreur_1h": {
+        "name": "1-hour forecast error"
+      },
+      "vitesse_montee": {
+        "name": "Warm-up rate"
+      },
+      "retard": {
+        "name": "Heating response delay"
+      },
+      "arret_avant_cible": {
+        "name": "Early stop before target"
+      },
+      "mise_en_service": {
+        "name": "Steps to live control",
+        "state": {
+          "observation": "Watch",
+          "simulation": "Simulate",
+          "a_completer": "Simulate: steps remaining",
+          "pret": "Ready for live control",
+          "reel": "Live control"
+        }
+      },
+      "volets": {
+        "name": "Shutters",
+        "state": {
+          "simulation": "Simulation (no commands)",
+          "reel": "Live control"
+        }
+      },
+      "decalages_tetes": {
+        "name": "TRVs with a learned offset"
+      },
+      "pac": {
+        "name": "Heat pump",
+        "state": {
+          "arret": "Off",
+          "chauffage": "Heating",
+          "climatisation": "Cooling",
+          "mixte": "One mode per outdoor unit"
+        }
+      },
+      "bilan": {
+        "name": "24-hour room summary"
+      },
+      "presence": {
+        "name": "Zones in temporary Comfort"
+      },
+      "delestage": {
+        "name": "Power limit"
+      },
+      "aeration": {
+        "name": "When to open the windows",
+        "state": {
+          "rien": "Nothing planned",
+          "prevue": "Planned",
+          "maintenant": "It's time"
+        }
+      }
+    },
+    "binary_sensor": {
+      "relais_souhaite": {
+        "name": "Heating requested"
+      },
+      "fenetre_detectee": {
+        "name": "Open window detected"
+      },
+      "pile_a_remplacer": {
+        "name": "Battery to replace"
+      },
+      "observation": {
+        "name": "Observation only"
+      },
+      "chauffe": {
+        "name": "Heating in progress"
+      },
+      "renommage_en_attente": {
+        "name": "Calendar needs updating"
+      },
+      "commande_volets": {
+        "name": "Shutter moving"
+      }
+    },
+    "number": {
+      "confort": {
+        "name": "Comfort temperature"
+      },
+      "eco": {
+        "name": "Eco temperature"
+      },
+      "absent": {
+        "name": "Away temperature"
+      },
+      "hors_gel": {
+        "name": "Frost protection temperature"
+      },
+      "cycle_min": {
+        "name": "Minimum cycle duration"
+      },
+      "fenetre_delta": {
+        "name": "Open window: temperature drop"
+      },
+      "fenetre_duree": {
+        "name": "Open window: duration"
+      },
+      "attente_solaire": {
+        "name": "Time to wait for the sun"
+      },
+      "essais_budget_h": {
+        "name": "Heating trial budget"
+      },
+      "prix_kwh": {
+        "name": "Price per kWh"
+      },
+      "volets_soir_avant_min": {
+        "name": "Close before sunset (min)"
+      },
+      "volets_plafond_chaud": {
+        "name": "Temperature limit"
+      },
+      "clim_confort": {
+        "name": "Cooling: Comfort temperature"
+      },
+      "clim_eco": {
+        "name": "Cooling: Eco temperature"
+      },
+      "confort_temporaire_duree": {
+        "name": "Temporary Comfort duration"
+      }
+    },
+    "select": {
+      "volets_periode": {
+        "name": "Shutters: hot or cold period",
+        "state": {
+          "auto": "Automatic",
+          "chaude": "Always hot",
+          "froide": "Always cold"
+        }
+      },
+      "messages_alertes": {
+        "name": "Notification of a fault or safety problem",
+        "state": {
+          "non": "Off",
+          "normale": "Standard",
+          "urgente": "Urgent"
+        }
+      },
+      "messages_infos": {
+        "name": "Information notification",
+        "state": {
+          "non": "Off",
+          "normale": "Standard",
+          "urgente": "Urgent"
+        }
+      },
+      "messages_ouvrir": {
+        "name": "Notification to open the windows",
+        "state": {
+          "non": "Off",
+          "normale": "Standard",
+          "urgente": "Urgent"
+        }
+      },
+      "messages_fermer": {
+        "name": "Notification to close the windows",
+        "state": {
+          "non": "Off",
+          "normale": "Standard",
+          "urgente": "Urgent"
+        }
+      },
+      "saison": {
+        "name": "Season shown",
+        "state": {
+          "auto": "Automatic",
+          "chauffage": "Heating",
+          "protection": "Protection"
+        }
+      }
+    },
+    "time": {
+      "volets_heure_vie": {
+        "name": "Living area shutters: opening time"
+      },
+      "volets_heure_chambres": {
+        "name": "Bedroom shutters: opening time"
+      },
+      "messages_calme_debut": {
+        "name": "Standard notifications off from"
+      },
+      "messages_calme_fin": {
+        "name": "Standard notifications off until"
+      },
+      "messages_sourdine_debut": {
+        "name": "Urgent notifications off from"
+      },
+      "messages_sourdine_fin": {
+        "name": "Urgent notifications off until"
+      },
+      "messages_jour_debut": {
+        "name": "Urgent notifications also off from"
+      },
+      "messages_jour_fin": {
+        "name": "Urgent notifications also off until"
+      },
+      "messages_prevision_heure": {
+        "name": "Evening forecast time"
+      }
+    },
+    "switch": {
+      "general": {
+        "name": "Main heating"
+      },
+      "pilotage_reel": {
+        "name": "Live control"
+      },
+      "apprentissage": {
+        "name": "Thermal learning"
+      },
+      "mesures_perturbees": {
+        "name": "Ignore thermal measurements"
+      },
+      "essais": {
+        "name": "Heating trials"
+      },
+      "suivi_piles": {
+        "name": "Battery monitoring"
+      },
+      "pilotage_reel_volets": {
+        "name": "Live shutter control"
+      },
+      "volets_fonction_matin": {
+        "name": "Open shutters in the morning"
+      },
+      "volets_fonction_soir": {
+        "name": "Close shutters in the evening"
+      },
+      "volets_fonction_solaire": {
+        "name": "Sun protection"
+      },
+      "volets_fonction_humain": {
+        "name": "Leave shutters alone after I move them"
+      },
+      "volets_fonction_absence": {
+        "name": "Away mode"
+      },
+      "volets_fonction_presence": {
+        "name": "Presence sensor"
+      },
+      "volets_fonction_chaine_matin": {
+        "name": "Open all the shutters"
+      },
+      "volets_fonction_chaine_soir": {
+        "name": "Close the last shutter"
+      },
+      "piloter_volets": {
+        "name": "Control the shutters"
+      },
+      "pac_clim_auto": {
+        "name": "Start cooling automatically"
+      },
+      "pac_reprise_confort": {
+        "name": "Resume at the next Comfort period after a manual stop"
+      },
+      "pac_nuit_discrete": {
+        "name": "Quiet fan at night"
+      },
+      "messages_calme": {
+        "name": "Standard notifications at any hour"
+      },
+      "messages_discret": {
+        "name": "Replace urgent notifications with standard ones"
+      },
+      "messages_prevision": {
+        "name": "Evening forecast"
+      },
+      "messages_sourdine": {
+        "name": "Urgent notifications at any hour"
+      },
+      "messages_jour": {
+        "name": "Second time range without urgent notifications"
+      },
+      "aeration": {
+        "name": "Ventilation advice"
+      },
+      "aeration_anticiper": {
+        "name": "Prepare for heat waves"
+      }
+    },
+    "calendar": {
+      "gaz_consommation": {
+        "name": "Gas consumption"
+      }
+    },
+    "button": {
+      "recalculer": {
+        "name": "Recalculate now"
+      },
+      "piles_annuler": {
+        "name": "Undo the last battery reset"
+      },
+      "renommer_evenements": {
+        "name": "Rename the events"
+      },
+      "pac_rendre_main": {
+        "name": "Hand control back to Warm Spell"
+      }
+    }
+  },
+  "services": {
+    "essai_programmer": {
+      "name": "Schedule a heating trial",
+      "description": "Schedules a heating trial while you are away: a calendar zone, a mode and a time range. Refused if trials are off, if the budget is used up or if the calendar already has Comfort or Eco at that time.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Calendar tag of the zone (for example DAY)."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Mode to try: Comfort or Eco."
+        },
+        "debut": {
+          "name": "Start",
+          "description": "Start of the trial."
+        },
+        "fin": {
+          "name": "End",
+          "description": "End of the trial."
+        },
+        "motif": {
+          "name": "Reason",
+          "description": "What the trial should measure (optional)."
+        }
+      }
+    },
+    "essai_annuler": {
+      "name": "Cancel heating trials",
+      "description": "Cancels upcoming or running trials: all of them, those of one zone, or a single one.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Cancels only the trials of this zone (optional)."
+        },
+        "identifiant": {
+          "name": "ID",
+          "description": "Cancels only this trial (optional)."
+        }
+      }
+    },
+    "apprentissage_reinitialiser": {
+      "name": "Reset the learned data",
+      "description": "Erases the learned measurements (all zones or just one). Use this only if they are no longer right: thermometer moved, building work. Asks for confirmation.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Zone to reset. Leave empty for all."
+        },
+        "quoi": {
+          "name": "What to erase",
+          "description": "Everything, or only the heat loss, the solar gain or the heating."
+        },
+        "confirmer": {
+          "name": "Confirm",
+          "description": "Must be turned on, otherwise nothing is erased."
+        }
+      }
+    },
+    "apprentissage_amorcer_solaire": {
+      "name": "Set a starting solar gain",
+      "description": "Gives the learning a known solar gain as a starting point, with a low weight that real measurements quickly correct.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Zone to apply it to."
+        },
+        "gain": {
+          "name": "Gain",
+          "description": "Known solar gain, in degrees per hour in full sun."
+        },
+        "poids": {
+          "name": "Weight",
+          "description": "Number of simulated measurements (20 by default)."
+        }
+      }
+    },
+    "modele_dalle_ecarter": {
+      "name": "Exclude cycles from learning",
+      "description": "Excludes the cycles recorded since a given date from learning, for example after a fault noticed later. Use only on explicit request.",
+      "fields": {
+        "depuis": {
+          "name": "Since",
+          "description": "Cycles are excluded from this date on."
+        },
+        "raison": {
+          "name": "Reason",
+          "description": "Reason saved with the learned data."
+        }
+      }
+    },
+    "gaz_importer_heures": {
+      "name": "Import boiler running hours",
+      "description": "One-time import of past running hours. The days you provide replace those already known.",
+      "fields": {
+        "heures": {
+          "name": "Hours",
+          "description": "Running hours per day, in JSON format: a date YYYY-MM-DD and its hours."
+        }
+      }
+    },
+    "piles_importer": {
+      "name": "Import battery history",
+      "description": "One-time import of a battery history: installation dates, counters, previous batteries.",
+      "fields": {
+        "donnees": {
+          "name": "Data",
+          "description": "Battery history."
+        },
+        "forcer": {
+          "name": "Force",
+          "description": "Imports again even if a history has already been imported."
+        }
+      }
+    },
+    "recalculer": {
+      "name": "Recalculate now",
+      "description": "Recalculates the heating right away, without waiting for the next scheduled calculation."
+    },
+    "lire_etat": {
+      "name": "Read the state of the integration",
+      "description": "Returns the integration's full internal state (response only, for monitoring and troubleshooting)."
+    },
+    "signaler_suivi": {
+      "name": "Report the state of the monitoring",
+      "description": "Reports the state of the automatic check (running, ok, error, finished).",
+      "fields": {
+        "etat": {
+          "name": "Status",
+          "description": "State of the check."
+        }
+      }
+    },
+    "programme_enregistrer": {
+      "name": "Save a zone's schedule",
+      "description": "Saves a zone's schedule grid and writes it to the schedule calendar. Your own calendars are never modified.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Calendar tag of the zone (for example Z1)."
+        },
+        "grille": {
+          "name": "Grid",
+          "description": "The 48 half-hours of each day. Checked box: Comfort. Empty box: Eco."
+        }
+      }
+    },
+    "programme_lire": {
+      "name": "Read the schedule",
+      "description": "Returns the zones, their schedule grid and the state of the schedule calendar (response only)."
+    },
+    "fonctions_lire": {
+      "name": "Read the optional features",
+      "description": "Returns, for each optional feature, its state, what it needs and what was found (response only)."
+    },
+    "fonction_regler": {
+      "name": "Turn a feature on or off",
+      "description": "Turns an optional heating feature on or off. The integration reloads. The learned data and the history are kept.",
+      "fields": {
+        "cle": {
+          "name": "Feature",
+          "description": "The feature to turn on or off: gas, shutters, humidity, batteries, trials, outdoor thermometer or notifications."
+        },
+        "active": {
+          "name": "On",
+          "description": "Turn this on to start the feature, off to stop it."
+        },
+        "reglages": {
+          "name": "Settings",
+          "description": "What the feature needs in order to work, for example the gas sensor and the price per kWh."
+        }
+      }
+    }
+  },
+  "issues": {
+    "configuration_invalide": {
+      "title": "The configuration is incorrect",
+      "description": "The integration cannot run its calculations until the configuration is fixed. Here is what is wrong:\n\n{erreurs}\n\n**What to do:** open the integration, choose “Configure”, then the right screen, and correct the field."
+    },
+    "calendrier_absent": {
+      "title": "No calendar chosen",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "No calendar chosen",
+            "description": "The integration needs a calendar to know when to heat. Choose one below. If there is none, [add a “Local Calendar” first]({lien}), then come back here.",
+            "data": {
+              "calendrier": "Calendar"
+            }
+          }
+        }
+      }
+    },
+    "calendrier_disparu": {
+      "title": "The calendar no longer exists",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "The calendar no longer exists",
+            "description": "The calendar in use was deleted or renamed: mode changes are no longer read. Choose the calendar to use, or [add a “Local Calendar”]({lien}), then come back here.",
+            "data": {
+              "calendrier": "Calendar"
+            }
+          }
+        }
+      }
+    },
+    "entite_disparue": {
+      "title": "A device has disappeared",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "A device has disappeared",
+            "description": "Home Assistant can no longer find {usage}. If the device was replaced, choose the new one below: the configuration is updated everywhere. If it should come back on its own, wait a few minutes: this repair will disappear by itself.",
+            "data": {
+              "remplacement": "Replacement device"
+            }
+          }
+        }
+      }
+    },
+    "piece_sans_zone": {
+      "title": "A room does not belong to any zone",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "A room does not belong to any zone",
+            "description": "The room “{piece}” does not belong to any zone, so its mode will never be read from the calendar. Add it to an existing zone, or create a zone just for it.",
+            "data": {
+              "zone": "Zone"
+            }
+          }
+        }
+      }
+    },
+    "zone_sans_piece": {
+      "title": "A zone is empty",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "A zone is empty",
+            "description": "The zone “{zone}” has no rooms, so its calendar events have no effect. Delete it (learned measurements are not affected), or add a room to it from that room's configuration.",
+            "submit": "Delete the zone"
+          }
+        }
+      }
+    },
+    "zone_piece_inconnue": {
+      "title": "A zone refers to a deleted room",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "A zone refers to a deleted room",
+            "description": "The zone “{zone}” contains a room that no longer exists. Remove that room from the zone to make the configuration valid again.",
+            "submit": "Remove from the zone"
+          }
+        }
+      }
+    },
+    "piece_plusieurs_zones": {
+      "title": "A room belongs to several zones",
+      "description": "The room “{piece}” belongs to several zones ({zones}), but it can follow only one schedule. **What to do:** open the integration and leave the room in one zone only."
+    },
+    "code_zone_double": {
+      "title": "Two zones have the same calendar tag",
+      "description": "Two zones use “{code}” in the calendar. **What to do:** change the calendar tag of one of them (reconfigure the zone), then update the titles of your events."
+    },
+    "code_zone_invalide": {
+      "title": "A zone's calendar tag is not valid",
+      "description": "“{code}” is not valid: use only capital letters without accents, digits or “_”, 20 characters at most (for example DAY). **What to do:** reconfigure the zone."
+    },
+    "cle_piece_double": {
+      "title": "A room appears twice",
+      "description": "The room “{piece}” appears twice. **What to do:** delete one of the two from the integration."
+    },
+    "moteur_pyscript_actif": {
+      "title": "Two systems are controlling the heating at the same time",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Two systems are controlling the heating at the same time",
+            "description": "Another heating system was active within the last hour while live control was on: both would be sending commands at the same time. Live control has been turned off, and simulation continues. **What to do:** stop the other heating system (or put it back in simulation), then turn live control back on.",
+            "submit": "Got it"
+          }
+        }
+      }
+    },
+    "memoire_protegee": {
+      "title": "The learned data is unreadable",
+      "description": "What the heating has learned is unreadable ({detail}). The file is kept as it is and the learning starts again from scratch. **What to do:** in the integration, open Configure, then Learned data, and restore the previous day's copy or a saved diagnostics file."
+    },
+    "calendrier_exceptions_muet": {
+      "title": "Your calendar has stopped responding",
+      "description": "{nom} has not responded for a few minutes. The heating follows only the weekly schedule, without your exceptions (vacations, public holidays, guests). **What to do:** check that this calendar is available again in Home Assistant. This alert disappears as soon as it responds."
+    },
+    "calendrier_programme_muet": {
+      "title": "The schedule calendar has stopped responding",
+      "description": "{nom} has not responded for a few minutes. The heating follows only your calendar of exceptions, without the weekly schedule. **What to do:** reload the integration, or check that the schedule's local calendar still exists. This alert disappears as soon as it responds."
+    },
+    "reglage_sous_conseil": {
+      "title": "A setting is lower than recommended",
+      "description": "These settings are lower than the recommended value:\n\n{liste}\n\nThe heating keeps working. **What to do:** if this is not intended, raise the value on the Settings page or on the integration's page. This alert disappears as soon as the recommended value is reached."
+    },
+    "tableau_indisponible": {
+      "title": "The Warm Spell page could not be created",
+      "description": "The “Warm Spell” page could not be added (this depends on your Home Assistant version). Everything else works: place the entities wherever you like."
+    },
+    "redemarrage_necessaire": {
+      "title": "Restart required",
+      "description": "An update of the integration is installed. Restart Home Assistant to apply it. Until then, the old version keeps working."
+    },
+    "ordres_radio_total": {
+      "title": "The integration is sending many radio commands",
+      "description": "The integration sent {nombre} commands to devices in the last hour, which puts a strain on the Zigbee network.\n\n**What to do:** check that the devices respond (batteries, signal). The “Batteries and signal” page in Warm Spell shows which devices receive the most commands and how good their signal is."
+    },
+    "ordres_radio_appareil": {
+      "title": "Many commands sent to a device",
+      "description": "The integration is sending many commands to {appareil}: {nombre} in the last hour. Check that it responds (battery, signal).\n\n**What to do:** see the “Batteries and signal” page in Warm Spell (battery level and signal of this device). This warning disappears by itself once the number of commands is back to normal."
+    },
+    "chauffage_arrete": {
+      "title": "The integration is no longer running",
+      "description": "The integration is no longer running, so the boiler has been turned off for safety.\n\n**What to do:** turn the integration back on in Settings, Devices & services, or control the boiler yourself."
+    },
+    "verrou_securite": {
+      "title": "The heating is locked for safety",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "The heating is locked for safety",
+            "description": "{schema}\n{nombre} heating runs in a row did not raise the temperature (the last one {quand}), so the boiler has been turned off.\nCheck the boiler, the valves and the thermometers.\nIs everything in order? Press “Reset”: the main heating is turned off, then back on.",
+            "submit": "Reset"
+          }
+        },
+        "abort": {
+          "observation": "Nothing is locked in observation mode: there is nothing to reset.",
+          "moteur_arrete": "The heating is not running yet: try again in a minute.",
+          "rearmement_echoue": "The reset did not work: the heating did not respond in time or is still locked. Check the boiler, the valves and the thermometers, then try again.",
+          "general_eteint": "The main heating is off: the lock will be cleared when you turn it back on."
+        }
+      }
+    },
+    "pause_securite": {
+      "title": "The heating is paused as a precaution",
+      "description": "{schema}\nThe last heating run did not raise the temperature: the boiler stays off for another {minutes} min.\nThe heating will resume by itself. After three failures in a row, it will lock and you will have to reset it.\nIn the meantime, you can check the boiler, the valves and the thermometers."
+    },
+    "moteur_en_erreur": {
+      "title": "Part of the calculation has stopped working",
+      "description": "No longer calculated: {partie} ({nombre} errors in less than an hour).\nEverything else continues, but the decisions that depend on it are frozen. Nothing that was learned is lost.\nTo get help, download the diagnostics from the integration's page."
+    },
+    "moteur_muet": {
+      "title": "The calculation has stopped running",
+      "description": "Nothing has been calculated for {minutes} min. Normally, this happens every 5 minutes.\nCommands already sent stay in place, but nothing adjusts them anymore.\nReload the integration from its page. If this continues, download the diagnostics to ask for help."
+    },
+    "minuterie_refusee": {
+      "title": "The relay does not accept the fail-safe",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "The relay does not accept the fail-safe",
+            "description": "{schema}\nThe relay rejected the automatic fail-safe several times: its firmware is probably too old.\nThe heating works, but if Home Assistant stops, the relay will not turn off by itself.\nPress “Turn off” to stop using the fail-safe, or update the relay and then turn the fail-safe back on.",
+            "submit": "Turn off"
+          }
+        }
+      }
+    },
+    "apprentissage_en_pause": {
+      "title": "Learning has been paused for too long",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Learning has been paused for too long",
+            "description": "{schema}\nThe “Ignore thermal measurements” switch has been on for {depuis}: Warm Spell is not learning anything.\nNothing is heating or will be heating in the next 2 hours: this is a good time to resume.\nPress “Resume”.",
+            "submit": "Resume"
+          }
+        },
+        "abort": {
+          "moteur_arrete": "The heating is not running yet: try again in a minute.",
+          "chauffe_proche": "A room is being heated or will be in the next 2 hours. Resume later, when nothing is heating."
+        }
+      }
+    },
+    "apprentissage_en_pause_chauffe": {
+      "title": "Learning has been paused for too long",
+      "description": "{schema}\nThe “Ignore thermal measurements” switch has been on for {depuis}: Warm Spell is not learning anything.\nA room is heating or will be heating ({quand}): resuming now would distort the learning.\nTurn the switch off later, when nothing is heating."
+    },
+    "commande_concurrente": {
+      "title": "An automation may be controlling the boiler or the TRVs",
+      "description": "{schema}\nThese automations or scripts use the boiler or a TRV:\n{liste}\nIf they control it, they conflict with the integration: turn them off or remove those commands. Nothing is changed automatically."
+    },
+    "fuseau_different": {
+      "title": "The system time zone does not match Home Assistant's",
+      "description": "The system time ({systeme}) does not match the time of your region in Home Assistant ({ha}).\nThe integration follows the system time, so the heating would run at the wrong times.\nSet the system time zone, then restart Home Assistant."
+    },
+    "tete_echouee": {
+      "title": "A TRV failed the test",
+      "description": "{schema}\nThe TRV “{tete}” failed the test: {raison}\nLive control stays unavailable until you confirm this.\n**What to do:** redo the test, or choose “Configure” then “Steps to live control” to continue anyway."
+    },
+    "detection": {
+      "title": "A device in “{piece}” has changed",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "A device in “{piece}” has changed",
+            "description": "The integration noticed this change:\n{changements}\n\nPress “Update” to apply it to the room. Nothing changes until you confirm.",
+            "submit": "Update"
+          }
+        },
+        "abort": {
+          "piece_absente": "This room no longer exists.",
+          "mise_a_jour_invalide": "This change would make the configuration invalid or leave a TRV without its external sensor. Open the room in the integration to reconfigure it."
+        }
+      }
+    },
+    "volets_autre_pilote": {
+      "title": "Another system already controls your shutters",
+      "description": "{schema}\nAnother system already controls the shutters. The integration only observes: it records what it would have done, without controlling anything. Live shutter control stays off."
+    },
+    "volets_commande_concurrente": {
+      "title": "An automation may also be controlling one of your shutters",
+      "description": "{schema}\nThese automations or scripts use a shutter that the integration controls:\n{liste}\nIf they control it, they may conflict with the integration. Nothing is changed automatically. You can adapt them, for example so that they do nothing while “Shutter moving” is on."
+    },
+    "tete_echouee_electrique": {
+      "title": "A radiator failed the test",
+      "description": "{schema}\nThe radiator “{tete}” failed the test: {raison}\nLive control stays unavailable until you confirm this.\n**What to do:** redo the test, or choose “Configure” then “Steps to live control” to continue anyway."
+    },
+    "commande_concurrente_electrique": {
+      "title": "An automation may be controlling a radiator relay",
+      "description": "These automations or scripts use a radiator relay:\n{liste}\nIf they control it, they conflict with the integration: turn them off or remove those commands. Nothing is changed automatically."
+    },
+    "chauffage_arrete_electrique": {
+      "title": "The integration is no longer running",
+      "description": "The integration is no longer running, so the radiators have been turned off for safety.\n\n**What to do:** turn the integration back on in Settings, Devices & services, or control the radiators yourself."
+    },
+    "tete_echouee_pac": {
+      "title": "An indoor unit failed the test",
+      "description": "{schema}\nThe unit “{tete}” failed the test: {raison}\nLive control stays unavailable until you confirm this.\n**What to do:** redo the test, or choose “Configure” then “Steps to live control” to continue anyway."
+    },
+    "commande_concurrente_pac": {
+      "title": "An automation may be controlling an indoor unit of the heat pump",
+      "description": "These automations or scripts use an indoor unit:\n{liste}\nIf they control it, they conflict with Warm Spell: turn them off or remove those commands. Nothing is changed automatically."
+    },
+    "chauffage_arrete_pac": {
+      "title": "Warm Spell no longer controls your units",
+      "description": "The integration is no longer running. Your units keep their last settings: they go on heating or cooling.\n\n**What to do:** turn the integration back on in Settings, Devices & services, or set the units yourself."
+    },
+    "pac_ne_suit_pas": {
+      "title": "An indoor unit is not following commands",
+      "description": "The command was sent twice with no effect: {unites}.\nWarm Spell tries again every hour.\n\n**What to do:** try the remote control. If the unit responds to it, check its connection to Home Assistant and to the Internet. Also check that no timer is on in the manufacturer's app."
+    },
+    "pac_injoignable": {
+      "title": "An indoor unit has been unreachable for over an hour",
+      "description": "Home Assistant can no longer reach: {unites}.\nThe last setting stays in place. Warm Spell will take over again as soon as the connection is back.\n\n**What to do:** check the unit's Wi-Fi and power. If all the units have disappeared, the problem is probably the manufacturer's service: look at its integration in Home Assistant."
+    },
+    "pac_modes_opposes": {
+      "title": "Two indoor units are set to opposite modes",
+      "description": "One unit was set to heating and another to cooling, by hand. They share the same outdoor unit, so one of the two is waiting, with its light blinking.\n\n**What to do:** set them to the same mode, or turn one of them off. Until then, Warm Spell waits."
+    },
+    "pac_limite_ordres": {
+      "title": "Daily command limit reached",
+      "description": "{nombre} commands have already been sent to your units today. Warm Spell is saving the last few for turning units off and for frost protection. Everything resumes at midnight.\n\n**What to do:** nothing today. If this keeps happening, check that no timer or automation is controlling the same units."
+    },
+    "pac_arret_oublie": {
+      "title": "A unit you set by hand is leaving a room cold",
+      "description": "The room has needed heating for more than 24 hours, but you set this yourself: {unites}.\nWarm Spell respects this choice.\n\n**What to do:** set the unit back to heating, or press **Hand control back to Warm Spell** on the Heat pump page. If nobody touched it, look for a timer on the remote control: its orange light is on."
+    },
+    "pac_vacances": {
+      "title": "The manufacturer's holiday mode is on",
+      "description": "Warm Spell no longer sends commands to: {unites}.\n\n**What to do:** turn off holiday mode in the manufacturer's app. For the times you are away, use **Away** in your schedule."
+    },
+    "pac_froid_sans_effet": {
+      "title": "The air conditioning is running without cooling the room",
+      "description": "The temperature has not dropped for more than an hour and a half: {unites}.\n\n**What to do:** close the windows and doors. Then check the fan, and make sure that the Econo function and the Intelligent Eye are off."
+    },
+    "pac_programmation": {
+      "title": "A schedule or timer from the manufacturer is on",
+      "description": "It controls the same units as Warm Spell: {unites}. Warm Spell would mistake its changes for yours.\n\n**What to do:** turn it off in the manufacturer's app. You set your schedule in Warm Spell."
+    },
+    "delestage_compteur_muet": {
+      "title": "The power limit can no longer read how much power the house is using",
+      "description": "The meter has not reported any power for more than 10 minutes. The radiators follow your schedule, without the power limit.\n\n**What to do:** check the meter in Home Assistant. The power limit resumes as soon as the meter is back."
+    }
+  },
+  "exceptions": {
+    "moteur_absent": {
+      "message": "The integration is not configured, or not loaded yet."
+    },
+    "confirmation_requise": {
+      "message": "This erases learned measurements: turn on “Confirm” to go ahead."
+    },
+    "programme_calendrier_absent": {
+      "message": "The schedule calendar does not exist yet. Press Save again."
+    },
+    "programme_calendrier_refuse": {
+      "message": "This is not the schedule calendar. To protect your own calendars, nothing is written to it."
+    },
+    "programme_calendrier_indisponible": {
+      "message": "The schedule calendar is not responding right now. Try again in a minute, or reload the integration."
+    },
+    "programme_creation_impossible": {
+      "message": "The calendar could not be created. Check that the “Local Calendar” integration is available, then try again."
+    },
+    "programme_zone_inconnue": {
+      "message": "The zone {zone} does not exist. Choose a zone from the list."
+    },
+    "programme_grille_invalide": {
+      "message": "The schedule is incorrect: {detail} Reopen the Schedule page and start again."
+    },
+    "volets_autre_pilote": {
+      "message": "Another system already controls your shutters: live control stays off."
+    },
+    "pilotage_reel_autre_moteur": {
+      "message": "Another heating system is in use: stop it before turning on live control."
+    },
+    "radiateur_observation": {
+      "message": "In observation mode, nothing is controlled: switch to simulation to control this radiator."
+    },
+    "radiateur_indisponible": {
+      "message": "This radiator's relay is not responding: the command was not sent."
+    },
+    "fonction_inconnue": {
+      "message": "This feature does not exist: {cle}."
+    },
+    "fonction_indisponible": {
+      "message": "{fonction} is not available for your type of heating."
+    },
+    "fonction_gaz_sans_capteur": {
+      "message": "No GrDF Gazpar sensor was found. Install the GrDF Gazpar integration from the Home Assistant Marketplace (Settings, Marketplace), add your GRDF account, then try again."
+    },
+    "fonction_gaz_choix": {
+      "message": "Several gas sensors were found: choose yours from the list, then try again."
+    },
+    "fonction_gaz_prix": {
+      "message": "Enter the price per kWh, between {mini} and {maxi} euros, excluding the fixed monthly charge."
+    },
+    "fonction_gaz_debut": {
+      "message": "The hour the gas day starts must be between 0 and 23."
+    },
+    "fonction_volets_sans_fenetre": {
+      "message": "None of your windows has a shutter. Open the integration's page, choose the room, then its windows, and select the shutter of each window."
+    },
+    "fonction_humidite_sans_capteur": {
+      "message": "None of your rooms has a humidity sensor. Open the integration's page, choose the room and select its sensor."
+    },
+    "fonction_exterieur_choix": {
+      "message": "Choose an outdoor thermometer from the list. It cannot be a room's thermometer."
+    },
+    "fonction_notifications_choix": {
+      "message": "Choose at least one destination from the list."
+    },
+    "fonction_configuration_invalide": {
+      "message": "{fonction} cannot be turned on with the current configuration. Check the configuration of the integration."
+    },
+    "volets_aucun_choisi_interrupteur": {
+      "message": "First choose the shutters to control: Configure, then Roller shutters."
+    },
+    "unite_observation": {
+      "message": "In observation mode, nothing is controlled: switch to simulation."
+    },
+    "clim_sans_unite": {
+      "message": "None of your indoor units offers cooling in Home Assistant. Check that they respond, then try again."
+    },
+    "fonction_presence_sans_appareil": {
+      "message": "First choose a sensor or a device: Configure, then Presence."
+    },
+    "fonction_delestage_a_regler": {
+      "message": "First choose the meter and the maximum power: Configure, then Power limit."
+    },
+    "heure_prevision": {
+      "message": "The forecast is sent between 17:00 and 23:00. Choose a time within that range."
     }
   }
 }

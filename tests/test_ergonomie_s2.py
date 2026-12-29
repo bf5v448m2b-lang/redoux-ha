@@ -55,7 +55,7 @@ fautes = [c for c, t in textes(fr) if bruit.search(sans_replie(t)) and ".service
 check(not fautes, "aucun identifiant, chemin, URL ni « pyscript » %s" % fautes[:3])
 check("_note" not in fr, "plus de note de travail dans fr.json")
 en = json.load(open(os.path.join(INTEGRATION, "translations", "en.json"), encoding="utf-8"))
-check(en == {"exceptions": fr["exceptions"], "selector": fr["selector"]}, "en.json : les messages d'erreur de fr.json, à l'identique (HA les lit en anglais)")
+check(set(en["exceptions"]) == set(fr["exceptions"]) and set(en) == set(fr), "en.json : les mêmes textes que fr.json, en anglais")
 
 print("--- Longueurs : une idée par écran ---")
 trop = []
@@ -177,7 +177,7 @@ check("Jours d'apprentissage" in fr["entity"]["sensor"]["modele_dalle"]["name"],
 print("--- Tableau de bord ---")
 conf = tableau.configuration_tableau({"options": {"options": {"essais": True, "piles": True}}}, [{"cle": "sejour", "nom": "Séjour", "sonde": "sensor.x"}], ["JOUR"])
 titres = [v["title"] for v in conf["views"]]
-check(titres[0] == "Maison" and titres[-1] == "Aide", "vues : Maison en tête, Aide en dernier %s" % titres)
+check(titres[0] == "Accueil" and titres[-1] == "Aide", "vues : Maison en tête, Aide en dernier %s" % titres)
 maison = conf["views"][0]["cards"][0]
 check(maison["title"] == "Où en êtes-vous ?" and "mise_en_service" in maison["content"] and "reste_a_faire" in maison["content"],
       "carte « Où en êtes-vous ? » en tête de la vue Maison")

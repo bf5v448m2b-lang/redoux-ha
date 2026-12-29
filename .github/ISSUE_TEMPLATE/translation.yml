@@ -1,0 +1,17 @@
+name: Suggest a better translation
+description: A word sounds wrong or is misleading in your language.
+labels: ["translation"]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Current text and your suggestion
+      description: Copy the text as it appears, then write what a native speaker would say.
+    validations:
+      required: true

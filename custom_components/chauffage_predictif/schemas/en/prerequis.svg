@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" role="img" font-family="sans-serif">
+<title>What you need</title>
+<desc>Three columns. Water-based heating needs a thermostat (TRV) on each radiator and a relay for the boiler. Electric heating needs a Zigbee relay for each radiator and a thermometer in the room. Shutters must be Home Assistant shutters that report their position. In all cases: a Zigbee dongle and a thermometer in each room.</desc>
+<rect x="0" y="0" width="360" height="380" rx="14" fill="#F7F7F5"/>
+<text x="180" y="32" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">What you need</text>
+<rect x="16" y="46" width="328" height="52" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="68" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">For all: a Zigbee dongle</text>
+<text x="180" y="88" font-size="14" text-anchor="middle" fill="#222">and a thermometer per room</text>
+<rect x="16" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="68" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Heating</text>
+<text x="68" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">water</text>
+<rect x="24" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="68" y="210" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">TRV</text>
+<text x="68" y="229" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">radiator</text>
+<text x="68" y="248" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">thermostat</text>
+<rect x="24" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="68" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Relay</text>
+<text x="68" y="324" font-size="13" text-anchor="middle" fill="#222">boiler</text>
+<rect x="128" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Radiators</text>
+<text x="180" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">electric</text>
+<rect x="136" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="180" y="218" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Zigbee relay</text>
+<text x="180" y="238" font-size="13" text-anchor="middle" fill="#222">per radiator</text>
+<rect x="136" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="180" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Thermometer</text>
+<text x="180" y="324" font-size="13" text-anchor="middle" fill="#222">in the room</text>
+<rect x="240" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="292" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Shutters</text>
+<text x="292" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">controlled</text>
+<rect x="248" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="292" y="218" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Cover entity</text>
+<text x="292" y="238" font-size="13" text-anchor="middle" fill="#222">open, close</text>
+<rect x="248" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="292" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Position</text>
+<text x="292" y="324" font-size="13" text-anchor="middle" fill="#222">known</text>
+</svg>

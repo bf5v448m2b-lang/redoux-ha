@@ -142,8 +142,8 @@ async def test_parcours_complet_sans_saisir_une_entite(hass, services_simules, f
 
 @pytest.mark.parametrize("fichier", ["registres_zha.json", "registres_z2m.json"])
 async def test_role_consigne_propose_par_piece(hass, services_simules, fichier):
-    # Sans la tête du bureau, la confirmation est possible : la chambre (sonde déportée) passe en « consigne »,
-    # le séjour (tête sans sonde déportée) reste en « vanne ».
+    # Sans la tête du bureau, la confirmation est possible : la chambre (sonde externe) passe en « consigne »,
+    # le séjour (tête sans sonde externe) reste en « vanne ».
     monter_monde(hass, charger(fichier, sans=("d_bur_tete", "d_bur_th")))
     r, vus = await parcours(hass, surcharge={"besoins": {"type_chauffage": "radiateurs"}, "user": {"observation": True}})
     assert r["type"] is FlowResultType.CREATE_ENTRY
@@ -277,7 +277,7 @@ async def test_redetection_reparation_mettre_a_jour(hass, services_simules):
 
 
 async def test_reparation_refuse_une_mise_a_jour_invalide(hass, services_simules):
-    """Retirer la sonde déportée d'une pièce en rôle consigne invaliderait la configuration : refusé sans rien changer."""
+    """Retirer la sonde externe d'une pièce en rôle consigne invaliderait la configuration : refusé sans rien changer."""
     entree = await entree_installee(hass, services_simules)
     assert pieces_de(entree)["chambre"]["role_tetes"] == "consigne"
     registre = er.async_get(hass)

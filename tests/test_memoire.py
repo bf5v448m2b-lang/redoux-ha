@@ -129,7 +129,7 @@ check(mes.liste_validee(o, apres) and "valide_le" in o["mise_en_service"], "comp
 check(mes.liste_validee(seule, apres), "chaudière seule : validée sans relais")
 check("mise_en_service" not in avec_relais, "options d'origine non modifiées")
 
-print("--- Pièces à rapprocher (clés de pièce différentes) ---")
+print("--- Pièces à faire correspondre (clés de pièce différentes) ---")
 etat_pv = {"v": "ok", "a": {}, "maj": "2054-01-01T00:00:00+00:00"}
 mem = {"version_moteur": runtime.VERSION_PERSISTANCE, "enregistre_le": "2054-12-14T23:50:00+01:00", "reglages": {
     "input_button.piles_ancienne_piece": copy.deepcopy(etat_pv), "input_button.piles_cuisine": copy.deepcopy(etat_pv)},

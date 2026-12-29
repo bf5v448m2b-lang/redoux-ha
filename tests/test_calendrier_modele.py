@@ -74,7 +74,7 @@ cal = tr["config"]["step"]["calendrier_choix"]["description"]
 check("dans la grille" in cal and "exceptions" in cal and "{regle}" in cal and "{schema}" in cal and "alerte" not in cal
       and "calendrier" not in tr["config"]["step"], "écran « calendrier_choix » : image, grille pour la semaine, calendrier pour les exceptions, écran « calendrier » supprimé")
 fin = tr["config"]["create_entry"]["default"]
-check("{titres}" not in fin and "onglet Programme" in fin and "Enregistrer" in fin, "écran de fin : dernière étape dans l'onglet Programme")
+check("{titres}" not in fin and "page Programme" in fin and "Enregistrer" in fin, "écran de fin : dernière étape dans la page Programme")
 
 print("RESULTAT:", "OK" if ok else "ÉCHEC")
 sys.exit(0 if ok else 1)

@@ -9,13 +9,12 @@ suivant, ou après `DUREE_CHANGEMENT_FONCTION_S` si le rechargement n'a pas lieu
 la page. L'entrée n'est alors plus chargée un instant : l'appel échoue et la carte réessaie."""
 import logging
 
-from homeassistant.components import persistent_notification
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 
-from . import config_modele, decouverte, delestage_ha, flux_outils, flux_pur, fonctions, pac, presence_ha, programme, radiateurs_electriques, volets_ha
+from . import config_modele, decouverte, delestage_ha, flux_outils, flux_pur, fonctions, messages_ha, pac, presence_ha, programme, radiateurs_electriques, volets_ha
 from .const import CLE_CHANGEMENT_FONCTION, CLE_RECHARGEMENT, DOMAIN, DUREE_CHANGEMENT_FONCTION_S
 from .entite import pieces_de
 from .moteur import chauffage_fiche
@@ -133,10 +132,9 @@ def texte_notification(cle, active, onglet):
     """« <Fonction> : activé. » ou « <Fonction> : désactivé. », plus l'onglet ajouté quand il en apparaît un."""
     message = "%s : %s." % (fonctions.titre(cle), "activé" if active else "désactivé")
     if onglet:
-        message += " L'onglet %s est ajouté." % fonctions.ONGLETS[cle][1]
+        message += " La page %s est ajoutée." % fonctions.ONGLETS[cle][1]
     return message
 
 
 def _notifier_changement(hass, cle, active, onglet):
-    persistent_notification.async_create(hass, texte_notification(cle, active, onglet), title=TITRE_NOTIFICATION,
-                                         notification_id=id_notification(cle))
+    messages_ha.afficher(hass, texte_notification(cle, active, onglet), TITRE_NOTIFICATION, id_notification(cle))

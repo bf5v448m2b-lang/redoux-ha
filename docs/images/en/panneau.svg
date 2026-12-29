@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 452" width="360" height="452" role="img" font-family="sans-serif">
+<title>Warm Spell pages by season</title>
+<desc>Heating: Home, Rooms, Schedule, Shutters, Monitoring and Settings. Heat protection: Home, Shutters, Monitoring and Settings. The Shutters page appears only if the feature is on.</desc>
+<rect x="0" y="0" width="360" height="452" rx="14" fill="#F7F7F5"/>
+<rect x="8" y="10" width="170" height="432" rx="12" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<rect x="182" y="10" width="170" height="432" rx="12" fill="#EAF3FA" stroke="#3E7CB1" stroke-width="2"/>
+<text x="93" y="34" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Heating</text>
+<text x="267" y="34" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Protection</text>
+<rect x="16" y="46" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="65" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Home</text>
+<text x="26" y="81" font-size="12" text-anchor="start" fill="#222">heating status,</text>
+<text x="26" y="96" font-size="12" text-anchor="start" fill="#222">Temporary Comfort</text>
+<rect x="190" y="46" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="65" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Home</text>
+<text x="200" y="81" font-size="12" text-anchor="start" fill="#222">ventilation,</text>
+<text x="200" y="96" font-size="12" text-anchor="start" fill="#222">what comes next</text>
+<rect x="16" y="111" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="130" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Rooms</text>
+<text x="26" y="146" font-size="12" text-anchor="start" fill="#222">one card per room,</text>
+<text x="26" y="161" font-size="12" text-anchor="start" fill="#222">with reasons</text>
+<text x="267" y="144" font-size="13" text-anchor="middle" fill="#666">hidden</text>
+<rect x="16" y="176" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="195" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Schedule</text>
+<text x="26" y="211" font-size="12" text-anchor="start" fill="#222">week, exceptions,</text>
+<text x="26" y="226" font-size="12" text-anchor="start" fill="#222">temperatures</text>
+<text x="267" y="209" font-size="13" text-anchor="middle" fill="#666">hidden</text>
+<rect x="16" y="241" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="260" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Shutters</text>
+<text x="26" y="276" font-size="12" text-anchor="start" fill="#222">times and positions</text>
+<rect x="190" y="241" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="260" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Shutters</text>
+<text x="200" y="276" font-size="12" text-anchor="start" fill="#222">times and protection</text>
+<text x="200" y="291" font-size="12" text-anchor="start" fill="#222">from the sun</text>
+<rect x="16" y="306" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="325" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Monitoring</text>
+<text x="26" y="341" font-size="12" text-anchor="start" fill="#222">gas, batteries, trials,</text>
+<text x="26" y="356" font-size="12" text-anchor="start" fill="#222">model</text>
+<rect x="190" y="306" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="325" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Monitoring</text>
+<text x="200" y="341" font-size="12" text-anchor="start" fill="#222">gas, batteries</text>
+<rect x="16" y="371" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="390" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Settings</text>
+<text x="26" y="406" font-size="12" text-anchor="start" fill="#222">notifications, zones,</text>
+<text x="26" y="421" font-size="12" text-anchor="start" fill="#222">features, help</text>
+<rect x="190" y="371" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="390" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Settings</text>
+<text x="200" y="406" font-size="12" text-anchor="start" fill="#222">notifications,</text>
+<text x="200" y="421" font-size="12" text-anchor="start" fill="#222">features, help</text>
+</svg>

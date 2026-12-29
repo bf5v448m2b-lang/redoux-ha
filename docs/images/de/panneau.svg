@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 452" width="360" height="452" role="img" font-family="sans-serif">
+<title>Die Seiten von Tauwetter je nach Jahreszeit</title>
+<desc>Beim Heizen: Übersicht, Räume, Programm, Rollläden, Überwachung und Einstellungen. Beim Hitzeschutz: Übersicht, Rollläden, Überwachung und Einstellungen. Rollläden erscheint nur, wenn die Funktion aktiv ist.</desc>
+<rect x="0" y="0" width="360" height="452" rx="14" fill="#F7F7F5"/>
+<rect x="8" y="10" width="170" height="432" rx="12" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<rect x="182" y="10" width="170" height="432" rx="12" fill="#EAF3FA" stroke="#3E7CB1" stroke-width="2"/>
+<text x="93" y="34" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Beim Heizen</text>
+<text x="267" y="34" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Hitzeschutz</text>
+<rect x="16" y="46" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="65" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Übersicht</text>
+<text x="26" y="81" font-size="12" text-anchor="start" fill="#222">wie weit die Heizung ist,</text>
+<text x="26" y="96" font-size="12" text-anchor="start" fill="#222">Vorübergehender Komfort</text>
+<rect x="190" y="46" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="65" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Übersicht</text>
+<text x="200" y="81" font-size="12" text-anchor="start" fill="#222">nächstes Lüften,</text>
+<text x="200" y="96" font-size="12" text-anchor="start" fill="#222">was die Räume erwartet</text>
+<rect x="16" y="111" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="130" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Räume</text>
+<text x="26" y="146" font-size="12" text-anchor="start" fill="#222">eine Karte pro Raum,</text>
+<text x="26" y="161" font-size="12" text-anchor="start" fill="#222">mit Begründung</text>
+<text x="267" y="144" font-size="13" text-anchor="middle" fill="#666">ausgeblendet</text>
+<rect x="16" y="176" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="195" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Programm</text>
+<text x="26" y="211" font-size="12" text-anchor="start" fill="#222">Woche, Ausnahmen,</text>
+<text x="26" y="226" font-size="12" text-anchor="start" fill="#222">Temperaturen</text>
+<text x="267" y="209" font-size="13" text-anchor="middle" fill="#666">ausgeblendet</text>
+<rect x="16" y="241" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="260" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Rollläden</text>
+<text x="26" y="276" font-size="12" text-anchor="start" fill="#222">Zeiten und Positionen</text>
+<rect x="190" y="241" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="260" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Rollläden</text>
+<text x="200" y="276" font-size="12" text-anchor="start" fill="#222">Zeiten und Schutz</text>
+<text x="200" y="291" font-size="12" text-anchor="start" fill="#222">vor der Sonne</text>
+<rect x="16" y="306" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="325" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Überwachung</text>
+<text x="26" y="341" font-size="12" text-anchor="start" fill="#222">Gas, Batterien, Tests,</text>
+<text x="26" y="356" font-size="12" text-anchor="start" fill="#222">Modell</text>
+<rect x="190" y="306" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="325" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Überwachung</text>
+<text x="200" y="341" font-size="12" text-anchor="start" fill="#222">Gas, Batterien</text>
+<rect x="16" y="371" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="390" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Einstellungen</text>
+<text x="26" y="406" font-size="10.8" text-anchor="start" fill="#222">Benachrichtigungen, Zonen,</text>
+<text x="26" y="421" font-size="12" text-anchor="start" fill="#222">Funktionen, Hilfe</text>
+<rect x="190" y="371" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="390" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Einstellungen</text>
+<text x="200" y="406" font-size="12" text-anchor="start" fill="#222">Benachrichtigungen,</text>
+<text x="200" y="421" font-size="12" text-anchor="start" fill="#222">Funktionen, Hilfe</text>
+</svg>

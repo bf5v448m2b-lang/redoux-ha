@@ -1,7 +1,7 @@
 """Banc du rôle « consigne » des têtes (régulateur) : table des consignes envoyées, retenue, compensation, demande de chaleur.
 
 Le rôle « vanne » (défaut) est couvert par les autres bancs et par tests/test_reference_defauts.py.
-Les cas marqués « M3 » (sonde déportée) sont dans la partie 3 de ce fichier.
+Les cas marqués « M3 » (sonde externe) sont dans la partie 3 de ce fichier.
 """
 import copy
 import datetime as real_dt
@@ -82,7 +82,7 @@ class Monde:
                 if decalage:
                     st.values[decalage] = "0"
         self.temps = {}
-        # Entités de sonde déportée : nombre (0 à 99,9, pas 0,1), interrupteur ou liste de choix.
+        # Entités de sonde externe : nombre (0 à 99,9, pas 0,1), interrupteur ou liste de choix.
         for nom in self.zones:
             for tete in self.reg["ZONES"][nom]["tetes"]:
                 info = self.reg["SONDES_DEPORTEES"].get(tete)
@@ -271,7 +271,7 @@ print("3. régulateur complet, pièce mixte")
 
 
 def sans_sonde(brut):
-    """Tête consigne sans sonde déportée : elle règle sur sa propre mesure, la compensation s'applique."""
+    """Tête consigne sans sonde externe : elle règle sur sa propre mesure, la compensation s'applique."""
     del brut["pieces"]["bureau"]["tetes"][0]["sonde_deportee"]
 
 
@@ -381,7 +381,7 @@ r = m.passe(instant(19, 0), {"sejour": 21.0, "chambre": 21.0, "bureau": 18.0})
 check(r["zones"]["bureau"]["consigne_tete"] == {m.tete("bureau"): 20.0}, "simulation : consigne publiée")
 check(not [a for a in m.appels if a[1] in ("climate", "switch", "number")], "simulation : aucun appel climate / switch / number")
 
-# Relais fermé à la main : les têtes de la pièce de sécurité (séjour, vanne) s'ouvrent ; une pièce de sécurité en rôle consigne
+# Relais allumé à la main : les têtes de la pièce de sécurité (séjour, vanne) s'ouvrent ; une pièce de sécurité en rôle consigne
 # reçoit consigne_ouverture
 with open(os.path.join(DOSSIER_FICHES, "mixte_relais.yaml"), encoding="utf-8") as f:
     brut = yaml.safe_load(f)
@@ -398,7 +398,7 @@ check(m.consignes_envoyees(bureau, avant)[-1:] == [30.0], "relais fermé à la m
 # ------------------------------------------------------------
 # 4. Sonde déportée (M3)
 # ------------------------------------------------------------
-print("4. sonde déportée")
+print("4. sonde externe")
 SONDE = "number.test_tete_bureau_1_sonde"
 CHOIX_SWITCH = "switch.test_tete_bureau_1_sonde_externe"
 CHOIX_SELECT = "select.test_tete_bureau_1_choix_sonde"

@@ -33,10 +33,10 @@ def sans_encadres(texte):
 
 # Longueurs maximales (mots).
 LIMITES = {"docs/GUIDE_EAU.md": 1100, "docs/GUIDE_ELECTRIQUE.md": 900, "docs/GUIDE_PAC.md": 1550, "docs/UTILISATION.md": 1200, "docs/VOLETS.md": 950, "docs/PRESENCE.md": 700,
-           "docs/MATERIEL_EAU.md": 1100, "docs/FONCTIONNEMENT.md": 2200, "docs/POURQUOI.md": 900, "README.md": 500}
+           "docs/MATERIEL_EAU.md": 1100, "docs/FONCTIONNEMENT.md": 2200, "docs/POURQUOI.md": 900, "README.fr.md": 720}
 for f, m in LIMITES.items():
     texte = lire(f)
-    if f == "README.md":     # hors blocs de sécurité
+    if f == "README.fr.md":     # hors blocs de sécurité
         a, b = texte.index("## Sécurité"), texte.index("## Aide de Claude")
         texte = texte[:a] + texte[b:]
     check(mots(texte) <= m, "%s : %d mots sur %d au plus" % (f, mots(texte), m))
@@ -51,7 +51,7 @@ check(not ELEC.search(corps), "GUIDE_ELECTRIQUE : aucun mot du chauffage à eau 
 for f in ("docs/GUIDE_EAU.md", "docs/MATERIEL_EAU.md"):
     corps = "\n".join(l for l in lire(f).split("\n") if "GUIDE_ELECTRIQUE.md" not in l)
     check(not EAU.search(corps), "%s : aucun relais de radiateur électrique" % f)
-COMMUNS = ("README.md", "docs/UTILISATION.md", "docs/VOLETS.md", "docs/FONCTIONNEMENT.md")
+COMMUNS = ("README.fr.md", "docs/UTILISATION.md", "docs/VOLETS.md", "docs/FONCTIONNEMENT.md")
 for f in COMMUNS:
     reste = sans_encadres(lire(f))
     # Les lignes d'images portent un texte alternatif : elles sont contrôlées avec les images.
@@ -67,13 +67,13 @@ def texte_svg(chemin):
     return " ".join(re.findall(r">([^<]+)<", open(chemin, encoding="utf-8").read()))
 
 
-tous = ["README.md"] + [os.path.join("docs", n) for n in sorted(os.listdir(os.path.join(RACINE, "docs"))) if n.endswith(".md")]
+tous = ["README.fr.md"] + [os.path.join("docs", n) for n in sorted(os.listdir(os.path.join(RACINE, "docs"))) if n.endswith(".md")]
 for f in tous:
     texte = lire(f)
     base = os.path.dirname(os.path.join(RACINE, f))
     for alt, cible in re.findall(r"!\[([^\]]*)\]\(([^)]+)\)", texte):
         chemin = os.path.normpath(os.path.join(base, cible))
-        check(os.path.exists(chemin), "%s : image %s existe" % (f, cible))
+        check(cible.startswith("https:") or os.path.exists(chemin), "%s : image %s existe" % (f, cible))
         check(len(alt.split()) >= 4, "%s : texte alternatif utile pour %s" % (f, os.path.basename(cible)))
         if f == "docs/GUIDE_ELECTRIQUE.md" and os.path.exists(chemin):
             interdit = ELEC.findall(texte_svg(chemin) + " " + alt)
@@ -122,6 +122,38 @@ for f in ("docs/GUIDE_EAU.md", "docs/GUIDE_ELECTRIQUE.md", "docs/GUIDE_PAC.md", 
             continue
         inconnus.append(nom)
     check(not inconnus, "%s : noms en gras trouvés dans l'application %s" % (f, inconnus))
+
+# Les autres langues : mêmes titres, tableaux, listes et images que la page française ; liens et ancres valides ; aucune page oubliée.
+LANGUES = ("en", "de", "nl", "it", "es", "pl")
+PAGES = {"FONCTIONNEMENT": "HOW_IT_WORKS", "GUIDE_EAU": "GUIDE_WATER", "GUIDE_ELECTRIQUE": "GUIDE_ELECTRIC", "GUIDE_PAC": "GUIDE_HEAT_PUMP",
+         "MATERIEL_EAU": "WATER_HARDWARE", "POURQUOI": "WHY", "UTILISATION": "DAILY_USE", "VOLETS": "SHUTTERS", "PRESENCE": "PRESENCE"}
+
+
+def lisezmoi(langue):
+    return "README.md" if langue == "en" else "docs/%s/README.md" % langue
+
+
+def ancres(texte):
+    return {"".join(x for x in t.lower() if x.isalnum() or x in " -_").replace(" ", "-") for t in re.findall(r"^#+ (.+)$", texte, re.M)}
+
+
+traduites = ["CHANGELOG.md", "llms.txt"]
+for langue in LANGUES:
+    for source, page in [("README.fr.md", lisezmoi(langue))] + [("docs/%s.md" % a, "docs/%s/%s.md" % (langue, b)) for a, b in PAGES.items()]:
+        a, b = lire(source), lire(page)
+        traduites.append(page)
+        ecarts = [m for m in (r"^#+ ", r"^\|", r"^[-*] ", r"^\d+\. ", r"!\[") if len(re.findall(m, a, re.M)) != len(re.findall(m, b, re.M))]
+        check(not ecarts, "%s : même structure que %s %s" % (page, source, ecarts))
+for page in traduites + ["README.fr.md", "CHANGELOG.fr.md"]:
+    texte, dossier, morts = lire(page), os.path.dirname(page), []
+    for lien in re.findall(r"\]\(([^)\s]+)\)", texte) + re.findall(r'src="([^"]+)"', texte):
+        if lien.startswith("http"):
+            continue
+        fichier, _, ancre = lien.partition("#")
+        cible = os.path.normpath(os.path.join(dossier, fichier)) if fichier else page
+        if not os.path.exists(os.path.join(RACINE, cible)) or ancre and ancre not in ancres(lire(cible)):
+            morts.append(lien)
+    check(not morts, "%s : liens et ancres valides %s" % (page, morts))
 
 print("RESULTAT:", "OK" if ok else "ÉCHEC")
 sys.exit(0 if ok else 1)

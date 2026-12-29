@@ -1,0 +1,2775 @@
+{
+  "title": "Disgelo",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Benvenuto",
+        "description": "{schema}\nConfiguriamo il tuo riscaldamento. Ci vogliono circa 15 minuti.\n\n'<details><summary>'Facoltativo: da aggiungere se ce l'hai'</summary>'\n\n- Termometro esterno: misura il freddo reale a casa tua.\n- Tapparelle: la loro posizione cambia la quantità di sole che entra.\n- Finestre (larghezza, altezza, orientamento): servono a stimare quanto sole entra. Suggerimento: con il telefono rivolto verso il vetro, la bussola indica l'angolo.\n- Sensore di umidità: riconosce le docce e le notti.\n- Contatore del gas e prezzo del kWh (riscaldamento a gas): servono a calcolare il costo.\n- Sensore di nuvole o UV: aiuta a stimare il sole ricevuto.\n- Monitoraggio delle batterie: avvisa prima di un guasto.\n\n'</details>'{avertissement}{erreurs}",
+        "data": {
+          "observation": "Inizia in osservazione (consigliato)"
+        },
+        "data_description": {
+          "observation": "Non viene comandato nulla: verifichi i calcoli prima di affidare il riscaldamento all'integrazione."
+        }
+      },
+      "chaudiere": {
+        "title": "Caldaia",
+        "description": "{schema}\nIndica come parte la caldaia: tramite un relè, oppure da sola.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "commande": "Comando della caldaia",
+          "relais": "Relè della caldaia",
+          "marche": "Sensore di funzionamento (facoltativo)"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "commande": "«Un relè comanda la caldaia»: l'integrazione la accende. «La caldaia funziona da sola»: parte da sé.",
+          "relais": "L'interruttore che accende la caldaia. Esempio: Relè caldaia.",
+          "marche": "Facoltativo, se la caldaia parte da sola: un sensore che indica che sta scaldando."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Spegnimento di sicurezza del relè",
+            "description": "Il relè si spegne da solo se l'integrazione smette di inviargli comandi.",
+            "data": {
+              "minuterie": "Attiva lo spegnimento di sicurezza",
+              "minuterie_minutes": "Tempo prima dello spegnimento (minuti)"
+            },
+            "data_description": {
+              "minuterie": "Il relè si spegne da solo se Home Assistant non risponde più; il dispositivo viene riconosciuto automaticamente.",
+              "minuterie_minutes": "Tra 6 e 109 minuti; il comando viene rinnovato ogni 5 minuti. Esempio: 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Testine termostatiche",
+        "description": "{schema}\n{constat}\n\nQuesti valori arrivano dai tuoi dispositivi: confermali o cambiali.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "consigne_ouverture": "Temperatura di apertura (°C)",
+          "consigne_fermeture": "Temperatura di chiusura (°C)",
+          "decalage": "Correzione di temperatura delle testine (°C)"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "consigne_ouverture": "Temperatura inviata a una testina per aprirla del tutto. Esempio: 30.",
+          "consigne_fermeture": "Temperatura inviata a una testina per chiuderla. Esempio: 5.",
+          "decalage": "Numero di gradi da aggiungere alla temperatura misurata dalla testina; un numero negativo ne toglie. Lascia vuoto per mantenere l'impostazione attuale delle testine."
+        },
+        "sections": {
+          "avance": {
+            "name": "Avanzate",
+            "description": "Da cambiare solo se la proposta non va bene.",
+            "data": {
+              "confirmation": "Come sapere se una testina scalda",
+              "role": "Funzionamento delle testine"
+            },
+            "data_description": {
+              "confirmation": "La scelta normale: la testina indica da sola se scalda.",
+              "role": "Valvola: Disgelo apre o chiude la testina. Temperatura impostata: la testina riceve una temperatura e regola da sola la sua apertura."
+            }
+          }
+        }
+      },
+      "consignes": {
+        "title": "Temperature di partenza",
+        "description": "Scegli le temperature di partenza; poi potrai cambiarle nella pagina Programma.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "confort": "Comfort (°C)",
+          "eco": "Eco (°C)",
+          "absent": "Assente (°C)",
+          "hors_gel": "Antigelo (°C)"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "confort": "Temperatura da raggiungere quando ci sei. Esempio: 20.",
+          "eco": "Temperatura da raggiungere di notte o durante una breve assenza. Esempio: 17.",
+          "absent": "Temperatura da raggiungere quando la casa è vuota. Esempio: 14.",
+          "hors_gel": "Temperatura minima che protegge la casa. Esempio: 10."
+        }
+      },
+      "pieces_trouvees": {
+        "title": "Stanze trovate",
+        "description": "{schema}\nOgni area di Home Assistant che ha un termometro diventa una stanza del riscaldamento: togli la spunta a quelle da aggiungere più tardi.{incompletes}\n\n{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "pieces": "Stanze"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "pieces": "Esempio: Soggiorno, Camera."
+        }
+      },
+      "piece": {
+        "title": "Stanza {numero} di {total}",
+        "description": "Dai un nome alla stanza: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "nom": "Nome della stanza",
+          "zone_ha": "Area di Home Assistant",
+          "appareil_sonde": "Dispositivo del termometro",
+          "appareils_tetes": "Dispositivi delle testine termostatiche",
+          "relais": "Relè dei radiatori di questa stanza"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "nom": "Il nome mostrato nell'app. Esempio: Soggiorno.",
+          "zone_ha": "Il termometro e le testine di questa area di Home Assistant vengono trovati automaticamente.",
+          "appareil_sonde": "Facoltativo se hai scelto l'area di Home Assistant. Mai il dispositivo di una testina.",
+          "appareils_tetes": "Facoltativo se hai scelto l'area di Home Assistant. Un dispositivo appartiene a una sola stanza.",
+          "relais": "Un relè per radiatore: una stanza può averne più di uno, ma un relè appartiene a una sola stanza."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Finestre della stanza (per il sole)",
+            "description": "Il sole che entra scalda la stanza. Indica ogni finestra o vetrata: larghezza, altezza, orientamento, e la sua tapparella se c'è.",
+            "data": {
+              "fenetres": "Finestre"
+            },
+            "data_description": {
+              "fenetres": "Un pulsante Aggiungi per ogni finestra. Esempio: 120 × 140 cm, esposta a sud. Facoltativo: puoi aggiungerle più tardi."
+            }
+          },
+          "options_piece": {
+            "name": "Opzioni della stanza",
+            "description": "Impostazioni usate di rado, da cambiare solo se serve.",
+            "data": {
+              "douche": "Stanza con doccia",
+              "occupation_nuit": "Stanza occupata di notte",
+              "chaudiere_seule_limitee": "Stanza piccola: non accendere mai la caldaia solo per lei",
+              "ouverte_sur": "Questa stanza segue una stanza vicina più grande",
+              "tolerance_ouverte": "Differenza accettata (°C)"
+            },
+            "data_description": {
+              "douche": "Richiede un sensore di umidità e l'opzione «Umidità».",
+              "occupation_nuit": "Richiede un sensore di umidità e l'opzione «Umidità».",
+              "chaudiere_seule_limitee": "Viene riscaldata quando è già in funzione un'altra stanza, o poco prima.",
+              "ouverte_sur": "Da impostare nella stanza piccola: per una cucina aperta sul soggiorno, scegli il soggiorno. Da sola non accende la caldaia. «Nessuna»: stanza indipendente.",
+              "tolerance_ouverte": "Differenza di temperatura accettata rispetto alla stanza vicina più grande."
+            }
+          },
+          "avance_piece": {
+            "name": "Avanzate: scegli i sensori a mano",
+            "description": "Da usare solo se il rilevamento è sbagliato: queste scelte sostituiscono l'area di Home Assistant e i dispositivi.",
+            "data": {
+              "sonde": "Termometro della stanza",
+              "tetes": "Testine termostatiche",
+              "humidite": "Sensore di umidità (facoltativo)"
+            },
+            "data_description": {
+              "sonde": "Il termometro della stanza, mai quello di una testina.",
+              "tetes": "Le testine di questa stanza.",
+              "humidite": "Necessario per le opzioni doccia e occupazione notturna."
+            }
+          }
+        }
+      },
+      "zones_choix": {
+        "title": "Le tue zone di riscaldamento",
+        "description": "{schema}\nUna zona = stanze da riscaldare agli stessi orari.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "mode": "Come raggruppare le stanze?"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "mode": "Ogni zona ha la sua settimana nella griglia."
+        }
+      },
+      "zone": {
+        "title": "Le tue zone di riscaldamento",
+        "description": "{schema}\nUna zona = stanze da riscaldare agli stessi orari. Stanze senza zona: {restantes}.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "nom": "Nome della zona",
+          "pieces": "Stanze di questa zona"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "nom": "Es.: Zona giorno, Piano nord.",
+          "pieces": "Spunta le stanze da riscaldare agli stessi orari."
+        }
+      },
+      "options": {
+        "title": "Opzioni",
+        "description": "Tutto è facoltativo. Potrai attivare queste funzioni più tardi in Disgelo, pagina Impostazioni, pulsante Funzioni.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "humidite": "Umidità",
+          "volets": "Tapparelle",
+          "essais": "Prove durante l'assenza",
+          "piles": "Monitoraggio delle batterie",
+          "notifications": "Notifiche"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "humidite": "Riconosce le docce e le notti nelle stanze che hanno un sensore di umidità.",
+          "volets": "Tiene conto della posizione delle tapparelle per calcolare il sole ricevuto. La casella è già spuntata se una finestra ha una tapparella.",
+          "essais": "Permette brevi prove di riscaldamento quando la casa è vuota.",
+          "piles": "Controlla l'usura delle batterie dei tuoi termometri e degli altri dispositivi senza fili.",
+          "notifications": "Dove inviare gli avvisi. Esempio: l'app mobile."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gas",
+            "description": "Solo se segui i consumi di gas con l'integrazione GrDF Gazpar, da installare dal Marketplace di Home Assistant. Le letture arrivano 2 o 3 giorni dopo il consumo.",
+            "data": {
+              "gazpar": "Sensore di consumo del gas",
+              "prix_kwh": "Prezzo del kWh (€)",
+              "debut_journee_h": "Ora di inizio della giornata del gas (h)"
+            },
+            "data_description": {
+              "gazpar": "Il sensore dell'integrazione GrDF Gazpar. Lascia vuoto se non segui i consumi di gas.",
+              "prix_kwh": "Serve a calcolare il costo del gas, abbonamento escluso.",
+              "debut_journee_h": "L'ora in cui il tuo fornitore cambia giornata. Esempio: 6 per GRDF."
+            }
+          }
+        }
+      },
+      "constat": {
+        "title": "Cosa ha trovato l'integrazione",
+        "description": "{schema}\n{constat}\n\n«Pronto»: non devi fare nulla. «Da verificare»: l'integrazione funziona, ma un punto merita la tua attenzione. Tutto resta modificabile.",
+        "data": {
+          "revenir": "← Torna alla schermata precedente"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa."
+        }
+      },
+      "meteo": {
+        "title": "Meteo",
+        "description": "Il meteo serve a prevedere il freddo e il sole.\n\nFacoltativo. Un termometro all'esterno, all'ombra, misura il freddo reale di casa tua; altrimenti si usa il meteo, meno preciso. Consiglio: lato nord, al riparo dalla pioggia.{conseil}{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "previsions": "Previsioni meteo",
+          "nebulosite": "Previsione della nuvolosità (facoltativo)",
+          "sonde_exterieure": "Termometro esterno (facoltativo)"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "previsions": "Servono ad anticipare l'accensione quando arriva il freddo.",
+          "nebulosite": "Col cielo sereno il sole scalda le stanze e il riscaldamento parte più tardi. Scegli la fonte più vicina a casa tua. Senza di essa, Disgelo non conta sul sole.",
+          "sonde_exterieure": "Serve a misurare il freddo reale di casa tua."
+        },
+        "sections": {
+          "avance": {
+            "name": "Altri sensori meteo",
+            "description": "Solo se hai questi sensori.",
+            "data": {
+              "nuages": "Sensore di nuvole (facoltativo)",
+              "uv": "Sensore di raggi ultravioletti (facoltativo)"
+            },
+            "data_description": {
+              "nuages": "Misura la copertura nuvolosa, per stimare meglio il sole ricevuto.",
+              "uv": "Misura la radiazione del sole, per stimare meglio il sole ricevuto."
+            }
+          }
+        }
+      },
+      "zone_code": {
+        "title": "Codice calendario della zona",
+        "description": "{schema}\nIl codice calendario è l'inizio del titolo degli eventi del calendario. Es.: Z1 - Comfort.\n\nZona: {zone}{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "code": "Codice calendario"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "code": "Inizio del titolo degli eventi del calendario, es.: Z1 - Comfort."
+        }
+      },
+      "calendrier_choix": {
+        "title": "Calendario delle eccezioni",
+        "description": "{schema}\nLa settimana si imposta dopo l'installazione, nella griglia. Questo calendario contiene le tue eccezioni: vacanze, giorni festivi, ospiti.\n\n'<details><summary>'Come segnare un'eccezione?'</summary>'\n\n- {regle}\n- Modalità riconosciute: Comfort, Eco, Assente, Antigelo.\n- Vacanze: un evento Assente per tutta la durata.\n- Giorno festivo: un evento Comfort agli orari desiderati.\n- Indica l'ora in cui vuoi avere caldo, non l'ora di accensione.\n\n'</details>'",
+        "data": {
+          "mode": "La tua scelta",
+          "revenir": "← Torna alla schermata precedente"
+        },
+        "data_description": {
+          "mode": "Potrai cambiarla più tardi in Configura.",
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Il tuo calendario",
+        "description": "Scegli il calendario che il riscaldamento leggerà. Non vi verrà scritto nulla.",
+        "data": {
+          "calendrier": "Calendario",
+          "revenir": "← Torna alla schermata precedente"
+        },
+        "data_description": {
+          "calendrier": "Il tuo calendario resta com'è: non vi viene aggiunto né modificato nulla.",
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa."
+        }
+      },
+      "calendrier_creation": {
+        "title": "Nuovo calendario",
+        "description": "Verrà creato un calendario vuoto per le tue eccezioni.",
+        "data": {
+          "nom": "Nome del calendario",
+          "revenir": "← Torna alla schermata precedente"
+        },
+        "data_description": {
+          "nom": "Serve a ritrovarlo in Home Assistant. Es.: Riscaldamento.",
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa."
+        }
+      },
+      "memoire_trouvee": {
+        "title": "Memoria trovata",
+        "description": "{schema}\nDisgelo ha trovato la memoria di un'installazione precedente: ciò che aveva imparato della tua casa.\n\nUltimo salvataggio: {date}.\n\nStanze note: {pieces}.\n\nSe riparti da zero, viene messa in archivio: non si perde nulla.{reprise}{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "choix": "Cosa fare di questa memoria?"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "choix": "Puoi recuperarla senza rischi. Se riparti da zero, la memoria viene archiviata e il riscaldamento impara di nuovo."
+        }
+      },
+      "tete_sans_thermometre": {
+        "title": "Testina senza termometro",
+        "description": "{question}\n\nTestine: {tetes}.\n\nUn'area di Home Assistant senza termometro non diventa una stanza del riscaldamento: collega le sue testine alla stanza che scaldano, oppure ignorale.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "piece": "Stanza di queste testine"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "piece": "Esempio: le testine assegnate all'area «Soggiorno» di Home Assistant, senza termometro, forse scaldano il salotto."
+        }
+      },
+      "presentation": {
+        "title": "Cosa fa Disgelo",
+        "description": "{schema}\nTu dici quando vuoi avere caldo. Disgelo impara come ogni stanza si scalda e si raffredda, tiene conto del meteo, poi accende al momento giusto. Evita di scaldare prima del necessario, per il pianeta e per la bolletta.\n\n- **Anticipo.** Il riscaldamento parte prima quando fa molto freddo, più tardi quando il sole darà una mano. Si ferma prima della fine quando il calore già accumulato basta.\n- **Apprendimento.** Per ogni stanza, l'integrazione misura la velocità con cui si scalda, il tempo di reazione del riscaldamento, le perdite in base alla temperatura esterna e il sole ricevuto. Parte da valori medi, poi si affina nel corso delle settimane.\n- **Calendario.** Imposti la settimana di ogni zona (Comfort o Eco) in una griglia oraria, e le eccezioni, come le vacanze, in un calendario di Home Assistant.\n- **Tapparelle (facoltativo).** L'integrazione ne legge la posizione per sapere quanto sole entra. Può anche comandarle: apertura al mattino, chiusura la sera. Quando una stanza rischia di scaldarsi troppo, chiude le sue tapparelle prima dell'arrivo del sole, poi le riapre quando è passato.\n- **Controllo.** Ogni volta che si accende, il riscaldamento deve far salire la temperatura. Altrimenti Disgelo ferma il riscaldamento e ti avvisa.\n\nAll'inizio non viene comandato nulla: l'integrazione osserva e annota cosa avrebbe fatto. Attiverai la modalità reale più tardi, quando le sue decisioni ti sembreranno giuste.",
+        "data": {
+          "revenir": "← Torna alla schermata precedente"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa."
+        }
+      },
+      "besoins": {
+        "title": "Cosa vuoi",
+        "description": "{schema}\nDue domande per adattare le prossime schermate. Il comando delle tapparelle si può cambiare più tardi in Configura; per cambiare tipo di riscaldamento bisognerà reinstallare l'integrazione.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "type_chauffage": "Il tuo riscaldamento",
+          "volets_pilotes": "Apri e chiudi le tapparelle automaticamente"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "type_chauffage": "Da questa scelta dipende tutto l'anticipo del riscaldamento: falla con cura.",
+          "volets_pilotes": "Mattina, sera e, nei periodi caldi, protezione dal sole. Senza questa spunta, l'integrazione legge solo la posizione delle tapparelle, per calcolare quanto sole entra."
+        }
+      },
+      "prerequis": {
+        "title": "Cosa ti serve",
+        "description": "{schema}\n{prerequis}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa."
+        }
+      },
+      "donnees": {
+        "title": "Cosa ti verrà chiesto, e perché",
+        "description": "{schema}\n{donnees}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa."
+        }
+      },
+      "securite": {
+        "title": "Sicurezza: da leggere prima di continuare",
+        "description": "{schema}\n{securite}{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "securite_lue": "Ho letto queste indicazioni e mantengo i dispositivi di sicurezza del mio impianto"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "securite_lue": "Spunta per continuare."
+        }
+      },
+      "volets": {
+        "title": "Tapparelle",
+        "description": "{schema}\nL'integrazione apre le tapparelle scelte al mattino, le chiude la sera e quando il sole scalderebbe troppo. Finché «Modalità reale delle tapparelle» è spenta, annota solo cosa avrebbe fatto.\n{texte}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "actif": "Comanda le tapparelle",
+          "volets": "Tapparelle comandate",
+          "chambres": "Camere (si aprono più tardi)",
+          "heure_vie": "Apertura della zona giorno",
+          "heure_chambres": "Apertura delle camere",
+          "soir_avant_min": "Chiusura della sera: minuti prima del tramonto",
+          "periode": "Periodo",
+          "plafond_chaud": "Temperatura massima",
+          "ouverts_absence": "Aperte anche durante un'assenza",
+          "presence": "Sensore di presenza (facoltativo)"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "actif": "Spunta perché l'integrazione calcoli i movimenti delle tapparelle.",
+          "volets": "L'integrazione comanda solo queste tapparelle e non tocca le altre.",
+          "chambres": "Le tapparelle di queste stanze si aprono più tardi al mattino.",
+          "heure_vie": "Ora prima della quale una tapparella della zona giorno non si apre mai. Esempio: 07:30.",
+          "heure_chambres": "Ora prima della quale una tapparella di una camera non si apre mai. Esempio: 09:00.",
+          "soir_avant_min": "Chiusura una volta per sera, solo se nessuno è passato durante la giornata o se una zona è in modalità Assente. Esempio: 30. Un numero negativo chiude dopo il tramonto.",
+          "periode": "Automatico: per ogni stanza la previsione copre due giorni, e si chiudono solo le tapparelle che servono. Puoi anche imporre tu il periodo caldo o freddo.",
+          "plafond_chaud": "Temperatura da non superare in ogni stanza in estate. Se la previsione la supera, le tapparelle si chiudono prima dell'arrivo del sole. Almeno 2 °C sopra la temperatura Comfort. Esempio: 22,5 °C.",
+          "ouverts_absence": "Quando una zona è in modalità Assente, solo queste tapparelle continuano ad aprirsi e a chiudersi. Le altre restano chiuse.",
+          "presence": "Se ne scegli uno, la chiusura della sera avviene solo se nessuno è stato rilevato durante la giornata."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Funzioni da attivare",
+            "description": "Ogni funzione ha anche il suo interruttore nella pagina Tapparelle di Disgelo.",
+            "data": {
+              "matin": "Apertura del mattino",
+              "soir": "Chiusura della sera",
+              "solaire": "Protezione solare",
+              "humain": "Rispetta i tuoi movimenti a mano",
+              "absence": "Modalità assenza",
+              "presence": "Sensore di presenza",
+              "chaine_matin": "Apri tutte le tapparelle",
+              "chaine_soir": "Chiudi l'ultima tapparella"
+            },
+            "data_description": {
+              "matin": "Apre le tapparelle al mattino, dopo l'alba e mai prima dell'ora scelta.",
+              "soir": "Chiude le tapparelle una volta per sera, prima del tramonto, se nessuno è passato durante la giornata o se una zona è in modalità Assente.",
+              "solaire": "Chiude prima dell'arrivo del sole se la stanza rischia di scaldarsi troppo, poi riapre. Con il freddo, il sole entra sempre.",
+              "humain": "Non tocca una tapparella per 2 h dopo che l'hai mossa a mano. Senza questa funzione, l'integrazione può annullare il tuo movimento.",
+              "absence": "Quando una zona è in modalità Assente, solo le tapparelle con la spunta «Aperte anche durante un'assenza» continuano ad aprirsi e a chiudersi. Le altre restano chiuse.",
+              "presence": "Se il sensore di presenza ha rilevato qualcuno durante la giornata, la sera le tapparelle non si chiudono.",
+              "chaine_matin": "Al mattino, quando apri una tapparella a mano, si aprono anche le altre. Le camere non si muovono, a meno che tu non le abbia scelte. Imposta le tapparelle e gli orari qui sotto.",
+              "chaine_soir": "La sera, quando tutte le altre tapparelle sono chiuse, si chiude anche l'ultima. Scegli le tapparelle e gli orari nella sezione qui sotto."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Apri tutte le tapparelle, regola 1",
+            "description": "Quando apri una delle tapparelle che attivano la regola, si aprono le tapparelle da aprire.",
+            "data": {
+              "declencheurs": "Tapparelle che attivano la regola",
+              "cibles": "Tapparelle da aprire",
+              "debut": "Ora di inizio",
+              "fin": "Ora di fine",
+              "jours": "Giorni"
+            },
+            "data_description": {
+              "declencheurs": "Quando ne apri una a mano, la regola si applica.",
+              "cibles": "Queste tapparelle si aprono, a meno che tu non le abbia toccate nelle ultime 2 ore.",
+              "debut": "La regola si applica solo a partire da quest'ora. Esempio: 07:00.",
+              "fin": "La regola non si applica più a partire da quest'ora. Esempio: 10:00.",
+              "jours": "Nessun giorno spuntato: tutti i giorni. Esempio: dal lunedì al venerdì."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Apri tutte le tapparelle, regola 2",
+            "description": "Quando apri una delle tapparelle che attivano la regola, si aprono le tapparelle da aprire.",
+            "data": {
+              "declencheurs": "Tapparelle che attivano la regola",
+              "cibles": "Tapparelle da aprire",
+              "debut": "Ora di inizio",
+              "fin": "Ora di fine",
+              "jours": "Giorni"
+            },
+            "data_description": {
+              "declencheurs": "Quando ne apri una a mano, la regola si applica.",
+              "cibles": "Queste tapparelle si aprono, a meno che tu non le abbia toccate nelle ultime 2 ore.",
+              "debut": "La regola si applica solo a partire da quest'ora. Esempio: 07:00.",
+              "fin": "La regola non si applica più a partire da quest'ora. Esempio: 10:00.",
+              "jours": "Nessun giorno spuntato: tutti i giorni. Esempio: dal lunedì al venerdì."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Apri tutte le tapparelle, regola 3",
+            "description": "Quando apri una delle tapparelle che attivano la regola, si aprono le tapparelle da aprire.",
+            "data": {
+              "declencheurs": "Tapparelle che attivano la regola",
+              "cibles": "Tapparelle da aprire",
+              "debut": "Ora di inizio",
+              "fin": "Ora di fine",
+              "jours": "Giorni"
+            },
+            "data_description": {
+              "declencheurs": "Quando ne apri una a mano, la regola si applica.",
+              "cibles": "Queste tapparelle si aprono, a meno che tu non le abbia toccate nelle ultime 2 ore.",
+              "debut": "La regola si applica solo a partire da quest'ora. Esempio: 07:00.",
+              "fin": "La regola non si applica più a partire da quest'ora. Esempio: 10:00.",
+              "jours": "Nessun giorno spuntato: tutti i giorni. Esempio: dal lunedì al venerdì."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Apri tutte le tapparelle, regola 4",
+            "description": "Quando apri una delle tapparelle che attivano la regola, si aprono le tapparelle da aprire.",
+            "data": {
+              "declencheurs": "Tapparelle che attivano la regola",
+              "cibles": "Tapparelle da aprire",
+              "debut": "Ora di inizio",
+              "fin": "Ora di fine",
+              "jours": "Giorni"
+            },
+            "data_description": {
+              "declencheurs": "Quando ne apri una a mano, la regola si applica.",
+              "cibles": "Queste tapparelle si aprono, a meno che tu non le abbia toccate nelle ultime 2 ore.",
+              "debut": "La regola si applica solo a partire da quest'ora. Esempio: 07:00.",
+              "fin": "La regola non si applica più a partire da quest'ora. Esempio: 10:00.",
+              "jours": "Nessun giorno spuntato: tutti i giorni. Esempio: dal lunedì al venerdì."
+            }
+          },
+          "chaine_soir": {
+            "name": "Chiudi l'ultima tapparella",
+            "description": "Quando hai chiuso tutte le tapparelle monitorate, l'ultima si chiude se è rimasta aperta.",
+            "data": {
+              "surveilles": "Tapparelle monitorate",
+              "dernier": "Tapparella da chiudere per ultima",
+              "debut": "Inizio della fascia serale",
+              "fin": "Fine della fascia serale",
+              "verif_debut": "Inizio dei controlli",
+              "verif_fin": "Fine dei controlli",
+              "verif_pas_min": "Minuti tra due controlli"
+            },
+            "data_description": {
+              "surveilles": "Quando hai chiuso tutte queste tapparelle, si chiude anche l'ultima.",
+              "dernier": "Questa tapparella si chiude quando tutte le tapparelle monitorate sono chiuse.",
+              "debut": "La regola si applica quando chiudi una tapparella a partire da quest'ora. Esempio: 19:00.",
+              "fin": "Fine della regola. L'ora può essere dopo la mezzanotte. Esempio: 05:00.",
+              "verif_debut": "Da quest'ora l'integrazione controlla di nuovo che tutte le tapparelle monitorate siano chiuse, nel caso una non abbia trasmesso bene la sua posizione. Esempio: 21:00.",
+              "verif_fin": "Fine dei controlli. L'ora può essere dopo la mezzanotte. Esempio: 01:00.",
+              "verif_pas_min": "Esempio: 30 per controllare ogni 30 minuti. 0: nessun controllo."
+            }
+          }
+        }
+      },
+      "piece_electrique": {
+        "title": "Stanza {numero} di {total}",
+        "description": "Dai un nome alla stanza: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "nom": "Nome della stanza",
+          "zone_ha": "Area di Home Assistant",
+          "appareil_sonde": "Dispositivo del termometro",
+          "relais": "Relè dei radiatori di questa stanza"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "nom": "Il nome mostrato nell'app. Esempio: Soggiorno.",
+          "zone_ha": "Il suo termometro viene trovato automaticamente.",
+          "appareil_sonde": "Facoltativo se hai scelto l'area di Home Assistant.",
+          "relais": "Un relè per radiatore: una stanza può averne più di uno, ma un relè appartiene a una sola stanza."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Finestre della stanza (per il sole)",
+            "description": "Il sole che entra scalda la stanza. Indica ogni finestra o vetrata: larghezza, altezza, orientamento, e la sua tapparella se c'è.",
+            "data": {
+              "fenetres": "Finestre"
+            },
+            "data_description": {
+              "fenetres": "Un pulsante Aggiungi per ogni finestra. Esempio: 120 × 140 cm, esposta a sud. Facoltativo: puoi aggiungerle più tardi."
+            }
+          },
+          "options_piece": {
+            "name": "Opzioni della stanza",
+            "description": "Impostazioni usate di rado, da cambiare solo se serve.",
+            "data": {
+              "douche": "Stanza con doccia",
+              "occupation_nuit": "Stanza occupata di notte",
+              "ouverte_sur": "Questa stanza segue una stanza vicina più grande",
+              "tolerance_ouverte": "Differenza accettata (°C)"
+            },
+            "data_description": {
+              "douche": "Richiede un sensore di umidità e l'opzione «Umidità».",
+              "occupation_nuit": "Richiede un sensore di umidità e l'opzione «Umidità».",
+              "ouverte_sur": "Da impostare nella stanza piccola: per una cucina aperta sul soggiorno, scegli il soggiorno. Non viene mai riscaldata da sola. «Nessuna»: stanza indipendente.",
+              "tolerance_ouverte": "Differenza di temperatura accettata rispetto alla stanza vicina più grande."
+            }
+          },
+          "avance_piece": {
+            "name": "Avanzate: scegli i sensori a mano",
+            "description": "Da usare solo se il rilevamento è sbagliato: queste scelte sostituiscono l'area di Home Assistant e i dispositivi.",
+            "data": {
+              "sonde": "Termometro della stanza",
+              "humidite": "Sensore di umidità (facoltativo)"
+            },
+            "data_description": {
+              "sonde": "Il termometro della stanza.",
+              "humidite": "Necessario per le opzioni doccia e occupazione notturna."
+            }
+          }
+        }
+      },
+      "piece_pac": {
+        "title": "Stanza {numero} di {total}",
+        "description": "Dai un nome alla stanza: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "nom": "Nome della stanza",
+          "zone_ha": "Area di Home Assistant",
+          "appareil_sonde": "Dispositivo del termometro",
+          "unites": "Unità di questa stanza",
+          "contacts": "Contatti delle finestre (facoltativo)"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "nom": "Il nome mostrato nell'app. Esempio: Soggiorno.",
+          "zone_ha": "Il suo termometro viene trovato automaticamente.",
+          "appareil_sonde": "Facoltativo se hai scelto l'area di Home Assistant.",
+          "unites": "Le unità a parete o a pavimento di questa stanza. Un'unità appartiene a una sola stanza.",
+          "contacts": "L'unità si ferma 2 minuti dopo l'apertura di una finestra, e riparte quando tutto è richiuso."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Finestre della stanza (per il sole)",
+            "description": "Il sole che entra scalda la stanza. Indica ogni finestra o vetrata: larghezza, altezza, orientamento, e la sua tapparella se c'è.",
+            "data": {
+              "fenetres": "Finestre"
+            },
+            "data_description": {
+              "fenetres": "Un pulsante Aggiungi per ogni finestra. Esempio: 120 × 140 cm, esposta a sud. Facoltativo: puoi aggiungerle più tardi."
+            }
+          },
+          "options_piece": {
+            "name": "Opzioni della stanza",
+            "description": "Impostazioni usate di rado, da cambiare solo se serve.",
+            "data": {
+              "douche": "Stanza con doccia",
+              "occupation_nuit": "Stanza occupata di notte",
+              "ouverte_sur": "Questa stanza segue una stanza vicina più grande",
+              "tolerance_ouverte": "Differenza accettata (°C)"
+            },
+            "data_description": {
+              "douche": "Richiede un sensore di umidità e l'opzione «Umidità».",
+              "occupation_nuit": "Richiede un sensore di umidità e l'opzione «Umidità».",
+              "ouverte_sur": "Da impostare nella stanza piccola: per una cucina aperta sul soggiorno, scegli il soggiorno. Non viene mai riscaldata da sola. «Nessuna»: stanza indipendente.",
+              "tolerance_ouverte": "Differenza di temperatura accettata rispetto alla stanza vicina più grande."
+            }
+          },
+          "avance_piece": {
+            "name": "Avanzate: scegli i sensori a mano",
+            "description": "Da usare solo se il rilevamento è sbagliato: queste scelte sostituiscono l'area di Home Assistant e i dispositivi.",
+            "data": {
+              "sonde": "Termometro della stanza",
+              "humidite": "Sensore di umidità (facoltativo)"
+            },
+            "data_description": {
+              "sonde": "Il termometro della stanza.",
+              "humidite": "Necessario per le opzioni doccia e occupazione notturna."
+            }
+          }
+        }
+      },
+      "pac_groupes": {
+        "title": "Unità esterna",
+        "description": "{schema}\nTutte le tue unità interne sono collegate alla stessa unità esterna? Lascia la casella senza spunta.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "plusieurs_groupes": "Ho più unità esterne"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "plusieurs_groupes": "Le unità interne collegate alla stessa unità esterna scaldano o raffrescano insieme: Disgelo deve sapere quali vanno insieme."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Unità interne di ogni unità esterna",
+        "description": "{schema}\nLe unità interne che non indichi qui sono collegate alla prima unità esterna.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "groupe_2": "Unità interne della seconda unità esterna",
+          "groupe_3": "Unità interne della terza unità esterna",
+          "groupe_4": "Unità interne della quarta unità esterna"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "groupe_2": "Segui i tubi, oppure chiedi al tuo installatore.",
+          "groupe_3": "Lascia vuoto se ne hai solo due.",
+          "groupe_4": "Lascia vuoto se non ne hai."
+        }
+      }
+    },
+    "error": {
+      "champ_invalide": "Correggi il valore indicato in alto nel modulo.",
+      "code_invalide": "Questo codice calendario non va bene: solo maiuscole, cifre e _, al massimo 20 caratteri.",
+      "code_en_double": "Questo codice calendario è già usato da un'altra zona: scegline un altro.",
+      "zone_sans_piece": "Spunta almeno una stanza.",
+      "liste_invalide": "Inserisci numeri separati da virgole.",
+      "sonde_introuvable": "Nessun termometro trovato: scegli un'area di Home Assistant o il dispositivo di un termometro.",
+      "sonde_est_une_tete": "Questo dispositivo è una testina: scegli un vero termometro.",
+      "tetes_introuvables": "Nessuna testina trovata: scegli un'area di Home Assistant o i dispositivi delle testine.",
+      "fenetre_invalide": "Una finestra è incompleta: orientamento (o angolo da 0 a 360), larghezza e altezza (da 10 a 1000 cm).",
+      "nom_manquant": "Indica un nome.",
+      "calendrier_introuvable": "Questo calendario non è stato trovato.",
+      "nom_vide": "Inserisci un nome.",
+      "creation_impossible": "Non è stato possibile creare il calendario. Verifica che l'integrazione «Calendario locale» sia disponibile.",
+      "archivage_impossible": "Non è stato possibile archiviare la vecchia memoria: non è stata rimossa. Scegli «Recuperarla» oppure riprova.",
+      "securite_non_cochee": "Spunta la casella per continuare.",
+      "relais_manquants": "Scegli almeno un relè: uno per ogni radiatore della stanza.",
+      "relais_deja_utilise": "Uno di questi relè è già usato da un'altra stanza: un relè appartiene a una sola stanza.",
+      "volets_plafond_trop_bas": "La temperatura massima deve essere di almeno {minimum} °C: 2 °C sopra la temperatura Comfort.",
+      "volets_aucun_choisi": "Scegli almeno una tapparella, oppure togli la spunta a «Comanda le tapparelle».",
+      "nom_reserve": "Questo nome è riservato al programma della settimana: scegline un altro.",
+      "volets_chaine_incomplete": "Una regola di apertura del mattino ha tapparelle che la attivano ma nessuna da aprire, o il contrario.",
+      "volets_chaine_soir_incomplete": "«Chiudi l'ultima tapparella» richiede delle tapparelle monitorate e una tapparella da chiudere per ultima.",
+      "volets_chaine_dernier_surveille": "La tapparella da chiudere per ultima non può essere tra quelle monitorate.",
+      "unite_deux_groupes": "Un'unità interna è indicata per due unità esterne: può essere collegata a una sola.",
+      "unites_manquantes": "Scegli almeno un'unità di questa stanza.",
+      "unite_deja_utilisee": "Una di queste unità è già usata da un'altra stanza: un'unità appartiene a una sola stanza.",
+      "unite_sans_chauffage": "Uno di questi dispositivi non offre il riscaldamento in Home Assistant: scegli un'unità che può scaldare."
+    },
+    "abort": {
+      "already_configured": "L'integrazione è già configurata."
+    },
+    "create_entry": {
+      "default": "{schema}\nL'integrazione è installata. Ultimo passaggio: apri «Disgelo» nella barra laterale, pagina Programma. Verifica la settimana proposta per ogni zona, poi premi Salva. Per un'eccezione, aggiungi un evento più in basso, nella stessa pagina Programma."
+    }
+  },
+  "config_subentries": {
+    "piece": {
+      "step": {
+        "user": {
+          "title": "Aggiungi una stanza",
+          "description": "{schema}\nScegli un'area già riconosciuta da Home Assistant, oppure scrivila tu.{erreurs}",
+          "data": {
+            "choix": "Stanza da aggiungere"
+          },
+          "data_description": {
+            "choix": "Le stanze proposte hanno già un termometro."
+          }
+        },
+        "piece": {
+          "title": "Stanza",
+          "description": "Dai un nome alla stanza: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Nome della stanza",
+            "zone_ha": "Area di Home Assistant",
+            "appareil_sonde": "Dispositivo del termometro",
+            "appareils_tetes": "Dispositivi delle testine termostatiche",
+            "zone": "Zona di programmazione",
+            "relais": "Relè dei radiatori di questa stanza"
+          },
+          "data_description": {
+            "nom": "Il nome mostrato nell'app. Esempio: Soggiorno.",
+            "zone_ha": "Il termometro e le testine di questa area di Home Assistant vengono trovati automaticamente.",
+            "appareil_sonde": "Facoltativo se hai scelto l'area di Home Assistant. Mai il dispositivo di una testina.",
+            "appareils_tetes": "Facoltativo se hai scelto l'area di Home Assistant. Un dispositivo appartiene a una sola stanza.",
+            "zone": "La zona del calendario che comanda questa stanza. Esempio: Giorno.",
+            "relais": "Un relè per radiatore: una stanza può averne più di uno, ma un relè appartiene a una sola stanza."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Finestre della stanza (per il sole)",
+              "description": "Il sole che entra scalda la stanza. Indica ogni finestra o vetrata: larghezza, altezza, orientamento, e la sua tapparella se c'è.",
+              "data": {
+                "fenetres": "Finestre"
+              },
+              "data_description": {
+                "fenetres": "Un pulsante Aggiungi per ogni finestra. Esempio: 120 × 140 cm, esposta a sud. Facoltativo: puoi aggiungerle più tardi."
+              }
+            },
+            "options_piece": {
+              "name": "Opzioni della stanza",
+              "description": "Impostazioni usate di rado, da cambiare solo se serve.",
+              "data": {
+                "douche": "Stanza con doccia",
+                "occupation_nuit": "Stanza occupata di notte",
+                "chaudiere_seule_limitee": "Stanza piccola: non accendere mai la caldaia solo per lei",
+                "ouverte_sur": "Questa stanza segue una stanza vicina più grande",
+                "tolerance_ouverte": "Differenza accettata (°C)"
+              },
+              "data_description": {
+                "douche": "Richiede un sensore di umidità e l'opzione «Umidità».",
+                "occupation_nuit": "Richiede un sensore di umidità e l'opzione «Umidità».",
+                "chaudiere_seule_limitee": "Viene riscaldata quando è già in funzione un'altra stanza, o poco prima.",
+                "ouverte_sur": "Da impostare nella stanza piccola: per una cucina aperta sul soggiorno, scegli il soggiorno. Da sola non accende la caldaia. «Nessuna»: stanza indipendente.",
+                "tolerance_ouverte": "Differenza di temperatura accettata rispetto alla stanza vicina più grande."
+              }
+            },
+            "avance_piece": {
+              "name": "Avanzate: scegli i sensori a mano",
+              "description": "Da usare solo se il rilevamento è sbagliato: queste scelte sostituiscono l'area di Home Assistant e i dispositivi.",
+              "data": {
+                "sonde": "Termometro della stanza",
+                "tetes": "Testine termostatiche",
+                "humidite": "Sensore di umidità (facoltativo)"
+              },
+              "data_description": {
+                "sonde": "Il termometro della stanza, mai quello di una testina.",
+                "tetes": "Le testine di questa stanza.",
+                "humidite": "Necessario per le opzioni doccia e occupazione notturna."
+              }
+            }
+          }
+        },
+        "tete": {
+          "title": "Testina {numero} di {total}",
+          "description": "{schema}\nI sensori di batteria e di segnale vengono trovati automaticamente. Apri «Avanzate» solo per correggere il rilevamento.{erreurs}",
+          "data": {
+            "nom": "Nome della testina"
+          },
+          "data_description": {
+            "nom": "Il nome mostrato nell'app. Esempio: Camera."
+          },
+          "sections": {
+            "avance": {
+              "name": "Avanzate",
+              "description": "Da cambiare solo se il rilevamento è sbagliato.",
+              "data": {
+                "choix_externe": "Opzione «sonda esterna»",
+                "choix_interne": "Opzione «sonda interna»",
+                "sonde_deportee": "Temperatura inviata alla testina",
+                "sonde_deportee_choix": "Scelta della sonda",
+                "decalage_entite": "Correzione di temperatura della testina"
+              },
+              "data_description": {
+                "choix_externe": "L'opzione dell'elenco del dispositivo che attiva la sonda esterna.",
+                "choix_interne": "L'opzione che restituisce alla testina la sua sonda interna.",
+                "sonde_deportee": "Serve a inviare alla testina la temperatura misurata nella stanza.",
+                "sonde_deportee_choix": "L'interruttore o l'elenco che attiva la sonda esterna della testina.",
+                "decalage_entite": "L'impostazione di correzione di temperatura della testina, se esiste."
+              }
+            }
+          }
+        },
+        "fenetres": {
+          "title": "Finestre di {piece}",
+          "description": "{schema}\nLascia vuota la superficie per saltare. Togli la spunta a «Aggiungi un'altra finestra» per terminare.{erreurs}",
+          "data": {
+            "surface": "Superficie della finestra (m²)",
+            "orientation": "Orientamento",
+            "volet": "Tapparella (facoltativo)",
+            "autre": "Aggiungi un'altra finestra"
+          },
+          "data_description": {
+            "surface": "In m². Esempio: 1,5. Lascia vuoto per saltare.",
+            "orientation": "La direzione verso cui è rivolto il vetro. Esempio: Sud.",
+            "volet": "Facoltativo: serve a tenere conto della tapparella chiusa.",
+            "autre": "Spunta per descrivere un'altra finestra di questa stanza."
+          }
+        },
+        "constat": {
+          "title": "Cosa ha trovato l'integrazione",
+          "description": "{schema}\n{constat}\n\n«Pronto»: non devi fare nulla. «Da verificare»: l'integrazione funziona, ma un punto merita la tua attenzione. Tutto resta modificabile."
+        },
+        "piece_electrique": {
+          "title": "Stanza",
+          "description": "Dai un nome alla stanza: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Nome della stanza",
+            "zone_ha": "Area di Home Assistant",
+            "appareil_sonde": "Dispositivo del termometro",
+            "zone": "Zona di programmazione",
+            "relais": "Relè dei radiatori di questa stanza"
+          },
+          "data_description": {
+            "nom": "Il nome mostrato nell'app. Esempio: Soggiorno.",
+            "zone_ha": "Il suo termometro viene trovato automaticamente.",
+            "appareil_sonde": "Facoltativo se hai scelto l'area di Home Assistant.",
+            "zone": "La zona del calendario che comanda questa stanza. Esempio: Giorno.",
+            "relais": "Un relè per radiatore: una stanza può averne più di uno, ma un relè appartiene a una sola stanza."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Finestre della stanza (per il sole)",
+              "description": "Il sole che entra scalda la stanza. Indica ogni finestra o vetrata: larghezza, altezza, orientamento, e la sua tapparella se c'è.",
+              "data": {
+                "fenetres": "Finestre"
+              },
+              "data_description": {
+                "fenetres": "Un pulsante Aggiungi per ogni finestra. Esempio: 120 × 140 cm, esposta a sud. Facoltativo: puoi aggiungerle più tardi."
+              }
+            },
+            "options_piece": {
+              "name": "Opzioni della stanza",
+              "description": "Impostazioni usate di rado, da cambiare solo se serve.",
+              "data": {
+                "douche": "Stanza con doccia",
+                "occupation_nuit": "Stanza occupata di notte",
+                "ouverte_sur": "Questa stanza segue una stanza vicina più grande",
+                "tolerance_ouverte": "Differenza accettata (°C)"
+              },
+              "data_description": {
+                "douche": "Richiede un sensore di umidità e l'opzione «Umidità».",
+                "occupation_nuit": "Richiede un sensore di umidità e l'opzione «Umidità».",
+                "ouverte_sur": "Da impostare nella stanza piccola: per una cucina aperta sul soggiorno, scegli il soggiorno. Non viene mai riscaldata da sola. «Nessuna»: stanza indipendente.",
+                "tolerance_ouverte": "Differenza di temperatura accettata rispetto alla stanza vicina più grande."
+              }
+            },
+            "avance_piece": {
+              "name": "Avanzate: scegli i sensori a mano",
+              "description": "Da usare solo se il rilevamento è sbagliato: queste scelte sostituiscono l'area di Home Assistant e i dispositivi.",
+              "data": {
+                "sonde": "Termometro della stanza",
+                "humidite": "Sensore di umidità (facoltativo)"
+              },
+              "data_description": {
+                "sonde": "Il termometro della stanza.",
+                "humidite": "Necessario per le opzioni doccia e occupazione notturna."
+              }
+            }
+          }
+        },
+        "piece_pac": {
+          "title": "Stanza",
+          "description": "Dai un nome alla stanza: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Nome della stanza",
+            "zone_ha": "Area di Home Assistant",
+            "appareil_sonde": "Dispositivo del termometro",
+            "zone": "Zona di programmazione",
+            "unites": "Unità di questa stanza",
+            "contacts": "Contatti delle finestre (facoltativo)"
+          },
+          "data_description": {
+            "nom": "Il nome mostrato nell'app. Esempio: Soggiorno.",
+            "zone_ha": "Il suo termometro viene trovato automaticamente.",
+            "appareil_sonde": "Facoltativo se hai scelto l'area di Home Assistant.",
+            "zone": "La zona del calendario che comanda questa stanza. Esempio: Giorno.",
+            "unites": "Le unità a parete o a pavimento di questa stanza. Un'unità appartiene a una sola stanza.",
+            "contacts": "L'unità si ferma 2 minuti dopo l'apertura di una finestra, e riparte quando tutto è richiuso."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Finestre della stanza (per il sole)",
+              "description": "Il sole che entra scalda la stanza. Indica ogni finestra o vetrata: larghezza, altezza, orientamento, e la sua tapparella se c'è.",
+              "data": {
+                "fenetres": "Finestre"
+              },
+              "data_description": {
+                "fenetres": "Un pulsante Aggiungi per ogni finestra. Esempio: 120 × 140 cm, esposta a sud. Facoltativo: puoi aggiungerle più tardi."
+              }
+            },
+            "options_piece": {
+              "name": "Opzioni della stanza",
+              "description": "Impostazioni usate di rado, da cambiare solo se serve.",
+              "data": {
+                "douche": "Stanza con doccia",
+                "occupation_nuit": "Stanza occupata di notte",
+                "ouverte_sur": "Questa stanza segue una stanza vicina più grande",
+                "tolerance_ouverte": "Differenza accettata (°C)"
+              },
+              "data_description": {
+                "douche": "Richiede un sensore di umidità e l'opzione «Umidità».",
+                "occupation_nuit": "Richiede un sensore di umidità e l'opzione «Umidità».",
+                "ouverte_sur": "Da impostare nella stanza piccola: per una cucina aperta sul soggiorno, scegli il soggiorno. Non viene mai riscaldata da sola. «Nessuna»: stanza indipendente.",
+                "tolerance_ouverte": "Differenza di temperatura accettata rispetto alla stanza vicina più grande."
+              }
+            },
+            "avance_piece": {
+              "name": "Avanzate: scegli i sensori a mano",
+              "description": "Da usare solo se il rilevamento è sbagliato: queste scelte sostituiscono l'area di Home Assistant e i dispositivi.",
+              "data": {
+                "sonde": "Termometro della stanza",
+                "humidite": "Sensore di umidità (facoltativo)"
+              },
+              "data_description": {
+                "sonde": "Il termometro della stanza.",
+                "humidite": "Necessario per le opzioni doccia e occupazione notturna."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Correggi il valore indicato in alto nel modulo.",
+        "liste_invalide": "Inserisci numeri separati da virgole.",
+        "sonde_introuvable": "Nessun termometro trovato: scegli un'area di Home Assistant o il dispositivo di un termometro.",
+        "sonde_est_une_tete": "Questo dispositivo è una testina: scegli un vero termometro.",
+        "tetes_introuvables": "Nessuna testina trovata: scegli un'area di Home Assistant o i dispositivi delle testine.",
+        "fenetre_invalide": "Una finestra è incompleta: orientamento (o angolo da 0 a 360), larghezza e altezza (da 10 a 1000 cm).",
+        "relais_manquants": "Scegli almeno un relè: uno per ogni radiatore della stanza.",
+        "relais_deja_utilise": "Uno di questi relè è già usato da un'altra stanza: un relè appartiene a una sola stanza.",
+        "unites_manquantes": "Scegli almeno un'unità di questa stanza.",
+        "unite_deja_utilisee": "Una di queste unità è già usata da un'altra stanza: un'unità appartiene a una sola stanza.",
+        "unite_sans_chauffage": "Uno di questi dispositivi non offre il riscaldamento in Home Assistant: scegli un'unità che può scaldare."
+      },
+      "initiate_flow": {
+        "user": "Aggiungi una stanza",
+        "reconfigure": "Riconfigura"
+      },
+      "entry_type": "Stanza"
+    },
+    "zone": {
+      "step": {
+        "zone": {
+          "title": "Zona di riscaldamento",
+          "description": "{schema}\nUna zona = stanze da riscaldare agli stessi orari.{avertissement}\n\nTitoli del calendario: {titres}{erreurs}",
+          "data": {
+            "nom": "Nome della zona",
+            "code": "Codice calendario",
+            "pieces": "Stanze di questa zona"
+          },
+          "data_description": {
+            "nom": "Es.: Zona giorno, Piano nord.",
+            "code": "Inizio del titolo degli eventi del calendario, es.: Z1 - Comfort. Lascia vuoto: si usano le iniziali del nome.",
+            "pieces": "Spuntare una stanza di un'altra zona la toglie automaticamente da quella."
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Correggi il valore indicato in alto nel modulo.",
+        "code_invalide": "Questo codice calendario non va bene: solo maiuscole, cifre e _, al massimo 20 caratteri.",
+        "code_en_double": "Questo codice calendario è già usato da un'altra zona: scegline un altro.",
+        "zone_sans_piece": "Spunta almeno una stanza."
+      },
+      "abort": {
+        "zone_modifiee": "{message}"
+      },
+      "initiate_flow": {
+        "user": "Aggiungi una zona",
+        "reconfigure": "Riconfigura"
+      },
+      "entry_type": "Zona"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Disgelo",
+        "description": "Cosa vuoi impostare?",
+        "menu_options": {
+          "constat": "Cosa ha trovato l'integrazione",
+          "chaudiere": "Caldaia",
+          "tetes": "Testine termostatiche",
+          "meteo": "Meteo e termometro esterno",
+          "calendrier": "Calendario da leggere",
+          "options": "Opzioni e notifiche",
+          "avance": "Impostazioni avanzate",
+          "mode": "Modalità di funzionamento",
+          "mise_en_service": "Messa in servizio",
+          "memoire": "Memoria appresa",
+          "importer_fiche": "Importa una configurazione (avanzato)",
+          "essai_tetes": "Prova delle testine",
+          "volets": "Tapparelle",
+          "essai_radiateurs": "Prova dei radiatori",
+          "pac_groupes": "Unità esterne",
+          "essai_pac": "Prova delle unità",
+          "presence": "Presenza",
+          "delestage": "Gestione dei carichi"
+        }
+      },
+      "chaudiere": {
+        "title": "Caldaia",
+        "description": "{schema}\nScegli come viene comandata la caldaia.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "commande": "Comando della caldaia",
+          "relais": "Relè della caldaia",
+          "marche": "Sensore di funzionamento (facoltativo)",
+          "piece_securite": "Stanza di riferimento della sicurezza"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "commande": "«Un relè comanda la caldaia»: l'integrazione la accende. «La caldaia funziona da sola»: parte da sé.",
+          "relais": "L'interruttore che accende la caldaia. Esempio: Relè caldaia.",
+          "marche": "Facoltativo, se la caldaia parte da sola: un sensore che indica che sta scaldando.",
+          "piece_securite": "Stanza le cui testine si aprono se accendi il relè a mano, perché l'acqua possa circolare. «Automatica»: il soggiorno o il salotto, altrimenti la stanza con più vetri, altrimenti la prima."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Spegnimento di sicurezza del relè",
+            "description": "Il relè si spegne da solo se l'integrazione smette di inviargli comandi.",
+            "data": {
+              "minuterie": "Attiva lo spegnimento di sicurezza",
+              "minuterie_minutes": "Tempo prima dello spegnimento (minuti)"
+            },
+            "data_description": {
+              "minuterie": "Il relè si spegne da solo se Home Assistant non risponde più; il dispositivo viene riconosciuto automaticamente.",
+              "minuterie_minutes": "Tra 6 e 109 minuti; il comando viene rinnovato ogni 5 minuti. Esempio: 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Testine termostatiche",
+        "description": "{schema}\n{constat}{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "consigne_ouverture": "Temperatura di apertura (°C)",
+          "consigne_fermeture": "Temperatura di chiusura (°C)",
+          "decalage": "Correzione di temperatura delle testine (°C)",
+          "apprendre_decalage": "Impara lo scarto delle testine"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "consigne_ouverture": "Temperatura inviata a una testina per aprirla del tutto. Esempio: 30.",
+          "consigne_fermeture": "Temperatura inviata a una testina per chiuderla. Esempio: 5.",
+          "decalage": "Numero di gradi da aggiungere alla temperatura misurata dalla testina; un numero negativo ne toglie. Lascia vuoto per mantenere l'impostazione attuale delle testine.",
+          "apprendre_decalage": "Alla fine di un periodo Comfort, confronta la temperatura letta da ogni testina con quella della sua stanza e ne ricava lo scarto. Spuntata per impostazione predefinita."
+        },
+        "sections": {
+          "avance": {
+            "name": "Avanzate",
+            "description": "Da cambiare solo se la proposta non va bene.",
+            "data": {
+              "confirmation": "Come sapere se una testina scalda",
+              "role": "Funzionamento delle testine"
+            },
+            "data_description": {
+              "confirmation": "La scelta normale: la testina indica da sola se scalda.",
+              "role": "Valvola: Disgelo apre o chiude la testina. Temperatura impostata: la testina riceve una temperatura e regola da sola la sua apertura."
+            }
+          }
+        }
+      },
+      "options": {
+        "title": "Opzioni e notifiche",
+        "description": "Potrai attivare queste funzioni più tardi in Disgelo, pagina Impostazioni, pulsante Funzioni.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "humidite": "Umidità",
+          "volets": "Tapparelle",
+          "essais": "Prove durante l'assenza",
+          "piles": "Monitoraggio delle batterie",
+          "notifications": "Notifiche"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "humidite": "Riconosce le docce e le notti nelle stanze che hanno un sensore di umidità.",
+          "volets": "Tiene conto della posizione delle tapparelle per calcolare il sole ricevuto.",
+          "essais": "Permette brevi prove di riscaldamento quando la casa è vuota.",
+          "piles": "Controlla l'usura delle batterie dei tuoi termometri e degli altri dispositivi senza fili.",
+          "notifications": "Dove inviare gli avvisi. Esempio: l'app mobile."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gas",
+            "description": "Solo se segui i consumi di gas con l'integrazione GrDF Gazpar, da installare dal Marketplace di Home Assistant. Le letture arrivano 2 o 3 giorni dopo il consumo.",
+            "data": {
+              "gazpar": "Sensore di consumo del gas",
+              "prix_kwh": "Prezzo del kWh (€)",
+              "debut_journee_h": "Ora di inizio della giornata del gas (h)"
+            },
+            "data_description": {
+              "gazpar": "Il sensore dell'integrazione GrDF Gazpar. Lascia vuoto se non segui i consumi di gas.",
+              "prix_kwh": "Serve a calcolare il costo del gas, abbonamento escluso.",
+              "debut_journee_h": "L'ora in cui il tuo fornitore cambia giornata. Esempio: 6 per GRDF."
+            }
+          }
+        }
+      },
+      "avance": {
+        "title": "Impostazioni avanzate",
+        "description": "{schema}\nQueste impostazioni affinano il calcolo. Lascia un campo vuoto per mantenere il valore del tuo tipo di riscaldamento: cambiane uno solo se sai perché.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "RETARD_REPONSE_DEFAUT_H": "Tempo di reazione del riscaldamento, valore iniziale (h)",
+          "VITESSE_MONTEE_DEFAUT": "Velocità di riscaldamento, valore iniziale (°C/h)",
+          "DALLE_FROIDE_MIN": "Partenza a freddo: durata minima senza riscaldamento (min)",
+          "RESTITUTION_DALLE_MIN": "Durata del rilascio del calore accumulato dopo lo spegnimento (min)",
+          "DERIVE_FENETRE_MIN": "Temperatura che sale ancora dopo lo spegnimento: durata minima (min)",
+          "DERIVE_FENETRE_MAX_MIN": "Temperatura che sale ancora dopo lo spegnimento: durata massima (min)",
+          "DERIVE_PLATEAU_MIN": "Fine della salita dopo lo spegnimento: durata senza un nuovo massimo (min)",
+          "DERIVE_VITESSE_MAX": "Salita più rapida ammessa dopo lo spegnimento (°C/h)",
+          "VITESSE_MAX": "Velocità di riscaldamento massima plausibile (°C/h)",
+          "CHAUFFE_SANS_PROGRES_H": "Riscaldamento senza progresso prima dell'avviso (h)",
+          "MARGE_PROGRES_APRES_RETARD_H": "Tempo aggiunto al tempo di reazione del riscaldamento prima dell'avviso (h)",
+          "SAUT_BRUSQUE_C": "Sbalzo improvviso di temperatura (°C)",
+          "PRECHAUFFE_MAX_H": "Preriscaldamento massimo (h)",
+          "DALLE_BORNE_H": "Differenza massima tra le ore di avvio dei due modelli (h)",
+          "GRILLE_Q": "Modello preciso: velocità di riscaldamento provate (elenco, °C/h)",
+          "GRILLE_TAU": "Modello preciso: durate di messa a regime provate (elenco, h)",
+          "GRILLE_THETA": "Modello preciso: tempi di reazione provati (elenco, a passi di 5 min)",
+          "FENETRE_APRES_ARRET_MIN": "Modello preciso: durata del monitoraggio dopo lo spegnimento (min)",
+          "RELANCE_CLOT_APRES_MIN": "Modello preciso: tempo dopo uno spegnimento perché un riscaldamento conti a parte (min)",
+          "INITIALISATION_MIN": "Modello preciso: attesa all'avvio dell'integrazione (min)",
+          "DALLE_VIDE_H": "Tempo senza riscaldamento dopo il quale il calore accumulato è esaurito (h)",
+          "VITESSE_MAX_SANS_SOURCE": "Oltre questa velocità, il calore viene da altro: forno, fornelli (°C/h)",
+          "HORIZON_SIMULATION_H": "Orizzonte di simulazione (h)",
+          "MARGE_ARRIVEE_MIN": "Anticipo aggiunto al preriscaldamento calcolato (min)",
+          "ARRIVEE_ERREUR_MAX_MIN": "Modello preciso: errore ammesso sull'ora di arrivo (min)",
+          "MARCHE_CONTINUE_ALERTE_H": "Funzionamento continuo prima dell'avviso (h)",
+          "OSCILLATION_DEMARRAGES": "Avvii in 2 ore prima dell'avviso",
+          "DEMARRAGES_JOUR_ALERTE": "Avvii al giorno prima dell'avviso",
+          "TOLERANCE_ARRIVEE": "Tolleranza di arrivo (°C)",
+          "MARCHE_JOUR_ALERTE_H": "Funzionamento al giorno prima dell'avviso (h)",
+          "JOURS_APPRENTISSAGE_MIN": "Giorni di apprendimento prima di usare il modello preciso"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "RETARD_REPONSE_DEFAUT_H": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "VITESSE_MONTEE_DEFAUT": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "DALLE_FROIDE_MIN": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "RESTITUTION_DALLE_MIN": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "DERIVE_FENETRE_MIN": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "DERIVE_FENETRE_MAX_MIN": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "DERIVE_PLATEAU_MIN": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "DERIVE_VITESSE_MAX": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "VITESSE_MAX": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "CHAUFFE_SANS_PROGRES_H": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "MARGE_PROGRES_APRES_RETARD_H": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "SAUT_BRUSQUE_C": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "PRECHAUFFE_MAX_H": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "DALLE_BORNE_H": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "GRILLE_Q": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento. Numeri separati da virgole.",
+          "GRILLE_TAU": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento. Numeri separati da virgole.",
+          "GRILLE_THETA": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento. Numeri separati da virgole.",
+          "FENETRE_APRES_ARRET_MIN": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "RELANCE_CLOT_APRES_MIN": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "INITIALISATION_MIN": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "DALLE_VIDE_H": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "VITESSE_MAX_SANS_SOURCE": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "HORIZON_SIMULATION_H": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "MARGE_ARRIVEE_MIN": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "ARRIVEE_ERREUR_MAX_MIN": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "MARCHE_CONTINUE_ALERTE_H": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "OSCILLATION_DEMARRAGES": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "DEMARRAGES_JOUR_ALERTE": "Lascia vuoto per mantenere il valore del tuo tipo di riscaldamento.",
+          "TOLERANCE_ARRIVEE": "Differenza tollerata sotto la temperatura voluta all'ora di arrivo, da 0 a 1,5 °C. Vuoto: 0,5 °C. Più è grande, più il riscaldamento parte tardi e meno consuma.",
+          "MARCHE_JOUR_ALERTE_H": "Ore di riscaldamento al giorno che fanno scattare un avviso (da 6 a 24). Vuoto: valore predefinito.",
+          "JOURS_APPRENTISSAGE_MIN": "Numero di giorni di apprendimento (da 1 a 60) prima che il modello preciso calcoli l'ora di avvio. Vuoto: valore predefinito."
+        }
+      },
+      "mode": {
+        "title": "Modalità di funzionamento",
+        "description": "{schema}\nIn osservazione non viene comandato nulla. Passa alla simulazione per avviare il conto dei 3 giorni prima della modalità reale.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "actif": "Passa alla simulazione"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "actif": "Spuntata: l'integrazione calcola senza comandare nulla. Un altro sistema può continuare a comandare."
+        }
+      },
+      "importer_fiche": {
+        "title": "Importa una configurazione",
+        "description": "Sostituisce la configurazione con quella di un file (.yaml). La memoria appresa viene conservata.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "fichier": "File di configurazione"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "fichier": "Un file di configurazione (.yaml) salvato sul tuo dispositivo."
+        }
+      },
+      "importer_confirmer": {
+        "title": "Conferma l'importazione",
+        "description": "Il file contiene: stanze {pieces}, zone {zones}.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "confirmer": "Confermo la sostituzione"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "confirmer": "Le stanze e le zone attuali verranno sostituite; la memoria appresa viene conservata."
+        }
+      },
+      "memoire": {
+        "title": "{titre}",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "action": "Cosa vuoi fare?",
+          "fichier": "File di diagnostica (.json)",
+          "correspond": "Questa stanza corrisponde a",
+          "appareil_correspond": "Questo dispositivo corrisponde a",
+          "confirmer": "Sì, sostituisci la memoria",
+          "annuler": "Annulla e torna al menu"
+        }
+      },
+      "mise_en_service": {
+        "title": "Messa in servizio",
+        "description": "{schema}\n**Prima della modalità reale, restano da fare:**\n{reste}\n\nLa prova delle testine e i 3 giorni di simulazione vengono verificati in automatico: per questi punti non c'è nulla da spuntare.",
+        "data": {
+          "tetes_essayees": "Le testine sono state provate (si aprono e si chiudono)",
+          "relais_pose": "Il relè della caldaia è installato e provato da una persona competente",
+          "simulation_3j": "Almeno 3 giorni di simulazione sono stati controllati e sembrano corretti",
+          "securite_plancher": "Pavimento radiante: temperatura di mandata limitata (circa 35 °C) e termostato di sicurezza in serie con il relè, verificati da una persona competente",
+          "tetes_acceptees": "Testine che non hanno superato la prova"
+        },
+        "data_description": {
+          "relais_pose": "Spunta solo quando il relè è installato e provato, ad esempio dal tuo tecnico della caldaia o da un elettricista.",
+          "securite_plancher": "Senza questa sicurezza, un pavimento radiante può diventare troppo caldo: la modalità reale resta impossibile.",
+          "tetes_acceptees": "Spunta una testina per continuare anche se non ha superato la prova. Puoi rifare la prova in qualsiasi momento."
+        }
+      },
+      "essai_tetes": {
+        "title": "Prova delle testine",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Testine da provare",
+          "proche": "Sono vicino ai radiatori e posso toccarli"
+        },
+        "data_description": {
+          "tetes": "Spunta le testine da aprire e poi richiudere.",
+          "proche": "La prova apre davvero le testine: resta vicino ai radiatori."
+        }
+      },
+      "essai_tetes_en_cours": {
+        "title": "Prova delle testine in corso"
+      },
+      "essai_tetes_rapport": {
+        "title": "Risultato della prova delle testine",
+        "description": "{schema}\n{texte}\n\nConferma per memorizzare questi risultati. Se una testina non ha superato la prova, potrai scegliere di continuare comunque in «Messa in servizio»."
+      },
+      "constat": {
+        "title": "Cosa ha trovato l'integrazione",
+        "description": "{schema}\n{constat}\n\nEcco i dispositivi attuali di ogni stanza. Qui non viene modificato nulla.",
+        "data": {
+          "revenir": "← Torna alla schermata precedente"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa."
+        }
+      },
+      "meteo": {
+        "title": "Meteo",
+        "description": "Il meteo serve a prevedere il freddo e il sole.\n\nFacoltativo. Un termometro all'esterno, all'ombra, misura il freddo reale di casa tua; altrimenti si usa il meteo, meno preciso. Consiglio: lato nord, al riparo dalla pioggia.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "previsions": "Previsioni meteo",
+          "nebulosite": "Previsione della nuvolosità (facoltativo)",
+          "sonde_exterieure": "Termometro esterno (facoltativo)"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "previsions": "Servono ad anticipare l'accensione quando arriva il freddo.",
+          "nebulosite": "Col cielo sereno il sole scalda le stanze e il riscaldamento parte più tardi. Scegli la fonte più vicina a casa tua. Senza di essa, Disgelo non conta sul sole.",
+          "sonde_exterieure": "Serve a misurare il freddo reale di casa tua."
+        },
+        "sections": {
+          "avance": {
+            "name": "Altri sensori meteo",
+            "description": "Solo se hai questi sensori.",
+            "data": {
+              "nuages": "Sensore di nuvole (facoltativo)",
+              "uv": "Sensore di raggi ultravioletti (facoltativo)"
+            },
+            "data_description": {
+              "nuages": "Misura la copertura nuvolosa, per stimare meglio il sole ricevuto.",
+              "uv": "Misura la radiazione del sole, per stimare meglio il sole ricevuto."
+            }
+          }
+        }
+      },
+      "calendrier_choix": {
+        "title": "Calendario delle eccezioni",
+        "description": "{schema}\nLa settimana si imposta dopo l'installazione, nella griglia. Questo calendario contiene le tue eccezioni: vacanze, giorni festivi, ospiti.\n\n'<details><summary>'Come segnare un'eccezione?'</summary>'\n\n- {regle}\n- Modalità riconosciute: Comfort, Eco, Assente, Antigelo.\n- Vacanze: un evento Assente per tutta la durata.\n- Giorno festivo: un evento Comfort agli orari desiderati.\n- Indica l'ora in cui vuoi avere caldo, non l'ora di accensione.\n\n'</details>'",
+        "data": {
+          "mode": "La tua scelta",
+          "revenir": "← Torna alla schermata precedente"
+        },
+        "data_description": {
+          "mode": "Potrai cambiarla più tardi in Configura.",
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Il tuo calendario",
+        "description": "Scegli il calendario che il riscaldamento leggerà. Non vi verrà scritto nulla.",
+        "data": {
+          "calendrier": "Calendario",
+          "revenir": "← Torna alla schermata precedente"
+        },
+        "data_description": {
+          "calendrier": "Il tuo calendario resta com'è: non vi viene aggiunto né modificato nulla.",
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa."
+        }
+      },
+      "calendrier_creation": {
+        "title": "Nuovo calendario",
+        "description": "Verrà creato un calendario vuoto per le tue eccezioni.",
+        "data": {
+          "nom": "Nome del calendario",
+          "revenir": "← Torna alla schermata precedente"
+        },
+        "data_description": {
+          "nom": "Serve a ritrovarlo in Home Assistant. Es.: Riscaldamento.",
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa."
+        }
+      },
+      "volets": {
+        "title": "Tapparelle",
+        "description": "{schema}\nL'integrazione apre le tapparelle scelte al mattino, le chiude la sera e quando il sole scalderebbe troppo. Finché «Modalità reale delle tapparelle» è spenta, annota solo cosa avrebbe fatto.\n{texte}",
+        "data": {
+          "actif": "Comanda le tapparelle",
+          "volets": "Tapparelle comandate",
+          "chambres": "Camere (si aprono più tardi)",
+          "heure_vie": "Apertura della zona giorno",
+          "heure_chambres": "Apertura delle camere",
+          "soir_avant_min": "Chiusura della sera: minuti prima del tramonto",
+          "periode": "Periodo",
+          "plafond_chaud": "Temperatura massima",
+          "ouverts_absence": "Aperte anche durante un'assenza",
+          "presence": "Sensore di presenza (facoltativo)"
+        },
+        "data_description": {
+          "actif": "Spunta perché l'integrazione calcoli i movimenti delle tapparelle.",
+          "volets": "L'integrazione comanda solo queste tapparelle e non tocca le altre.",
+          "chambres": "Le tapparelle di queste stanze si aprono più tardi al mattino.",
+          "heure_vie": "Ora prima della quale una tapparella della zona giorno non si apre mai. Esempio: 07:30.",
+          "heure_chambres": "Ora prima della quale una tapparella di una camera non si apre mai. Esempio: 09:00.",
+          "soir_avant_min": "Chiusura una volta per sera, solo se nessuno è passato durante la giornata o se una zona è in modalità Assente. Esempio: 30. Un numero negativo chiude dopo il tramonto.",
+          "periode": "Automatico: per ogni stanza la previsione copre due giorni, e si chiudono solo le tapparelle che servono. Puoi anche imporre tu il periodo caldo o freddo.",
+          "plafond_chaud": "Temperatura da non superare in ogni stanza in estate. Se la previsione la supera, le tapparelle si chiudono prima dell'arrivo del sole. Almeno 2 °C sopra la temperatura Comfort. Esempio: 22,5 °C.",
+          "ouverts_absence": "Quando una zona è in modalità Assente, solo queste tapparelle continuano ad aprirsi e a chiudersi. Le altre restano chiuse.",
+          "presence": "Se ne scegli uno, la chiusura della sera avviene solo se nessuno è stato rilevato durante la giornata."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Funzioni da attivare",
+            "description": "Ogni funzione ha anche il suo interruttore nella pagina Tapparelle di Disgelo.",
+            "data": {
+              "matin": "Apertura del mattino",
+              "soir": "Chiusura della sera",
+              "solaire": "Protezione solare",
+              "humain": "Rispetta i tuoi movimenti a mano",
+              "absence": "Modalità assenza",
+              "presence": "Sensore di presenza",
+              "chaine_matin": "Apri tutte le tapparelle",
+              "chaine_soir": "Chiudi l'ultima tapparella"
+            },
+            "data_description": {
+              "matin": "Apre le tapparelle al mattino, dopo l'alba e mai prima dell'ora scelta.",
+              "soir": "Chiude le tapparelle una volta per sera, prima del tramonto, se nessuno è passato durante la giornata o se una zona è in modalità Assente.",
+              "solaire": "Chiude prima dell'arrivo del sole se la stanza rischia di scaldarsi troppo, poi riapre. Con il freddo, il sole entra sempre.",
+              "humain": "Non tocca una tapparella per 2 h dopo che l'hai mossa a mano. Senza questa funzione, l'integrazione può annullare il tuo movimento.",
+              "absence": "Quando una zona è in modalità Assente, solo le tapparelle con la spunta «Aperte anche durante un'assenza» continuano ad aprirsi e a chiudersi. Le altre restano chiuse.",
+              "presence": "Se il sensore di presenza ha rilevato qualcuno durante la giornata, la sera le tapparelle non si chiudono.",
+              "chaine_matin": "Al mattino, quando apri una tapparella a mano, si aprono anche le altre. Le camere non si muovono, a meno che tu non le abbia scelte. Imposta le tapparelle e gli orari qui sotto.",
+              "chaine_soir": "La sera, quando tutte le altre tapparelle sono chiuse, si chiude anche l'ultima. Scegli le tapparelle e gli orari nella sezione qui sotto."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Apri tutte le tapparelle, regola 1",
+            "description": "Quando apri una delle tapparelle che attivano la regola, si aprono le tapparelle da aprire.",
+            "data": {
+              "declencheurs": "Tapparelle che attivano la regola",
+              "cibles": "Tapparelle da aprire",
+              "debut": "Ora di inizio",
+              "fin": "Ora di fine",
+              "jours": "Giorni"
+            },
+            "data_description": {
+              "declencheurs": "Quando ne apri una a mano, la regola si applica.",
+              "cibles": "Queste tapparelle si aprono, a meno che tu non le abbia toccate nelle ultime 2 ore.",
+              "debut": "La regola si applica solo a partire da quest'ora. Esempio: 07:00.",
+              "fin": "La regola non si applica più a partire da quest'ora. Esempio: 10:00.",
+              "jours": "Nessun giorno spuntato: tutti i giorni. Esempio: dal lunedì al venerdì."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Apri tutte le tapparelle, regola 2",
+            "description": "Quando apri una delle tapparelle che attivano la regola, si aprono le tapparelle da aprire.",
+            "data": {
+              "declencheurs": "Tapparelle che attivano la regola",
+              "cibles": "Tapparelle da aprire",
+              "debut": "Ora di inizio",
+              "fin": "Ora di fine",
+              "jours": "Giorni"
+            },
+            "data_description": {
+              "declencheurs": "Quando ne apri una a mano, la regola si applica.",
+              "cibles": "Queste tapparelle si aprono, a meno che tu non le abbia toccate nelle ultime 2 ore.",
+              "debut": "La regola si applica solo a partire da quest'ora. Esempio: 07:00.",
+              "fin": "La regola non si applica più a partire da quest'ora. Esempio: 10:00.",
+              "jours": "Nessun giorno spuntato: tutti i giorni. Esempio: dal lunedì al venerdì."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Apri tutte le tapparelle, regola 3",
+            "description": "Quando apri una delle tapparelle che attivano la regola, si aprono le tapparelle da aprire.",
+            "data": {
+              "declencheurs": "Tapparelle che attivano la regola",
+              "cibles": "Tapparelle da aprire",
+              "debut": "Ora di inizio",
+              "fin": "Ora di fine",
+              "jours": "Giorni"
+            },
+            "data_description": {
+              "declencheurs": "Quando ne apri una a mano, la regola si applica.",
+              "cibles": "Queste tapparelle si aprono, a meno che tu non le abbia toccate nelle ultime 2 ore.",
+              "debut": "La regola si applica solo a partire da quest'ora. Esempio: 07:00.",
+              "fin": "La regola non si applica più a partire da quest'ora. Esempio: 10:00.",
+              "jours": "Nessun giorno spuntato: tutti i giorni. Esempio: dal lunedì al venerdì."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Apri tutte le tapparelle, regola 4",
+            "description": "Quando apri una delle tapparelle che attivano la regola, si aprono le tapparelle da aprire.",
+            "data": {
+              "declencheurs": "Tapparelle che attivano la regola",
+              "cibles": "Tapparelle da aprire",
+              "debut": "Ora di inizio",
+              "fin": "Ora di fine",
+              "jours": "Giorni"
+            },
+            "data_description": {
+              "declencheurs": "Quando ne apri una a mano, la regola si applica.",
+              "cibles": "Queste tapparelle si aprono, a meno che tu non le abbia toccate nelle ultime 2 ore.",
+              "debut": "La regola si applica solo a partire da quest'ora. Esempio: 07:00.",
+              "fin": "La regola non si applica più a partire da quest'ora. Esempio: 10:00.",
+              "jours": "Nessun giorno spuntato: tutti i giorni. Esempio: dal lunedì al venerdì."
+            }
+          },
+          "chaine_soir": {
+            "name": "Chiudi l'ultima tapparella",
+            "description": "Quando hai chiuso tutte le tapparelle monitorate, l'ultima si chiude se è rimasta aperta.",
+            "data": {
+              "surveilles": "Tapparelle monitorate",
+              "dernier": "Tapparella da chiudere per ultima",
+              "debut": "Inizio della fascia serale",
+              "fin": "Fine della fascia serale",
+              "verif_debut": "Inizio dei controlli",
+              "verif_fin": "Fine dei controlli",
+              "verif_pas_min": "Minuti tra due controlli"
+            },
+            "data_description": {
+              "surveilles": "Quando hai chiuso tutte queste tapparelle, si chiude anche l'ultima.",
+              "dernier": "Questa tapparella si chiude quando tutte le tapparelle monitorate sono chiuse.",
+              "debut": "La regola si applica quando chiudi una tapparella a partire da quest'ora. Esempio: 19:00.",
+              "fin": "Fine della regola. L'ora può essere dopo la mezzanotte. Esempio: 05:00.",
+              "verif_debut": "Da quest'ora l'integrazione controlla di nuovo che tutte le tapparelle monitorate siano chiuse, nel caso una non abbia trasmesso bene la sua posizione. Esempio: 21:00.",
+              "verif_fin": "Fine dei controlli. L'ora può essere dopo la mezzanotte. Esempio: 01:00.",
+              "verif_pas_min": "Esempio: 30 per controllare ogni 30 minuti. 0: nessun controllo."
+            }
+          }
+        }
+      },
+      "essai_radiateurs": {
+        "title": "Prova dei radiatori",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Radiatori da provare",
+          "proche": "Sono vicino ai radiatori e posso toccarli"
+        },
+        "data_description": {
+          "tetes": "Spunta i radiatori da accendere e poi spegnere.",
+          "proche": "La prova accende davvero i radiatori: resta lì vicino."
+        }
+      },
+      "essai_radiateurs_en_cours": {
+        "title": "Prova dei radiatori in corso"
+      },
+      "essai_radiateurs_rapport": {
+        "title": "Risultato della prova dei radiatori",
+        "description": "{schema}\n{texte}\n\nConferma per memorizzare questi risultati. Se un radiatore non ha superato la prova, potrai scegliere di continuare comunque in «Messa in servizio»."
+      },
+      "mise_en_service_electrique": {
+        "title": "Messa in servizio",
+        "description": "{schema}\n**Prima della modalità reale, restano da fare:**\n{reste}\n\nLa prova dei radiatori e i 3 giorni di simulazione vengono verificati in automatico: per questi punti non c'è nulla da spuntare.",
+        "data": {
+          "relais_radiateurs": "I relè dei radiatori sono installati e provati da una persona competente",
+          "tetes_acceptees": "Radiatori che non hanno superato la prova"
+        },
+        "data_description": {
+          "relais_radiateurs": "Spunta quando le prove della pagina Sicurezza sono fatte: relè spento, radiatore freddo; relè acceso, il radiatore scalda; spento al ritorno della corrente; relè tiepido dopo un'ora di riscaldamento.",
+          "tetes_acceptees": "Spunta un radiatore per continuare anche se non ha superato la prova. Puoi rifare la prova in qualsiasi momento."
+        }
+      },
+      "pac_groupes": {
+        "title": "Unità esterna",
+        "description": "{schema}\nTutte le tue unità interne sono collegate alla stessa unità esterna? Lascia la casella senza spunta.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "plusieurs_groupes": "Ho più unità esterne"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "plusieurs_groupes": "Le unità interne collegate alla stessa unità esterna scaldano o raffrescano insieme: Disgelo deve sapere quali vanno insieme."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Unità interne di ogni unità esterna",
+        "description": "{schema}\nLe unità interne che non indichi qui sono collegate alla prima unità esterna.{erreurs}",
+        "data": {
+          "revenir": "← Torna alla schermata precedente",
+          "groupe_2": "Unità interne della seconda unità esterna",
+          "groupe_3": "Unità interne della terza unità esterna",
+          "groupe_4": "Unità interne della quarta unità esterna"
+        },
+        "data_description": {
+          "revenir": "Spunta per rivedere la schermata precedente, senza confermare questa.",
+          "groupe_2": "Segui i tubi, oppure chiedi al tuo installatore.",
+          "groupe_3": "Lascia vuoto se ne hai solo due.",
+          "groupe_4": "Lascia vuoto se non ne hai."
+        }
+      },
+      "essai_pac": {
+        "title": "Prova delle unità",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Unità da provare",
+          "proche": "Sono vicino alle unità"
+        },
+        "data_description": {
+          "tetes": "Spunta le unità da mettere in riscaldamento per qualche minuto.",
+          "proche": "La prova mette davvero le unità in riscaldamento: resta lì vicino per sentire l'aria."
+        }
+      },
+      "essai_pac_en_cours": {
+        "title": "Prova delle unità in corso"
+      },
+      "essai_pac_rapport": {
+        "title": "Risultato della prova delle unità",
+        "description": "{schema}\n{texte}\n\nConferma per memorizzare questi risultati. Se un'unità non ha superato la prova, potrai scegliere di continuare comunque in «Messa in servizio»."
+      },
+      "mise_en_service_pac": {
+        "title": "Messa in servizio",
+        "description": "{schema}\n**Prima della modalità reale, restano da fare:**\n{reste}\n\nLa prova delle unità e i 3 giorni di simulazione vengono verificati in automatico: per questi punti non c'è nulla da spuntare.",
+        "data": {
+          "programmations_eteintes": "Le programmazioni sono disattivate e nessuna unità è prioritaria",
+          "tetes_acceptees": "Unità che non hanno superato la prova"
+        },
+        "data_description": {
+          "programmations_eteintes": "App del produttore, telecomandi e funzione «priorità locale» (chiedi al tuo installatore): tutto deve essere disattivato.",
+          "tetes_acceptees": "Spunta un'unità per continuare anche se non ha superato la prova. Puoi rifare la prova in qualsiasi momento."
+        }
+      },
+      "presence": {
+        "title": "Presenza",
+        "description": "C'è qualcuno in casa fuori dagli orari Comfort? La sua zona passa in Comfort: al mattino fino all'inizio del pomeriggio, poi fino al Comfort della sera. Le tue tapparelle sono già monitorate: basta muoverle sul posto.",
+        "data": {
+          "active": "Rileva la presenza",
+          "capteurs": "Sensori di presenza (facoltativo)",
+          "appareils": "Altri dispositivi azionati sul posto (facoltativo)",
+          "personnes": "Persone di casa (facoltativo)",
+          "pivot": "Inizio del pomeriggio",
+          "marge_min": "Attesa dopo un Comfort",
+          "meme_absent": "Rileva anche durante un'assenza in programma"
+        },
+        "data_description": {
+          "active": "Anche senza questa funzione, il Comfort temporaneo della pagina Home resta disponibile.",
+          "capteurs": "Presenza, occupazione o movimento. Un passaggio breve non conta: servono 5 minuti, oppure due rilevamenti in mezz'ora.",
+          "appareils": "Interruttori, luci, pulsanti o contatti porta. Ciascuno vale per la zona della sua stanza in Home Assistant. Un comando arrivato da un'app o da un'automazione non conta.",
+          "personnes": "Quando sono uscite tutte da un quarto d'ora, il programma riprende e il rilevamento si ferma fino al loro ritorno.",
+          "pivot": "Tra le 11:00 e le 17:00. Una presenza rilevata meno di un'ora prima conta già per il pomeriggio.",
+          "marge_min": "Quello che tocchi uscendo, subito dopo il Comfort del mattino, non conta.",
+          "meme_absent": "Da evitare se qualcuno passa ad annaffiare le tue piante: la zona passerebbe in Comfort."
+        }
+      },
+      "delestage": {
+        "title": "Gestione dei carichi",
+        "description": "Quando la casa supera questa potenza, Disgelo mette in attesa alcuni radiatori, poi li riaccende uno alla volta. Il magnetotermico del quadro elettrico resta l'unica protezione del tuo impianto.",
+        "data": {
+          "active": "Attiva la gestione dei carichi",
+          "compteur": "Potenza di tutta la casa",
+          "limite_w": "Potenza da non superare",
+          "puissance_w": "Potenza di un radiatore"
+        },
+        "data_description": {
+          "active": "Senza la gestione dei carichi, i radiatori seguono solo il programma.",
+          "compteur": "Il sensore del tuo contatore, aggiornato almeno una volta al minuto.",
+          "limite_w": "Un po' meno della potenza del tuo contratto. Esempio: 5500 W per 6 kW.",
+          "puissance_w": "Un valore medio per iniziare. Disgelo impara poi quello di ogni radiatore."
+        }
+      }
+    },
+    "error": {
+      "champ_invalide": "Correggi il valore indicato in alto nel modulo.",
+      "fichier_illisible": "Non è stato possibile leggere questo file.",
+      "fiche_invalide": "Il file contiene errori: vedi in alto nel modulo.",
+      "liste_invalide": "Inserisci numeri separati da virgole.",
+      "fichier_refuse": "Questo file non può essere usato: vedi i dettagli qui sopra.",
+      "memoire_autre_maison": "Questa memoria non corrisponde a nessuna stanza della tua configurazione: non può essere recuperata.",
+      "confirmation_requise": "Spunta la casella per confermare la sostituzione.",
+      "pas_de_copie_veille": "Non c'è ancora una copia del giorno prima: compare dopo un giorno di funzionamento.",
+      "copie_veille_illisible": "La copia del giorno prima è illeggibile.",
+      "pas_de_moteur_pyscript": "Non è stato trovato nessun altro sistema di riscaldamento.",
+      "moteur_pyscript_incompatible": "La memoria di quest'altro sistema di riscaldamento non è compatibile con questa versione.",
+      "essai_tetes_rien": "Scegli almeno una testina da provare.",
+      "essai_tetes_pas_pres": "Avvicinati ai radiatori e poi spunta la casella: la prova apre e chiude davvero le testine.",
+      "fenetre_invalide": "Una finestra è incompleta: orientamento (o angolo da 0 a 360), larghezza e altezza (da 10 a 1000 cm).",
+      "nom_manquant": "Indica un nome.",
+      "calendrier_introuvable": "Questo calendario non è stato trovato.",
+      "nom_vide": "Inserisci un nome.",
+      "creation_impossible": "Non è stato possibile creare il calendario. Verifica che l'integrazione «Calendario locale» sia disponibile.",
+      "volets_plafond_trop_bas": "La temperatura massima deve essere di almeno {minimum} °C: 2 °C sopra la temperatura Comfort.",
+      "volets_aucun_choisi": "Scegli almeno una tapparella, oppure togli la spunta a «Comanda le tapparelle».",
+      "essai_radiateurs_rien": "Scegli almeno un radiatore da provare.",
+      "essai_radiateurs_pas_pres": "Avvicinati ai radiatori e poi spunta la casella: la prova accende davvero i radiatori.",
+      "nom_reserve": "Questo nome è riservato al programma della settimana: scegline un altro.",
+      "volets_chaine_incomplete": "Una regola di apertura del mattino ha tapparelle che la attivano ma nessuna da aprire, o il contrario.",
+      "volets_chaine_soir_incomplete": "«Chiudi l'ultima tapparella» richiede delle tapparelle monitorate e una tapparella da chiudere per ultima.",
+      "volets_chaine_dernier_surveille": "La tapparella da chiudere per ultima non può essere tra quelle monitorate.",
+      "unite_deux_groupes": "Un'unità interna è indicata per due unità esterne: può essere collegata a una sola.",
+      "essai_pac_rien": "Scegli almeno un'unità da provare.",
+      "essai_pac_pas_pres": "Avvicinati alle unità e poi spunta la casella: la prova mette davvero le unità in riscaldamento.",
+      "presence_sans_piece": "Assegna prima questi dispositivi a un'area di Home Assistant che Disgelo conosce: {appareils}.",
+      "presence_pivot": "Scegli un'ora tra le 11:00 e le 17:00.",
+      "presence_sans_appareil": "Scegli almeno un sensore o un dispositivo: nessuna delle tue finestre ha una tapparella indicata.",
+      "delestage_compteur": "In questo momento il sensore non fornisce una potenza. Scegline un altro, oppure riprova."
+    },
+    "abort": {
+      "bientot_disponible": "Questa schermata non è ancora disponibile.",
+      "import_annule": "Importazione annullata.",
+      "moteur_non_charge": "Il riscaldamento non è avviato: risolvi prima i problemi segnalati in Impostazioni, Riparazioni, poi riprova.",
+      "mise_en_service_observation": "La messa in servizio serve solo dopo il passaggio alla simulazione: apri prima «Modalità di funzionamento».",
+      "essai_tetes_observation": "La prova apre e chiude davvero le testine: passa prima alla simulazione («Modalità di funzionamento»).",
+      "essai_tetes_pilotage_actif": "La modalità reale è attiva: spegnila prima, altrimenti il riscaldamento e la prova comanderebbero le stesse testine.",
+      "essai_tetes_aucune": "Nessuna testina è configurata.",
+      "essai_tetes_perdu": "La prova non è più in corso. Rilanciala dal menu.",
+      "essai_tetes_vide": "Non è stato possibile provare nessuna testina: non è stato memorizzato nulla.",
+      "constat_fait": "Non è stato modificato nulla.",
+      "volets_aucun_declare": "Nessuna finestra ha una tapparella. Aggiungi la tapparella di una finestra nella schermata della sua stanza, poi torna qui.",
+      "essai_radiateurs_observation": "La prova accende davvero i radiatori: passa prima alla simulazione («Modalità di funzionamento»).",
+      "essai_radiateurs_pilotage_actif": "La modalità reale è attiva: spegnila prima, altrimenti il riscaldamento e la prova comanderebbero gli stessi radiatori.",
+      "essai_radiateurs_aucune": "Nessun radiatore è configurato.",
+      "essai_radiateurs_perdu": "La prova non è più in corso. Rilanciala dal menu.",
+      "essai_radiateurs_vide": "Non è stato possibile provare nessun radiatore: non è stato memorizzato nulla.",
+      "essai_pac_observation": "La prova mette davvero le unità in riscaldamento: passa prima alla simulazione («Modalità di funzionamento»).",
+      "essai_pac_pilotage_actif": "La modalità reale è attiva: spegnila prima, altrimenti Disgelo e la prova comanderebbero le stesse unità.",
+      "essai_pac_aucune": "Nessuna unità è configurata.",
+      "essai_pac_perdu": "La prova non è più in corso. Rilanciala dal menu.",
+      "essai_pac_vide": "Non è stato possibile provare nessuna unità: non è stato memorizzato nulla.",
+      "essai_pac_mode_oppose": "Un'unità funziona in climatizzazione, in deumidificazione o in modalità automatica. Fermala, poi rilancia la prova: tutte le unità condividono la stessa modalità.",
+      "essai_pac_trop_chaud": "Fuori ci sono più di 24 °C: la pompa di calore non può scaldare. Rifai la prova la mattina presto, o in una giornata più fresca."
+    },
+    "progress": {
+      "essai": "{texte}\n\nNon lasciare questa schermata: se la chiudi, le testine tornano alle impostazioni di prima.",
+      "essai_radiateurs": "{texte}\n\nNon lasciare questa schermata: se la chiudi, i radiatori tornano allo stato di prima.",
+      "essai_pac": "{texte}\n\nNon lasciare questa schermata: se la chiudi, l'unità torna allo stato di prima."
+    }
+  },
+  "selector": {
+    "apprentissage_quoi": {
+      "options": {
+        "tout": "Tutto",
+        "pertes": "Perdite",
+        "solaire": "Solare",
+        "chauffe": "Riscaldamento"
+      }
+    },
+    "suivi_etat": {
+      "options": {
+        "en_cours": "In corso",
+        "ok": "Terminato senza problemi",
+        "erreur": "Errore",
+        "termine": "Monitoraggio concluso"
+      }
+    },
+    "volets_periode": {
+      "options": {
+        "auto": "Automatico",
+        "chaude": "Sempre caldo",
+        "froide": "Sempre freddo"
+      }
+    },
+    "volets_jours": {
+      "options": {
+        "mon": "Lunedì",
+        "tue": "Martedì",
+        "wed": "Mercoledì",
+        "thu": "Giovedì",
+        "fri": "Venerdì",
+        "sat": "Sabato",
+        "sun": "Domenica"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "signal_zigbee": {
+        "name": "Segnale dei dispositivi"
+      },
+      "ordres_radio": {
+        "name": "Comandi radio (ultima ora)"
+      },
+      "etat": {
+        "name": "Riscaldamento",
+        "state": {
+          "simulation": "Simulazione (nessun comando)",
+          "reel": "Modalità reale",
+          "suspendu": "Sospeso (riscaldamento generale spento)",
+          "fiche_invalide": "Configurazione non valida"
+        }
+      },
+      "zones_en_chauffe": {
+        "name": "Stanze in riscaldamento"
+      },
+      "temps_chauffe_jour": {
+        "name": "Tempo di riscaldamento del giorno"
+      },
+      "source_planning": {
+        "name": "Orari seguiti"
+      },
+      "source_exterieure": {
+        "name": "Fonte della temperatura esterna"
+      },
+      "defauts": {
+        "name": "Accensioni senza effetto"
+      },
+      "verrou": {
+        "name": "Blocco di sicurezza",
+        "state": {
+          "libre": "Non bloccato",
+          "verrouillee": "Bloccato"
+        }
+      },
+      "configuration": {
+        "name": "Configurazione",
+        "state": {
+          "ok": "Valida",
+          "erreur": "Errore"
+        }
+      },
+      "modele": {
+        "name": "Stanze con modello appreso"
+      },
+      "modele_dalle": {
+        "name": "Giorni di apprendimento del modello preciso"
+      },
+      "garde_fou": {
+        "name": "Protezione"
+      },
+      "essais_etat": {
+        "name": "Prove di riscaldamento"
+      },
+      "commandes_retenues": {
+        "name": "Comandi non inviati"
+      },
+      "dernier_calcul": {
+        "name": "Ultimo calcolo"
+      },
+      "gaz_jour_kwh": {
+        "name": "Gas dell'ultimo giorno noto"
+      },
+      "gaz_jour_euros": {
+        "name": "Costo del gas dell'ultimo giorno noto"
+      },
+      "gaz_semaine_kwh": {
+        "name": "Gas questa settimana"
+      },
+      "gaz_semaine_euros": {
+        "name": "Costo del gas questa settimana"
+      },
+      "gaz_mois_kwh": {
+        "name": "Gas questo mese"
+      },
+      "gaz_mois_euros": {
+        "name": "Costo del gas questo mese"
+      },
+      "gaz_annee_kwh": {
+        "name": "Gas quest'anno"
+      },
+      "gaz_annee_euros": {
+        "name": "Costo del gas quest'anno"
+      },
+      "piles_prochaine": {
+        "name": "Prossimo cambio delle batterie"
+      },
+      "piles_minimum": {
+        "name": "Livello di batteria più basso"
+      },
+      "piles_appareil_bas": {
+        "name": "Dispositivo con la batteria più scarica"
+      },
+      "mode_zone": {
+        "name": "Modalità della zona {zone}",
+        "state": {
+          "confort": "Comfort",
+          "eco": "Eco",
+          "absent": "Assente",
+          "hors_gel": "Antigelo"
+        }
+      },
+      "consigne": {
+        "name": "Temperatura impostata"
+      },
+      "etat_piece": {
+        "name": "Stato"
+      },
+      "source_temperature": {
+        "name": "Fonte della temperatura"
+      },
+      "apport_solaire": {
+        "name": "Sole ricevuto"
+      },
+      "k": {
+        "name": "Perdite"
+      },
+      "tau": {
+        "name": "Costante di tempo"
+      },
+      "gain_solaire": {
+        "name": "Guadagno solare"
+      },
+      "confiance": {
+        "name": "Affidabilità del modello"
+      },
+      "erreur_1h": {
+        "name": "Errore di previsione a 1 h"
+      },
+      "vitesse_montee": {
+        "name": "Velocità di riscaldamento"
+      },
+      "retard": {
+        "name": "Tempo di reazione del riscaldamento"
+      },
+      "arret_avant_cible": {
+        "name": "Spegnimento prima dell'obiettivo"
+      },
+      "mise_en_service": {
+        "name": "Messa in servizio",
+        "state": {
+          "observation": "Osserva",
+          "simulation": "Simula",
+          "a_completer": "Simula: punti da impostare",
+          "pret": "Pronto a comandare",
+          "reel": "Comanda"
+        }
+      },
+      "volets": {
+        "name": "Tapparelle",
+        "state": {
+          "simulation": "Simulazione (nessun comando)",
+          "reel": "Modalità reale"
+        }
+      },
+      "decalages_tetes": {
+        "name": "Testine con scarto appreso"
+      },
+      "pac": {
+        "name": "Pompa di calore",
+        "state": {
+          "arret": "Spenta",
+          "chauffage": "Riscaldamento",
+          "climatisation": "Climatizzazione",
+          "mixte": "Una modalità per unità esterna"
+        }
+      },
+      "bilan": {
+        "name": "Bilancio delle stanze nelle ultime 24 ore"
+      },
+      "presence": {
+        "name": "Zone in Comfort temporaneo"
+      },
+      "delestage": {
+        "name": "Gestione dei carichi"
+      },
+      "aeration": {
+        "name": "Quando arieggiare",
+        "state": {
+          "rien": "Niente di previsto",
+          "prevue": "Prevista",
+          "maintenant": "È il momento"
+        }
+      }
+    },
+    "binary_sensor": {
+      "relais_souhaite": {
+        "name": "Riscaldamento richiesto"
+      },
+      "fenetre_detectee": {
+        "name": "Finestra rilevata"
+      },
+      "pile_a_remplacer": {
+        "name": "Batteria da sostituire"
+      },
+      "observation": {
+        "name": "Solo osservazione"
+      },
+      "chauffe": {
+        "name": "Riscaldamento in corso"
+      },
+      "renommage_en_attente": {
+        "name": "Calendario da aggiornare"
+      },
+      "commande_volets": {
+        "name": "Tapparella in movimento"
+      }
+    },
+    "number": {
+      "confort": {
+        "name": "Temperatura Comfort"
+      },
+      "eco": {
+        "name": "Temperatura Eco"
+      },
+      "absent": {
+        "name": "Temperatura Assente"
+      },
+      "hors_gel": {
+        "name": "Temperatura Antigelo"
+      },
+      "cycle_min": {
+        "name": "Durata minima di un ciclo"
+      },
+      "fenetre_delta": {
+        "name": "Finestra aperta: calo"
+      },
+      "fenetre_duree": {
+        "name": "Finestra aperta: durata"
+      },
+      "attente_solaire": {
+        "name": "Attesa del sole"
+      },
+      "essais_budget_h": {
+        "name": "Budget delle prove di riscaldamento"
+      },
+      "prix_kwh": {
+        "name": "Prezzo del kWh"
+      },
+      "volets_soir_avant_min": {
+        "name": "Chiudi prima del tramonto (min)"
+      },
+      "volets_plafond_chaud": {
+        "name": "Temperatura massima"
+      },
+      "clim_confort": {
+        "name": "Climatizzazione Comfort"
+      },
+      "clim_eco": {
+        "name": "Climatizzazione Eco"
+      },
+      "confort_temporaire_duree": {
+        "name": "Durata del Comfort temporaneo"
+      }
+    },
+    "select": {
+      "volets_periode": {
+        "name": "Periodo delle tapparelle",
+        "state": {
+          "auto": "Automatico",
+          "chaude": "Sempre caldo",
+          "froide": "Sempre freddo"
+        }
+      },
+      "messages_alertes": {
+        "name": "Notifica di guasto o di sicurezza",
+        "state": {
+          "non": "Disattivata",
+          "normale": "Standard",
+          "urgente": "Urgente"
+        }
+      },
+      "messages_infos": {
+        "name": "Notifica informativa",
+        "state": {
+          "non": "Disattivata",
+          "normale": "Standard",
+          "urgente": "Urgente"
+        }
+      },
+      "messages_ouvrir": {
+        "name": "Notifica per aprire le finestre",
+        "state": {
+          "non": "Disattivata",
+          "normale": "Standard",
+          "urgente": "Urgente"
+        }
+      },
+      "messages_fermer": {
+        "name": "Notifica per richiudere le finestre",
+        "state": {
+          "non": "Disattivata",
+          "normale": "Standard",
+          "urgente": "Urgente"
+        }
+      },
+      "saison": {
+        "name": "Stagione mostrata",
+        "state": {
+          "auto": "Automatico",
+          "chauffage": "Riscaldamento",
+          "protection": "Protezione"
+        }
+      }
+    },
+    "time": {
+      "volets_heure_vie": {
+        "name": "Apertura zona giorno"
+      },
+      "volets_heure_chambres": {
+        "name": "Apertura camere"
+      },
+      "messages_calme_debut": {
+        "name": "Standard disattivate dalle"
+      },
+      "messages_calme_fin": {
+        "name": "Standard disattivate fino alle"
+      },
+      "messages_sourdine_debut": {
+        "name": "Urgenti disattivate dalle"
+      },
+      "messages_sourdine_fin": {
+        "name": "Urgenti disattivate fino alle"
+      },
+      "messages_jour_debut": {
+        "name": "Urgenti disattivate anche dalle"
+      },
+      "messages_jour_fin": {
+        "name": "Urgenti disattivate fino alle"
+      },
+      "messages_prevision_heure": {
+        "name": "Ora della previsione serale"
+      }
+    },
+    "switch": {
+      "general": {
+        "name": "Riscaldamento generale"
+      },
+      "pilotage_reel": {
+        "name": "Modalità reale"
+      },
+      "apprentissage": {
+        "name": "Apprendimento termico"
+      },
+      "mesures_perturbees": {
+        "name": "Misure disturbate"
+      },
+      "essais": {
+        "name": "Prove di riscaldamento"
+      },
+      "suivi_piles": {
+        "name": "Monitoraggio delle batterie"
+      },
+      "pilotage_reel_volets": {
+        "name": "Modalità reale delle tapparelle"
+      },
+      "volets_fonction_matin": {
+        "name": "Apertura del mattino"
+      },
+      "volets_fonction_soir": {
+        "name": "Chiusura della sera"
+      },
+      "volets_fonction_solaire": {
+        "name": "Protezione solare"
+      },
+      "volets_fonction_humain": {
+        "name": "Rispetta i tuoi movimenti a mano"
+      },
+      "volets_fonction_absence": {
+        "name": "Modalità assenza"
+      },
+      "volets_fonction_presence": {
+        "name": "Sensore di presenza"
+      },
+      "volets_fonction_chaine_matin": {
+        "name": "Apri tutte le tapparelle"
+      },
+      "volets_fonction_chaine_soir": {
+        "name": "Chiudi l'ultima tapparella"
+      },
+      "piloter_volets": {
+        "name": "Comanda le tapparelle"
+      },
+      "pac_clim_auto": {
+        "name": "Avvio automatico della climatizzazione"
+      },
+      "pac_reprise_confort": {
+        "name": "Ripresa al prossimo Comfort dopo uno spegnimento manuale"
+      },
+      "pac_nuit_discrete": {
+        "name": "Ventilazione silenziosa di notte"
+      },
+      "messages_calme": {
+        "name": "Notifiche standard a qualsiasi ora"
+      },
+      "messages_discret": {
+        "name": "In quelle ore, invia le urgenti come standard"
+      },
+      "messages_prevision": {
+        "name": "Previsione della sera"
+      },
+      "messages_sourdine": {
+        "name": "Notifiche urgenti a qualsiasi ora"
+      },
+      "messages_jour": {
+        "name": "Seconda fascia senza notifiche urgenti"
+      },
+      "aeration": {
+        "name": "Consigli per arieggiare"
+      },
+      "aeration_anticiper": {
+        "name": "Anticipa il grande caldo"
+      }
+    },
+    "calendar": {
+      "gaz_consommation": {
+        "name": "Consumo di gas"
+      }
+    },
+    "button": {
+      "recalculer": {
+        "name": "Ricalcola ora"
+      },
+      "piles_annuler": {
+        "name": "Annulla l'ultimo azzeramento delle batterie"
+      },
+      "renommer_evenements": {
+        "name": "Rinomina gli eventi"
+      },
+      "pac_rendre_main": {
+        "name": "Restituisci il comando a Disgelo"
+      }
+    }
+  },
+  "services": {
+    "essai_programmer": {
+      "name": "Programma una prova di riscaldamento",
+      "description": "Programma una prova di riscaldamento durante un'assenza: una zona del calendario, una modalità e una fascia oraria. Rifiutata se le prove sono disattivate, se il budget è esaurito o se il calendario prevede già Comfort o Eco.",
+      "fields": {
+        "zone": {
+          "name": "Zona",
+          "description": "Codice calendario della zona (ad esempio GIORNO)."
+        },
+        "mode": {
+          "name": "Modalità",
+          "description": "Modalità provata: Comfort o Eco."
+        },
+        "debut": {
+          "name": "Inizio",
+          "description": "Inizio della prova."
+        },
+        "fin": {
+          "name": "Fine",
+          "description": "Fine della prova."
+        },
+        "motif": {
+          "name": "Motivo",
+          "description": "Cosa deve misurare la prova (facoltativo)."
+        }
+      }
+    },
+    "essai_annuler": {
+      "name": "Annulla prove di riscaldamento",
+      "description": "Annulla le prove in programma o in corso: tutte, quelle di una zona, oppure una sola.",
+      "fields": {
+        "zone": {
+          "name": "Zona",
+          "description": "Limita l'annullamento a questa zona (facoltativo)."
+        },
+        "identifiant": {
+          "name": "Identificativo",
+          "description": "Annulla una sola prova (facoltativo)."
+        }
+      }
+    },
+    "apprentissage_reinitialiser": {
+      "name": "Reimposta l'apprendimento",
+      "description": "Cancella le misure apprese (tutte le zone o una sola). Da usare solo se sono diventate sbagliate: termometro spostato, lavori. Chiede una conferma.",
+      "fields": {
+        "zone": {
+          "name": "Zona",
+          "description": "Zona da reimpostare; vuoto per tutte."
+        },
+        "quoi": {
+          "name": "Cosa si cancella",
+          "description": "Tutto, oppure solo le perdite, il solare o il riscaldamento."
+        },
+        "confirmer": {
+          "name": "Conferma",
+          "description": "Deve essere attivato perché la cancellazione avvenga."
+        }
+      }
+    },
+    "apprentissage_amorcer_solaire": {
+      "name": "Inizializza il guadagno solare",
+      "description": "Reinserisce un guadagno solare noto come punto di partenza dell'apprendimento, con un peso basso che le misure reali correggono in fretta.",
+      "fields": {
+        "zone": {
+          "name": "Zona",
+          "description": "Zona interessata."
+        },
+        "gain": {
+          "name": "Guadagno",
+          "description": "Guadagno solare noto, in gradi all'ora a pieno sole."
+        },
+        "poids": {
+          "name": "Peso",
+          "description": "Numero di misure fittizie (20 per impostazione predefinita)."
+        }
+      }
+    },
+    "modele_dalle_ecarter": {
+      "name": "Escludi cicli dall'apprendimento",
+      "description": "Esclude dall'apprendimento i cicli appresi a partire da una data, ad esempio dopo un guasto individuato a posteriori. Da usare solo su richiesta esplicita.",
+      "fields": {
+        "depuis": {
+          "name": "A partire da",
+          "description": "Data a partire dalla quale i cicli vengono esclusi."
+        },
+        "raison": {
+          "name": "Motivo",
+          "description": "Motivo annotato nella memoria."
+        }
+      }
+    },
+    "gaz_importer_heures": {
+      "name": "Importa le ore di funzionamento della caldaia",
+      "description": "Recupera una sola volta lo storico delle ore di funzionamento: i giorni indicati sostituiscono quelli già noti.",
+      "fields": {
+        "heures": {
+          "name": "Ore",
+          "description": "Ore di funzionamento al giorno, in formato JSON: una data AAAA-MM-GG e le sue ore."
+        }
+      }
+    },
+    "piles_importer": {
+      "name": "Importa lo storico delle batterie",
+      "description": "Recupera una sola volta uno storico delle batterie: date di sostituzione, contatori, durate precedenti.",
+      "fields": {
+        "donnees": {
+          "name": "Dati",
+          "description": "Storico delle batterie."
+        },
+        "forcer": {
+          "name": "Forza",
+          "description": "Ricomincia anche se uno storico è già stato recuperato."
+        }
+      }
+    },
+    "recalculer": {
+      "name": "Ricalcola ora",
+      "description": "Rilancia subito il calcolo del riscaldamento, senza aspettare quello successivo."
+    },
+    "lire_etat": {
+      "name": "Leggi lo stato dell'integrazione",
+      "description": "Restituisce lo stato interno completo dell'integrazione (solo risposta, per il monitoraggio e la risoluzione dei problemi)."
+    },
+    "signaler_suivi": {
+      "name": "Segnala lo stato del monitoraggio",
+      "description": "Indica lo stato del controllo automatico (in corso, ok, errore, concluso).",
+      "fields": {
+        "etat": {
+          "name": "Stato",
+          "description": "Stato del controllo."
+        }
+      }
+    },
+    "programme_enregistrer": {
+      "name": "Salva il programma di una zona",
+      "description": "Salva la griglia oraria di una zona e la scrive nel calendario del programma. I tuoi calendari non vengono mai modificati.",
+      "fields": {
+        "zone": {
+          "name": "Zona",
+          "description": "Codice calendario della zona (ad esempio Z1)."
+        },
+        "grille": {
+          "name": "Griglia",
+          "description": "Le 48 mezz'ore di ogni giorno. Casella spuntata: Comfort. Casella vuota: Eco."
+        }
+      }
+    },
+    "programme_lire": {
+      "name": "Leggi il programma",
+      "description": "Restituisce le zone, la loro griglia oraria e lo stato del calendario del programma (solo risposta)."
+    },
+    "fonctions_lire": {
+      "name": "Leggi le funzioni facoltative",
+      "description": "Restituisce, per ogni funzione facoltativa, il suo stato, cosa serve per attivarla e cosa è stato trovato (solo risposta)."
+    },
+    "fonction_regler": {
+      "name": "Attiva o disattiva una funzione",
+      "description": "Attiva o disattiva una funzione facoltativa del riscaldamento. L'integrazione si ricarica; la memoria appresa e lo storico vengono conservati.",
+      "fields": {
+        "cle": {
+          "name": "Funzione",
+          "description": "La funzione da impostare: gas, tapparelle, umidità, batterie, prove, termometro esterno o notifiche."
+        },
+        "active": {
+          "name": "Attivata",
+          "description": "Attiva per far funzionare la funzione, disattiva per fermarla."
+        },
+        "reglages": {
+          "name": "Impostazioni",
+          "description": "Scelte da fare per attivare la funzione, ad esempio il sensore del gas e il prezzo del kWh."
+        }
+      }
+    }
+  },
+  "issues": {
+    "configuration_invalide": {
+      "title": "La configurazione non è corretta",
+      "description": "L'integrazione non può calcolare finché la configurazione non è corretta. Ecco cosa non va:\n\n{erreurs}\n\n**Cosa fare:** apri l'integrazione, scegli «Configura», poi la schermata interessata, e correggi il campo."
+    },
+    "calendrier_absent": {
+      "title": "Nessun calendario scelto",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Nessun calendario scelto",
+            "description": "L'integrazione ha bisogno di un calendario per sapere quando scaldare. Scegline uno qui sotto; se non ce n'è, [aggiungi prima un «Calendario locale»]({lien}), poi torna qui.",
+            "data": {
+              "calendrier": "Calendario"
+            }
+          }
+        }
+      }
+    },
+    "calendrier_disparu": {
+      "title": "Il calendario non esiste più",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Il calendario non esiste più",
+            "description": "Il calendario usato è stato eliminato o rinominato: i cambi di modalità non vengono più letti. Scegli il calendario da usare, oppure [aggiungi un «Calendario locale»]({lien}) e poi torna qui.",
+            "data": {
+              "calendrier": "Calendario"
+            }
+          }
+        }
+      }
+    },
+    "entite_disparue": {
+      "title": "Un dispositivo è scomparso",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Un dispositivo è scomparso",
+            "description": "Home Assistant non trova più {usage}. Se il dispositivo è stato sostituito, scegli quello nuovo qui sotto: la configurazione viene aggiornata ovunque. Se deve tornare da solo, attendi qualche minuto: questa riparazione scomparirà da sola.",
+            "data": {
+              "remplacement": "Dispositivo sostitutivo"
+            }
+          }
+        }
+      }
+    },
+    "piece_sans_zone": {
+      "title": "Una stanza non è in nessuna zona",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Una stanza non è in nessuna zona",
+            "description": "La stanza «{piece}» non è in nessuna zona: la sua modalità non verrà mai letta nel calendario. Mettila in una zona esistente, oppure crea una zona solo per lei.",
+            "data": {
+              "zone": "Zona"
+            }
+          }
+        }
+      }
+    },
+    "zone_sans_piece": {
+      "title": "Una zona è vuota",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Una zona è vuota",
+            "description": "La zona «{zone}» non contiene nessuna stanza: i suoi eventi del calendario non servono a nulla. Eliminala (le misure apprese non vengono toccate), oppure aggiungi una stanza dalla configurazione della stanza.",
+            "submit": "Elimina la zona"
+          }
+        }
+      }
+    },
+    "zone_piece_inconnue": {
+      "title": "Una zona cita una stanza eliminata",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Una zona cita una stanza eliminata",
+            "description": "La zona «{zone}» contiene una stanza che non esiste più. Toglila dalla zona perché la configurazione torni valida.",
+            "submit": "Togli dalla zona"
+          }
+        }
+      }
+    },
+    "piece_plusieurs_zones": {
+      "title": "Una stanza è in più zone",
+      "description": "La stanza «{piece}» è in più zone ({zones}): può seguire un solo programma. **Cosa fare:** apri l'integrazione e lasciala in una sola zona."
+    },
+    "code_zone_double": {
+      "title": "Due zone hanno lo stesso codice calendario",
+      "description": "Due zone usano «{code}» nel calendario. **Cosa fare:** cambia il codice calendario di una (riconfigura la zona), poi adatta i titoli dei tuoi eventi."
+    },
+    "code_zone_invalide": {
+      "title": "Il codice calendario di una zona non va bene",
+      "description": "«{code}» non va bene: maiuscole senza accento, cifre o «_», al massimo 20 caratteri (ad esempio GIORNO). **Cosa fare:** riconfigura la zona."
+    },
+    "cle_piece_double": {
+      "title": "Una stanza compare due volte",
+      "description": "La stanza «{piece}» compare due volte. **Cosa fare:** elimina una delle due dall'integrazione."
+    },
+    "moteur_pyscript_actif": {
+      "title": "Due sistemi comandano il riscaldamento contemporaneamente",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Due sistemi comandano il riscaldamento contemporaneamente",
+            "description": "Un altro sistema di riscaldamento era in funzione meno di un'ora fa mentre la modalità reale era accesa: i due invierebbero comandi nello stesso momento. La modalità reale è stata spenta; la simulazione continua. **Cosa fare:** ferma l'altro sistema (o rimettilo in simulazione), poi riaccendi la modalità reale.",
+            "submit": "Capito"
+          }
+        }
+      }
+    },
+    "memoire_protegee": {
+      "title": "La memoria è illeggibile",
+      "description": "Ciò che il riscaldamento ha appreso è illeggibile ({detail}). Il file viene conservato così com'è e il riscaldamento riparte senza memoria. **Cosa fare:** nell'integrazione, apri Configura, poi Memoria appresa, e ripristina la copia del giorno prima o una diagnostica salvata."
+    },
+    "calendrier_exceptions_muet": {
+      "title": "Il tuo calendario non risponde più",
+      "description": "{nom} non risponde da qualche minuto. Il riscaldamento segue solo il programma della settimana, senza le tue eccezioni (vacanze, giorni festivi, ospiti). **Cosa fare:** verifica che questo calendario sia di nuovo accessibile in Home Assistant. Questo avviso scompare appena risponde."
+    },
+    "calendrier_programme_muet": {
+      "title": "Il calendario del programma non risponde più",
+      "description": "{nom} non risponde da qualche minuto. Il riscaldamento segue solo il tuo calendario delle eccezioni, senza il programma della settimana. **Cosa fare:** ricarica l'integrazione o verifica che il calendario locale del programma esista ancora. Questo avviso scompare appena risponde."
+    },
+    "reglage_sous_conseil": {
+      "title": "Un'impostazione è più bassa del consigliato",
+      "description": "Queste impostazioni sono più basse del valore consigliato:\n\n{liste}\n\nQuesto non blocca nulla. **Cosa fare:** se non l'hai voluto tu, rialza il valore nella pagina Impostazioni o nella pagina dell'integrazione. Questo avviso scompare appena si raggiunge il valore consigliato."
+    },
+    "tableau_indisponible": {
+      "title": "Non è stato possibile creare la pagina Disgelo",
+      "description": "Non è stato possibile aggiungere la pagina «Disgelo» (dipende dalla versione di Home Assistant). Tutto funziona: metti le entità dove vuoi."
+    },
+    "redemarrage_necessaire": {
+      "title": "Riavvio necessario",
+      "description": "È installato un aggiornamento dell'integrazione. Riavvia Home Assistant per applicarlo; nel frattempo continua a funzionare la vecchia versione."
+    },
+    "ordres_radio_total": {
+      "title": "L'integrazione invia molti comandi radio",
+      "description": "L'integrazione ha inviato {nombre} comandi ai dispositivi nell'ultima ora, il che affatica la rete Zigbee.\n\n**Cosa fare:** verifica che i dispositivi rispondano (batterie, segnale). La pagina «Batterie e segnale» di Disgelo indica i dispositivi più sollecitati e la qualità del loro segnale."
+    },
+    "ordres_radio_appareil": {
+      "title": "Molti comandi inviati a un dispositivo",
+      "description": "L'integrazione invia molti comandi a {appareil}: {nombre} nell'ultima ora. Verifica che risponda (batteria, segnale).\n\n**Cosa fare:** consulta la pagina «Batterie e segnale» di Disgelo (livello di batteria e segnale di questo dispositivo). L'avviso scompare da solo quando gli invii tornano normali."
+    },
+    "chauffage_arrete": {
+      "title": "L'integrazione non è più in funzione",
+      "description": "L'integrazione non è più in funzione: la caldaia è stata spenta per sicurezza.\n\n**Cosa fare:** riattiva l'integrazione in Impostazioni, Dispositivi e servizi, oppure comanda tu la caldaia."
+    },
+    "verrou_securite": {
+      "title": "Il riscaldamento è bloccato per sicurezza",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Il riscaldamento è bloccato per sicurezza",
+            "description": "{schema}\nIl riscaldamento si è acceso {nombre} volte di fila senza che la temperatura salisse (l'ultima {quand}): la caldaia è ferma.\nControlla la caldaia, le valvole e i termometri.\nTutto a posto? Premi «Riarma»: il riscaldamento generale viene spento e poi riacceso.",
+            "submit": "Riarma"
+          }
+        },
+        "abort": {
+          "observation": "In osservazione nulla è bloccato: non c'è nulla da riarmare.",
+          "moteur_arrete": "Il riscaldamento non è avviato: riprova tra un minuto.",
+          "rearmement_echoue": "Il riarmo non è riuscito: il riscaldamento non ha risposto in tempo o resta bloccato. Controlla la caldaia, le valvole e i termometri, poi riprova.",
+          "general_eteint": "Il riscaldamento generale è spento: il blocco verrà tolto quando lo riaccenderai."
+        }
+      }
+    },
+    "pause_securite": {
+      "title": "Il riscaldamento è in pausa per precauzione",
+      "description": "{schema}\nL'ultima accensione non ha fatto salire la temperatura: la caldaia resta ferma ancora {minutes} min.\nIl riscaldamento riprenderà da solo; dopo tre accensioni senza effetto di fila si bloccherà e dovrai riarmarlo.\nPuoi già controllare la caldaia, le valvole e i termometri."
+    },
+    "moteur_en_erreur": {
+      "title": "Una parte del calcolo non funziona più",
+      "description": "Ciò che non viene più calcolato: {partie} ({nombre} errori in meno di un'ora).\nIl resto continua, ma le decisioni interessate sono ferme; nulla di ciò che è stato appreso va perso.\nPer ricevere aiuto, scarica la diagnostica dalla pagina dell'integrazione."
+    },
+    "moteur_muet": {
+      "title": "Il calcolo non è più in funzione",
+      "description": "Non è stato calcolato nulla da {minutes} min, mentre dovrebbe avvenire ogni 5 minuti.\nI comandi già inviati restano in vigore, ma non vengono più corretti.\nRicarica l'integrazione dalla sua pagina; se continua, scarica la diagnostica per chiedere aiuto."
+    },
+    "minuterie_refusee": {
+      "title": "Il relè rifiuta lo spegnimento di sicurezza",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Il relè rifiuta lo spegnimento di sicurezza",
+            "description": "{schema}\nIl relè ha rifiutato più volte lo spegnimento automatico di sicurezza: il suo software è probabilmente troppo vecchio.\nIl riscaldamento funziona, ma senza questo spegnimento se Home Assistant si ferma.\nPremi «Disattiva» per toglierlo, oppure aggiorna il relè e poi riattivalo.",
+            "submit": "Disattiva"
+          }
+        }
+      }
+    },
+    "apprentissage_en_pause": {
+      "title": "L'apprendimento è in pausa da troppo tempo",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "L'apprendimento è in pausa da troppo tempo",
+            "description": "{schema}\nL'interruttore «Misure disturbate» è acceso da {depuis}: Disgelo non impara più nulla.\nNessuna stanza è in riscaldamento né lo sarà nelle prossime 2 ore: è il momento giusto per riprendere.\nPremi «Riprendi».",
+            "submit": "Riprendi"
+          }
+        },
+        "abort": {
+          "moteur_arrete": "Il riscaldamento non è avviato: riprova tra un minuto.",
+          "chauffe_proche": "Una stanza è in riscaldamento o lo sarà nelle prossime 2 ore. Riprendi più tardi, quando il riscaldamento sarà fermo."
+        }
+      }
+    },
+    "apprentissage_en_pause_chauffe": {
+      "title": "L'apprendimento è in pausa da troppo tempo",
+      "description": "{schema}\nL'interruttore «Misure disturbate» è acceso da {depuis}: Disgelo non impara più nulla.\nUna stanza è in riscaldamento o lo sarà {quand}: riprendere adesso falserebbe l'apprendimento.\nSpegni l'interruttore più tardi, quando nessuna stanza sarà più in riscaldamento."
+    },
+    "commande_concurrente": {
+      "title": "Un'automazione interviene sulla caldaia o sulle testine",
+      "description": "{schema}\nQueste automazioni o script usano la caldaia o una testina:\n{liste}\nSe le comandano, contraddicono l'integrazione: disattivali o togli questi comandi. Nulla viene modificato automaticamente."
+    },
+    "fuseau_different": {
+      "title": "Il fuso orario del sistema non è quello di Home Assistant",
+      "description": "L'ora del sistema ({systeme}) non è quella della tua regione in Home Assistant ({ha}).\nL'integrazione segue l'ora del sistema: gli orari di riscaldamento sarebbero sfasati.\nImposta il fuso orario del sistema, poi riavvia Home Assistant."
+    },
+    "tete_echouee": {
+      "title": "Una testina non ha superato la prova",
+      "description": "{schema}\nLa testina «{tete}» non ha superato la prova: {raison}\nLa modalità reale resta impossibile finché non lo confermi.\n**Cosa fare:** rifai la prova, oppure scegli «Configura» poi «Messa in servizio» per continuare comunque."
+    },
+    "detection": {
+      "title": "Un dispositivo della stanza «{piece}» è cambiato",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Un dispositivo della stanza «{piece}» è cambiato",
+            "description": "L'integrazione ha rilevato questo cambiamento:\n{changements}\n\nPremi «Aggiorna» per applicarlo alla stanza. Nulla cambia finché non confermi.",
+            "submit": "Aggiorna"
+          }
+        },
+        "abort": {
+          "piece_absente": "Questa stanza non esiste più.",
+          "mise_a_jour_invalide": "Questo cambiamento renderebbe la configurazione non valida o priverebbe una testina della sua sonda esterna: apri la stanza nell'integrazione per riconfigurarla."
+        }
+      }
+    },
+    "volets_autre_pilote": {
+      "title": "Un altro sistema comanda già le tue tapparelle",
+      "description": "{schema}\nUn altro sistema comanda già le tapparelle. L'integrazione si limita a osservare: annota cosa avrebbe fatto, senza comandare nulla. La modalità reale delle tapparelle resta spenta."
+    },
+    "volets_commande_concurrente": {
+      "title": "Un'automazione comanda anche una tapparella gestita dall'integrazione",
+      "description": "{schema}\nQueste automazioni o script usano una tapparella che l'integrazione comanda:\n{liste}\nSe la comandano, possono contraddire l'integrazione. Nulla viene modificato automaticamente: puoi adattarli, ad esempio ignorando le loro azioni quando «Tapparella in movimento» è acceso."
+    },
+    "tete_echouee_electrique": {
+      "title": "Un radiatore non ha superato la prova",
+      "description": "{schema}\nIl radiatore «{tete}» non ha superato la prova: {raison}\nLa modalità reale resta impossibile finché non lo confermi.\n**Cosa fare:** rifai la prova, oppure scegli «Configura» poi «Messa in servizio» per continuare comunque."
+    },
+    "commande_concurrente_electrique": {
+      "title": "Un'automazione interviene sul relè di un radiatore",
+      "description": "Queste automazioni o script usano il relè di un radiatore:\n{liste}\nSe lo comandano, contraddicono l'integrazione: disattivali o togli questi comandi. Nulla viene modificato automaticamente."
+    },
+    "chauffage_arrete_electrique": {
+      "title": "L'integrazione non è più in funzione",
+      "description": "L'integrazione non è più in funzione: i radiatori sono stati spenti per sicurezza.\n\n**Cosa fare:** riattiva l'integrazione in Impostazioni, Dispositivi e servizi, oppure comanda tu i radiatori."
+    },
+    "tete_echouee_pac": {
+      "title": "Un'unità non ha superato la prova",
+      "description": "{schema}\nL'unità «{tete}» non ha superato la prova: {raison}\nLa modalità reale resta impossibile finché non lo confermi.\n**Cosa fare:** rifai la prova, oppure scegli «Configura» poi «Messa in servizio» per continuare comunque."
+    },
+    "commande_concurrente_pac": {
+      "title": "Un'automazione interviene su un'unità della pompa di calore",
+      "description": "Queste automazioni o script usano un'unità:\n{liste}\nSe la comandano, contraddicono Disgelo: disattivali o togli questi comandi. Nulla viene modificato automaticamente."
+    },
+    "chauffage_arrete_pac": {
+      "title": "Disgelo non comanda più le tue unità",
+      "description": "L'integrazione non è più in funzione. Le tue unità mantengono la loro ultima impostazione: continuano a scaldare o a raffrescare.\n\n**Cosa fare:** riattiva l'integrazione in Impostazioni, Dispositivi e servizi, oppure regola tu le unità."
+    },
+    "pac_ne_suit_pas": {
+      "title": "Un'unità non segue i comandi",
+      "description": "Il comando è stato inviato due volte senza effetto: {unites}.\nDisgelo riprova ogni ora.\n\n**Cosa fare:** prova il telecomando. Se l'unità obbedisce, controlla il suo collegamento con Home Assistant e la connessione a Internet. Verifica anche che nessuna programmazione sia attiva nell'app del produttore."
+    },
+    "pac_injoignable": {
+      "title": "Un'unità è irraggiungibile da più di un'ora",
+      "description": "Home Assistant non vede più: {unites}.\nL'unità mantiene la sua ultima impostazione. Disgelo riprenderà appena sarà di nuovo raggiungibile.\n\n**Cosa fare:** controlla il wifi e l'alimentazione elettrica dell'unità. Se tutte le unità sono scomparse, la causa è probabilmente il collegamento del produttore: guarda la sua integrazione in Home Assistant."
+    },
+    "pac_modes_opposes": {
+      "title": "Due unità sono impostate in modalità opposte",
+      "description": "Un'unità è stata impostata in riscaldamento e un'altra in climatizzazione, a mano. Condividono la stessa unità esterna: una delle due aspetta, con la spia lampeggiante.\n\n**Cosa fare:** mettile nella stessa modalità, oppure spegni una delle due. Disgelo aspetta."
+    },
+    "pac_limite_ordres": {
+      "title": "Raggiunto il numero massimo di comandi al giorno",
+      "description": "{nombre} comandi sono già partiti oggi verso le tue unità. Disgelo tiene gli ultimi per gli spegnimenti e la protezione antigelo. Tutto riprende a mezzanotte.\n\n**Cosa fare:** niente oggi. Se si ripete, verifica che nessuna programmazione né automazione imposti le stesse unità."
+    },
+    "pac_arret_oublie": {
+      "title": "Un'unità tenuta a mano lascia una stanza fredda",
+      "description": "Da più di 24 ore la stanza ha bisogno di riscaldamento e hai impostato a mano: {unites}.\nDisgelo rispetta questa scelta.\n\n**Cosa fare:** rimetti l'unità in riscaldamento, oppure premi **Restituisci il comando a Disgelo** nella pagina Pompa di calore. Se nessuno l'ha toccata, cerca un timer sul telecomando: la sua spia arancione è accesa."
+    },
+    "pac_vacances": {
+      "title": "La modalità vacanze del produttore è attiva",
+      "description": "Disgelo non invia più comandi a: {unites}.\n\n**Cosa fare:** disattiva la modalità vacanze nell'app del produttore. Per le tue assenze, usa **Assente** nel tuo programma."
+    },
+    "pac_froid_sans_effet": {
+      "title": "La climatizzazione funziona senza raffrescare la stanza",
+      "description": "Da più di un'ora e mezza la temperatura non scende più: {unites}.\n\n**Cosa fare:** chiudi finestre e porte. Verifica poi la ventilazione, e che la funzione Econo e l'occhio intelligente siano spenti."
+    },
+    "pac_programmation": {
+      "title": "Una programmazione del produttore è attiva",
+      "description": "Comanda le stesse unità di Disgelo: {unites}. Disgelo scambierebbe i suoi cambiamenti per i tuoi.\n\n**Cosa fare:** disattivala nell'app del produttore. Il tuo programma si imposta in Disgelo."
+    },
+    "delestage_compteur_muet": {
+      "title": "La gestione dei carichi non vede più il consumo",
+      "description": "Il contatore non fornisce più la potenza da più di 10 minuti. I radiatori seguono il tuo programma, senza gestione dei carichi.\n\n**Cosa fare:** controlla il contatore in Home Assistant. La gestione dei carichi riprende appena torna."
+    }
+  },
+  "exceptions": {
+    "moteur_absent": {
+      "message": "L'integrazione non è configurata o non è ancora caricata."
+    },
+    "confirmation_requise": {
+      "message": "Questa operazione cancella delle misure apprese: attiva «Conferma» per avviarla."
+    },
+    "programme_calendrier_absent": {
+      "message": "Il calendario del programma non esiste ancora. Premi di nuovo Salva."
+    },
+    "programme_calendrier_refuse": {
+      "message": "Questo calendario non è quello del programma: per proteggere i tuoi calendari, non vi viene scritto nulla."
+    },
+    "programme_calendrier_indisponible": {
+      "message": "Al momento il calendario del programma non risponde. Riprova tra un minuto o ricarica l'integrazione."
+    },
+    "programme_creation_impossible": {
+      "message": "Non è stato possibile creare il calendario. Verifica che l'integrazione «Calendario locale» sia disponibile, poi riprova."
+    },
+    "programme_zone_inconnue": {
+      "message": "La zona {zone} non esiste. Scegli una zona dell'elenco."
+    },
+    "programme_grille_invalide": {
+      "message": "Il programma non è corretto: {detail} Riapri la pagina Programma e ricomincia."
+    },
+    "volets_autre_pilote": {
+      "message": "Un altro sistema comanda già le tue tapparelle: la modalità reale resta spenta."
+    },
+    "pilotage_reel_autre_moteur": {
+      "message": "Un altro sistema di riscaldamento è in funzione: fermalo prima di attivare la modalità reale."
+    },
+    "radiateur_observation": {
+      "message": "In osservazione non viene comandato nulla: passa alla simulazione per comandare questo radiatore."
+    },
+    "radiateur_indisponible": {
+      "message": "Il relè di questo radiatore non risponde: il comando non viene inviato."
+    },
+    "fonction_inconnue": {
+      "message": "Questa funzione non esiste: {cle}."
+    },
+    "fonction_indisponible": {
+      "message": "{fonction} non esiste per il tuo tipo di riscaldamento."
+    },
+    "fonction_gaz_sans_capteur": {
+      "message": "Nessun sensore GrDF Gazpar trovato. Installa l'integrazione GrDF Gazpar dal Marketplace di Home Assistant (Impostazioni, Marketplace), aggiungi il tuo account GRDF, poi ricomincia."
+    },
+    "fonction_gaz_choix": {
+      "message": "Sono possibili più sensori del gas: scegli il tuo dall'elenco, poi ricomincia."
+    },
+    "fonction_gaz_prix": {
+      "message": "Indica il prezzo del kWh, tra {mini} e {maxi} euro, abbonamento escluso."
+    },
+    "fonction_gaz_debut": {
+      "message": "L'ora di inizio della giornata del gas deve essere compresa tra 0 e 23."
+    },
+    "fonction_volets_sans_fenetre": {
+      "message": "Nessuna finestra ha una tapparella. Apri la pagina dell'integrazione, scegli la stanza interessata, poi le sue finestre, e indica la tapparella di ogni finestra."
+    },
+    "fonction_humidite_sans_capteur": {
+      "message": "Nessuna stanza ha un sensore di umidità. Apri la pagina dell'integrazione, scegli la stanza interessata e indica il suo sensore."
+    },
+    "fonction_exterieur_choix": {
+      "message": "Scegli un termometro esterno dall'elenco. Non può essere il termometro di una stanza."
+    },
+    "fonction_notifications_choix": {
+      "message": "Scegli almeno una destinazione dall'elenco."
+    },
+    "fonction_configuration_invalide": {
+      "message": "{fonction} non può essere attivata con la configurazione attuale. Verifica la configurazione dell'integrazione."
+    },
+    "volets_aucun_choisi_interrupteur": {
+      "message": "Scegli prima le tapparelle da comandare: Configura, poi Tapparelle."
+    },
+    "unite_observation": {
+      "message": "In osservazione non viene comandato nulla: passa alla simulazione."
+    },
+    "clim_sans_unite": {
+      "message": "Nessuna delle tue unità offre la climatizzazione in Home Assistant. Verifica che rispondano, poi riprova."
+    },
+    "fonction_presence_sans_appareil": {
+      "message": "Scegli prima un sensore o un dispositivo: Configura, poi Presenza."
+    },
+    "fonction_delestage_a_regler": {
+      "message": "Scegli prima il contatore e la potenza da non superare: Configura, poi Gestione dei carichi."
+    },
+    "heure_prevision": {
+      "message": "La previsione parte tra le 17:00 e le 23:00. Scegli un orario in questo intervallo."
+    }
+  }
+}

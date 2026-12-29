@@ -1,6 +1,6 @@
 {
   "domain": "chauffage_predictif",
-  "name": "Redoux",
+  "name": "Warm Spell (Redoux)",
   "after_dependencies": ["calendar", "weather", "zha", "recorder"],
   "categories": ["climate.thermostats_heating", "blinds_curtains"],
   "codeowners": ["@bf5v448m2b-lang"],
@@ -12,5 +12,5 @@
   "issue_tracker": "https://github.com/bf5v448m2b-lang/redoux-ha/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.4.1"
+  "version": "0.5.0"
 }

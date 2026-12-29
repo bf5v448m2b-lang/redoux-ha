@@ -26,7 +26,7 @@ def titre_jour(kwh, prix):
 
 
 def description_jour(jour):
-    return "Journée gazière du %s 6 h au lendemain 6 h. Prix hors abonnement." % _date_longue(jour)
+    return "Gaz consommé du %s à 6 h au lendemain à 6 h. Prix hors abonnement." % _date_longue(jour)
 
 
 def _date_longue(jour):
@@ -81,10 +81,16 @@ class CalendrierGaz(EntiteChauffage, CalendarEntity):
     def event(self):
         """Dernier jour relevé (affiché comme événement courant ou à venir)."""
         liste = evenements(self._releves(), self._prix())
-        return liste[-1] if liste else None
+        return self._traduits(liste[-1:])[0] if liste else None
+
+    def _traduits(self, liste):
+        """Titres et descriptions dans la langue de Home Assistant."""
+        for e in liste if self.traduire.actif else []:
+            e.summary, e.description = self.traduire(e.summary), self.traduire(e.description)
+        return liste
 
     async def async_get_events(self, hass, start_date, end_date):
-        return evenements(self._releves(), self._prix(), _en_date(start_date), _en_date(end_date))
+        return self._traduits(evenements(self._releves(), self._prix(), _en_date(start_date), _en_date(end_date)))
 
 
 async def async_setup_entry(hass, entry, async_add_entities):

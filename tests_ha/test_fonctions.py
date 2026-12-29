@@ -293,7 +293,7 @@ async def test_changement_de_fonction_cree_une_notification(hass, services_simul
     n = notifications[fonctions_ha.id_notification("piles")]
     assert n["title"] == "Redoux"
     assert n["message"] == fonctions_ha.texte_notification("piles", True, "piles") and "activé" in n["message"]
-    assert n["message"].endswith("L'onglet Piles et signal est ajouté.")
+    assert n["message"].endswith("La page Piles et signal est ajoutée.")
     assert "sensor." not in n["message"]
     assert reponse["onglet"] == "piles"
     await regler(hass, "piles", False)
@@ -308,4 +308,4 @@ def test_texte_de_la_notification():
     titre = fonctions.titre("gaz")
     assert fonctions_ha.texte_notification("gaz", True, None) == "%s : activé." % titre
     assert fonctions_ha.texte_notification("gaz", False, None) == "%s : désactivé." % titre
-    assert fonctions_ha.texte_notification("volets", True, "volets") == "%s : activé. L'onglet Volets est ajouté." % fonctions.titre("volets")
+    assert fonctions_ha.texte_notification("volets", True, "volets") == "%s : activé. La page Volets est ajoutée." % fonctions.titre("volets")

@@ -1,30 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 468" width="360" height="468" role="img" font-family="sans-serif">
-<title>Les onglets du panneau Chauffage</title>
-<desc>Le panneau Chauffage a six onglets fixes : Maison, Programme, Pièces, Modèle, Fonctions, Aide. Les onglets Volets, Gaz (chauffage à eau seulement), Piles et signal, Essais, Présence et Délestage apparaissent seulement quand leur fonction est active. L'onglet Pompe à chaleur apparaît avec ce type de chauffage.</desc>
-<rect x="0" y="0" width="360" height="468" rx="14" fill="#F7F7F5"/>
-<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Les onglets du panneau</text>
-<rect x="14" y="52" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
-<text x="28" y="72" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Maison</text>
-<text x="28" y="89" font-size="13" text-anchor="start" fill="#222">état, températures, Pilotage réel</text>
-<rect x="14" y="102" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
-<text x="28" y="122" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Programme</text>
-<text x="28" y="139" font-size="13" text-anchor="start" fill="#222">la semaine et les exceptions</text>
-<rect x="14" y="152" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
-<text x="28" y="172" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Pièces</text>
-<text x="28" y="189" font-size="13" text-anchor="start" fill="#222">une carte par pièce, avec le pourquoi</text>
-<rect x="14" y="202" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
-<text x="28" y="222" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Modèle</text>
-<text x="28" y="239" font-size="13" text-anchor="start" fill="#222">ce que l&#x27;intégration a appris</text>
-<rect x="14" y="252" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
-<text x="28" y="272" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Fonctions</text>
-<text x="28" y="289" font-size="13" text-anchor="start" fill="#222">activer les fonctions facultatives</text>
-<rect x="14" y="302" width="332" height="44" rx="12" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
-<text x="28" y="322" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Aide</text>
-<text x="28" y="339" font-size="13" text-anchor="start" fill="#222">textes et schémas</text>
-<rect x="14" y="356" width="332" height="104" rx="12" fill="#FDF1E6" stroke="#E8833A" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="28" y="378" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Seulement si la fonction est active</text>
-<text x="28" y="398" font-size="13" text-anchor="start" fill="#222">Volets  ·  Gaz (chauffage à eau)</text>
-<text x="28" y="416" font-size="13" text-anchor="start" fill="#222">Piles et signal  ·  Essais  ·  Présence  ·  Délestage</text>
-<text x="28" y="434" font-size="13" text-anchor="start" fill="#222">Ils se placent avant Fonctions.</text>
-<text x="28" y="452" font-size="13" text-anchor="start" fill="#222">Et Pompe à chaleur, avec des splits.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 452" width="360" height="452" role="img" font-family="sans-serif">
+<title>Les pages de Redoux selon la saison</title>
+<desc>En chauffage : Accueil, Pièces, Programme, Volets, Suivi et Réglages. En protection contre la chaleur : Accueil, Volets, Suivi et Réglages. Volets apparaît seulement si la fonction est active.</desc>
+<rect x="0" y="0" width="360" height="452" rx="14" fill="#F7F7F5"/>
+<rect x="8" y="10" width="170" height="432" rx="12" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<rect x="182" y="10" width="170" height="432" rx="12" fill="#EAF3FA" stroke="#3E7CB1" stroke-width="2"/>
+<text x="93" y="34" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">En chauffage</text>
+<text x="267" y="34" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">En protection</text>
+<rect x="16" y="46" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="65" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Accueil</text>
+<text x="26" y="81" font-size="12" text-anchor="start" fill="#222">où en est la chauffe,</text>
+<text x="26" y="96" font-size="12" text-anchor="start" fill="#222">Confort temporaire</text>
+<rect x="190" y="46" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="65" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Accueil</text>
+<text x="200" y="81" font-size="12" text-anchor="start" fill="#222">prochaine aération,</text>
+<text x="200" y="96" font-size="12" text-anchor="start" fill="#222">ce qui attend les pièces</text>
+<rect x="16" y="111" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="130" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Pièces</text>
+<text x="26" y="146" font-size="12" text-anchor="start" fill="#222">une carte par pièce,</text>
+<text x="26" y="161" font-size="12" text-anchor="start" fill="#222">avec le pourquoi</text>
+<text x="267" y="144" font-size="13" text-anchor="middle" fill="#666">masquée</text>
+<rect x="16" y="176" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="195" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Programme</text>
+<text x="26" y="211" font-size="12" text-anchor="start" fill="#222">semaine, exceptions,</text>
+<text x="26" y="226" font-size="12" text-anchor="start" fill="#222">températures</text>
+<text x="267" y="209" font-size="13" text-anchor="middle" fill="#666">masquée</text>
+<rect x="16" y="241" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="260" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Volets</text>
+<text x="26" y="276" font-size="12" text-anchor="start" fill="#222">horaires et positions</text>
+<rect x="190" y="241" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="260" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Volets</text>
+<text x="200" y="276" font-size="12" text-anchor="start" fill="#222">horaires et protection</text>
+<text x="200" y="291" font-size="12" text-anchor="start" fill="#222">contre le soleil</text>
+<rect x="16" y="306" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="325" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Suivi</text>
+<text x="26" y="341" font-size="12" text-anchor="start" fill="#222">gaz, piles, essais,</text>
+<text x="26" y="356" font-size="12" text-anchor="start" fill="#222">modèle</text>
+<rect x="190" y="306" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="325" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Suivi</text>
+<text x="200" y="341" font-size="12" text-anchor="start" fill="#222">gaz, piles</text>
+<rect x="16" y="371" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="26" y="390" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Réglages</text>
+<text x="26" y="406" font-size="12" text-anchor="start" fill="#222">notifications, zones,</text>
+<text x="26" y="421" font-size="12" text-anchor="start" fill="#222">fonctions, aide</text>
+<rect x="190" y="371" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="1.5"/>
+<text x="200" y="390" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Réglages</text>
+<text x="200" y="406" font-size="12" text-anchor="start" fill="#222">notifications,</text>
+<text x="200" y="421" font-size="12" text-anchor="start" fill="#222">fonctions, aide</text>
 </svg>

@@ -11,7 +11,7 @@ from homeassistant.core import callback
 from homeassistant.helpers import selector as sel
 from homeassistant.util import dt as dt_util
 
-from . import (config_modele, decalage_tetes, decouverte, descriptions, flux_options_volets, flux_pur, mise_en_service, pac, pac_ha, radiateurs_electriques, schemas,
+from . import (config_modele, decalage_tetes, decouverte, descriptions, flux_options_volets, flux_pur, langues, mise_en_service, pac, pac_ha, radiateurs_electriques, schemas,
                textes_info, volets_ha, volets_pur)
 from .const import CLE_MODE, DOMAIN, MODE_ACTIF, MODE_OBSERVATION, TITRE
 from .flux_outils import FormulaireMixin, activer_retour, collecter_registres, lire_fichier_importe, proposer, texte_constat
@@ -195,9 +195,11 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
     async def async_step_user(self, user_input=None) -> ConfigFlowResult:
         # Première installation : `async_setup` n'a pas encore tourné (aucune entrée), les schémas ne seraient pas servis.
         await schemas.async_enregistrer(self.hass)
+        await langues.preparer(self.hass, DOMAIN)
         present = _pyscript_present(self.hass)
-        avert = ("\n\n**Un autre chauffage est en service : la simulation est possible, le pilotage réel "
-                 "restera bloqué tant qu'il pilote.**") if descriptions.autre_moteur_recent(self.hass) else ""
+        avert = ("""
+
+**Un autre système de chauffage est en service : la simulation est possible, mais le pilotage réel restera bloqué tant que cet autre système commande.**""") if descriptions.autre_moteur_recent(self.hass) else ""
         champs = flux_pur.f_bienvenue(present)
         if user_input is None:
             return self._montrer("user", champs, placeholders={"avertissement": avert})
@@ -489,7 +491,7 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
     # ------------------------------------------------------------ 9. zones de programmation
     async def _apres_pieces(self):
         if not self._b.pieces:
-            self._b.zones = [{"nom": "Toute la maison", "code": flux_pur.CODE_ZONE_DEFAUT, "pieces": []}]
+            self._b.zones = [{"nom": self.traduire("Toute la maison"), "code": flux_pur.CODE_ZONE_DEFAUT, "pieces": []}]
             return await self.async_step_calendrier_choix()
         if self._pac and len(self._unites_choisies()) > 1:
             return await self.async_step_pac_groupes()
@@ -527,7 +529,8 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
         if user_input["mode"] == "personnalise":
             self._b.zones = []
             return await self.async_step_zone()
-        self._b.zones = flux_pur.zones_automatiques(user_input["mode"], pieces)
+        self._b.zones = [dict(z, nom=self.traduire(z["nom"])) if user_input["mode"] == "toutes" else z
+                         for z in flux_pur.zones_automatiques(user_input["mode"], pieces)]
         return await self.async_step_calendrier_choix()
 
     def _pieces_libres(self):
@@ -647,7 +650,7 @@ class ChauffagePredictifFlux(_AdaptateurCalendrier, FluxCalendrierMixin, Formula
             data[flux_pur.CLE_SECURITE_ACCEPTEE] = self._securite_acceptee_le
         if getattr(self, "_actif_depuis", None):
             options["actif_depuis"] = self._actif_depuis
-        return self.async_create_entry(title=TITRE, data=data, options=options, subentries=sous,
+        return self.async_create_entry(title=self.traduire(TITRE), data=data, options=options, subentries=sous,
                                        description_placeholders={"schema": schemas.pour_etape(
                                            mise_en_service.OBSERVATION if self._b.mode == MODE_OBSERVATION
                                            else mise_en_service.SIMULATION)})

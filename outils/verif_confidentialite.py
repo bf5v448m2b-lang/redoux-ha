@@ -37,7 +37,7 @@ MOTIFS = [
     ("date premier du mois", r"\ble 1er\b", re.I),
     ("date jour mois", r"\b\d{1,2} (" + MOIS + r")\b", re.I),
     ("année", r"\b20(1[5-9]|[23]\d)\b(?!\.\d)", 0),  # pas un numéro de version (ex. HA 20xx.12.0)
-    ("chemin windows", r"[A-Za-z]:\\", 0),
+    ("chemin windows", r"(?<![^\W\d_])[A-Za-z]:\\", 0),
     ("chemin réseau", r"\\\\[\w.-]+\\", 0),
     ("chemin utilisateur", r"/Users/\w+|/home/\w+", 0),
     ("jeton jwt", r"eyJ[\w-]{10,}\.", 0),
@@ -97,9 +97,12 @@ class Verificateur:
         self.vus = set()
         self.entites = {}
         self.noms = {}
+        self.permis = []                             # « =mot » dans la liste privée : mot courant d'une autre langue, à ne pas confondre
         if avec_liste_noire:
             for t in termes:
-                if ENTITE.fullmatch(plat(t)):
+                if t.startswith("="):
+                    self.permis.append(normaliser(t[1:]))
+                elif ENTITE.fullmatch(plat(t)):
                     self.entites[plat(t)] = t
                 else:
                     n = normaliser(t)
@@ -144,6 +147,9 @@ class Verificateur:
                 if t in l and motif.search(l):
                     self.signaler(fichier, i + decalage, "liste noire (entité)", lignes[i])
         normes = [normaliser(l) for l in lignes]
+        if self.permis:
+            courants = re.compile(r"\b(?:%s)\b" % "|".join([re.escape(m) for m in self.permis]))
+            normes = [courants.sub(" ", l) for l in normes]
         tout_norme = "\n".join(normes)
         for n in self.noms:
             if n not in tout_norme or self.tolere(n):

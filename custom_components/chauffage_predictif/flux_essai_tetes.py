@@ -132,7 +132,7 @@ async def etape_essai_tetes(flux, user_input=None):
     if nom == "essai_pac":
         texte = ("Chaque unité va chauffer quelques minutes, puis retrouver son état d'avant. Comptez %s par unité. "
                  "Approchez-vous de la première, puis cochez la case." % (
-                     "jusqu'à une demi-heure (liaison par le nuage du fabricant)" if any(t["nuage"] for t in tetes) else "7 minutes au plus"))
+                     "jusqu'à une demi-heure (les ordres passent par les serveurs du fabricant)" if any(t["nuage"] for t in tetes) else "7 minutes au plus"))
     elif nom == "essai_radiateurs":
         texte = ("Chaque radiateur va s'allumer puis s'éteindre (jusqu'à 6 minutes par radiateur). Les relais "
                  "retrouvent ensuite leur état d'avant. Approchez-vous du premier radiateur, puis cochez la case.")
@@ -198,7 +198,7 @@ def _texte_progression(e, nom="essai_tetes"):
     reste = e["essai"].restant_s()
     ligne = "%s %d sur %d : %s\n\n%s" % (APPAREIL[nom], c["indice"], c["total"], c["tete"], c["texte"])
     if reste is not None:
-        ligne += "\n\nTemps d'attente restant au plus : %s." % essai_tetes._duree(reste)
+        ligne += "\n\nAttente restante : %s au plus." % essai_tetes._duree(reste)
     return ligne
 
 

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" role="img" font-family="sans-serif">
+<title>Cosa ti serve</title>
+<desc>Per tutti: una chiavetta Zigbee e un termometro per stanza. I radiatori ad acqua hanno bisogno di una testina termostatica per radiatore e di un relè per la caldaia. Le tapparelle comandate devono essere tapparelle di Home Assistant che indicano la loro posizione.</desc>
+<rect x="0" y="0" width="360" height="380" rx="14" fill="#F7F7F5"/>
+<text x="180" y="32" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Cosa ti serve</text>
+<rect x="16" y="46" width="328" height="52" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="68" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Per tutti: una chiavetta Zigbee</text>
+<text x="180" y="88" font-size="14" text-anchor="middle" fill="#222">e un termometro per stanza</text>
+<rect x="16" y="112" width="158" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="95" y="138" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Radiatori</text>
+<text x="95" y="157" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">ad acqua</text>
+<rect x="26" y="180" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="95" y="203" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Testina</text>
+<text x="95" y="223" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">termostatica</text>
+<text x="95" y="243" font-size="14" text-anchor="middle" fill="#222">per radiatore</text>
+<rect x="26" y="270" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="95" y="303" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Relè</text>
+<text x="95" y="323" font-size="14" text-anchor="middle" fill="#222">caldaia</text>
+<rect x="186" y="112" width="158" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="265" y="138" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Tapparelle</text>
+<text x="265" y="157" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">comandate</text>
+<rect x="196" y="180" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="265" y="213" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Entità Tapparella</text>
+<text x="265" y="233" font-size="14" text-anchor="middle" fill="#222">apri, chiudi</text>
+<rect x="196" y="270" width="138" height="76" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="265" y="303" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Posizione</text>
+<text x="265" y="323" font-size="14" text-anchor="middle" fill="#222">nota</text>
+</svg>

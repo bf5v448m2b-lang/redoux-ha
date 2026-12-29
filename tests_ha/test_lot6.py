@@ -112,7 +112,7 @@ async def test_etapes_options_memoire_et_mise_en_service(hass, services_simules)
 
 
 async def test_rapprochement_des_pieces_a_la_reprise(hass, services_simules):
-    """Mémoire dont une clé de pièce diffère de la configuration : écran « Pièces à rapprocher », puis renommage."""
+    """Mémoire dont une clé de pièce diffère de la configuration : écran « Pièces à faire correspondre », puis renommage."""
     from custom_components.chauffage_predictif import flux_options_memoire as fm
     entree, moteur = await installer(hass, mode="actif")
     diag = await async_get_config_entry_diagnostics(hass, entree)
@@ -125,7 +125,7 @@ async def test_rapprochement_des_pieces_a_la_reprise(hass, services_simules):
     etat = fm._etat(flux)
     etat["phase"] = "rapprocher"
     r = await fm._proposer(flux, etat, ancienne, "de l'ancien moteur")
-    assert r["description_placeholders"]["titre"] == "Pièces à rapprocher" and "ancienne_piece" in r["description_placeholders"]["texte"]
+    assert r["description_placeholders"]["titre"] == "Pièces à faire correspondre" and "ancienne_piece" in r["description_placeholders"]["texte"]
     assert "correspond" in [str(k) for k in r["data_schema"].schema]
     r = await fm.etape_memoire(flux, {"correspond": salon})
     assert "Confirmer" in r["description_placeholders"]["titre"]

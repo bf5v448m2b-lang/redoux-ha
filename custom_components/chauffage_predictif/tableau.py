@@ -1,29 +1,47 @@
-"""Tableau de bord « Chauffage » généré : configuration Lovelace produite en Python (pure, testée) et inscription
+"""Tableau de bord « Redoux » généré : configuration Lovelace produite en Python (pure, testée) et inscription
 du panneau dans la barre latérale (API interne de HA ; en cas d'échec, réparation et entités toujours utilisables).
 
 Cartes du cœur seulement : tile, entities, history-graph, calendar, heading, markdown (+ vertical-stack).
 Aucune importation de Home Assistant au niveau du module (la partie pure se teste sans HA)."""
 import logging
 
-from . import (config_modele, conso_gaz, descriptions, fonctions, pac, radiateurs_electriques, reglages_conseilles, schemas, signal_zigbee,
+from . import (config_modele, conso_gaz, descriptions, fonctions, langues, pac, radiateurs_electriques, reglages_conseilles, saison, schemas, signal_zigbee,
                textes_info, volets_pur)
-from .const import DOMAIN
+from .const import DOMAIN, TITRE
 
 _LOGGER = logging.getLogger(__name__)
 
 URL_PANNEAU = "chauffage-predictif"
-TITRE_PANNEAU = "Chauffage"
-ICONE_PANNEAU = "mdi:home-thermometer"
+TITRE_PANNEAU = TITRE
+CHEMIN = "/" + URL_PANNEAU + "/"
 ID_REPARATION = "tableau_indisponible"
 
 # Seuls types de cartes utilisés (le banc le vérifie).
-TYPES_CARTES = ("tile", "entities", "history-graph", "calendar", "heading", "markdown", "vertical-stack", "conditional", "button",
+TYPES_CARTES = ("tile", "entities", "history-graph", "calendar", "heading", "markdown", "vertical-stack", "conditional", "button", "section",
                 "custom:chauffage-predictif-grille", "custom:chauffage-fonctions")
 
 # Carte de l'intégration (JavaScript dans `frontend/grille.js`, servi par `carte_grille.py`) : grille horaire du programme.
 CARTE_GRILLE = "custom:chauffage-predictif-grille"
 # Carte « Fonctions » (JavaScript dans `frontend/fonctions.js`) : activer les fonctions facultatives sans quitter le panneau.
 CARTE_FONCTIONS = "custom:chauffage-fonctions"
+# Phrases des deux cartes JavaScript (`T("…")` dans `frontend/`) : elles leur sont remises traduites, dans leur configuration.
+TEXTES_CARTES = {
+    CARTE_GRILLE: ("Ça n'a pas marché : {0}", "erreur inconnue", "Réessayez dans un instant.", "Chargement du programme…",
+                   "Aucune zone n'est réglée. Ajoutez une zone depuis la page de l'intégration.",
+                   "Copie du programme de {0} : modifiez-le si besoin.",
+                   "Semaine proposée : modifiez-la si besoin, puis appuyez sur Enregistrer.", "Annuler", "Enregistrer",
+                   "Case orange = Confort. Le reste du temps = Éco. Une absence posée dans votre calendrier passe avant ce programme.",
+                   "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim", "suivre lundi", "suivre samedi", "comme lundi", "comme samedi", "modifié",
+                   "Enregistrement…", "Programme enregistré : {0} événements"),
+    CARTE_FONCTIONS: ("{0} activé : la page {1} est ajoutée.", "{0} activé.", "{0} désactivé : la page {1} est retirée.", "{0} désactivé.",
+                      "Activer ou désactiver une fonction recharge l'intégration en quelques secondes. Home Assistant ne redémarre pas.",
+                      "Rechargement de l'intégration…", "Ça n'a pas marché : {0}", "erreur inconnue", "Réessayez dans un instant.",
+                      "Fonctions facultatives", "Chargement des fonctions…", "Activée", "Désactivée", "Ce qu'il faut", "Capteur de gaz",
+                      "Thermomètre extérieur", "Choisissez…", "Prix du kWh en euros (hors abonnement)",
+                      "Les relevés de GRDF arrivent 2 à 3 jours après la consommation.", "Où envoyer les alertes", "Activer",
+                      "Enregistrer les choix", "Désactiver", "Activation en cours…", "Désactivation en cours…",
+                      "Le rechargement prend plus de temps que prévu. Rechargez la page dans un instant."),
+}
 TEXTE_PROGRAMME_PAC = ("Touchez ou glissez le doigt sur les demi-heures où vous voulez être bien : au chaud l'hiver, au frais l'été si la "
                        "climatisation est activée. Puis appuyez sur **Enregistrer**. Choisissez la zone avec les boutons du haut.")
 TEXTE_PROGRAMME = ("Touchez ou glissez le doigt sur les demi-heures où vous voulez avoir chaud, puis appuyez sur "
@@ -32,21 +50,25 @@ TEXTE_PROGRAMME = ("Touchez ou glissez le doigt sur les demi-heures où vous vou
 HEURES_JOUR = 24
 HEURES_SEMAINE = 168
 
-AIDE_MODELE = ("- **Confiance du modèle** : à quel point les prévisions sont fiables.\n"
-               "- **Pertes** : vitesse à laquelle la pièce refroidit.\n"
-               "- **Constante de temps** : temps que la pièce met à perdre sa chaleur.\n"
-               "- **Gain solaire** : chaleur que le soleil apporte à la pièce.\n"
-               "- **Erreur de prévision à 1 h** : écart entre la température prévue et la température mesurée une heure plus tard.\n"
-               "- **Vitesse de montée** : vitesse à laquelle la pièce se réchauffe quand elle chauffe.\n"
-               "- **Retard de la chauffe** : temps entre l'allumage et le début de la montée.\n"
-               "- **Coupure avant la cible** : avance avec laquelle on coupe avant d'atteindre la température voulue.\n\n"
-               "Une valeur vide : pas encore assez de mesures.\n\n"
-               "<details><summary>Unités et termes techniques</summary>\n\n"
-               "- **Pertes** (k) : pertes par heure et par degré d'écart avec l'extérieur.\n"
-               "- **Constante de temps** : plus elle est grande, plus la pièce garde la chaleur.\n"
-               "- **Gain solaire** : montée en °C/h pour 1 kW reçu par les vitrages.\n"
-               "- **Erreur de prévision à 1 h** : elle fonde la confiance du modèle.\n\n"
-               "</details>")
+AIDE_MODELE = ("""- **Confiance du modèle** : à quel point les prévisions sont fiables.
+- **Pertes** : vitesse à laquelle la pièce refroidit.
+- **Constante de temps** : temps que la pièce met à perdre sa chaleur.
+- **Gain solaire** : de combien le soleil réchauffe la pièce.
+- **Erreur de prévision à 1 h** : écart entre la température prévue et la température mesurée une heure plus tard.
+- **Vitesse de montée** : vitesse à laquelle la pièce se réchauffe quand elle chauffe.
+- **Retard de la chauffe** : temps entre l'allumage et le début de la montée.
+- **Coupure avant la cible** : nombre de degrés sous la température voulue où le chauffage s'arrête. La chaleur restante fait le reste.
+
+Une valeur vide : pas encore assez de mesures.
+
+<details><summary>Unités et termes techniques</summary>
+
+- **Pertes** (k) : pertes par heure et par degré d'écart avec l'extérieur.
+- **Constante de temps** : plus elle est grande, plus la pièce garde la chaleur.
+- **Gain solaire** : montée en °C/h pour 1 kW reçu par les vitrages.
+- **Erreur de prévision à 1 h** : elle sert à calculer la confiance du modèle.
+
+</details>""")
 
 
 # Phrase de la carte « Où en êtes-vous ? » selon l'étape de la mise en service (S2) : (schéma, phrase courte).
@@ -86,19 +108,19 @@ AIDE = (
      "Les pièces qui suivent le même programme forment une zone. Dans le calendrier, le titre d'un événement "
      "commence par le repère calendrier de la zone, par exemple « Jour - Confort »."),
     ("semaine", "Le calendrier de la semaine",
-     "La grille donne la semaine habituelle : Confort dans les cases cochées, Éco ailleurs. Le calendrier "
-     "note les exceptions, comme Absent en vacances. Une semaine jamais enregistrée donne un hors-gel et une alerte."),
+     ("La grille donne la semaine habituelle : Confort dans les cases cochées, Éco ailleurs. Le calendrier note les "
+      "exceptions, comme Absent en vacances. Tant que la semaine n'est pas enregistrée, la zone reste en hors-gel et une "
+      "alerte le signale.")),
     ("prechauffe", "La préchauffe",
      "Le chauffage démarre avant l'heure Confort pour que la pièce soit à bonne température à l'heure dite. "
      "Il s'arrête un peu avant la fin : la chaleur restante suffit."),
     ("securite_relais", "Les sécurités du relais",
-     "La chaudière n'est jamais lancée sans tête confirmée ouverte. À l'arrêt, le relais s'ouvre d'abord, "
-     "puis les têtes se ferment."),
+     "La chaudière n'est jamais lancée sans tête confirmée ouverte. À l'arrêt, le relais s'éteint d'abord, puis les têtes se ferment."),
     ("pause_apprentissage", "Mettre l'apprentissage en pause",
-     "Mettez les mesures de côté pendant une panne ou un essai à la main. Reprenez quand rien ne chauffe et "
-     "qu'aucune préchauffe n'est prévue dans les 2 heures."),
+     ("Pendant une panne ou un essai à la main, allumez « Mesures perturbées » dans la page Réglages : Redoux n'apprend "
+      "plus. Éteignez-le quand rien ne chauffe et qu'aucune préchauffe n'est prévue dans les 2 heures.")),
     ("piles", "Changer une pile",
-     "Après un changement de pile, appuyez sur « Pile changée » dans l'onglet Piles et signal. Les mesures de la période "
+     "Après un changement de pile, appuyez sur « Pile changée » dans la page Piles et signal. Les mesures de la période "
      "sont mises de côté."),
     ("essais_absence", "Essais pendant une absence",
      "Pendant une absence, l'intégration peut faire de courts essais de chauffe, dans la limite d'un budget d'heures."),
@@ -119,8 +141,8 @@ AIDE_PAC = {
                 "unité. Toutes les unités d'un même groupe extérieur chauffent ou rafraîchissent ensemble.",
     "prechauffe": "Le chauffage démarre avant l'heure Confort pour que la pièce soit à bonne température à l'heure dite. "
                   "Une fois la température atteinte, l'unité la tient à petite puissance.",
-    "pause_apprentissage": "Redoux met seul ses mesures de côté quand une unité rafraîchit, ou chauffe sans qu'il l'ait demandé. "
-                           "Vous pouvez aussi le faire vous-même pendant une panne ou un essai.",
+    "pause_apprentissage": ("Redoux met seul ses mesures de côté quand une unité rafraîchit, ou chauffe sans qu'il l'ait demandé. Pendant une "
+                            "panne ou un essai, allumez vous-même « Mesures perturbées » dans la page Réglages."),
 }
 # Cartes de l'Aide qui ne concernent ni des radiateurs électriques ni une pompe à chaleur (relais de chaudière).
 AIDE_SANS_ELECTRIQUE = ("securite_relais",)
@@ -182,12 +204,13 @@ def carte_pourquoi_pac(cle):
 
 LIEN_INTEGRATION = "/config/integrations/integration/chauffage_predictif"
 TEXTE_REPRISE_MEMOIRE = (
-    "Vous aviez un ancien chauffage et vous voulez garder ce qu'il a appris ?\n\n"
-    "1. Ouvrez [la page de l'intégration](" + LIEN_INTEGRATION + ").\n"
-    "2. Cliquez sur **Configurer**, puis **Mémoire apprise**.\n"
-    "3. Choisissez **Reprendre depuis l'ancien chauffage** (ou **Restaurer depuis un fichier**).\n\n"
-    "Si une pièce n'a pas le même nom, l'écran vous demande à quelle pièce elle correspond. "
-    "Rien n'est effacé : l'ancienne mémoire est d'abord archivée.")
+    """Vous aviez un ancien système de chauffage et vous voulez garder ce qu'il a appris ?
+
+1. Ouvrez [la page de l'intégration](""" + LIEN_INTEGRATION + """).
+2. Cliquez sur **Configurer**, puis **Mémoire apprise**.
+3. Choisissez **Reprendre depuis l'ancien système de chauffage** (ou **Restaurer depuis un fichier**).
+
+Si une pièce n'a pas le même nom, l'écran vous demande à quelle pièce elle correspond. Rien n'est effacé : l'ancienne mémoire est d'abord archivée.""")
 
 
 def _installation(options):
@@ -212,12 +235,16 @@ def cartes_information(options=None):
              "content": schemas.image(schemas.pour_type("securite", type_)) + "\n\n" + textes_info.securite(False, type_)}]
 
 
-def _vue_aide(options, zones=None):
+def _vue_aide(options, zones=None, quand=saison.CHAUFFAGE):
     cartes = cartes_information(options)
+    if quand == saison.PROTECTION:
+        cartes.insert(0, {"type": "markdown", "title": "Protéger la maison de la chaleur", "content": textes_info.AIDE_CHALEUR})
     type_ = _installation(options)[0]
     sans_eau = type_ in (radiateurs_electriques.TYPE_ELECTRIQUE, radiateurs_electriques.TYPE_PAC)
     propres = {radiateurs_electriques.TYPE_ELECTRIQUE: AIDE_ELECTRIQUE, radiateurs_electriques.TYPE_PAC: AIDE_PAC}.get(type_, {})
     for nom, titre, texte in AIDE:
+        if quand == saison.PROTECTION and nom != "piles":
+            continue
         if nom in AIDE_FACULTATIVES and not descriptions.option_active(AIDE_FACULTATIVES[nom], options):
             continue
         if sans_eau and nom in AIDE_SANS_ELECTRIQUE:
@@ -227,7 +254,8 @@ def _vue_aide(options, zones=None):
             texte = TEXTE_AIDE_UNE_ZONE
         cartes.append({"type": "markdown", "title": titre, "content": schemas.image(schemas.pour_type(nom, type_)) + "\n\n" + texte})
     # Reprise de la mémoire : un tableau de bord ne peut pas ouvrir un écran d'options ; un lien mène à la page de l'intégration.
-    cartes.append({"type": "markdown", "title": "Reprendre la mémoire d'un ancien chauffage", "content": TEXTE_REPRISE_MEMOIRE})
+    if quand == saison.CHAUFFAGE:
+        cartes.append({"type": "markdown", "title": "Reprendre la mémoire d'un ancien système de chauffage", "content": TEXTE_REPRISE_MEMOIRE})
     return {"title": "Aide", "path": "aide", "icon": "mdi:help-circle-outline", "cards": cartes}
 
 
@@ -324,7 +352,55 @@ def cartes_reglages(reglages):
     return cartes
 
 
-def _vue_maison(entree, pieces, zones, reglages=None):
+TEXTE_MESSAGES = ("Une panne signalée à une heure désactivée part ensuite sur le téléphone. Dans Home Assistant, elle s'affiche toujours "
+                  "aussitôt.")
+SUJETS_CHAUFFAGE = ("Chauffage", (("select", "alertes", "Panne ou sécurité", None), ("select", "infos", "Piles, fenêtre, bilan", None)))
+SUJETS_PROTECTION = ("Fenêtres à ouvrir ou refermer", (
+    ("switch", "prevision", "Prévision du soir", None), ("time", "prevision_heure", "Envoyée à", "prevision"),
+    ("select", "ouvrir", "Pour ouvrir", None), ("select", "fermer", "Pour refermer", None)))
+SUJETS_PANNES = ("Volets et appareils", (("select", "alertes", "Panne ou sécurité", None),))
+# Le nom d'un interrupteur de notifications dit son état : (état, nom affiché).
+ETATS = (("on", "Activées"), ("off", "Limitées"))
+# État d'un interrupteur qui fait apparaître les réglages qui en dépendent.
+OUVERT = {"prevision": "on", "calme": "off", "sourdine": "off"}
+# (titre du groupe, [(plateforme, réglage, nom, interrupteur dont il dépend ou None)]) : sans son interrupteur, il disparaît.
+HEURES_MESSAGES = (
+    ("Notifications standards", (("switch", "calme", None, None), ("time", "calme_debut", "Désactivées de", "calme"),
+                                 ("time", "calme_fin", "À", "calme"))),
+    ("Notifications urgentes", (
+        ("switch", "sourdine", None, None), ("time", "sourdine_debut", "Désactivées de", "sourdine"),
+        ("time", "sourdine_fin", "À", "sourdine"))))
+
+
+def cartes_messages(quand):
+    """Messages du téléphone : lesquels, puis à quelles heures. Un bouton « + » ajoute une seconde plage."""
+    def si(ligne, **etats):
+        return {"type": "conditional", "row": ligne,
+                "conditions": [{"entity": _e("messages_" + c, "switch"), "state": e} for c, e in etats.items()]}
+
+    def bouton(nom, signe, action):
+        return {"type": "button", "name": nom, "icon": "mdi:clock-plus-outline" if signe == "+" else "mdi:clock-minus-outline", "action_name": signe,
+                "tap_action": {"action": "perform-action", "perform_action": "switch." + action,
+                               "target": {"entity_id": _e("messages_jour", "switch")}}}
+    lignes = []
+    for titre, reglages in ((SUJETS_CHAUFFAGE,) if quand == saison.CHAUFFAGE else (SUJETS_PROTECTION, SUJETS_PANNES)) + HEURES_MESSAGES:
+        lignes.append({"type": "section", "label": titre})
+        for plateforme, cle, nom, depend in reglages:
+            if nom is None:                          # une ligne par état, pour que le nom suive l'interrupteur
+                lignes += [si(_ligne(_e("messages_" + cle, plateforme), n), **{cle: etat}) for etat, n in ETATS]
+                continue
+            ligne = _ligne(_e("messages_" + cle, plateforme), nom)
+            lignes.append(si(ligne, **{depend: OUVERT[depend]}) if depend else ligne)
+    lignes.append(si(bouton("Ajouter une plage", "+", "turn_on"), sourdine="off", jour="off"))
+    lignes += [si(_ligne(_e("messages_" + cle, "time"), nom), sourdine="off", jour="on") for cle, nom in (("jour_debut", "Et de"), ("jour_fin", "À"))]
+    lignes.append(si(bouton("Retirer cette plage", "−", "turn_off"), sourdine="off", jour="on"))
+    lignes.append(si(_ligne(_e("messages_discret", "switch"), "Les remplacer par des standards"), sourdine="off"))      # agit pendant ces plages
+    return [{"type": "entities", "title": "Notifications", "show_header_toggle": False, "entities": lignes},
+            {"type": "markdown", "content": TEXTE_MESSAGES}]
+
+
+def _vue_accueil(entree, zones, reglages=None):
+    """Accueil en saison de chauffage : où en est la chauffe, et le Confort temporaire."""
     options = entree.get("options") or {}
     type_ = radiateurs_electriques.type_chauffage(options)
     cartes = [
@@ -340,20 +416,9 @@ def _vue_maison(entree, pieces, zones, reglages=None):
             _ligne(_e("temps_chauffe_jour"), "Chauffe aujourd'hui"),
             _ligne(_e("fenetre_detectee", "binary_sensor"), "Fenêtre détectée"),
             _ligne(_e("defauts"), "Chauffes sans effet"),
-            _ligne(_e("verrou"), "Chauffe verrouillée"),
+            _ligne(_e("verrou"), "Blocage de sécurité"),
             _ligne(_e("source_planning"), "Horaires suivis"),
         ]},
-        {"type": "entities", "title": "Consignes", "entities": [
-            _ligne(_e("confort", "number"), "Confort"), _ligne(_e("eco", "number"), "Éco"),
-            _ligne(_e("absent", "number"), "Absent"), _ligne(_e("hors_gel", "number"), "Hors-gel"),
-        ]},
-        {"type": "entities", "title": "Réglages", "show_header_toggle": False, "entities": [
-            _ligne(_e("general", "switch"), "Chauffage général"),
-            _ligne(_e("pilotage_reel", "switch"), "Pilotage réel"),
-            _ligne(_e("apprentissage", "switch"), "Apprentissage"),
-            _ligne(_e("mesures_perturbees", "switch"), "Mesures perturbées"),
-        ] + [_ligne(_e(suffixe, "number"), libelle) for suffixe, libelle, _u, _a in reglages_conseilles.SURVEILLES
-             if reglages_conseilles.utiles({suffixe: None}, type_)]},
     ]
     if zones:
         modes = []
@@ -365,8 +430,114 @@ def _vue_maison(entree, pieces, zones, reglages=None):
         cartes.append({"type": "entities", "title": "Confort temporaire", "show_header_toggle": False, "entities": [
             _ligne(_e("confort_temporaire_" + code.lower(), "switch"), _court(noms_zones.get(code) or config_modele.titre_zone(code)))
             for code in zones] + [_ligne(_e("confort_temporaire_duree", "number"), "Durée demandée")]})
-    cartes.extend(cartes_reglages(reglages))
-    return {"title": "Maison", "path": "maison", "icon": "mdi:home-thermometer", "cards": cartes}
+    return {"title": "Accueil", "path": "maison", "icon": "mdi:home-thermometer", "cards": cartes}
+
+
+TEXTE_AERER = """{%% set a = states['%(e)s'].attributes if states['%(e)s'] else {} %%}
+{%%- if a.get('debut') and a.get('fin') -%%}
+## De {{ a['debut'] }} à {{ a['fin'] }}
+{%%- if is_state('%(e)s', 'maintenant') %%}
+
+**C'est le moment** : gardez les fenêtres ouvertes jusqu'à {{ a['fin'] }}.{%% endif %%}
+{%%- if a.get('gain') and a.get('piece') %%}
+
+« {{ a['piece'] }} » peut perdre environ {{ a['gain'] | string | replace('.', ',') }} °C.{%% endif %%}
+{%%- if a.get('anticipation') %%}
+
+{{ a['anticipation'] }}{%% endif %%}
+{%%- if a.get('intemperie') %%}
+
+{{ a['intemperie'] }}{%% endif %%}
+{%%- else -%%}
+## Rien de prévu
+
+{{ a.get('explication') or 'En attente du premier calcul.' }}{%% endif %%}"""
+TEXTE_ANTICIPER = ("**Anticiper** regarde les prévisions sur 7 jours au lieu de 48 heures. Quand la chaleur approche, vous aérez dès les "
+                   "nuits d'avant : la maison l'aborde plus fraîche.")
+TABLE_AERER = """| Pièce | °C | Aérer |
+|:--|--:|:--|
+| Dehors{{ ' (météo)' if state_attr('%(e)s', 'dehors_meteo') else '' }} | {{ (state_attr('%(e)s', 'dehors') if state_attr('%(e)s', 'dehors') is not none else '?') | string | replace('.', ',') }} | |
+{%% for p in state_attr('%(e)s', 'pieces') or [] -%%}
+| {{ p.nom | capitalize if p.nom == p.nom | lower else p.nom }} | {{ (p.temperature if p.temperature is not none else '?') | string | replace('.', ',') }} | {{ p.aerer }} |
+{%% endfor %%}"""
+TABLE_SOLEIL = """| Pièce | Max prévu | Volets |
+|:--|--:|:--|
+{%% for p in state_attr('%(e)s', 'pieces') or [] -%%}
+| {{ p.nom | capitalize if p.nom == p.nom | lower else p.nom }} | {{ p.maximum | string | replace('.', ',') }} | {{ p.volets }} |
+{%% endfor %%}"""
+
+
+def carte_pannes():
+    """Hors saison de chauffage, une panne du chauffage reste visible ; la carte disparaît quand tout va bien."""
+    return {"type": "conditional", "conditions": [{"condition": "or", "conditions": [
+        {"condition": "numeric_state", "entity": _e("defauts"), "above": 0}, {"condition": "state", "entity": _e("verrou"), "state": "verrouillee"}]}],
+            "card": {"type": "entities", "title": "Chauffage : à vérifier", "entities": [
+                _ligne(_e("defauts"), "Chauffes sans effet"), _ligne(_e("verrou"), "Blocage de sécurité")]}}
+
+
+def _pilote_volets(options, volets):
+    pilotage = (options or {}).get("volets_pilotage") or {}
+    return bool(pilotage.get("actif")) and any(v in (volets or []) for v in (pilotage.get("volets") or []))
+
+
+def _vue_accueil_protection(options, volets):
+    """Accueil en saison de protection : d'abord quand ouvrir les fenêtres, puis ce qui attend chaque pièce."""
+    e = {"e": _e("aeration")}
+    cartes = [{"type": "heading", "heading": "Prochaine aération", "icon": "mdi:window-open-variant"},
+              {"type": "markdown", "content": TEXTE_AERER % e}, {"type": "markdown", "content": TABLE_AERER % e}, carte_pannes(),
+              {"type": "heading", "heading": "Contre la chaleur", "icon": "mdi:sun-thermometer-outline"},
+              {"type": "markdown", "content": TABLE_SOLEIL % e}]
+    if _pilote_volets(options, volets):
+        cartes.append({"type": "markdown", "title": "Volets", "content": _etat_periode_volets()})
+    return {"title": "Accueil", "path": "maison", "icon": "mdi:home-thermometer", "cards": cartes}
+
+
+def _carte_consignes():
+    return {"type": "entities", "title": "Consignes", "entities": [
+        _ligne(_e("confort", "number"), "Confort"), _ligne(_e("eco", "number"), "Éco"),
+        _ligne(_e("absent", "number"), "Absent"), _ligne(_e("hors_gel", "number"), "Hors-gel"),
+    ]}
+
+
+TEXTE_SAISON = ("La saison choisit les pages affichées et l'icône. **Automatique** : protection après 5 jours sans chauffage, si la chaleur "
+                "menace ; chauffage dès qu'une pièce chauffe. Le chauffage et les volets fonctionnent de la même façon.")
+
+
+def _bouton(nom, adresse, icone):
+    return {"type": "button", "name": nom, "icon": icone, "icon_height": "32px", "show_state": False,
+            "tap_action": {"action": "navigate", "navigation_path": CHEMIN + adresse}}
+
+
+def _vue_reglages(entree, reglages, quand):
+    options = entree.get("options") or {}
+    type_ = radiateurs_electriques.type_chauffage(options)
+    chauffage = quand == saison.CHAUFFAGE
+    cartes = [{"type": "entities", "title": "Affichage", "show_header_toggle": False, "entities": [_ligne(_e("saison", "select"), "Saison")]},
+              {"type": "markdown", "content": TEXTE_SAISON}]
+    if chauffage:
+        cartes.append({"type": "entities", "title": "Réglages", "show_header_toggle": False, "entities": [
+                _ligne(_e("general", "switch"), "Chauffage général"),
+                _ligne(_e("pilotage_reel", "switch"), "Pilotage réel"),
+                _ligne(_e("apprentissage", "switch"), "Apprentissage"),
+                _ligne(_e("mesures_perturbees", "switch"), "Mesures perturbées"),
+            ] + [_ligne(_e(suffixe, "number"), libelle) for suffixe, libelle, _u, _a in reglages_conseilles.SURVEILLES
+                 if reglages_conseilles.utiles({suffixe: None}, type_)]})
+    else:
+        cartes.append({"type": "entities", "title": "Aération", "show_header_toggle": False,
+                       "entities": [_ligne(_e("aeration", "switch"), "Conseils d'aération"),
+                                    _ligne(_e("aeration_anticiper", "switch"), "Anticiper les fortes chaleurs")]})
+        cartes.append({"type": "markdown", "content": TEXTE_ANTICIPER})
+    if (options.get("notifications") or {}).get("services"):
+        cartes.extend(cartes_messages(quand))
+    if chauffage:
+        cartes.extend(cartes_reglages(reglages))
+    cartes += [_bouton("Fonctions", "fonctions", "mdi:puzzle-outline"), _bouton("Aide", "aide", "mdi:help-circle-outline")]
+    return {"title": "Réglages", "path": "reglages", "icon": "mdi:tune", "cards": cartes}
+
+
+def _sous_vue(vue, retour):
+    """Page rarement utile : absente de la barre du haut, ouverte par un bouton, avec une flèche de retour."""
+    return dict(vue, subview=True, back_path=CHEMIN + retour)
 
 
 def carte_decalages(cle):
@@ -396,7 +567,7 @@ def _vue_pieces(entree, pieces, decalages=()):
         lignes += [_ligne(_e(cle + "_consigne"), "Consigne de chauffage" if est_pac else "Consigne appliquée"), _ligne(_e(cle + "_etat"), "État"),
                    _ligne(_e(cle + "_chauffe", "binary_sensor"), "Chauffe en cours"),
                    _ligne(_e(cle + "_source_temperature"), "Source de la température"),
-                   _ligne(_e(cle + "_apport_solaire"), "Apport solaire")]
+                   _ligne(_e(cle + "_apport_solaire"), "Soleil reçu")]
         graphe = []
         if sonde:
             graphe.append(sonde)
@@ -429,7 +600,7 @@ def _vue_modele(pieces):
     cartes.append({"type": "entities", "title": "Diagnostic", "entities": [
         _ligne(_e("configuration"), "Configuration"), _ligne(_e("modele"), "Pièces avec modèle appris"),
         _ligne(_e("modele_dalle"), "Jours d'apprentissage"), _ligne(_e("garde_fou"), "Garde-fou"),
-        _ligne(_e("commandes_retenues"), "Commandes retenues"), _ligne(_e("dernier_calcul"), "Dernier calcul")]})
+        _ligne(_e("commandes_retenues"), "Ordres non envoyés"), _ligne(_e("dernier_calcul"), "Dernier calcul")]})
     return {"title": "Modèle", "path": "modele", "icon": "mdi:brain", "cards": cartes}
 
 
@@ -485,6 +656,7 @@ def _vue_programme(options, zones, plateforme=None):
         cartes += [{"type": "heading", "heading": "Semaine habituelle", "icon": "mdi:calendar-week"},
                    {"type": "markdown", "content": TEXTE_PROGRAMME_PAC if pac.est_pac(options) else TEXTE_PROGRAMME}, {"type": CARTE_GRILLE}]
     cartes += _cartes_exceptions(options, zones, plateforme)
+    cartes += [{"type": "heading", "heading": "Températures", "icon": "mdi:thermometer"}, _carte_consignes()]
     return {"title": "Programme", "path": "programme", "icon": "mdi:calendar-clock", "cards": cartes}
 
 
@@ -528,7 +700,7 @@ def _vue_piles(appareils):
 ICONE_PILES_SIGNAL = "mdi:battery-charging-wireless"      # pile avec ondes : piles et signal Zigbee
 TEXTE_GAZ = ("Les relevés de GRDF arrivent 2 à 3 jours après la consommation : les derniers jours apparaissent plus tard. "
              "Les montants sont hors abonnement.")
-TEXTE_GAZ_SANS_PRIX = " Indiquez le prix du kWh dans Configurer, Options pour voir les euros."
+TEXTE_GAZ_SANS_PRIX = " Indiquez le prix du kWh dans Configurer, Options et notifications, pour voir les euros."
 
 
 def _tableau_mois_gaz():
@@ -568,15 +740,17 @@ def _vue_gaz(options=None):
 
 
 TEXTE_VOLETS = ("L'intégration lit la position de vos volets pour savoir combien de soleil entre dans chaque pièce.")
-TEXTE_VOLETS_PILOTAGE = " Elle les pilote aussi : ouverture le matin, fermeture le soir, et protection contre la chaleur en période chaude."
-TEXTE_VOLETS_SANS_PILOTAGE = " Elle ne les pilote pas pour l'instant : cochez « Piloter les volets » plus bas pour que les fonctions agissent."
-TEXTE_VOLETS_DETAIL = ("Réglages détaillés (heures, plafonds, choix des volets, chaînes) : [Configurer, Volets roulants](%s). "
-                       "Ouvrez la page de l'intégration, puis **Configurer**." % LIEN_INTEGRATION)
+TEXTE_VOLETS_PILOTAGE = " Elle les pilote aussi : ouverture le matin, fermeture le soir, et protection contre la chaleur."
+TEXTE_VOLETS_HORAIRES = " Elle les pilote aussi : ouverture le matin, fermeture le soir."
+FONCTIONS_CHALEUR = ("solaire",)          # sans objet en saison de chauffage
+TEXTE_VOLETS_SANS_PILOTAGE = (" Elle ne les pilote pas pour l'instant : allumez « Piloter les volets » plus bas pour que les fonctions agissent.")
+TEXTE_VOLETS_DETAIL = (("Réglages détaillés (heures, température maximale, choix des volets, règles d'ouverture et de fermeture) : "
+                        "[Configurer, Volets roulants](%s). Ouvrez la page de l'intégration, puis **Configurer**.") % LIEN_INTEGRATION)
 
 
-def _aide_fonctions_volets():
+def _aide_fonctions_volets(presentes):
     """Une phrase d'aide par fonction des volets (le nom en gras, puis ce qu'elle fait)."""
-    return "\n".join(["- **%s** : %s" % (nom, phrase) for _cle, nom, phrase in volets_pur.FONCTIONS])
+    return "\n".join(["- **%s** : %s" % (nom, phrase) for _cle, nom, phrase in presentes])
 
 
 def _horaires_volets():
@@ -597,7 +771,8 @@ def _etat_periode_volets():
     entite = _e("volets")
     return ("{%% set periode = state_attr('%(e)s', 'periode') %%}\n"
             "{%% if periode %%}\n"
-            "**Période {{ periode }}** : {{ state_attr('%(e)s', 'periode_raison') }}.\n\n"
+            "{%% if periode == 'chaude' %%}**Période chaude** : {{ state_attr('%(e)s', 'periode_raison') }}.\n"
+            "{%% else %%}**Période froide** : {{ state_attr('%(e)s', 'periode_raison') }}.\n{%% endif %%}\n"
             "{%% set soleil = state_attr('%(e)s', 'protections_actives') or [] %%}\n"
             "{%% set fermes = state_attr('%(e)s', 'maintenus_fermes') or [] %%}\n"
             "Fermés pour le soleil : {{ soleil | length }}{%% if soleil %%} ({{ soleil | join(', ') }}){%% endif %%}\n\n"
@@ -605,29 +780,32 @@ def _etat_periode_volets():
             "{%% else %%}\nLa période s'affiche après le prochain calcul.\n{%% endif %%}" % {"e": entite})
 
 
-def _vue_volets(options, volets):
+def _vue_volets(options, volets, quand=saison.PROTECTION):
     """Vue « Volets » (lecture des volets active) : réglages en haut (période, heures, plafond, pilotage réel), horaires du
     jour et période en cours juste dessous, puis fonctions activables, position de chaque volet, pilotage, renvoi vers
     Configurer."""
-    pilotage = (options or {}).get("volets_pilotage") or {}
-    pilote = bool(pilotage.get("actif")) and any(v in (volets or []) for v in (pilotage.get("volets") or []))
-    cartes = [{"type": "markdown", "content": TEXTE_VOLETS + (TEXTE_VOLETS_PILOTAGE if pilote else TEXTE_VOLETS_SANS_PILOTAGE)}]
+    pilote, chaleur = _pilote_volets(options, volets), quand == saison.PROTECTION
+    presentes = [f for f in volets_pur.FONCTIONS if chaleur or f[0] not in FONCTIONS_CHALEUR]
+    cartes = [{"type": "markdown", "content": TEXTE_VOLETS + ((TEXTE_VOLETS_PILOTAGE if chaleur else TEXTE_VOLETS_HORAIRES) if pilote else TEXTE_VOLETS_SANS_PILOTAGE)}]
     if volets:
         reglages = [_ligne(_e("volets_periode", "select"), "Période"),
                     _ligne(_e("volets_heure_vie", "time"), "Ouverture pièces de vie"),
                     _ligne(_e("volets_heure_chambres", "time"), "Ouverture chambres"),
-                    _ligne(_e("volets_soir_avant_min", "number"), "Fermeture si absence (min)"),
-                    _ligne(_e("volets_plafond_chaud", "number"), "Activation solaire (°C)")]
+                    _ligne(_e("volets_soir_avant_min", "number"), "Fermer avant coucher (min)"),
+                    _ligne(_e("volets_plafond_chaud", "number"), "Température maximale (°C)")]
+        if not chaleur:
+            reglages = reglages[1:-1]
         if pilote:
             reglages.append(_ligne(_e("pilotage_reel_volets", "switch"), "Pilotage réel des volets"))
         cartes.append({"type": "entities", "title": "Réglages", "show_header_toggle": False, "entities": reglages})
         if pilote:
             cartes.append({"type": "markdown", "title": "Horaires du jour", "content": _horaires_volets()})
-            cartes.append({"type": "markdown", "title": "Période en cours", "content": _etat_periode_volets()})
+            if chaleur:
+                cartes.append({"type": "markdown", "title": "Période en cours", "content": _etat_periode_volets()})
         cartes.append({"type": "vertical-stack", "cards": [
             {"type": "entities", "title": "Fonctions des volets", "show_header_toggle": False,
-             "entities": [_ligne(_e("volets_fonction_" + cle, "switch"), volets_pur.NOMS_COURTS[cle]) for cle, _n, _p in volets_pur.FONCTIONS]},
-            {"type": "markdown", "title": "À quoi sert chaque fonction", "content": _aide_fonctions_volets()}]})
+             "entities": [_ligne(_e("volets_fonction_" + cle, "switch"), volets_pur.NOMS_COURTS[cle]) for cle, _n, _p in presentes]},
+            {"type": "markdown", "title": "À quoi sert chaque fonction", "content": _aide_fonctions_volets(presentes)}]})
         cartes.append({"type": "entities", "title": "Vos volets", "show_header_toggle": False,
                        "entities": [_ligne(v) for v in volets]})
         lignes = [_ligne(_e("piloter_volets", "switch"), "Piloter les volets")]
@@ -651,7 +829,7 @@ TEXTE_PAC_MAIN = (
 TEXTE_PAC_CLIM = ("La climatisation suit la même semaine que le chauffage : Confort veut dire frais l'été. Pendant une absence, elle reste "
                   "éteinte. Sans départ automatique, vous la lancez à la télécommande et Redoux tient la température. Gardez les fenêtres "
                   "fermées quand elle tourne.")
-TEXTE_PAC_SANS_CLIM = "La climatisation est éteinte. Pour l'utiliser, activez-la dans l'onglet Fonctions."
+TEXTE_PAC_SANS_CLIM = "La climatisation est éteinte. Pour l'utiliser, activez-la dans la page Fonctions."
 
 
 def _gabarit_liste(attribut, vide, inverse=False):
@@ -711,8 +889,9 @@ def _vue_essais():
 
 
 TEXTE_PRESENCE = (
-    "Quelqu'un est là en dehors des heures de Confort ? La zone passe en Confort jusqu'à 14 h le matin, jusqu'au Confort du soir "
-    "l'après-midi. Un volet manœuvré sur place suffit.\n\nCapteurs, appareils et heure de partage : **Configurer**, **Présence**.")
+    """Quelqu'un est là en dehors des heures de Confort ? Sa zone passe en Confort. Le matin, c'est jusqu'à 14 h, heure réglable. L'après-midi, c'est jusqu'au Confort du soir. Un volet manœuvré sur place suffit.
+
+Capteurs, appareils et début de l'après-midi : **Configurer**, **Présence**.""")
 
 
 def _phrases_zones(noms):
@@ -745,8 +924,13 @@ def _vue_fonctions():
     return {"title": "Fonctions", "path": "fonctions", "icon": "mdi:puzzle-outline", "cards": [{"type": CARTE_FONCTIONS}]}
 
 
-def configuration_tableau(entree, pieces, zones, appareils_piles=None, reglages=None):
-    """Configuration Lovelace complète.
+PAGES_SUIVI = {fonctions.GAZ: "mdi:gas-burner", fonctions.PILES: ICONE_PILES_SIGNAL, fonctions.ESSAIS: "mdi:flask-outline",
+               fonctions.PRESENCE: "mdi:home-account", fonctions.DELESTAGE: "mdi:transmission-tower-off"}
+SUIVI_PROTECTION = (fonctions.GAZ, fonctions.PILES)      # l'eau chaude consomme du gaz toute l'année
+
+
+def configuration_tableau(entree, pieces, zones, appareils_piles=None, reglages=None, quand=saison.CHAUFFAGE):
+    """Configuration Lovelace complète. `quand` : saison affichée (voir `saison`) ; elle choisit les pages.
 
     `entree` : dictionnaire portant `options` (comme `entry.options`) ; `pieces` : [{"cle", "nom", "sonde"}] ;
     `zones` : codes de zone du calendrier ; `appareils_piles` : {clé: {"libelle"}} (option piles) ;
@@ -755,28 +939,45 @@ def configuration_tableau(entree, pieces, zones, appareils_piles=None, reglages=
     options = entree.get("options") or {}
     connus = (reglages or {}).get("noms_zones") or {}
     noms_zones = {code: connus.get(code) or config_modele.titre_zone(code) for code in zones or []}
-    vues = [_vue_maison(entree, pieces, zones, reglages),
-            _vue_programme(options, zones, entree.get("calendrier_plateforme"))]
-    vues.extend([_vue_pieces(entree, pieces, (reglages or {}).get("decalages") or ()), _vue_modele(pieces)])
+    volets, chauffage = (reglages or {}).get("volets"), quand == saison.CHAUFFAGE
+    actives = [(cle, adresse, titre) for cle, adresse, titre in fonctions.onglets_actifs(options)]
+    if chauffage:
+        vues = [_vue_accueil(entree, zones, reglages), _vue_pieces(entree, pieces, (reglages or {}).get("decalages") or ()),
+                _vue_programme(options, zones, entree.get("calendrier_plateforme"))]
+    else:
+        vues = [_vue_accueil_protection(options, volets)]
     if pac.est_pac(options):
         vues.append(_vue_pac(options, pieces))
-    # Un onglet par fonction facultative active (ordre : gaz, volets, piles, essais ; l'humidité n'en a pas), puis Fonctions et Aide.
-    for cle, _adresse, _titre in fonctions.onglets_actifs(options):
-        if cle == fonctions.GAZ:
-            vues.append(_vue_gaz(options))
-        elif cle == fonctions.VOLETS:
-            vues.append(_vue_volets(options, (reglages or {}).get("volets")))
-        elif cle == fonctions.PILES:
-            vues.append(_vue_piles(appareils_piles))
-        elif cle == fonctions.ESSAIS:
-            vues.append(_vue_essais())
-        elif cle == fonctions.PRESENCE:
-            vues.append(_vue_presence(noms_zones))
-        elif cle == fonctions.DELESTAGE:
-            vues.append(_vue_delestage())
-    vues.append(_vue_fonctions())
-    vues.append(_vue_aide(options, zones))
+    if fonctions.VOLETS in [cle for cle, _a, _t in actives]:
+        vues.append(_vue_volets(options, volets, quand))
+    fabriques = {fonctions.GAZ: lambda: _vue_gaz(options), fonctions.PILES: lambda: _vue_piles(appareils_piles), fonctions.ESSAIS: _vue_essais,
+                 fonctions.PRESENCE: lambda: _vue_presence(noms_zones), fonctions.DELESTAGE: _vue_delestage}
+    suivies = [(cle, adresse, titre) for cle, adresse, titre in actives if cle in fabriques and (chauffage or cle in SUIVI_PROTECTION)]
+    boutons = [_bouton(titre, adresse, PAGES_SUIVI[cle]) for cle, adresse, titre in suivies]
+    if chauffage:
+        boutons.append(_bouton("Modèle", "modele", "mdi:brain"))
+    if boutons:
+        vues.append({"title": "Suivi", "path": "suivi", "icon": "mdi:chart-line", "cards": boutons})
+    vues.append(_vue_reglages(entree, reglages, quand))
+    vues += [_sous_vue(fabriques[cle](), "suivi") for cle, _a, _t in suivies]
+    if chauffage:
+        vues.append(_sous_vue(_vue_modele(pieces), "suivi"))
+    vues += [_sous_vue(_vue_fonctions(), "reglages"), _sous_vue(_vue_aide(options, zones, quand), "reglages")]
     return {"title": TITRE_PANNEAU, "views": vues}
+
+
+def traduite(configuration, traduire):
+    """Page dans la langue de Home Assistant ; les cartes de l'intégration reçoivent leurs phrases. En français : inchangée."""
+    if not traduire.actif:
+        return configuration
+
+    def completer(noeud):
+        if isinstance(noeud, dict):
+            noeud = {c: completer(v) for c, v in noeud.items()}
+            textes = TEXTES_CARTES.get(noeud.get("type")) if isinstance(noeud.get("type"), str) else None
+            return dict(noeud, textes={t: traduire.catalogue.get(t, t) for t in textes}) if textes else noeud
+        return [completer(v) for v in noeud] if isinstance(noeud, list) else noeud
+    return completer(traduire.page(configuration))
 
 
 def types_de_cartes(configuration):
@@ -819,7 +1020,7 @@ def configuration_depuis_entree(entry, moteur):
                 "volets": list(volets_declares_entree(entry)),
                 "decalages": sorted(set(t["piece"] for t in moteur.decalages.tetes)) if moteur.decalages.actif else []}
     entree = {"options": dict(entry.options), "calendrier_plateforme": _plateforme_calendrier(entry)}
-    return configuration_tableau(entree, pieces, codes_zones(entry), appareils, reglages)
+    return configuration_tableau(entree, pieces, codes_zones(entry), appareils, reglages, moteur.aeration.saison)
 
 
 def _plateforme_calendrier(entry):
@@ -840,8 +1041,8 @@ def _classe_tableau():
     from homeassistant.helpers.json import json_bytes
 
     class TableauGenere(LovelaceConfig):
-        def __init__(self, hass, fabrique):
-            super().__init__(hass, URL_PANNEAU, {"mode": "yaml", "title": TITRE_PANNEAU, "icon": ICONE_PANNEAU,
+        def __init__(self, hass, fabrique, titre):
+            super().__init__(hass, URL_PANNEAU, {"mode": "yaml", "title": titre, "icon": saison.ICONES[saison.CHAUFFAGE],
                                                  "show_in_sidebar": True, "require_admin": False})
             self._fabrique = fabrique
 
@@ -868,22 +1069,24 @@ async def async_inscrire(hass, entry):
         from homeassistant.components.lovelace.const import LOVELACE_DATA
         moteur = entry.runtime_data
         classe = _classe_tableau()
-        fabrique = lambda: configuration_depuis_entree(entry, moteur)
+        traduire = langues.de(hass, DOMAIN)
+        fabrique = lambda: traduite(configuration_depuis_entree(entry, moteur), traduire)
         donnees = hass.data[LOVELACE_DATA]
         existant = donnees.dashboards.get(URL_PANNEAU)
         if existant is not None and getattr(existant, "_fabrique", None) is not None:
             # Rechargement : notre tableau est resté en place (il ne se ferme pas) ; il lit désormais la nouvelle entrée.
             existant._fabrique = fabrique
+            actualiser(hass, moteur.aeration.saison)
             reparations.effacer(hass, ID_REPARATION)
             return True
-        tableau = classe(hass, fabrique)
+        tableau = classe(hass, fabrique, traduire(TITRE_PANNEAU))
         if URL_PANNEAU in donnees.dashboards:
             raise ValueError("adresse déjà utilisée par un autre tableau de bord")
         donnees.dashboards[URL_PANNEAU] = tableau
         try:
             frontend.async_register_built_in_panel(
-                hass, "lovelace", frontend_url_path=URL_PANNEAU, sidebar_title=TITRE_PANNEAU,
-                sidebar_icon=ICONE_PANNEAU, require_admin=False, config={"mode": "yaml"}, update=False)
+                hass, "lovelace", frontend_url_path=URL_PANNEAU, sidebar_title=traduire(TITRE_PANNEAU),
+                sidebar_icon=saison.ICONES[moteur.aeration.saison], require_admin=False, config={"mode": "yaml"}, update=False)
         except Exception:
             donnees.dashboards.pop(URL_PANNEAU, None)
             raise
@@ -896,6 +1099,22 @@ async def async_inscrire(hass, entry):
         except Exception:
             _LOGGER.exception("réparation du tableau de bord non créée")
         return False
+
+
+def actualiser(hass, quand):
+    """La saison a changé : nouvelle icône dans la barre latérale, et la page ouverte propose de se recharger."""
+    try:
+        from homeassistant.components import frontend
+        from homeassistant.components.lovelace.const import EVENT_LOVELACE_UPDATED, LOVELACE_DATA
+        tableau = hass.data[LOVELACE_DATA].dashboards.get(URL_PANNEAU)
+        if tableau is None or getattr(tableau, "_fabrique", None) is None:
+            return
+        frontend.async_register_built_in_panel(
+            hass, "lovelace", frontend_url_path=URL_PANNEAU, sidebar_title=langues.de(hass, DOMAIN)(TITRE_PANNEAU), sidebar_icon=saison.ICONES[quand],
+            require_admin=False, config={"mode": "yaml"}, update=True)
+        hass.bus.async_fire(EVENT_LOVELACE_UPDATED, {"url_path": URL_PANNEAU})
+    except Exception:
+        _LOGGER.debug("icône de la saison non changée", exc_info=True)
 
 
 async def async_retirer(hass, entry):

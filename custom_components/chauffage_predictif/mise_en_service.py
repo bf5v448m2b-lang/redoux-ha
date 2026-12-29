@@ -197,21 +197,19 @@ def _manques(options, maintenant, tetes):
             res.append(("tetes_non_essayees", "Essayez les têtes (menu « Essai des têtes ») : %s." % non_essayees))
     echouees = _noms(tetes_liste, statuts, (T_ECHOUE,))
     if echouees:
-        res.append(("tetes_echouees", "%s à l'essai : refaites l'essai, ou confirmez que vous continuez "
-                                      "quand même (case de cet écran) : %s." % (
-                                          "Unités qui ont échoué" if est_pac else "Radiateurs échoués" if electrique else "Têtes échoués", echouees)))
+        res.append(("tetes_echouees", "%s à l'essai (%s) : refaites l'essai, ou cochez-les sur cet écran pour continuer quand même." % (
+                                          "Unités qui ont échoué" if est_pac else "Radiateurs qui ont échoué" if electrique else "Têtes qui ont échoué", echouees)))
     declare = etat_cases(options)
     if "relais_pose" in cases_requises(options) and not declare["relais_pose"]:
-        res.append(("relais_pose", "Cochez « relais posé » une fois le relais posé et essayé par une personne "
-                                   "compétente."))
+        res.append(("relais_pose", "Relais de la chaudière : cochez la case une fois qu'une personne compétente l'a posé et essayé."))
     if "relais_radiateurs" in cases_requises(options) and not declare["relais_radiateurs"]:
-        res.append(("relais_radiateurs", "Cochez « relais des radiateurs » une fois les relais posés et essayés par une "
-                                         "personne compétente (essais de la page Sécurité)."))
+        res.append(("relais_radiateurs", ("Relais des radiateurs : cochez la case une fois qu'une personne compétente les a posés et essayés (essais de la "
+                                          "page Sécurité).")))
     if "programmations_eteintes" in cases_requises(options) and not declare["programmations_eteintes"]:
         res.append(("programmations_eteintes", "Éteignez les programmations de l'application et des télécommandes, puis cochez la case."))
     if "securite_plancher" in cases_requises(options) and not declare["securite_plancher"]:
-        res.append(("securite_plancher", "Plancher : cochez la sécurité (départ limité et thermostat de sécurité) "
-                                         "une fois vérifiée par une personne compétente."))
+        res.append(("securite_plancher", ("Plancher : cochez la case une fois qu'une personne compétente a vérifié l'eau de départ limitée et le thermostat "
+                                          "de sécurité.")))
     heures = heures_simulation(options, maintenant)
     if heures is None:
         res.append(("simulation_inconnue", "Simulation : on ne sait pas depuis quand elle tourne. Repassez en "
@@ -223,7 +221,7 @@ def _manques(options, maintenant, tetes):
     return res
 
 
-PHRASE_AUTRE_MOTEUR = "Arrêtez l'autre chauffage avant le pilotage réel."
+PHRASE_AUTRE_MOTEUR = "Arrêtez l'autre système de chauffage avant le pilotage réel."
 
 
 def etat(options, maintenant=None, tetes=None, pilotage_reel=False, zones_sans_grille=None, autre_moteur=False):
@@ -242,7 +240,7 @@ def etat(options, maintenant=None, tetes=None, pilotage_reel=False, zones_sans_g
         phrases.append(phrase)
     if zones_sans_grille:
         noms = [str(n) for n in zones_sans_grille]
-        phrases.append("Enregistrez la semaine %s dans l'onglet Programme." % (
+        phrases.append("Enregistrez la semaine %s dans la page Programme." % (
             "de %s" % noms[0] if len(noms) == 1 else "de %s et %s" % (", ".join(noms[:-1]), noms[-1])))
     if autre_moteur:
         phrases.append(PHRASE_AUTRE_MOTEUR)

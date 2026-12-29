@@ -1,0 +1,2775 @@
+{
+  "title": "Veranillo",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Te damos la bienvenida",
+        "description": "{schema}\nVamos a configurar tu calefacción. Cuenta unos 15 minutos.\n\n'<details><summary>'Opcional: añádelo si lo tienes'</summary>'\n\n- Termómetro exterior: mide el frío real en tu casa.\n- Persianas: su posición cambia el sol que entra.\n- Ventanas (ancho, alto, orientación): sirven para estimar el sol que entra. Truco: la brújula del teléfono, de cara al cristal, da el ángulo.\n- Sensor de humedad: detecta las duchas y las noches.\n- Contador de gas y precio del kWh (calefacción de gas): sirven para calcular el coste.\n- Sensor de nubes o de UV: ayuda a estimar el sol que entra.\n- Seguimiento de las pilas: avisa antes de que fallen.\n\n'</details>'{avertissement}{erreurs}",
+        "data": {
+          "observation": "Empezar en observación (recomendado)"
+        },
+        "data_description": {
+          "observation": "No se controla nada: compruebas los cálculos antes de pasar al control real de la calefacción."
+        }
+      },
+      "chaudiere": {
+        "title": "Caldera",
+        "description": "{schema}\nIndica cómo arranca la caldera: con un relé o por sí sola.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "commande": "Control de la caldera",
+          "relais": "Relé de la caldera",
+          "marche": "Sensor de funcionamiento (opcional)"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "commande": "«Un relé controla la caldera»: la integración la enciende. «La caldera funciona sola»: arranca por sí misma.",
+          "relais": "El interruptor que enciende la caldera. Ejemplo: Relé caldera.",
+          "marche": "Opcional, si la caldera arranca sola: un sensor que indique que está calentando."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Corte de seguridad del relé",
+            "description": "El relé se apaga solo si la integración deja de enviarle órdenes.",
+            "data": {
+              "minuterie": "Activar el corte de seguridad",
+              "minuterie_minutes": "Tiempo hasta el corte (minutos)"
+            },
+            "data_description": {
+              "minuterie": "El relé se apaga solo si Home Assistant deja de responder; el dispositivo se reconoce automáticamente.",
+              "minuterie_minutes": "Entre 6 y 109 minutos; la orden se renueva cada 5 minutos. Ejemplo: 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Cabezales termostáticos",
+        "description": "{schema}\n{constat}\n\nEstos valores vienen de tus dispositivos: confírmalos o cámbialos.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "consigne_ouverture": "Temperatura de apertura (°C)",
+          "consigne_fermeture": "Temperatura de cierre (°C)",
+          "decalage": "Desviación de temperatura de los cabezales (°C)"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "consigne_ouverture": "Temperatura enviada a un cabezal para abrirlo del todo. Ejemplo: 30.",
+          "consigne_fermeture": "Temperatura enviada a un cabezal para cerrarlo. Ejemplo: 5.",
+          "decalage": "Grados que se suman a la temperatura que mide el cabezal; con un número negativo, se restan. Déjalo vacío para conservar el ajuste actual de los cabezales."
+        },
+        "sections": {
+          "avance": {
+            "name": "Avanzado",
+            "description": "Cámbialo solo si la propuesta no te sirve.",
+            "data": {
+              "confirmation": "Cómo saber si un cabezal calienta",
+              "role": "Funcionamiento de los cabezales"
+            },
+            "data_description": {
+              "confirmation": "La opción normal: el propio cabezal indica si calienta.",
+              "role": "Válvula: Veranillo abre o cierra el cabezal. Temperatura objetivo: el cabezal recibe una temperatura y regula él mismo su apertura."
+            }
+          }
+        }
+      },
+      "consignes": {
+        "title": "Temperaturas iniciales",
+        "description": "Elige las temperaturas iniciales; después las cambiarás en la página Programa.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "confort": "Confort (°C)",
+          "eco": "Eco (°C)",
+          "absent": "Ausente (°C)",
+          "hors_gel": "Antihielo (°C)"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "confort": "Temperatura deseada en las horas en que hay alguien en casa. Ejemplo: 20.",
+          "eco": "Temperatura deseada por la noche o en una ausencia corta. Ejemplo: 17.",
+          "absent": "Temperatura deseada cuando la casa está vacía. Ejemplo: 14.",
+          "hors_gel": "Temperatura mínima que protege la casa. Ejemplo: 10."
+        }
+      },
+      "pieces_trouvees": {
+        "title": "Habitaciones encontradas",
+        "description": "{schema}\nCada área de Home Assistant que tiene un termómetro se convierte en una habitación de la calefacción: desmarca las que quieras añadir más tarde.{incompletes}\n\n{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "pieces": "Habitaciones"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "pieces": "Ejemplo: Salón, Dormitorio."
+        }
+      },
+      "piece": {
+        "title": "Habitación {numero} de {total}",
+        "description": "Pon nombre a la habitación; {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "nom": "Nombre de la habitación",
+          "zone_ha": "Área de Home Assistant",
+          "appareil_sonde": "Dispositivo del termómetro",
+          "appareils_tetes": "Dispositivos de los cabezales termostáticos",
+          "relais": "Relés de los radiadores de esta habitación"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "nom": "El nombre que se muestra en la aplicación. Ejemplo: Salón.",
+          "zone_ha": "El termómetro y los cabezales de esta área de Home Assistant se detectan automáticamente.",
+          "appareil_sonde": "Opcional si eliges el área de Home Assistant. Nunca el dispositivo de un cabezal.",
+          "appareils_tetes": "Opcional si eliges el área de Home Assistant. Un dispositivo solo pertenece a una habitación.",
+          "relais": "Un relé por radiador: una habitación puede tener varios, pero un relé solo pertenece a una habitación."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Ventanas de la habitación (para el sol)",
+            "description": "El sol que entra calienta la habitación. Indica cada ventana o ventanal: ancho, alto, orientación y, si la tiene, su persiana.",
+            "data": {
+              "fenetres": "Ventanas"
+            },
+            "data_description": {
+              "fenetres": "Pulsa Añadir para cada ventana. Ejemplo: 120 × 140 cm, orientada al sur. Opcional: podrás añadirlas más tarde."
+            }
+          },
+          "options_piece": {
+            "name": "Opciones de la habitación",
+            "description": "Ajustes poco habituales, que solo conviene cambiar si hace falta.",
+            "data": {
+              "douche": "Habitación con ducha",
+              "occupation_nuit": "Habitación ocupada por la noche",
+              "chaudiere_seule_limitee": "Habitación pequeña: no encender nunca la caldera solo para ella",
+              "ouverte_sur": "Esta habitación sigue a otra contigua más grande",
+              "tolerance_ouverte": "Diferencia aceptada (°C)"
+            },
+            "data_description": {
+              "douche": "Requiere un sensor de humedad y la opción «Humedad».",
+              "occupation_nuit": "Requiere un sensor de humedad y la opción «Humedad».",
+              "chaudiere_seule_limitee": "Calienta cuando otra habitación ya está calentando, o justo antes.",
+              "ouverte_sur": "Se ajusta en la habitación pequeña: para una cocina abierta al salón, elige el salón. No enciende la caldera por sí sola. «Ninguna»: habitación independiente.",
+              "tolerance_ouverte": "Diferencia de temperatura aceptada con la habitación contigua más grande."
+            }
+          },
+          "avance_piece": {
+            "name": "Avanzado: elegir los sensores a mano",
+            "description": "Úsalo solo si la detección se ha equivocado: estas opciones sustituyen al área de Home Assistant y a los dispositivos.",
+            "data": {
+              "sonde": "Termómetro de la habitación",
+              "tetes": "Cabezales termostáticos",
+              "humidite": "Sensor de humedad (opcional)"
+            },
+            "data_description": {
+              "sonde": "El termómetro de la habitación, nunca el de un cabezal.",
+              "tetes": "Los cabezales de esta habitación.",
+              "humidite": "Necesario para las opciones de ducha y de ocupación nocturna."
+            }
+          }
+        }
+      },
+      "zones_choix": {
+        "title": "Tus zonas de calefacción",
+        "description": "{schema}\nUna zona = habitaciones que se calientan a las mismas horas.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "mode": "¿Cómo quieres agrupar tus habitaciones?"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "mode": "Cada zona tiene su propia semana en la cuadrícula."
+        }
+      },
+      "zone": {
+        "title": "Tus zonas de calefacción",
+        "description": "{schema}\nUna zona = habitaciones que se calientan a las mismas horas. Habitaciones sin zona: {restantes}.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "nom": "Nombre de la zona",
+          "pieces": "Habitaciones de esta zona"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "nom": "Ej.: Zona de día, Planta norte.",
+          "pieces": "Marca las habitaciones que se calientan a las mismas horas."
+        }
+      },
+      "options": {
+        "title": "Opciones",
+        "description": "Todo es opcional. Podrás activar estas funciones más tarde en Veranillo, página Ajustes, botón Funciones.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "humidite": "Humedad",
+          "volets": "Persianas",
+          "essais": "Pruebas durante la ausencia",
+          "piles": "Seguimiento de las pilas",
+          "notifications": "Notificaciones"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "humidite": "Detecta las duchas y las noches en las habitaciones que tienen un sensor de humedad.",
+          "volets": "Tiene en cuenta la posición de tus persianas para calcular el sol recibido. La casilla ya está marcada si alguna ventana tiene persiana.",
+          "essais": "Permite pruebas cortas de calentamiento cuando la casa está vacía.",
+          "piles": "Vigila el desgaste de las pilas de tus termómetros y otros dispositivos inalámbricos.",
+          "notifications": "Dónde enviar las alertas. Ejemplo: la aplicación móvil."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gas",
+            "description": "Solo si mides tu consumo de gas con la integración GrDF Gazpar, que se instala desde el Marketplace de Home Assistant. Sus lecturas llegan 2 o 3 días después del consumo.",
+            "data": {
+              "gazpar": "Sensor de consumo de gas",
+              "prix_kwh": "Precio del kWh (€)",
+              "debut_journee_h": "Hora a la que empieza el día del gas (h)"
+            },
+            "data_description": {
+              "gazpar": "El sensor de la integración GrDF Gazpar. Déjalo vacío si no mides el consumo de gas.",
+              "prix_kwh": "Sirve para calcular el coste del gas, sin contar la cuota fija.",
+              "debut_journee_h": "La hora a la que tu proveedor cambia de día. Ejemplo: 6 para GRDF."
+            }
+          }
+        }
+      },
+      "constat": {
+        "title": "Lo que ha encontrado la integración",
+        "description": "{schema}\n{constat}\n\n«Listo»: no hay nada que hacer. «A revisar»: la integración funciona, pero hay un punto que merece tu atención. Todo se puede cambiar.",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta."
+        }
+      },
+      "meteo": {
+        "title": "Servicio meteorológico",
+        "description": "Las previsiones sirven para anticiparse al frío y al sol.\n\nOpcional. Un termómetro fuera, a la sombra, mide el frío real de tu casa; sin él se usa el servicio meteorológico, menos preciso. Consejo: colócalo en la fachada norte, a resguardo de la lluvia.{conseil}{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "previsions": "Previsión del tiempo",
+          "nebulosite": "Previsión de nubes (opcional)",
+          "sonde_exterieure": "Termómetro exterior (opcional)"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "previsions": "Sirven para arrancar antes cuando llega el frío.",
+          "nebulosite": "Con el cielo despejado, el sol calienta las habitaciones y la calefacción arranca más tarde. Elige la fuente más cercana a tu casa. Sin ella, Veranillo no cuenta con el sol.",
+          "sonde_exterieure": "Sirve para medir el frío real de tu casa."
+        },
+        "sections": {
+          "avance": {
+            "name": "Otros sensores meteorológicos",
+            "description": "Solo si tienes estos sensores.",
+            "data": {
+              "nuages": "Sensor de nubes (opcional)",
+              "uv": "Sensor de radiación UV (opcional)"
+            },
+            "data_description": {
+              "nuages": "Mide la nubosidad, para estimar mejor el sol recibido.",
+              "uv": "Mide la radiación del sol, para estimar mejor el sol recibido."
+            }
+          }
+        }
+      },
+      "zone_code": {
+        "title": "Código de calendario de la zona",
+        "description": "{schema}\nEl código de calendario es el principio del título de los eventos del calendario. Ej.: Z1 - Confort.\n\nZona: {zone}{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "code": "Código de calendario"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "code": "Principio del título de los eventos del calendario, ej.: Z1 - Confort."
+        }
+      },
+      "calendrier_choix": {
+        "title": "Calendario de excepciones",
+        "description": "{schema}\nLa semana se ajusta después de la instalación, en la cuadrícula. Este calendario recoge tus excepciones: vacaciones, festivos, invitados.\n\n'<details><summary>'¿Cómo anotar una excepción?'</summary>'\n\n- {regle}\n- Modos reconocidos: Confort, Eco, Ausente, Antihielo.\n- Vacaciones: un evento Ausente durante todo el periodo.\n- Festivo: un evento Confort en las horas que quieras.\n- Pon la hora a la que quieres la casa caliente, no la hora de encendido.\n\n'</details>'",
+        "data": {
+          "mode": "Tu elección",
+          "revenir": "← Volver a la pantalla anterior"
+        },
+        "data_description": {
+          "mode": "Podrás cambiarla más tarde en Configurar.",
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Tu calendario",
+        "description": "Elige el calendario que leerá la calefacción. No se escribirá nada en él.",
+        "data": {
+          "calendrier": "Calendario",
+          "revenir": "← Volver a la pantalla anterior"
+        },
+        "data_description": {
+          "calendrier": "Tu calendario se queda como está: no se añade ni se modifica nada.",
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta."
+        }
+      },
+      "calendrier_creation": {
+        "title": "Calendario nuevo",
+        "description": "Se creará un calendario vacío para tus excepciones.",
+        "data": {
+          "nom": "Nombre del calendario",
+          "revenir": "← Volver a la pantalla anterior"
+        },
+        "data_description": {
+          "nom": "Sirve para encontrarlo en Home Assistant. Ej.: Calefacción.",
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta."
+        }
+      },
+      "memoire_trouvee": {
+        "title": "Memoria encontrada",
+        "description": "{schema}\nVeranillo ha encontrado la memoria de una instalación anterior: lo que había aprendido de tu casa.\n\nÚltimo registro: {date}.\n\nHabitaciones conocidas: {pieces}.\n\nSi empiezas de cero, queda archivada: no se pierde nada.{reprise}{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "choix": "¿Qué hacer con esta memoria?"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "choix": "Recuperarla no tiene riesgo. Si empiezas de cero, la memoria se archiva y la calefacción vuelve a aprender."
+        }
+      },
+      "tete_sans_thermometre": {
+        "title": "Cabezal sin termómetro",
+        "description": "{question}\n\nCabezal(es): {tetes}.\n\nUn área de Home Assistant sin termómetro no se convierte en una habitación de la calefacción: asigna sus cabezales a la habitación que calientan, o ignóralos.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "piece": "Habitación de estos cabezales"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "piece": "Ejemplo: unos cabezales asignados al área «Comedor» de Home Assistant, sin termómetro, quizá calientan el salón."
+        }
+      },
+      "presentation": {
+        "title": "Qué hace Veranillo",
+        "description": "{schema}\nTú dices cuándo quieres la casa caliente. Veranillo aprende cómo se calienta y se enfría cada habitación, tiene en cuenta la previsión del tiempo y enciende justo en el momento adecuado. Evita calentar antes de lo necesario, por el planeta y por la factura.\n\n- **Anticipación.** La calefacción arranca antes con mucho frío y más tarde cuando el sol va a ayudar. Se detiene antes del final cuando basta con el calor ya acumulado.\n- **Aprendizaje.** Para cada habitación, la integración mide lo rápido que sube la temperatura, el tiempo de reacción de la calefacción, las pérdidas según la temperatura exterior y el sol que entra. Parte de valores medios y se afina con las semanas.\n- **Calendario.** Ajustas la semana de cada zona (Confort o Eco) en una cuadrícula horaria, y las excepciones, como las vacaciones, en un calendario de Home Assistant.\n- **Persianas (opcional).** La integración lee su posición para saber cuánto sol entra. También puede controlarlas: las abre por la mañana y las cierra por la noche. Si una habitación va a calentarse demasiado, cierra sus persianas antes de que llegue el sol y las vuelve a abrir cuando ha pasado.\n- **Vigilancia.** Cada vez que la calefacción funciona, la temperatura debe subir. Si no sube, Veranillo detiene la calefacción y te avisa.\n\nAl principio no se controla nada: la integración observa y anota lo que habría hecho. Activarás el control real más tarde, cuando sus decisiones te parezcan acertadas.",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta."
+        }
+      },
+      "besoins": {
+        "title": "Lo que quieres",
+        "description": "{schema}\nDos preguntas para adaptar lo que sigue. El control de las persianas se cambia más tarde en Configurar; para cambiar de tipo de calefacción, habrá que reinstalar la integración.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "type_chauffage": "Tu calefacción",
+          "volets_pilotes": "Abrir y cerrar las persianas automáticamente"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "type_chauffage": "Esta elección determina toda la anticipación de la calefacción: elige con cuidado.",
+          "volets_pilotes": "Por la mañana, por la noche y, cuando hace calor, contra el sol. Sin esta casilla, solo se lee la posición de las persianas para calcular el sol que entra."
+        }
+      },
+      "prerequis": {
+        "title": "Lo que necesitas",
+        "description": "{schema}\n{prerequis}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta."
+        }
+      },
+      "donnees": {
+        "title": "Lo que se te pedirá, y por qué",
+        "description": "{schema}\n{donnees}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta."
+        }
+      },
+      "securite": {
+        "title": "Seguridad: léelo antes de continuar",
+        "description": "{schema}\n{securite}{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "securite_lue": "He leído estas indicaciones y mantengo los dispositivos de seguridad de mi instalación"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "securite_lue": "Marca la casilla para continuar."
+        }
+      },
+      "volets": {
+        "title": "Persianas",
+        "description": "{schema}\nLa integración abre por la mañana las persianas elegidas y las cierra por la noche y cuando el sol daría demasiado calor. Mientras «Control real de las persianas» esté apagado, solo anota lo que habría hecho.\n{texte}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "actif": "Controlar las persianas",
+          "volets": "Persianas controladas",
+          "chambres": "Dormitorios (apertura más tardía)",
+          "heure_vie": "Apertura de la zona de día",
+          "heure_chambres": "Apertura de los dormitorios",
+          "soir_avant_min": "Cierre nocturno: minutos antes de la puesta de sol",
+          "periode": "Periodo",
+          "plafond_chaud": "Temperatura máxima",
+          "ouverts_absence": "Abiertas también durante una ausencia",
+          "presence": "Sensor de presencia (opcional)"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "actif": "Marca la casilla para que la integración calcule los movimientos de las persianas.",
+          "volets": "Solo se aplica a estas persianas; no se toca ninguna otra.",
+          "chambres": "Estas habitaciones se abren más tarde por la mañana.",
+          "heure_vie": "Hora antes de la cual no se abre ninguna persiana de la zona de día. Ejemplo: 07:30.",
+          "heure_chambres": "Hora antes de la cual no se abre ninguna persiana de dormitorio. Ejemplo: 09:00.",
+          "soir_avant_min": "Se cierran una vez por noche, solo si nadie ha pasado por casa en todo el día o si una zona está en Ausente. Ejemplo: 30. Con un número negativo, se cierran después de la puesta de sol.",
+          "periode": "Automático: la temperatura de cada habitación se prevé a dos días vista y solo se cierran las persianas que hacen falta. También puedes fijar el periodo cálido o el frío.",
+          "plafond_chaud": "Temperatura que no se debe superar en cada habitación en verano. Si la previsión la supera, las persianas se cierran antes de que llegue el sol. Al menos 2 °C por encima de la temperatura Confort. Ejemplo: 22,5 °C.",
+          "ouverts_absence": "Cuando una zona está en Ausente, solo estas persianas siguen abriéndose y cerrándose. Las demás se quedan cerradas.",
+          "presence": "Si eliges uno, el cierre nocturno solo se hace si no se ha detectado a nadie en todo el día."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Funciones que activar",
+            "description": "Cada función tiene también su interruptor en la página Persianas de Veranillo.",
+            "data": {
+              "matin": "Apertura de la mañana",
+              "soir": "Cierre nocturno",
+              "solaire": "Protección solar",
+              "humain": "Respetar los cambios a mano",
+              "absence": "Modo ausencia",
+              "presence": "Sensor de presencia",
+              "chaine_matin": "Abrir todas las persianas",
+              "chaine_soir": "Cerrar la última persiana"
+            },
+            "data_description": {
+              "matin": "Abre las persianas por la mañana, después de la salida del sol y nunca antes de la hora elegida.",
+              "soir": "Cierra las persianas una vez por noche, antes de la puesta de sol, si nadie ha pasado por casa en todo el día o si una zona está en Ausente.",
+              "solaire": "Cierra antes de que llegue el sol si la habitación puede calentarse demasiado, y vuelve a abrir después. Con tiempo frío, siempre se deja entrar el sol.",
+              "humain": "Si mueves una persiana a mano, la integración no la toca durante 2 h. Sin esta función, la integración puede anular tu movimiento.",
+              "absence": "Cuando una zona está en Ausente, solo las persianas marcadas «Abiertas también durante una ausencia» siguen abriéndose y cerrándose. Las demás se quedan cerradas.",
+              "presence": "Si el sensor de presencia ha detectado a alguien durante el día, las persianas no se cierran por la noche.",
+              "chaine_matin": "Por la mañana, cuando abres una persiana a mano, las demás se abren también. Los dormitorios no se mueven, salvo que los hayas elegido. Ajusta las persianas y las horas aquí abajo.",
+              "chaine_soir": "Por la noche, cuando todas las demás persianas están cerradas, la última se cierra. Elige las persianas y las horas en la sección de abajo."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Abrir todas las persianas, regla 1",
+            "description": "Cuando abres una de las persianas que activan la regla, se abren también las de «Persianas que abrir».",
+            "data": {
+              "declencheurs": "Persianas que activan la regla",
+              "cibles": "Persianas que abrir",
+              "debut": "Hora de inicio",
+              "fin": "Hora de fin",
+              "jours": "Días"
+            },
+            "data_description": {
+              "declencheurs": "Cuando abres una de ellas a mano, se aplica la regla.",
+              "cibles": "Estas persianas se abren, salvo si las has tocado en las últimas 2 horas.",
+              "debut": "La regla solo se aplica a partir de esta hora. Ejemplo: 07:00.",
+              "fin": "La regla deja de aplicarse a partir de esta hora. Ejemplo: 10:00.",
+              "jours": "Si no marcas ningún día: todos los días. Ejemplo: de lunes a viernes."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Abrir todas las persianas, regla 2",
+            "description": "Cuando abres una de las persianas que activan la regla, se abren también las de «Persianas que abrir».",
+            "data": {
+              "declencheurs": "Persianas que activan la regla",
+              "cibles": "Persianas que abrir",
+              "debut": "Hora de inicio",
+              "fin": "Hora de fin",
+              "jours": "Días"
+            },
+            "data_description": {
+              "declencheurs": "Cuando abres una de ellas a mano, se aplica la regla.",
+              "cibles": "Estas persianas se abren, salvo si las has tocado en las últimas 2 horas.",
+              "debut": "La regla solo se aplica a partir de esta hora. Ejemplo: 07:00.",
+              "fin": "La regla deja de aplicarse a partir de esta hora. Ejemplo: 10:00.",
+              "jours": "Si no marcas ningún día: todos los días. Ejemplo: de lunes a viernes."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Abrir todas las persianas, regla 3",
+            "description": "Cuando abres una de las persianas que activan la regla, se abren también las de «Persianas que abrir».",
+            "data": {
+              "declencheurs": "Persianas que activan la regla",
+              "cibles": "Persianas que abrir",
+              "debut": "Hora de inicio",
+              "fin": "Hora de fin",
+              "jours": "Días"
+            },
+            "data_description": {
+              "declencheurs": "Cuando abres una de ellas a mano, se aplica la regla.",
+              "cibles": "Estas persianas se abren, salvo si las has tocado en las últimas 2 horas.",
+              "debut": "La regla solo se aplica a partir de esta hora. Ejemplo: 07:00.",
+              "fin": "La regla deja de aplicarse a partir de esta hora. Ejemplo: 10:00.",
+              "jours": "Si no marcas ningún día: todos los días. Ejemplo: de lunes a viernes."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Abrir todas las persianas, regla 4",
+            "description": "Cuando abres una de las persianas que activan la regla, se abren también las de «Persianas que abrir».",
+            "data": {
+              "declencheurs": "Persianas que activan la regla",
+              "cibles": "Persianas que abrir",
+              "debut": "Hora de inicio",
+              "fin": "Hora de fin",
+              "jours": "Días"
+            },
+            "data_description": {
+              "declencheurs": "Cuando abres una de ellas a mano, se aplica la regla.",
+              "cibles": "Estas persianas se abren, salvo si las has tocado en las últimas 2 horas.",
+              "debut": "La regla solo se aplica a partir de esta hora. Ejemplo: 07:00.",
+              "fin": "La regla deja de aplicarse a partir de esta hora. Ejemplo: 10:00.",
+              "jours": "Si no marcas ningún día: todos los días. Ejemplo: de lunes a viernes."
+            }
+          },
+          "chaine_soir": {
+            "name": "Cerrar la última persiana",
+            "description": "Cuando has cerrado todas las persianas vigiladas, la última se cierra si sigue abierta.",
+            "data": {
+              "surveilles": "Persianas vigiladas",
+              "dernier": "Persiana que se cierra la última",
+              "debut": "Inicio de la franja de la noche",
+              "fin": "Fin de la franja de la noche",
+              "verif_debut": "Inicio de las comprobaciones",
+              "verif_fin": "Fin de las comprobaciones",
+              "verif_pas_min": "Minutos entre dos comprobaciones"
+            },
+            "data_description": {
+              "surveilles": "Cuando has cerrado todas estas persianas, la última se cierra.",
+              "dernier": "Esta persiana se cierra cuando todas las persianas vigiladas están cerradas.",
+              "debut": "La regla se aplica cuando cierras una persiana a partir de esta hora. Ejemplo: 19:00.",
+              "fin": "Fin de la regla. La hora puede pasar de medianoche. Ejemplo: 05:00.",
+              "verif_debut": "A partir de esta hora, la integración vuelve a comprobar que todas las persianas vigiladas están cerradas, por si alguna no ha transmitido bien su posición. Ejemplo: 21:00.",
+              "verif_fin": "Fin de las comprobaciones. La hora puede pasar de medianoche. Ejemplo: 01:00.",
+              "verif_pas_min": "Ejemplo: 30 para comprobar cada 30 minutos. 0: ninguna comprobación."
+            }
+          }
+        }
+      },
+      "piece_electrique": {
+        "title": "Habitación {numero} de {total}",
+        "description": "Pon nombre a la habitación; {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "nom": "Nombre de la habitación",
+          "zone_ha": "Área de Home Assistant",
+          "appareil_sonde": "Dispositivo del termómetro",
+          "relais": "Relés de los radiadores de esta habitación"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "nom": "El nombre que se muestra en la aplicación. Ejemplo: Salón.",
+          "zone_ha": "Su termómetro se detecta automáticamente.",
+          "appareil_sonde": "Opcional si eliges el área de Home Assistant.",
+          "relais": "Un relé por radiador: una habitación puede tener varios, pero un relé solo pertenece a una habitación."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Ventanas de la habitación (para el sol)",
+            "description": "El sol que entra calienta la habitación. Indica cada ventana o ventanal: ancho, alto, orientación y, si la tiene, su persiana.",
+            "data": {
+              "fenetres": "Ventanas"
+            },
+            "data_description": {
+              "fenetres": "Pulsa Añadir para cada ventana. Ejemplo: 120 × 140 cm, orientada al sur. Opcional: podrás añadirlas más tarde."
+            }
+          },
+          "options_piece": {
+            "name": "Opciones de la habitación",
+            "description": "Ajustes poco habituales, que solo conviene cambiar si hace falta.",
+            "data": {
+              "douche": "Habitación con ducha",
+              "occupation_nuit": "Habitación ocupada por la noche",
+              "ouverte_sur": "Esta habitación sigue a otra contigua más grande",
+              "tolerance_ouverte": "Diferencia aceptada (°C)"
+            },
+            "data_description": {
+              "douche": "Requiere un sensor de humedad y la opción «Humedad».",
+              "occupation_nuit": "Requiere un sensor de humedad y la opción «Humedad».",
+              "ouverte_sur": "Se ajusta en la habitación pequeña: para una cocina abierta al salón, elige el salón. No calienta por sí sola. «Ninguna»: habitación independiente.",
+              "tolerance_ouverte": "Diferencia de temperatura aceptada con la habitación contigua más grande."
+            }
+          },
+          "avance_piece": {
+            "name": "Avanzado: elegir los sensores a mano",
+            "description": "Úsalo solo si la detección se ha equivocado: estas opciones sustituyen al área de Home Assistant y a los dispositivos.",
+            "data": {
+              "sonde": "Termómetro de la habitación",
+              "humidite": "Sensor de humedad (opcional)"
+            },
+            "data_description": {
+              "sonde": "El termómetro de la habitación.",
+              "humidite": "Necesario para las opciones de ducha y de ocupación nocturna."
+            }
+          }
+        }
+      },
+      "piece_pac": {
+        "title": "Habitación {numero} de {total}",
+        "description": "Pon nombre a la habitación; {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "nom": "Nombre de la habitación",
+          "zone_ha": "Área de Home Assistant",
+          "appareil_sonde": "Dispositivo del termómetro",
+          "unites": "Unidades de esta habitación",
+          "contacts": "Contactos de ventana (opcional)"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "nom": "El nombre que se muestra en la aplicación. Ejemplo: Salón.",
+          "zone_ha": "Su termómetro se detecta automáticamente.",
+          "appareil_sonde": "Opcional si eliges el área de Home Assistant.",
+          "unites": "Las unidades de pared (splits) o de suelo de esta habitación. Una unidad solo pertenece a una habitación.",
+          "contacts": "La unidad se para 2 minutos después de abrir una ventana y vuelve a funcionar cuando todo está cerrado."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Ventanas de la habitación (para el sol)",
+            "description": "El sol que entra calienta la habitación. Indica cada ventana o ventanal: ancho, alto, orientación y, si la tiene, su persiana.",
+            "data": {
+              "fenetres": "Ventanas"
+            },
+            "data_description": {
+              "fenetres": "Pulsa Añadir para cada ventana. Ejemplo: 120 × 140 cm, orientada al sur. Opcional: podrás añadirlas más tarde."
+            }
+          },
+          "options_piece": {
+            "name": "Opciones de la habitación",
+            "description": "Ajustes poco habituales, que solo conviene cambiar si hace falta.",
+            "data": {
+              "douche": "Habitación con ducha",
+              "occupation_nuit": "Habitación ocupada por la noche",
+              "ouverte_sur": "Esta habitación sigue a otra contigua más grande",
+              "tolerance_ouverte": "Diferencia aceptada (°C)"
+            },
+            "data_description": {
+              "douche": "Requiere un sensor de humedad y la opción «Humedad».",
+              "occupation_nuit": "Requiere un sensor de humedad y la opción «Humedad».",
+              "ouverte_sur": "Se ajusta en la habitación pequeña: para una cocina abierta al salón, elige el salón. No calienta por sí sola. «Ninguna»: habitación independiente.",
+              "tolerance_ouverte": "Diferencia de temperatura aceptada con la habitación contigua más grande."
+            }
+          },
+          "avance_piece": {
+            "name": "Avanzado: elegir los sensores a mano",
+            "description": "Úsalo solo si la detección se ha equivocado: estas opciones sustituyen al área de Home Assistant y a los dispositivos.",
+            "data": {
+              "sonde": "Termómetro de la habitación",
+              "humidite": "Sensor de humedad (opcional)"
+            },
+            "data_description": {
+              "sonde": "El termómetro de la habitación.",
+              "humidite": "Necesario para las opciones de ducha y de ocupación nocturna."
+            }
+          }
+        }
+      },
+      "pac_groupes": {
+        "title": "Unidad exterior",
+        "description": "{schema}\n¿Todas tus unidades están conectadas a la misma unidad exterior? Deja la casilla sin marcar.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "plusieurs_groupes": "Tengo varias unidades exteriores"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "plusieurs_groupes": "Las unidades conectadas a una misma unidad exterior calientan o enfrían todas a la vez: Veranillo necesita saber cuáles van juntas."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Unidades conectadas a cada unidad exterior",
+        "description": "{schema}\nLas unidades que no indiques aquí están en la primera unidad exterior.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "groupe_2": "Unidades conectadas a la segunda unidad exterior",
+          "groupe_3": "Unidades conectadas a la tercera unidad exterior",
+          "groupe_4": "Unidades conectadas a la cuarta unidad exterior"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "groupe_2": "Sigue las tuberías o pregunta a tu instalador.",
+          "groupe_3": "Déjalo vacío si solo tienes dos.",
+          "groupe_4": "Déjalo vacío si no tienes ninguna."
+        }
+      }
+    },
+    "error": {
+      "champ_invalide": "Corrige el valor indicado en la parte de arriba del formulario.",
+      "code_invalide": "Este código de calendario no vale: solo mayúsculas, cifras y _, 20 caracteres como máximo.",
+      "code_en_double": "Este código de calendario ya lo usa otra zona: elige otro.",
+      "zone_sans_piece": "Marca al menos una habitación.",
+      "liste_invalide": "Escribe números separados por comas.",
+      "sonde_introuvable": "No se ha encontrado ningún termómetro: elige un área de Home Assistant o el dispositivo de un termómetro.",
+      "sonde_est_une_tete": "Este dispositivo es un cabezal: elige un termómetro de verdad.",
+      "tetes_introuvables": "No se ha encontrado ningún cabezal: elige un área de Home Assistant o los dispositivos de los cabezales.",
+      "fenetre_invalide": "Falta algo en una ventana: orientación (o ángulo de 0 a 360), ancho y alto (10 a 1000 cm).",
+      "nom_manquant": "Indica un nombre.",
+      "calendrier_introuvable": "No se encuentra este calendario.",
+      "nom_vide": "Escribe un nombre.",
+      "creation_impossible": "No se ha podido crear el calendario. Comprueba que la integración «Calendario local» está disponible.",
+      "archivage_impossible": "No se ha podido archivar la memoria anterior: no se ha retirado. Elige «Recuperarla» o inténtalo de nuevo.",
+      "securite_non_cochee": "Marca la casilla para continuar.",
+      "relais_manquants": "Elige al menos un relé: uno por radiador de la habitación.",
+      "relais_deja_utilise": "Uno de estos relés ya se usa en otra habitación: un relé solo pertenece a una habitación.",
+      "volets_plafond_trop_bas": "La temperatura máxima debe ser de al menos {minimum} °C: 2 °C por encima de la temperatura Confort.",
+      "volets_aucun_choisi": "Elige al menos una persiana, o desmarca «Controlar las persianas».",
+      "nom_reserve": "Este nombre está reservado al programa de la semana: elige otro.",
+      "volets_chaine_incomplete": "En una regla de apertura de la mañana hay persianas que la activan, pero ninguna que abrir, o al revés.",
+      "volets_chaine_soir_incomplete": "«Cerrar la última persiana» necesita persianas vigiladas y una persiana que se cierre la última.",
+      "volets_chaine_dernier_surveille": "La persiana que se cierra la última no puede estar entre las persianas vigiladas.",
+      "unite_deux_groupes": "Una unidad aparece en dos unidades exteriores: solo puede estar conectada a una.",
+      "unites_manquantes": "Elige al menos una unidad de esta habitación.",
+      "unite_deja_utilisee": "Una de estas unidades ya se usa en otra habitación: una unidad solo pertenece a una habitación.",
+      "unite_sans_chauffage": "Uno de estos dispositivos no ofrece la calefacción en Home Assistant: elige una unidad que pueda calentar."
+    },
+    "abort": {
+      "already_configured": "La integración ya está configurada."
+    },
+    "create_entry": {
+      "default": "{schema}\nLa integración está instalada. Último paso: abre «Veranillo» en la barra lateral, página Programa. Revisa la semana propuesta para cada zona y pulsa Guardar. Para una excepción, añade un evento más abajo, en la misma página."
+    }
+  },
+  "config_subentries": {
+    "piece": {
+      "step": {
+        "user": {
+          "title": "Añadir una habitación",
+          "description": "{schema}\nElige una habitación que Home Assistant ya reconozca, o escríbela tú.{erreurs}",
+          "data": {
+            "choix": "Habitación que añadir"
+          },
+          "data_description": {
+            "choix": "Las habitaciones propuestas ya tienen un termómetro."
+          }
+        },
+        "piece": {
+          "title": "Hab.",
+          "description": "Pon nombre a la habitación; {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Nombre de la habitación",
+            "zone_ha": "Área de Home Assistant",
+            "appareil_sonde": "Dispositivo del termómetro",
+            "appareils_tetes": "Dispositivos de los cabezales termostáticos",
+            "zone": "Zona de programación",
+            "relais": "Relés de los radiadores de esta habitación"
+          },
+          "data_description": {
+            "nom": "El nombre que se muestra en la aplicación. Ejemplo: Salón.",
+            "zone_ha": "El termómetro y los cabezales de esta área de Home Assistant se detectan automáticamente.",
+            "appareil_sonde": "Opcional si eliges el área de Home Assistant. Nunca el dispositivo de un cabezal.",
+            "appareils_tetes": "Opcional si eliges el área de Home Assistant. Un dispositivo solo pertenece a una habitación.",
+            "zone": "La zona del calendario que controla esta habitación. Ejemplo: Día.",
+            "relais": "Un relé por radiador: una habitación puede tener varios, pero un relé solo pertenece a una habitación."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Ventanas de la habitación (para el sol)",
+              "description": "El sol que entra calienta la habitación. Indica cada ventana o ventanal: ancho, alto, orientación y, si la tiene, su persiana.",
+              "data": {
+                "fenetres": "Ventanas"
+              },
+              "data_description": {
+                "fenetres": "Pulsa Añadir para cada ventana. Ejemplo: 120 × 140 cm, orientada al sur. Opcional: podrás añadirlas más tarde."
+              }
+            },
+            "options_piece": {
+              "name": "Opciones de la habitación",
+              "description": "Ajustes poco habituales, que solo conviene cambiar si hace falta.",
+              "data": {
+                "douche": "Habitación con ducha",
+                "occupation_nuit": "Habitación ocupada por la noche",
+                "chaudiere_seule_limitee": "Habitación pequeña: no encender nunca la caldera solo para ella",
+                "ouverte_sur": "Esta habitación sigue a otra contigua más grande",
+                "tolerance_ouverte": "Diferencia aceptada (°C)"
+              },
+              "data_description": {
+                "douche": "Requiere un sensor de humedad y la opción «Humedad».",
+                "occupation_nuit": "Requiere un sensor de humedad y la opción «Humedad».",
+                "chaudiere_seule_limitee": "Calienta cuando otra habitación ya está calentando, o justo antes.",
+                "ouverte_sur": "Se ajusta en la habitación pequeña: para una cocina abierta al salón, elige el salón. No enciende la caldera por sí sola. «Ninguna»: habitación independiente.",
+                "tolerance_ouverte": "Diferencia de temperatura aceptada con la habitación contigua más grande."
+              }
+            },
+            "avance_piece": {
+              "name": "Avanzado: elegir los sensores a mano",
+              "description": "Úsalo solo si la detección se ha equivocado: estas opciones sustituyen al área de Home Assistant y a los dispositivos.",
+              "data": {
+                "sonde": "Termómetro de la habitación",
+                "tetes": "Cabezales termostáticos",
+                "humidite": "Sensor de humedad (opcional)"
+              },
+              "data_description": {
+                "sonde": "El termómetro de la habitación, nunca el de un cabezal.",
+                "tetes": "Los cabezales de esta habitación.",
+                "humidite": "Necesario para las opciones de ducha y de ocupación nocturna."
+              }
+            }
+          }
+        },
+        "tete": {
+          "title": "Cabezal {numero} de {total}",
+          "description": "{schema}\nLos sensores de batería y de señal se detectan solos. Abre «Avanzado» solo para corregir la detección.{erreurs}",
+          "data": {
+            "nom": "Nombre del cabezal"
+          },
+          "data_description": {
+            "nom": "El nombre que se muestra en la aplicación. Ejemplo: Dormitorio."
+          },
+          "sections": {
+            "avance": {
+              "name": "Avanzado",
+              "description": "Cámbialo solo si la detección se ha equivocado.",
+              "data": {
+                "choix_externe": "Opción «sonda externa»",
+                "choix_interne": "Opción «sonda interna»",
+                "sonde_deportee": "Temperatura enviada al cabezal",
+                "sonde_deportee_choix": "Elección de la sonda",
+                "decalage_entite": "Desviación de temperatura del cabezal"
+              },
+              "data_description": {
+                "choix_externe": "La opción de la lista del dispositivo que activa la sonda externa.",
+                "choix_interne": "La opción con la que el cabezal vuelve a usar su sonda interna.",
+                "sonde_deportee": "Sirve para enviar al cabezal la temperatura medida en la habitación.",
+                "sonde_deportee_choix": "El interruptor o la lista que activa la sonda externa del cabezal.",
+                "decalage_entite": "El ajuste de desviación de temperatura del cabezal, si existe."
+              }
+            }
+          }
+        },
+        "fenetres": {
+          "title": "Ventanas de {piece}",
+          "description": "{schema}\nDeja la superficie vacía para omitir este paso. Desmarca «Añadir otra ventana» para terminar.{erreurs}",
+          "data": {
+            "surface": "Superficie de la ventana (m²)",
+            "orientation": "Orientación",
+            "volet": "Persiana (opcional)",
+            "autre": "Añadir otra ventana"
+          },
+          "data_description": {
+            "surface": "En m². Ejemplo: 1,5. Déjalo vacío para omitir este paso.",
+            "orientation": "La dirección hacia la que mira el cristal. Ejemplo: Sur.",
+            "volet": "Opcional: permite tener en cuenta la persiana cerrada.",
+            "autre": "Marca la casilla para describir otra ventana de esta habitación."
+          }
+        },
+        "constat": {
+          "title": "Lo que ha encontrado la integración",
+          "description": "{schema}\n{constat}\n\n«Listo»: no hay nada que hacer. «A revisar»: la integración funciona, pero hay un punto que merece tu atención. Todo se puede cambiar."
+        },
+        "piece_electrique": {
+          "title": "Hab.",
+          "description": "Pon nombre a la habitación; {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Nombre de la habitación",
+            "zone_ha": "Área de Home Assistant",
+            "appareil_sonde": "Dispositivo del termómetro",
+            "zone": "Zona de programación",
+            "relais": "Relés de los radiadores de esta habitación"
+          },
+          "data_description": {
+            "nom": "El nombre que se muestra en la aplicación. Ejemplo: Salón.",
+            "zone_ha": "Su termómetro se detecta automáticamente.",
+            "appareil_sonde": "Opcional si eliges el área de Home Assistant.",
+            "zone": "La zona del calendario que controla esta habitación. Ejemplo: Día.",
+            "relais": "Un relé por radiador: una habitación puede tener varios, pero un relé solo pertenece a una habitación."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Ventanas de la habitación (para el sol)",
+              "description": "El sol que entra calienta la habitación. Indica cada ventana o ventanal: ancho, alto, orientación y, si la tiene, su persiana.",
+              "data": {
+                "fenetres": "Ventanas"
+              },
+              "data_description": {
+                "fenetres": "Pulsa Añadir para cada ventana. Ejemplo: 120 × 140 cm, orientada al sur. Opcional: podrás añadirlas más tarde."
+              }
+            },
+            "options_piece": {
+              "name": "Opciones de la habitación",
+              "description": "Ajustes poco habituales, que solo conviene cambiar si hace falta.",
+              "data": {
+                "douche": "Habitación con ducha",
+                "occupation_nuit": "Habitación ocupada por la noche",
+                "ouverte_sur": "Esta habitación sigue a otra contigua más grande",
+                "tolerance_ouverte": "Diferencia aceptada (°C)"
+              },
+              "data_description": {
+                "douche": "Requiere un sensor de humedad y la opción «Humedad».",
+                "occupation_nuit": "Requiere un sensor de humedad y la opción «Humedad».",
+                "ouverte_sur": "Se ajusta en la habitación pequeña: para una cocina abierta al salón, elige el salón. No calienta por sí sola. «Ninguna»: habitación independiente.",
+                "tolerance_ouverte": "Diferencia de temperatura aceptada con la habitación contigua más grande."
+              }
+            },
+            "avance_piece": {
+              "name": "Avanzado: elegir los sensores a mano",
+              "description": "Úsalo solo si la detección se ha equivocado: estas opciones sustituyen al área de Home Assistant y a los dispositivos.",
+              "data": {
+                "sonde": "Termómetro de la habitación",
+                "humidite": "Sensor de humedad (opcional)"
+              },
+              "data_description": {
+                "sonde": "El termómetro de la habitación.",
+                "humidite": "Necesario para las opciones de ducha y de ocupación nocturna."
+              }
+            }
+          }
+        },
+        "piece_pac": {
+          "title": "Hab.",
+          "description": "Pon nombre a la habitación; {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Nombre de la habitación",
+            "zone_ha": "Área de Home Assistant",
+            "appareil_sonde": "Dispositivo del termómetro",
+            "zone": "Zona de programación",
+            "unites": "Unidades de esta habitación",
+            "contacts": "Contactos de ventana (opcional)"
+          },
+          "data_description": {
+            "nom": "El nombre que se muestra en la aplicación. Ejemplo: Salón.",
+            "zone_ha": "Su termómetro se detecta automáticamente.",
+            "appareil_sonde": "Opcional si eliges el área de Home Assistant.",
+            "zone": "La zona del calendario que controla esta habitación. Ejemplo: Día.",
+            "unites": "Las unidades de pared (splits) o de suelo de esta habitación. Una unidad solo pertenece a una habitación.",
+            "contacts": "La unidad se para 2 minutos después de abrir una ventana y vuelve a funcionar cuando todo está cerrado."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Ventanas de la habitación (para el sol)",
+              "description": "El sol que entra calienta la habitación. Indica cada ventana o ventanal: ancho, alto, orientación y, si la tiene, su persiana.",
+              "data": {
+                "fenetres": "Ventanas"
+              },
+              "data_description": {
+                "fenetres": "Pulsa Añadir para cada ventana. Ejemplo: 120 × 140 cm, orientada al sur. Opcional: podrás añadirlas más tarde."
+              }
+            },
+            "options_piece": {
+              "name": "Opciones de la habitación",
+              "description": "Ajustes poco habituales, que solo conviene cambiar si hace falta.",
+              "data": {
+                "douche": "Habitación con ducha",
+                "occupation_nuit": "Habitación ocupada por la noche",
+                "ouverte_sur": "Esta habitación sigue a otra contigua más grande",
+                "tolerance_ouverte": "Diferencia aceptada (°C)"
+              },
+              "data_description": {
+                "douche": "Requiere un sensor de humedad y la opción «Humedad».",
+                "occupation_nuit": "Requiere un sensor de humedad y la opción «Humedad».",
+                "ouverte_sur": "Se ajusta en la habitación pequeña: para una cocina abierta al salón, elige el salón. No calienta por sí sola. «Ninguna»: habitación independiente.",
+                "tolerance_ouverte": "Diferencia de temperatura aceptada con la habitación contigua más grande."
+              }
+            },
+            "avance_piece": {
+              "name": "Avanzado: elegir los sensores a mano",
+              "description": "Úsalo solo si la detección se ha equivocado: estas opciones sustituyen al área de Home Assistant y a los dispositivos.",
+              "data": {
+                "sonde": "Termómetro de la habitación",
+                "humidite": "Sensor de humedad (opcional)"
+              },
+              "data_description": {
+                "sonde": "El termómetro de la habitación.",
+                "humidite": "Necesario para las opciones de ducha y de ocupación nocturna."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Corrige el valor indicado en la parte de arriba del formulario.",
+        "liste_invalide": "Escribe números separados por comas.",
+        "sonde_introuvable": "No se ha encontrado ningún termómetro: elige un área de Home Assistant o el dispositivo de un termómetro.",
+        "sonde_est_une_tete": "Este dispositivo es un cabezal: elige un termómetro de verdad.",
+        "tetes_introuvables": "No se ha encontrado ningún cabezal: elige un área de Home Assistant o los dispositivos de los cabezales.",
+        "fenetre_invalide": "Falta algo en una ventana: orientación (o ángulo de 0 a 360), ancho y alto (10 a 1000 cm).",
+        "relais_manquants": "Elige al menos un relé: uno por radiador de la habitación.",
+        "relais_deja_utilise": "Uno de estos relés ya se usa en otra habitación: un relé solo pertenece a una habitación.",
+        "unites_manquantes": "Elige al menos una unidad de esta habitación.",
+        "unite_deja_utilisee": "Una de estas unidades ya se usa en otra habitación: una unidad solo pertenece a una habitación.",
+        "unite_sans_chauffage": "Uno de estos dispositivos no ofrece la calefacción en Home Assistant: elige una unidad que pueda calentar."
+      },
+      "initiate_flow": {
+        "user": "Añadir una habitación",
+        "reconfigure": "Reconfigurar"
+      },
+      "entry_type": "Hab."
+    },
+    "zone": {
+      "step": {
+        "zone": {
+          "title": "Zona de calefacción",
+          "description": "{schema}\nUna zona = habitaciones que se calientan a las mismas horas.{avertissement}\n\nTítulos del calendario: {titres}{erreurs}",
+          "data": {
+            "nom": "Nombre de la zona",
+            "code": "Código de calendario",
+            "pieces": "Habitaciones de esta zona"
+          },
+          "data_description": {
+            "nom": "Ej.: Zona de día, Planta norte.",
+            "code": "Principio del título de los eventos del calendario, ej.: Z1 - Confort. Si lo dejas vacío, se usan las iniciales del nombre.",
+            "pieces": "Si marcas una habitación de otra zona, se retira automáticamente de ella."
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Corrige el valor indicado en la parte de arriba del formulario.",
+        "code_invalide": "Este código de calendario no vale: solo mayúsculas, cifras y _, 20 caracteres como máximo.",
+        "code_en_double": "Este código de calendario ya lo usa otra zona: elige otro.",
+        "zone_sans_piece": "Marca al menos una habitación."
+      },
+      "abort": {
+        "zone_modifiee": "{message}"
+      },
+      "initiate_flow": {
+        "user": "Añadir una zona",
+        "reconfigure": "Reconfigurar"
+      },
+      "entry_type": "Zona"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Veranillo",
+        "description": "¿Qué quieres ajustar?",
+        "menu_options": {
+          "constat": "Lo que ha encontrado la integración",
+          "chaudiere": "Caldera",
+          "tetes": "Cabezales termostáticos",
+          "meteo": "Servicio meteorológico y termómetro exterior",
+          "calendrier": "Calendario que se lee",
+          "options": "Opciones y notificaciones",
+          "avance": "Ajustes avanzados",
+          "mode": "Modo de funcionamiento",
+          "mise_en_service": "Puesta en servicio",
+          "memoire": "Memoria aprendida",
+          "importer_fiche": "Importar una configuración (avanzado)",
+          "essai_tetes": "Prueba de los cabezales",
+          "volets": "Persianas",
+          "essai_radiateurs": "Prueba de los radiadores",
+          "pac_groupes": "Unidades exteriores",
+          "essai_pac": "Prueba de las unidades",
+          "presence": "Presencia",
+          "delestage": "Límite de potencia"
+        }
+      },
+      "chaudiere": {
+        "title": "Caldera",
+        "description": "{schema}\nElige cómo se controla la caldera.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "commande": "Control de la caldera",
+          "relais": "Relé de la caldera",
+          "marche": "Sensor de funcionamiento (opcional)",
+          "piece_securite": "Habitación de referencia de la seguridad"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "commande": "«Un relé controla la caldera»: la integración la enciende. «La caldera funciona sola»: arranca por sí misma.",
+          "relais": "El interruptor que enciende la caldera. Ejemplo: Relé caldera.",
+          "marche": "Opcional, si la caldera arranca sola: un sensor que indique que está calentando.",
+          "piece_securite": "Habitación cuyos cabezales se abren si enciendes el relé a mano, para que el agua pueda circular. «Automática»: el salón o la sala de estar; si no hay, la habitación con más superficie acristalada; si no, la primera."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Corte de seguridad del relé",
+            "description": "El relé se apaga solo si la integración deja de enviarle órdenes.",
+            "data": {
+              "minuterie": "Activar el corte de seguridad",
+              "minuterie_minutes": "Tiempo hasta el corte (minutos)"
+            },
+            "data_description": {
+              "minuterie": "El relé se apaga solo si Home Assistant deja de responder; el dispositivo se reconoce automáticamente.",
+              "minuterie_minutes": "Entre 6 y 109 minutos; la orden se renueva cada 5 minutos. Ejemplo: 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Cabezales termostáticos",
+        "description": "{schema}\n{constat}{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "consigne_ouverture": "Temperatura de apertura (°C)",
+          "consigne_fermeture": "Temperatura de cierre (°C)",
+          "decalage": "Desviación de temperatura de los cabezales (°C)",
+          "apprendre_decalage": "Aprender la desviación de los cabezales"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "consigne_ouverture": "Temperatura enviada a un cabezal para abrirlo del todo. Ejemplo: 30.",
+          "consigne_fermeture": "Temperatura enviada a un cabezal para cerrarlo. Ejemplo: 5.",
+          "decalage": "Grados que se suman a la temperatura que mide el cabezal; con un número negativo, se restan. Déjalo vacío para conservar el ajuste actual de los cabezales.",
+          "apprendre_decalage": "Al final de un periodo Confort, compara la temperatura que lee cada cabezal con la de su habitación y deduce su desviación. Marcada por defecto."
+        },
+        "sections": {
+          "avance": {
+            "name": "Avanzado",
+            "description": "Cámbialo solo si la propuesta no te sirve.",
+            "data": {
+              "confirmation": "Cómo saber si un cabezal calienta",
+              "role": "Funcionamiento de los cabezales"
+            },
+            "data_description": {
+              "confirmation": "La opción normal: el propio cabezal indica si calienta.",
+              "role": "Válvula: Veranillo abre o cierra el cabezal. Temperatura objetivo: el cabezal recibe una temperatura y regula él mismo su apertura."
+            }
+          }
+        }
+      },
+      "options": {
+        "title": "Opciones y notificaciones",
+        "description": "Podrás activar estas funciones más tarde en Veranillo, página Ajustes, botón Funciones.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "humidite": "Humedad",
+          "volets": "Persianas",
+          "essais": "Pruebas durante la ausencia",
+          "piles": "Seguimiento de las pilas",
+          "notifications": "Notificaciones"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "humidite": "Detecta las duchas y las noches en las habitaciones que tienen un sensor de humedad.",
+          "volets": "Tiene en cuenta la posición de tus persianas para calcular el sol recibido.",
+          "essais": "Permite pruebas cortas de calentamiento cuando la casa está vacía.",
+          "piles": "Vigila el desgaste de las pilas de tus termómetros y otros dispositivos inalámbricos.",
+          "notifications": "Dónde enviar las alertas. Ejemplo: la aplicación móvil."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gas",
+            "description": "Solo si mides tu consumo de gas con la integración GrDF Gazpar, que se instala desde el Marketplace de Home Assistant. Sus lecturas llegan 2 o 3 días después del consumo.",
+            "data": {
+              "gazpar": "Sensor de consumo de gas",
+              "prix_kwh": "Precio del kWh (€)",
+              "debut_journee_h": "Hora a la que empieza el día del gas (h)"
+            },
+            "data_description": {
+              "gazpar": "El sensor de la integración GrDF Gazpar. Déjalo vacío si no mides el consumo de gas.",
+              "prix_kwh": "Sirve para calcular el coste del gas, sin contar la cuota fija.",
+              "debut_journee_h": "La hora a la que tu proveedor cambia de día. Ejemplo: 6 para GRDF."
+            }
+          }
+        }
+      },
+      "avance": {
+        "title": "Ajustes avanzados",
+        "description": "{schema}\nEstos ajustes afinan el cálculo. Deja un campo vacío para conservar el valor de tu tipo de calefacción: no cambies ninguno sin saber por qué.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "RETARD_REPONSE_DEFAUT_H": "Tiempo de reacción de la calefacción, valor inicial (h)",
+          "VITESSE_MONTEE_DEFAUT": "Velocidad de subida, valor inicial (°C/h)",
+          "DALLE_FROIDE_MIN": "Arranque en frío: tiempo mínimo sin calefacción (min)",
+          "RESTITUTION_DALLE_MIN": "Tiempo durante el que se libera el calor acumulado tras la parada (min)",
+          "DERIVE_FENETRE_MIN": "Temperatura que sigue subiendo tras la parada: duración mínima (min)",
+          "DERIVE_FENETRE_MAX_MIN": "Temperatura que sigue subiendo tras la parada: duración máxima (min)",
+          "DERIVE_PLATEAU_MIN": "Fin de la subida tras la parada: tiempo sin un nuevo máximo (min)",
+          "DERIVE_VITESSE_MAX": "Subida más rápida admitida tras la parada (°C/h)",
+          "VITESSE_MAX": "Velocidad de subida máxima plausible (°C/h)",
+          "CHAUFFE_SANS_PROGRES_H": "Calentamiento sin avance antes de avisar (h)",
+          "MARGE_PROGRES_APRES_RETARD_H": "Plazo añadido al tiempo de reacción antes de la alerta (h)",
+          "SAUT_BRUSQUE_C": "Salto brusco de temperatura (°C)",
+          "PRECHAUFFE_MAX_H": "Precalentamiento máximo (h)",
+          "DALLE_BORNE_H": "Diferencia máxima entre las horas de arranque de los dos modelos (h)",
+          "GRILLE_Q": "Modelo preciso: velocidades de subida probadas (lista, °C/h)",
+          "GRILLE_TAU": "Modelo preciso: tiempos de calentamiento probados (lista, h)",
+          "GRILLE_THETA": "Modelo preciso: tiempos de reacción probados (lista, en pasos de 5 min)",
+          "FENETRE_APRES_ARRET_MIN": "Modelo preciso: tiempo de seguimiento tras la parada (min)",
+          "RELANCE_CLOT_APRES_MIN": "Modelo preciso: tiempo tras una parada para contar un calentamiento aparte (min)",
+          "INITIALISATION_MIN": "Modelo preciso: espera al arrancar la integración (min)",
+          "DALLE_VIDE_H": "Tiempo sin calefacción hasta que se agota el calor acumulado (h)",
+          "VITESSE_MAX_SANS_SOURCE": "Por encima de esta subida, el calor viene de otra fuente: horno, placa (°C/h)",
+          "HORIZON_SIMULATION_H": "Horizonte de simulación (h)",
+          "MARGE_ARRIVEE_MIN": "Antelación añadida al precalentamiento calculado (min)",
+          "ARRIVEE_ERREUR_MAX_MIN": "Modelo preciso: error admitido en la hora de llegada (min)",
+          "MARCHE_CONTINUE_ALERTE_H": "Funcionamiento continuo antes de avisar (h)",
+          "OSCILLATION_DEMARRAGES": "Arranques en 2 horas antes de alertar",
+          "DEMARRAGES_JOUR_ALERTE": "Arranques al día antes de avisar",
+          "TOLERANCE_ARRIVEE": "Tolerancia a la hora prevista (°C)",
+          "MARCHE_JOUR_ALERTE_H": "Funcionamiento al día antes de avisar (h)",
+          "JOURS_APPRENTISSAGE_MIN": "Días de aprendizaje antes de usar el modelo preciso"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "RETARD_REPONSE_DEFAUT_H": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "VITESSE_MONTEE_DEFAUT": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "DALLE_FROIDE_MIN": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "RESTITUTION_DALLE_MIN": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "DERIVE_FENETRE_MIN": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "DERIVE_FENETRE_MAX_MIN": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "DERIVE_PLATEAU_MIN": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "DERIVE_VITESSE_MAX": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "VITESSE_MAX": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "CHAUFFE_SANS_PROGRES_H": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "MARGE_PROGRES_APRES_RETARD_H": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "SAUT_BRUSQUE_C": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "PRECHAUFFE_MAX_H": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "DALLE_BORNE_H": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "GRILLE_Q": "Déjalo vacío para conservar el valor de tu tipo de calefacción. Números separados por comas.",
+          "GRILLE_TAU": "Déjalo vacío para conservar el valor de tu tipo de calefacción. Números separados por comas.",
+          "GRILLE_THETA": "Déjalo vacío para conservar el valor de tu tipo de calefacción. Números separados por comas.",
+          "FENETRE_APRES_ARRET_MIN": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "RELANCE_CLOT_APRES_MIN": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "INITIALISATION_MIN": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "DALLE_VIDE_H": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "VITESSE_MAX_SANS_SOURCE": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "HORIZON_SIMULATION_H": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "MARGE_ARRIVEE_MIN": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "ARRIVEE_ERREUR_MAX_MIN": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "MARCHE_CONTINUE_ALERTE_H": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "OSCILLATION_DEMARRAGES": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "DEMARRAGES_JOUR_ALERTE": "Déjalo vacío para conservar el valor de tu tipo de calefacción.",
+          "TOLERANCE_ARRIVEE": "Diferencia tolerada por debajo de la temperatura deseada a la hora prevista, de 0 a 1,5 °C. Vacío: 0,5 °C. Cuanto mayor es la diferencia, más tarde arranca la calefacción y menos consume.",
+          "MARCHE_JOUR_ALERTE_H": "Horas de calefacción al día que activan un aviso (de 6 a 24). Vacío: valor por defecto.",
+          "JOURS_APPRENTISSAGE_MIN": "Número de días de aprendizaje (de 1 a 60) antes de que el modelo preciso calcule la hora de arranque. Vacío: valor por defecto."
+        }
+      },
+      "mode": {
+        "title": "Modo de funcionamiento",
+        "description": "{schema}\nEn observación no se controla nada. Pasa a la simulación para que empiecen a contar los 3 días previos al control real.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "actif": "Pasar a la simulación"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "actif": "Marcada: la integración calcula sin controlar nada. Otro sistema puede seguir controlando la calefacción."
+        }
+      },
+      "importer_fiche": {
+        "title": "Importar una configuración",
+        "description": "Sustituye la configuración por la de un archivo (.yaml), también llamado «ficha». La memoria aprendida se conserva.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "fichier": "Archivo de configuración"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "fichier": "Un archivo de configuración (.yaml) guardado en tu dispositivo."
+        }
+      },
+      "importer_confirmer": {
+        "title": "Confirmar la importación",
+        "description": "El archivo contiene {pieces} habitación(es) y {zones} zona(s).{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "confirmer": "Confirmo la sustitución"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "confirmer": "Las habitaciones y zonas actuales se sustituirán; la memoria aprendida se conserva."
+        }
+      },
+      "memoire": {
+        "title": "{titre}",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "action": "¿Qué quieres hacer?",
+          "fichier": "Archivo de diagnóstico (.json)",
+          "correspond": "Esta habitación corresponde a",
+          "appareil_correspond": "Este dispositivo corresponde a",
+          "confirmer": "Sí, sustituir la memoria",
+          "annuler": "Cancelar y volver al menú"
+        }
+      },
+      "mise_en_service": {
+        "title": "Puesta en servicio",
+        "description": "{schema}\n**Antes del control real, queda por hacer:**\n{reste}\n\nLa prueba de los cabezales y los 3 días de simulación se comprueban solos: ahí no tienes que marcar nada.",
+        "data": {
+          "tetes_essayees": "Los cabezales están probados (se abren y se cierran)",
+          "relais_pose": "El relé de la caldera está instalado y probado por una persona competente",
+          "simulation_3j": "Se han revisado al menos 3 días de simulación y parecen acertados",
+          "securite_plancher": "Suelo radiante: temperatura de impulsión limitada (unos 35 °C) y termostato de seguridad en serie con el relé, ambos comprobados por una persona competente",
+          "tetes_acceptees": "Cabezales que no han superado la prueba"
+        },
+        "data_description": {
+          "relais_pose": "Marca la casilla solo cuando el relé esté instalado y probado, por ejemplo por tu instalador de calefacción o un electricista.",
+          "securite_plancher": "Sin este dispositivo de seguridad, un suelo radiante puede calentarse demasiado: no se puede activar el control real.",
+          "tetes_acceptees": "Marca un cabezal para continuar aunque no haya superado la prueba. Puedes repetir la prueba en cualquier momento."
+        }
+      },
+      "essai_tetes": {
+        "title": "Prueba de los cabezales",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Cabezales que probar",
+          "proche": "Estoy cerca de los radiadores y puedo tocarlos"
+        },
+        "data_description": {
+          "tetes": "Marca los cabezales que hay que abrir y volver a cerrar.",
+          "proche": "La prueba abre los cabezales de verdad: quédate cerca de los radiadores."
+        }
+      },
+      "essai_tetes_en_cours": {
+        "title": "Prueba de los cabezales en curso"
+      },
+      "essai_tetes_rapport": {
+        "title": "Resultado de la prueba de los cabezales",
+        "description": "{schema}\n{texte}\n\nConfirma para guardar estos resultados. Si un cabezal no ha superado la prueba, podrás elegir continuar de todos modos en «Puesta en servicio»."
+      },
+      "constat": {
+        "title": "Lo que ha encontrado la integración",
+        "description": "{schema}\n{constat}\n\nEstos son los dispositivos actuales de cada habitación. Aquí no se modifica nada.",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta."
+        }
+      },
+      "meteo": {
+        "title": "Servicio meteorológico",
+        "description": "Las previsiones sirven para anticiparse al frío y al sol.\n\nOpcional. Un termómetro fuera, a la sombra, mide el frío real de tu casa; sin él se usa el servicio meteorológico, menos preciso. Consejo: colócalo en la fachada norte, a resguardo de la lluvia.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "previsions": "Previsión del tiempo",
+          "nebulosite": "Previsión de nubes (opcional)",
+          "sonde_exterieure": "Termómetro exterior (opcional)"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "previsions": "Sirven para arrancar antes cuando llega el frío.",
+          "nebulosite": "Con el cielo despejado, el sol calienta las habitaciones y la calefacción arranca más tarde. Elige la fuente más cercana a tu casa. Sin ella, Veranillo no cuenta con el sol.",
+          "sonde_exterieure": "Sirve para medir el frío real de tu casa."
+        },
+        "sections": {
+          "avance": {
+            "name": "Otros sensores meteorológicos",
+            "description": "Solo si tienes estos sensores.",
+            "data": {
+              "nuages": "Sensor de nubes (opcional)",
+              "uv": "Sensor de radiación UV (opcional)"
+            },
+            "data_description": {
+              "nuages": "Mide la nubosidad, para estimar mejor el sol recibido.",
+              "uv": "Mide la radiación del sol, para estimar mejor el sol recibido."
+            }
+          }
+        }
+      },
+      "calendrier_choix": {
+        "title": "Calendario de excepciones",
+        "description": "{schema}\nLa semana se ajusta después de la instalación, en la cuadrícula. Este calendario recoge tus excepciones: vacaciones, festivos, invitados.\n\n'<details><summary>'¿Cómo anotar una excepción?'</summary>'\n\n- {regle}\n- Modos reconocidos: Confort, Eco, Ausente, Antihielo.\n- Vacaciones: un evento Ausente durante todo el periodo.\n- Festivo: un evento Confort en las horas que quieras.\n- Pon la hora a la que quieres la casa caliente, no la hora de encendido.\n\n'</details>'",
+        "data": {
+          "mode": "Tu elección",
+          "revenir": "← Volver a la pantalla anterior"
+        },
+        "data_description": {
+          "mode": "Podrás cambiarla más tarde en Configurar.",
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Tu calendario",
+        "description": "Elige el calendario que leerá la calefacción. No se escribirá nada en él.",
+        "data": {
+          "calendrier": "Calendario",
+          "revenir": "← Volver a la pantalla anterior"
+        },
+        "data_description": {
+          "calendrier": "Tu calendario se queda como está: no se añade ni se modifica nada.",
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta."
+        }
+      },
+      "calendrier_creation": {
+        "title": "Calendario nuevo",
+        "description": "Se creará un calendario vacío para tus excepciones.",
+        "data": {
+          "nom": "Nombre del calendario",
+          "revenir": "← Volver a la pantalla anterior"
+        },
+        "data_description": {
+          "nom": "Sirve para encontrarlo en Home Assistant. Ej.: Calefacción.",
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta."
+        }
+      },
+      "volets": {
+        "title": "Persianas",
+        "description": "{schema}\nLa integración abre por la mañana las persianas elegidas y las cierra por la noche y cuando el sol daría demasiado calor. Mientras «Control real de las persianas» esté apagado, solo anota lo que habría hecho.\n{texte}",
+        "data": {
+          "actif": "Controlar las persianas",
+          "volets": "Persianas controladas",
+          "chambres": "Dormitorios (apertura más tardía)",
+          "heure_vie": "Apertura de la zona de día",
+          "heure_chambres": "Apertura de los dormitorios",
+          "soir_avant_min": "Cierre nocturno: minutos antes de la puesta de sol",
+          "periode": "Periodo",
+          "plafond_chaud": "Temperatura máxima",
+          "ouverts_absence": "Abiertas también durante una ausencia",
+          "presence": "Sensor de presencia (opcional)"
+        },
+        "data_description": {
+          "actif": "Marca la casilla para que la integración calcule los movimientos de las persianas.",
+          "volets": "Solo se aplica a estas persianas; no se toca ninguna otra.",
+          "chambres": "Estas habitaciones se abren más tarde por la mañana.",
+          "heure_vie": "Hora antes de la cual no se abre ninguna persiana de la zona de día. Ejemplo: 07:30.",
+          "heure_chambres": "Hora antes de la cual no se abre ninguna persiana de dormitorio. Ejemplo: 09:00.",
+          "soir_avant_min": "Se cierran una vez por noche, solo si nadie ha pasado por casa en todo el día o si una zona está en Ausente. Ejemplo: 30. Con un número negativo, se cierran después de la puesta de sol.",
+          "periode": "Automático: la temperatura de cada habitación se prevé a dos días vista y solo se cierran las persianas que hacen falta. También puedes fijar el periodo cálido o el frío.",
+          "plafond_chaud": "Temperatura que no se debe superar en cada habitación en verano. Si la previsión la supera, las persianas se cierran antes de que llegue el sol. Al menos 2 °C por encima de la temperatura Confort. Ejemplo: 22,5 °C.",
+          "ouverts_absence": "Cuando una zona está en Ausente, solo estas persianas siguen abriéndose y cerrándose. Las demás se quedan cerradas.",
+          "presence": "Si eliges uno, el cierre nocturno solo se hace si no se ha detectado a nadie en todo el día."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Funciones que activar",
+            "description": "Cada función tiene también su interruptor en la página Persianas de Veranillo.",
+            "data": {
+              "matin": "Apertura de la mañana",
+              "soir": "Cierre nocturno",
+              "solaire": "Protección solar",
+              "humain": "Respetar los cambios a mano",
+              "absence": "Modo ausencia",
+              "presence": "Sensor de presencia",
+              "chaine_matin": "Abrir todas las persianas",
+              "chaine_soir": "Cerrar la última persiana"
+            },
+            "data_description": {
+              "matin": "Abre las persianas por la mañana, después de la salida del sol y nunca antes de la hora elegida.",
+              "soir": "Cierra las persianas una vez por noche, antes de la puesta de sol, si nadie ha pasado por casa en todo el día o si una zona está en Ausente.",
+              "solaire": "Cierra antes de que llegue el sol si la habitación puede calentarse demasiado, y vuelve a abrir después. Con tiempo frío, siempre se deja entrar el sol.",
+              "humain": "Si mueves una persiana a mano, la integración no la toca durante 2 h. Sin esta función, la integración puede anular tu movimiento.",
+              "absence": "Cuando una zona está en Ausente, solo las persianas marcadas «Abiertas también durante una ausencia» siguen abriéndose y cerrándose. Las demás se quedan cerradas.",
+              "presence": "Si el sensor de presencia ha detectado a alguien durante el día, las persianas no se cierran por la noche.",
+              "chaine_matin": "Por la mañana, cuando abres una persiana a mano, las demás se abren también. Los dormitorios no se mueven, salvo que los hayas elegido. Ajusta las persianas y las horas aquí abajo.",
+              "chaine_soir": "Por la noche, cuando todas las demás persianas están cerradas, la última se cierra. Elige las persianas y las horas en la sección de abajo."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Abrir todas las persianas, regla 1",
+            "description": "Cuando abres una de las persianas que activan la regla, se abren también las de «Persianas que abrir».",
+            "data": {
+              "declencheurs": "Persianas que activan la regla",
+              "cibles": "Persianas que abrir",
+              "debut": "Hora de inicio",
+              "fin": "Hora de fin",
+              "jours": "Días"
+            },
+            "data_description": {
+              "declencheurs": "Cuando abres una de ellas a mano, se aplica la regla.",
+              "cibles": "Estas persianas se abren, salvo si las has tocado en las últimas 2 horas.",
+              "debut": "La regla solo se aplica a partir de esta hora. Ejemplo: 07:00.",
+              "fin": "La regla deja de aplicarse a partir de esta hora. Ejemplo: 10:00.",
+              "jours": "Si no marcas ningún día: todos los días. Ejemplo: de lunes a viernes."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Abrir todas las persianas, regla 2",
+            "description": "Cuando abres una de las persianas que activan la regla, se abren también las de «Persianas que abrir».",
+            "data": {
+              "declencheurs": "Persianas que activan la regla",
+              "cibles": "Persianas que abrir",
+              "debut": "Hora de inicio",
+              "fin": "Hora de fin",
+              "jours": "Días"
+            },
+            "data_description": {
+              "declencheurs": "Cuando abres una de ellas a mano, se aplica la regla.",
+              "cibles": "Estas persianas se abren, salvo si las has tocado en las últimas 2 horas.",
+              "debut": "La regla solo se aplica a partir de esta hora. Ejemplo: 07:00.",
+              "fin": "La regla deja de aplicarse a partir de esta hora. Ejemplo: 10:00.",
+              "jours": "Si no marcas ningún día: todos los días. Ejemplo: de lunes a viernes."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Abrir todas las persianas, regla 3",
+            "description": "Cuando abres una de las persianas que activan la regla, se abren también las de «Persianas que abrir».",
+            "data": {
+              "declencheurs": "Persianas que activan la regla",
+              "cibles": "Persianas que abrir",
+              "debut": "Hora de inicio",
+              "fin": "Hora de fin",
+              "jours": "Días"
+            },
+            "data_description": {
+              "declencheurs": "Cuando abres una de ellas a mano, se aplica la regla.",
+              "cibles": "Estas persianas se abren, salvo si las has tocado en las últimas 2 horas.",
+              "debut": "La regla solo se aplica a partir de esta hora. Ejemplo: 07:00.",
+              "fin": "La regla deja de aplicarse a partir de esta hora. Ejemplo: 10:00.",
+              "jours": "Si no marcas ningún día: todos los días. Ejemplo: de lunes a viernes."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Abrir todas las persianas, regla 4",
+            "description": "Cuando abres una de las persianas que activan la regla, se abren también las de «Persianas que abrir».",
+            "data": {
+              "declencheurs": "Persianas que activan la regla",
+              "cibles": "Persianas que abrir",
+              "debut": "Hora de inicio",
+              "fin": "Hora de fin",
+              "jours": "Días"
+            },
+            "data_description": {
+              "declencheurs": "Cuando abres una de ellas a mano, se aplica la regla.",
+              "cibles": "Estas persianas se abren, salvo si las has tocado en las últimas 2 horas.",
+              "debut": "La regla solo se aplica a partir de esta hora. Ejemplo: 07:00.",
+              "fin": "La regla deja de aplicarse a partir de esta hora. Ejemplo: 10:00.",
+              "jours": "Si no marcas ningún día: todos los días. Ejemplo: de lunes a viernes."
+            }
+          },
+          "chaine_soir": {
+            "name": "Cerrar la última persiana",
+            "description": "Cuando has cerrado todas las persianas vigiladas, la última se cierra si sigue abierta.",
+            "data": {
+              "surveilles": "Persianas vigiladas",
+              "dernier": "Persiana que se cierra la última",
+              "debut": "Inicio de la franja de la noche",
+              "fin": "Fin de la franja de la noche",
+              "verif_debut": "Inicio de las comprobaciones",
+              "verif_fin": "Fin de las comprobaciones",
+              "verif_pas_min": "Minutos entre dos comprobaciones"
+            },
+            "data_description": {
+              "surveilles": "Cuando has cerrado todas estas persianas, la última se cierra.",
+              "dernier": "Esta persiana se cierra cuando todas las persianas vigiladas están cerradas.",
+              "debut": "La regla se aplica cuando cierras una persiana a partir de esta hora. Ejemplo: 19:00.",
+              "fin": "Fin de la regla. La hora puede pasar de medianoche. Ejemplo: 05:00.",
+              "verif_debut": "A partir de esta hora, la integración vuelve a comprobar que todas las persianas vigiladas están cerradas, por si alguna no ha transmitido bien su posición. Ejemplo: 21:00.",
+              "verif_fin": "Fin de las comprobaciones. La hora puede pasar de medianoche. Ejemplo: 01:00.",
+              "verif_pas_min": "Ejemplo: 30 para comprobar cada 30 minutos. 0: ninguna comprobación."
+            }
+          }
+        }
+      },
+      "essai_radiateurs": {
+        "title": "Prueba de los radiadores",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Radiadores que probar",
+          "proche": "Estoy cerca de los radiadores y puedo tocarlos"
+        },
+        "data_description": {
+          "tetes": "Marca los radiadores que hay que encender y luego apagar.",
+          "proche": "La prueba enciende los radiadores de verdad: quédate al lado."
+        }
+      },
+      "essai_radiateurs_en_cours": {
+        "title": "Prueba de los radiadores en curso"
+      },
+      "essai_radiateurs_rapport": {
+        "title": "Resultado de la prueba de los radiadores",
+        "description": "{schema}\n{texte}\n\nConfirma para guardar estos resultados. Si un radiador no ha superado la prueba, podrás elegir continuar de todos modos en «Puesta en servicio»."
+      },
+      "mise_en_service_electrique": {
+        "title": "Puesta en servicio",
+        "description": "{schema}\n**Antes del control real, queda por hacer:**\n{reste}\n\nLa prueba de los radiadores y los 3 días de simulación se comprueban solos: ahí no tienes que marcar nada.",
+        "data": {
+          "relais_radiateurs": "Los relés de los radiadores están instalados y probados por una persona competente",
+          "tetes_acceptees": "Radiadores que no han superado la prueba"
+        },
+        "data_description": {
+          "relais_radiateurs": "Marca la casilla cuando hayas hecho las pruebas de la página Seguridad: relé apagado, radiador frío; relé encendido, calienta; apagado al volver la corriente; relé tibio tras una hora de calefacción.",
+          "tetes_acceptees": "Marca un radiador para continuar aunque no haya superado la prueba. Puedes repetir la prueba en cualquier momento."
+        }
+      },
+      "pac_groupes": {
+        "title": "Unidad exterior",
+        "description": "{schema}\n¿Todas tus unidades están conectadas a la misma unidad exterior? Deja la casilla sin marcar.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "plusieurs_groupes": "Tengo varias unidades exteriores"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "plusieurs_groupes": "Las unidades conectadas a una misma unidad exterior calientan o enfrían todas a la vez: Veranillo necesita saber cuáles van juntas."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Unidades conectadas a cada unidad exterior",
+        "description": "{schema}\nLas unidades que no indiques aquí están en la primera unidad exterior.{erreurs}",
+        "data": {
+          "revenir": "← Volver a la pantalla anterior",
+          "groupe_2": "Unidades conectadas a la segunda unidad exterior",
+          "groupe_3": "Unidades conectadas a la tercera unidad exterior",
+          "groupe_4": "Unidades conectadas a la cuarta unidad exterior"
+        },
+        "data_description": {
+          "revenir": "Marca la casilla para volver a la pantalla anterior, sin confirmar esta.",
+          "groupe_2": "Sigue las tuberías o pregunta a tu instalador.",
+          "groupe_3": "Déjalo vacío si solo tienes dos.",
+          "groupe_4": "Déjalo vacío si no tienes ninguna."
+        }
+      },
+      "essai_pac": {
+        "title": "Prueba de las unidades",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Unidades que probar",
+          "proche": "Estoy cerca de las unidades"
+        },
+        "data_description": {
+          "tetes": "Marca las unidades que quieres que calienten unos minutos.",
+          "proche": "La prueba pone de verdad las unidades a calentar: quédate al lado para notar el aire."
+        }
+      },
+      "essai_pac_en_cours": {
+        "title": "Prueba de las unidades en curso"
+      },
+      "essai_pac_rapport": {
+        "title": "Resultado de la prueba de las unidades",
+        "description": "{schema}\n{texte}\n\nConfirma para guardar estos resultados. Si una unidad no ha superado la prueba, podrás elegir continuar de todos modos en «Puesta en servicio»."
+      },
+      "mise_en_service_pac": {
+        "title": "Puesta en servicio",
+        "description": "{schema}\n**Antes del control real, queda por hacer:**\n{reste}\n\nLa prueba de las unidades y los 3 días de simulación se comprueban solos: ahí no tienes que marcar nada.",
+        "data": {
+          "programmations_eteintes": "Las programaciones están apagadas y ninguna unidad tiene prioridad",
+          "tetes_acceptees": "Unidades que no han superado la prueba"
+        },
+        "data_description": {
+          "programmations_eteintes": "Aplicación del fabricante, mandos a distancia y función «habitación prioritaria» (pregunta a tu instalador): todo debe estar apagado.",
+          "tetes_acceptees": "Marca una unidad para continuar aunque no haya superado la prueba. Puedes repetir la prueba en cualquier momento."
+        }
+      },
+      "presence": {
+        "title": "Presencia",
+        "description": "¿Hay alguien en casa fuera de las horas de Confort? Su zona pasa a Confort: por la mañana, hasta el inicio de la tarde; después, hasta el Confort de la noche. Tus persianas ya se tienen en cuenta: basta con accionarlas en casa.",
+        "data": {
+          "active": "Detectar la presencia",
+          "capteurs": "Sensores de presencia (opcional)",
+          "appareils": "Otros dispositivos que se accionan en casa (opcional)",
+          "personnes": "Personas de la casa (opcional)",
+          "pivot": "Inicio de la tarde",
+          "marge_min": "Espera después de un Confort",
+          "meme_absent": "Detectar también durante una ausencia prevista"
+        },
+        "data_description": {
+          "active": "Aunque esta función esté apagada, el Confort temporal de la página Inicio sigue disponible.",
+          "capteurs": "Presencia, ocupación o movimiento. Un paso breve no cuenta: hacen falta 5 minutos, o dos detecciones en media hora.",
+          "appareils": "Interruptores, luces, botones o sensores de apertura. Cada uno cuenta para la zona de su área de Home Assistant. Una orden que venga de una aplicación o de una automatización no cuenta.",
+          "personnes": "Cuando todas llevan un cuarto de hora fuera, se reanuda el programa y la detección se detiene hasta que vuelvan.",
+          "pivot": "Entre las 11:00 y las 17:00. Si se detecta a alguien menos de una hora antes, ya cuenta para la tarde.",
+          "marge_min": "Lo que se toca al salir de casa, justo después del Confort de la mañana, no cuenta.",
+          "meme_absent": "Mejor no lo marques si alguien pasa a regar tus plantas: la zona pasaría a Confort."
+        }
+      },
+      "delestage": {
+        "title": "Límite de potencia",
+        "description": "Cuando la casa supera esta potencia, Veranillo pone radiadores en espera y luego los vuelve a encender de uno en uno. El interruptor automático del cuadro eléctrico sigue siendo la única protección de tu instalación.",
+        "data": {
+          "active": "Activar el límite de potencia",
+          "compteur": "Potencia de toda la casa",
+          "limite_w": "Potencia que no se debe superar",
+          "puissance_w": "Potencia de un radiador"
+        },
+        "data_description": {
+          "active": "Sin el límite de potencia, los radiadores solo siguen el programa.",
+          "compteur": "El sensor de tu contador eléctrico, actualizado al menos una vez por minuto.",
+          "limite_w": "Un poco menos que tu potencia contratada. Ejemplo: 8000 W para 9 kW.",
+          "puissance_w": "Un valor medio para empezar. Después Veranillo aprende el de cada radiador."
+        }
+      }
+    },
+    "error": {
+      "champ_invalide": "Corrige el valor indicado en la parte de arriba del formulario.",
+      "fichier_illisible": "No se ha podido leer este archivo.",
+      "fiche_invalide": "El archivo contiene errores: mira la parte de arriba del formulario.",
+      "liste_invalide": "Escribe números separados por comas.",
+      "fichier_refuse": "No se puede importar este archivo: mira el detalle de arriba.",
+      "memoire_autre_maison": "Esta memoria no corresponde a ninguna habitación de tu configuración: no se puede recuperar.",
+      "confirmation_requise": "Marca la casilla para confirmar la sustitución.",
+      "pas_de_copie_veille": "Todavía no hay copia del día anterior: aparece tras un día de funcionamiento.",
+      "copie_veille_illisible": "La copia del día anterior no se puede leer.",
+      "pas_de_moteur_pyscript": "No se ha encontrado ningún otro sistema de calefacción.",
+      "moteur_pyscript_incompatible": "La memoria de ese otro sistema de calefacción no es compatible con esta versión.",
+      "essai_tetes_rien": "Elige al menos un cabezal que probar.",
+      "essai_tetes_pas_pres": "Acércate a los radiadores y marca la casilla: la prueba abre y cierra los cabezales de verdad.",
+      "fenetre_invalide": "Falta algo en una ventana: orientación (o ángulo de 0 a 360), ancho y alto (10 a 1000 cm).",
+      "nom_manquant": "Indica un nombre.",
+      "calendrier_introuvable": "No se encuentra este calendario.",
+      "nom_vide": "Escribe un nombre.",
+      "creation_impossible": "No se ha podido crear el calendario. Comprueba que la integración «Calendario local» está disponible.",
+      "volets_plafond_trop_bas": "La temperatura máxima debe ser de al menos {minimum} °C: 2 °C por encima de la temperatura Confort.",
+      "volets_aucun_choisi": "Elige al menos una persiana, o desmarca «Controlar las persianas».",
+      "essai_radiateurs_rien": "Elige al menos un radiador que probar.",
+      "essai_radiateurs_pas_pres": "Acércate a los radiadores y marca la casilla: la prueba enciende los radiadores de verdad.",
+      "nom_reserve": "Este nombre está reservado al programa de la semana: elige otro.",
+      "volets_chaine_incomplete": "En una regla de apertura de la mañana hay persianas que la activan, pero ninguna que abrir, o al revés.",
+      "volets_chaine_soir_incomplete": "«Cerrar la última persiana» necesita persianas vigiladas y una persiana que se cierre la última.",
+      "volets_chaine_dernier_surveille": "La persiana que se cierra la última no puede estar entre las persianas vigiladas.",
+      "unite_deux_groupes": "Una unidad aparece en dos unidades exteriores: solo puede estar conectada a una.",
+      "essai_pac_rien": "Elige al menos una unidad que probar.",
+      "essai_pac_pas_pres": "Acércate a las unidades y marca la casilla: la prueba pone de verdad las unidades a calentar.",
+      "presence_sans_piece": "Asigna primero estos dispositivos a un área de Home Assistant que Veranillo conozca: {appareils}.",
+      "presence_pivot": "Elige una hora entre las 11:00 y las 17:00.",
+      "presence_sans_appareil": "Elige al menos un sensor o un dispositivo: ninguna de tus ventanas tiene persiana.",
+      "delestage_compteur": "Este sensor no da ningún valor de potencia en este momento. Elige otro, o inténtalo de nuevo."
+    },
+    "abort": {
+      "bientot_disponible": "Esta pantalla todavía no está disponible.",
+      "import_annule": "Importación cancelada.",
+      "moteur_non_charge": "La calefacción no ha arrancado: corrige primero los problemas indicados en Ajustes, Reparaciones, y vuelve a intentarlo.",
+      "mise_en_service_observation": "La puesta en servicio solo es útil después de pasar a la simulación: abre primero «Modo de funcionamiento».",
+      "essai_tetes_observation": "La prueba abre y cierra los cabezales de verdad: pasa primero a la simulación («Modo de funcionamiento»).",
+      "essai_tetes_pilotage_actif": "El control real está en marcha: apágalo primero; si no, la calefacción y la prueba controlarían los mismos cabezales.",
+      "essai_tetes_aucune": "No hay ningún cabezal configurado.",
+      "essai_tetes_perdu": "La prueba ya no está en curso. Vuelve a iniciarla desde el menú.",
+      "essai_tetes_vide": "No se ha podido probar ningún cabezal: no se ha guardado nada.",
+      "constat_fait": "No se ha modificado nada.",
+      "volets_aucun_declare": "Ninguna ventana tiene persiana. Añade la persiana de una ventana en la pantalla de su habitación y vuelve aquí.",
+      "essai_radiateurs_observation": "La prueba enciende los radiadores de verdad: pasa primero a la simulación («Modo de funcionamiento»).",
+      "essai_radiateurs_pilotage_actif": "El control real está en marcha: apágalo primero; si no, la calefacción y la prueba controlarían los mismos radiadores.",
+      "essai_radiateurs_aucune": "No hay ningún radiador configurado.",
+      "essai_radiateurs_perdu": "La prueba ya no está en curso. Vuelve a iniciarla desde el menú.",
+      "essai_radiateurs_vide": "No se ha podido probar ningún radiador: no se ha guardado nada.",
+      "essai_pac_observation": "La prueba pone de verdad las unidades a calentar: pasa primero a la simulación («Modo de funcionamiento»).",
+      "essai_pac_pilotage_actif": "El control real está en marcha: apágalo primero; si no, Veranillo y la prueba controlarían las mismas unidades.",
+      "essai_pac_aucune": "No hay ninguna unidad configurada.",
+      "essai_pac_perdu": "La prueba ya no está en curso. Vuelve a iniciarla desde el menú.",
+      "essai_pac_vide": "No se ha podido probar ninguna unidad: no se ha guardado nada.",
+      "essai_pac_mode_oppose": "Una unidad está en refrigeración, en deshumidificación o en modo automático. Párala y vuelve a iniciar la prueba: todas las unidades comparten el mismo modo.",
+      "essai_pac_trop_chaud": "Hace más de 24 °C fuera: la bomba de calor no puede calentar. Repite la prueba a primera hora de la mañana, o un día más fresco."
+    },
+    "progress": {
+      "essai": "{texte}\n\nNo salgas de esta pantalla: si la cierras, la prueba se detiene y los cabezales recuperan su ajuste anterior.",
+      "essai_radiateurs": "{texte}\n\nNo salgas de esta pantalla: si la cierras, la prueba se detiene y los radiadores recuperan su estado anterior.",
+      "essai_pac": "{texte}\n\nNo salgas de esta pantalla: si la cierras, la prueba se detiene y la unidad recupera su estado anterior."
+    }
+  },
+  "selector": {
+    "apprentissage_quoi": {
+      "options": {
+        "tout": "Todo",
+        "pertes": "Pérdidas",
+        "solaire": "Solar",
+        "chauffe": "Calentamiento"
+      }
+    },
+    "suivi_etat": {
+      "options": {
+        "en_cours": "En curso",
+        "ok": "Terminado sin problemas",
+        "erreur": "Error",
+        "termine": "Seguimiento terminado"
+      }
+    },
+    "volets_periode": {
+      "options": {
+        "auto": "Automático",
+        "chaude": "Siempre cálido",
+        "froide": "Siempre frío"
+      }
+    },
+    "volets_jours": {
+      "options": {
+        "mon": "Lunes",
+        "tue": "Martes",
+        "wed": "Miércoles",
+        "thu": "Jueves",
+        "fri": "Viernes",
+        "sat": "Sábado",
+        "sun": "Domingo"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "signal_zigbee": {
+        "name": "Señal de los dispositivos"
+      },
+      "ordres_radio": {
+        "name": "Órdenes por radio (última hora)"
+      },
+      "etat": {
+        "name": "Calefacción",
+        "state": {
+          "simulation": "Simulación (sin órdenes)",
+          "reel": "Control real",
+          "suspendu": "Suspendido (calefacción general apagada)",
+          "fiche_invalide": "Configuración no válida"
+        }
+      },
+      "zones_en_chauffe": {
+        "name": "Habitaciones calentándose"
+      },
+      "temps_chauffe_jour": {
+        "name": "Tiempo de calefacción de hoy"
+      },
+      "source_planning": {
+        "name": "Horario en uso"
+      },
+      "source_exterieure": {
+        "name": "Fuente de la temperatura exterior"
+      },
+      "defauts": {
+        "name": "Calentamientos sin efecto"
+      },
+      "verrou": {
+        "name": "Bloqueo de seguridad",
+        "state": {
+          "libre": "Sin bloqueo",
+          "verrouillee": "Bloqueado"
+        }
+      },
+      "configuration": {
+        "name": "Configuración",
+        "state": {
+          "ok": "Válida",
+          "erreur": "Error"
+        }
+      },
+      "modele": {
+        "name": "Habitaciones con modelo aprendido"
+      },
+      "modele_dalle": {
+        "name": "Días de aprendizaje del modelo preciso"
+      },
+      "garde_fou": {
+        "name": "Salvaguarda"
+      },
+      "essais_etat": {
+        "name": "Pruebas de calentamiento"
+      },
+      "commandes_retenues": {
+        "name": "Órdenes no enviadas"
+      },
+      "dernier_calcul": {
+        "name": "Último cálculo"
+      },
+      "gaz_jour_kwh": {
+        "name": "Gas del último día conocido"
+      },
+      "gaz_jour_euros": {
+        "name": "Coste del gas del último día conocido"
+      },
+      "gaz_semaine_kwh": {
+        "name": "Gas esta semana"
+      },
+      "gaz_semaine_euros": {
+        "name": "Coste del gas esta semana"
+      },
+      "gaz_mois_kwh": {
+        "name": "Gas este mes"
+      },
+      "gaz_mois_euros": {
+        "name": "Coste del gas este mes"
+      },
+      "gaz_annee_kwh": {
+        "name": "Gas este año"
+      },
+      "gaz_annee_euros": {
+        "name": "Coste del gas este año"
+      },
+      "piles_prochaine": {
+        "name": "Próximo cambio de pilas"
+      },
+      "piles_minimum": {
+        "name": "Nivel de pila más bajo"
+      },
+      "piles_appareil_bas": {
+        "name": "Dispositivo con la pila más baja"
+      },
+      "mode_zone": {
+        "name": "Modo de la zona {zone}",
+        "state": {
+          "confort": "Confort",
+          "eco": "Eco",
+          "absent": "Ausente",
+          "hors_gel": "Antihielo"
+        }
+      },
+      "consigne": {
+        "name": "Temperatura objetivo"
+      },
+      "etat_piece": {
+        "name": "Estado"
+      },
+      "source_temperature": {
+        "name": "Fuente de la temperatura"
+      },
+      "apport_solaire": {
+        "name": "Sol recibido"
+      },
+      "k": {
+        "name": "Pérdidas"
+      },
+      "tau": {
+        "name": "Constante de tiempo"
+      },
+      "gain_solaire": {
+        "name": "Ganancia solar"
+      },
+      "confiance": {
+        "name": "Confianza del modelo"
+      },
+      "erreur_1h": {
+        "name": "Error de previsión a 1 h"
+      },
+      "vitesse_montee": {
+        "name": "Velocidad de subida"
+      },
+      "retard": {
+        "name": "Tiempo de reacción de la calefacción"
+      },
+      "arret_avant_cible": {
+        "name": "Corte antes del objetivo"
+      },
+      "mise_en_service": {
+        "name": "Puesta en servicio",
+        "state": {
+          "observation": "Observar",
+          "simulation": "Simular",
+          "a_completer": "Simular: puntos por ajustar",
+          "pret": "Listo para el control real",
+          "reel": "Controlar"
+        }
+      },
+      "volets": {
+        "name": "Persianas",
+        "state": {
+          "simulation": "Simulación (sin órdenes)",
+          "reel": "Control real"
+        }
+      },
+      "decalages_tetes": {
+        "name": "Cabezales con desviación aprendida"
+      },
+      "pac": {
+        "name": "Bomba de calor",
+        "state": {
+          "arret": "Parada",
+          "chauffage": "Calefacción",
+          "climatisation": "Refrigeración",
+          "mixte": "Un modo por unidad exterior"
+        }
+      },
+      "bilan": {
+        "name": "Balance de las habitaciones en 24 horas"
+      },
+      "presence": {
+        "name": "Zonas en Confort temporal"
+      },
+      "delestage": {
+        "name": "Límite de potencia"
+      },
+      "aeration": {
+        "name": "Próxima ventilación",
+        "state": {
+          "rien": "Nada previsto",
+          "prevue": "Prevista",
+          "maintenant": "Es el momento"
+        }
+      }
+    },
+    "binary_sensor": {
+      "relais_souhaite": {
+        "name": "Calefacción solicitada"
+      },
+      "fenetre_detectee": {
+        "name": "Ventana detectada"
+      },
+      "pile_a_remplacer": {
+        "name": "Pila que cambiar"
+      },
+      "observation": {
+        "name": "Solo observación"
+      },
+      "chauffe": {
+        "name": "Calentando"
+      },
+      "renommage_en_attente": {
+        "name": "Calendario por actualizar"
+      },
+      "commande_volets": {
+        "name": "Persiana en movimiento"
+      }
+    },
+    "number": {
+      "confort": {
+        "name": "Temperatura Confort"
+      },
+      "eco": {
+        "name": "Temperatura Eco"
+      },
+      "absent": {
+        "name": "Temperatura Ausente"
+      },
+      "hors_gel": {
+        "name": "Temperatura Antihielo"
+      },
+      "cycle_min": {
+        "name": "Duración mínima de un ciclo"
+      },
+      "fenetre_delta": {
+        "name": "Bajada con ventana abierta"
+      },
+      "fenetre_duree": {
+        "name": "Duración con ventana abierta"
+      },
+      "attente_solaire": {
+        "name": "Espera del sol"
+      },
+      "essais_budget_h": {
+        "name": "Límite de horas de las pruebas de calentamiento"
+      },
+      "prix_kwh": {
+        "name": "Precio del kWh"
+      },
+      "volets_soir_avant_min": {
+        "name": "Cerrar antes de la puesta de sol (min)"
+      },
+      "volets_plafond_chaud": {
+        "name": "Temperatura máxima"
+      },
+      "clim_confort": {
+        "name": "Refrigeración Confort"
+      },
+      "clim_eco": {
+        "name": "Refrigeración Eco"
+      },
+      "confort_temporaire_duree": {
+        "name": "Duración del Confort temporal"
+      }
+    },
+    "select": {
+      "volets_periode": {
+        "name": "Periodo de las persianas",
+        "state": {
+          "auto": "Automático",
+          "chaude": "Siempre cálido",
+          "froide": "Siempre frío"
+        }
+      },
+      "messages_alertes": {
+        "name": "Notificación de avería o de seguridad",
+        "state": {
+          "non": "Desactivada",
+          "normale": "Normal",
+          "urgente": "Urgente"
+        }
+      },
+      "messages_infos": {
+        "name": "Notificación de información",
+        "state": {
+          "non": "Desactivada",
+          "normale": "Normal",
+          "urgente": "Urgente"
+        }
+      },
+      "messages_ouvrir": {
+        "name": "Notificación para abrir las ventanas",
+        "state": {
+          "non": "Desactivada",
+          "normale": "Normal",
+          "urgente": "Urgente"
+        }
+      },
+      "messages_fermer": {
+        "name": "Notificación para cerrar las ventanas",
+        "state": {
+          "non": "Desactivada",
+          "normale": "Normal",
+          "urgente": "Urgente"
+        }
+      },
+      "saison": {
+        "name": "Temporada mostrada",
+        "state": {
+          "auto": "Automático",
+          "chauffage": "Calefacción",
+          "protection": "Protección"
+        }
+      }
+    },
+    "time": {
+      "volets_heure_vie": {
+        "name": "Apertura de la zona de día"
+      },
+      "volets_heure_chambres": {
+        "name": "Apertura de los dormitorios"
+      },
+      "messages_calme_debut": {
+        "name": "Normales desactivadas desde"
+      },
+      "messages_calme_fin": {
+        "name": "Normales desactivadas hasta"
+      },
+      "messages_sourdine_debut": {
+        "name": "Urgentes desactivadas desde"
+      },
+      "messages_sourdine_fin": {
+        "name": "Urgentes desactivadas hasta"
+      },
+      "messages_jour_debut": {
+        "name": "Urgentes desactivadas también desde"
+      },
+      "messages_jour_fin": {
+        "name": "Urgentes desactivadas también hasta"
+      },
+      "messages_prevision_heure": {
+        "name": "Hora de la previsión de la noche"
+      }
+    },
+    "switch": {
+      "general": {
+        "name": "Calefacción general"
+      },
+      "pilotage_reel": {
+        "name": "Control real"
+      },
+      "apprentissage": {
+        "name": "Aprendizaje térmico"
+      },
+      "mesures_perturbees": {
+        "name": "Mediciones alteradas"
+      },
+      "essais": {
+        "name": "Pruebas de calentamiento"
+      },
+      "suivi_piles": {
+        "name": "Seguimiento de las pilas"
+      },
+      "pilotage_reel_volets": {
+        "name": "Control real de las persianas"
+      },
+      "volets_fonction_matin": {
+        "name": "Apertura de la mañana"
+      },
+      "volets_fonction_soir": {
+        "name": "Cierre nocturno"
+      },
+      "volets_fonction_solaire": {
+        "name": "Protección solar"
+      },
+      "volets_fonction_humain": {
+        "name": "Respetar los cambios a mano"
+      },
+      "volets_fonction_absence": {
+        "name": "Modo ausencia"
+      },
+      "volets_fonction_presence": {
+        "name": "Sensor de presencia"
+      },
+      "volets_fonction_chaine_matin": {
+        "name": "Abrir todas las persianas"
+      },
+      "volets_fonction_chaine_soir": {
+        "name": "Cerrar la última persiana"
+      },
+      "piloter_volets": {
+        "name": "Controlar las persianas"
+      },
+      "pac_clim_auto": {
+        "name": "Arranque automático de la refrigeración"
+      },
+      "pac_reprise_confort": {
+        "name": "Reanudar en el siguiente Confort tras una parada a mano"
+      },
+      "pac_nuit_discrete": {
+        "name": "Ventilador silencioso por la noche"
+      },
+      "messages_calme": {
+        "name": "Notificaciones normales a cualquier hora"
+      },
+      "messages_discret": {
+        "name": "Sustituir las notificaciones urgentes por normales"
+      },
+      "messages_prevision": {
+        "name": "Previsión de la noche"
+      },
+      "messages_sourdine": {
+        "name": "Notificaciones urgentes a cualquier hora"
+      },
+      "messages_jour": {
+        "name": "Segunda franja sin notificaciones urgentes"
+      },
+      "aeration": {
+        "name": "Consejos de ventilación"
+      },
+      "aeration_anticiper": {
+        "name": "Anticiparse al calor intenso"
+      }
+    },
+    "calendar": {
+      "gaz_consommation": {
+        "name": "Consumo de gas"
+      }
+    },
+    "button": {
+      "recalculer": {
+        "name": "Recalcular ahora"
+      },
+      "piles_annuler": {
+        "name": "Anular la última puesta a cero de las pilas"
+      },
+      "renommer_evenements": {
+        "name": "Renombrar los eventos"
+      },
+      "pac_rendre_main": {
+        "name": "Devolver el control a Veranillo"
+      }
+    }
+  },
+  "services": {
+    "essai_programmer": {
+      "name": "Programar una prueba de calentamiento",
+      "description": "Programa una prueba de calentamiento durante una ausencia: una zona del calendario, un modo y una franja horaria. Se rechaza si las pruebas están desactivadas, si se han agotado las horas de prueba o si el calendario ya prevé Confort o Eco.",
+      "fields": {
+        "zone": {
+          "name": "Zona",
+          "description": "Código de calendario de la zona (por ejemplo, DIA)."
+        },
+        "mode": {
+          "name": "Modo",
+          "description": "Modo probado: Confort o Eco."
+        },
+        "debut": {
+          "name": "Inicio",
+          "description": "Inicio de la prueba."
+        },
+        "fin": {
+          "name": "Fin",
+          "description": "Fin de la prueba."
+        },
+        "motif": {
+          "name": "Motivo",
+          "description": "Lo que debe medir la prueba (opcional)."
+        }
+      }
+    },
+    "essai_annuler": {
+      "name": "Cancelar pruebas de calentamiento",
+      "description": "Cancela las pruebas próximas o en curso: todas, las de una zona o una sola.",
+      "fields": {
+        "zone": {
+          "name": "Zona",
+          "description": "Limita la cancelación a esta zona (opcional)."
+        },
+        "identifiant": {
+          "name": "Identificador",
+          "description": "Cancela una sola prueba (opcional)."
+        }
+      }
+    },
+    "apprentissage_reinitialiser": {
+      "name": "Reiniciar el aprendizaje",
+      "description": "Borra las mediciones aprendidas (todas las zonas o una sola). Úsalo solo si ya no son correctas: termómetro cambiado de sitio, obras. Pide una confirmación.",
+      "fields": {
+        "zone": {
+          "name": "Zona",
+          "description": "Zona que reiniciar; vacío para todas."
+        },
+        "quoi": {
+          "name": "Lo que se borra",
+          "description": "Todo, o solo las pérdidas, el sol o el calentamiento."
+        },
+        "confirmer": {
+          "name": "Confirmar",
+          "description": "Debe estar activado para que se borre."
+        }
+      }
+    },
+    "apprentissage_amorcer_solaire": {
+      "name": "Dar un valor inicial a la ganancia solar",
+      "description": "Reintroduce una ganancia solar conocida como punto de partida del aprendizaje, con un peso bajo que las mediciones reales corrigen enseguida.",
+      "fields": {
+        "zone": {
+          "name": "Zona",
+          "description": "Zona afectada."
+        },
+        "gain": {
+          "name": "Ganancia",
+          "description": "Ganancia solar conocida, en grados por hora a pleno sol."
+        },
+        "poids": {
+          "name": "Peso",
+          "description": "Número de mediciones ficticias (20 por defecto)."
+        }
+      }
+    },
+    "modele_dalle_ecarter": {
+      "name": "Descartar ciclos del aprendizaje",
+      "description": "Descarta del aprendizaje los ciclos aprendidos desde una fecha, por ejemplo tras una avería detectada más tarde. Úsalo solo si se pide de forma explícita.",
+      "fields": {
+        "depuis": {
+          "name": "Desde",
+          "description": "Fecha a partir de la cual se descartan los ciclos."
+        },
+        "raison": {
+          "name": "Motivo",
+          "description": "Motivo anotado en la memoria."
+        }
+      }
+    },
+    "gaz_importer_heures": {
+      "name": "Importar las horas de funcionamiento de la caldera",
+      "description": "Importación única del historial de horas de funcionamiento: los días indicados sustituyen a los ya conocidos.",
+      "fields": {
+        "heures": {
+          "name": "Horas",
+          "description": "Horas de funcionamiento por día, en formato JSON: una fecha AAAA-MM-DD y sus horas."
+        }
+      }
+    },
+    "piles_importer": {
+      "name": "Importar el historial de pilas",
+      "description": "Importación única de un historial de pilas: fechas de colocación, contadores, vidas pasadas.",
+      "fields": {
+        "donnees": {
+          "name": "Datos",
+          "description": "Historial de pilas."
+        },
+        "forcer": {
+          "name": "Forzar",
+          "description": "Repite la importación aunque ya se haya importado un historial."
+        }
+      }
+    },
+    "recalculer": {
+      "name": "Recalcular ahora",
+      "description": "Vuelve a hacer ahora mismo el cálculo de la calefacción, sin esperar al siguiente."
+    },
+    "lire_etat": {
+      "name": "Leer el estado de la integración",
+      "description": "Devuelve el estado interno completo de la integración (solo respuesta, para el seguimiento y la resolución de problemas)."
+    },
+    "signaler_suivi": {
+      "name": "Indicar el estado del seguimiento",
+      "description": "Indica el estado de la revisión automática (en curso, correcta, error, terminada).",
+      "fields": {
+        "etat": {
+          "name": "Estado",
+          "description": "Estado de la revisión."
+        }
+      }
+    },
+    "programme_enregistrer": {
+      "name": "Guardar el programa de una zona",
+      "description": "Guarda la cuadrícula horaria de una zona y la escribe en el calendario del programa. Tus propios calendarios no se modifican nunca.",
+      "fields": {
+        "zone": {
+          "name": "Zona",
+          "description": "Código de calendario de la zona (por ejemplo, Z1)."
+        },
+        "grille": {
+          "name": "Cuadrícula",
+          "description": "Las 48 medias horas de cada día. Casilla marcada: Confort. Casilla vacía: Eco."
+        }
+      }
+    },
+    "programme_lire": {
+      "name": "Leer el programa",
+      "description": "Devuelve las zonas, su cuadrícula horaria y el estado del calendario del programa (solo respuesta)."
+    },
+    "fonctions_lire": {
+      "name": "Leer las funciones opcionales",
+      "description": "Devuelve, para cada función opcional, su estado, lo que hace falta para activarla y lo que se ha encontrado (solo respuesta)."
+    },
+    "fonction_regler": {
+      "name": "Activar o desactivar una función",
+      "description": "Activa o desactiva una función opcional de la calefacción. La integración se recarga; la memoria aprendida y el historial se conservan.",
+      "fields": {
+        "cle": {
+          "name": "Función",
+          "description": "La función que ajustar: gas, persianas, humedad, pilas, pruebas, termómetro exterior o notificaciones."
+        },
+        "active": {
+          "name": "Activada",
+          "description": "Activa para poner la función en marcha, desactiva para detenerla."
+        },
+        "reglages": {
+          "name": "Ajustes",
+          "description": "Elecciones necesarias para activar la función, por ejemplo el sensor de gas y el precio del kWh."
+        }
+      }
+    }
+  },
+  "issues": {
+    "configuration_invalide": {
+      "title": "La configuración es incorrecta",
+      "description": "La integración no puede calcular mientras no se corrija la configuración. Esto es lo que falla:\n\n{erreurs}\n\n**Qué hacer:** abre la integración, elige «Configurar», luego la pantalla afectada, y corrige el campo."
+    },
+    "calendrier_absent": {
+      "title": "No hay ningún calendario elegido",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "No hay ningún calendario elegido",
+            "description": "La integración necesita un calendario para saber cuándo calentar. Elige uno abajo; si no existe ninguno, [añade primero un «Calendario local»]({lien}) y vuelve aquí.",
+            "data": {
+              "calendrier": "Calendario"
+            }
+          }
+        }
+      }
+    },
+    "calendrier_disparu": {
+      "title": "El calendario ya no existe",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "El calendario ya no existe",
+            "description": "El calendario usado se ha eliminado o renombrado: los cambios de modo ya no se leen. Elige el calendario que quieres usar, o [añade un «Calendario local»]({lien}) y vuelve aquí.",
+            "data": {
+              "calendrier": "Calendario"
+            }
+          }
+        }
+      }
+    },
+    "entite_disparue": {
+      "title": "Ha desaparecido un dispositivo",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Ha desaparecido un dispositivo",
+            "description": "Home Assistant ya no encuentra {usage}. Si has sustituido el dispositivo, elige el nuevo abajo: la configuración se actualiza en todas partes. Si debe volver por sí solo, espera unos minutos: esta reparación desaparecerá sola.",
+            "data": {
+              "remplacement": "Dispositivo de sustitución"
+            }
+          }
+        }
+      }
+    },
+    "piece_sans_zone": {
+      "title": "Una habitación no está en ninguna zona",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Una habitación no está en ninguna zona",
+            "description": "La habitación «{piece}» no está en ninguna zona: su modo no se leerá nunca en el calendario. Añádela a una zona existente, o crea una zona solo para ella.",
+            "data": {
+              "zone": "Zona"
+            }
+          }
+        }
+      }
+    },
+    "zone_sans_piece": {
+      "title": "Una zona está vacía",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Una zona está vacía",
+            "description": "La zona «{zone}» no contiene ninguna habitación: sus eventos del calendario no sirven de nada. Elimínala (las mediciones aprendidas no se tocan), o añade una habitación desde la configuración de la habitación.",
+            "submit": "Eliminar la zona"
+          }
+        }
+      }
+    },
+    "zone_piece_inconnue": {
+      "title": "Una zona incluye una habitación eliminada",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Una zona incluye una habitación eliminada",
+            "description": "La zona «{zone}» contiene una habitación que ya no existe. Retírala de la zona para que la configuración vuelva a ser válida.",
+            "submit": "Retirar de la zona"
+          }
+        }
+      }
+    },
+    "piece_plusieurs_zones": {
+      "title": "Una habitación está en varias zonas",
+      "description": "La habitación «{piece}» está en varias zonas ({zones}): solo puede seguir un programa. **Qué hacer:** abre la integración y déjala solo en una zona."
+    },
+    "code_zone_double": {
+      "title": "Dos zonas tienen el mismo código de calendario",
+      "description": "Dos zonas usan «{code}» en el calendario. **Qué hacer:** cambia el código de calendario de una (reconfigurar la zona) y adapta después los títulos de tus eventos."
+    },
+    "code_zone_invalide": {
+      "title": "El código de calendario de una zona no vale",
+      "description": "«{code}» no vale: usa mayúsculas sin acento, cifras o «_», 20 caracteres como máximo (por ejemplo, DIA). **Qué hacer:** reconfigura la zona."
+    },
+    "cle_piece_double": {
+      "title": "Una habitación aparece dos veces",
+      "description": "La habitación «{piece}» aparece dos veces. **Qué hacer:** elimina una de las dos desde la integración."
+    },
+    "moteur_pyscript_actif": {
+      "title": "Dos sistemas controlan la calefacción a la vez",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Dos sistemas controlan la calefacción a la vez",
+            "description": "Otro sistema de calefacción funcionaba hace menos de una hora con el control real encendido: los dos enviarían órdenes a la vez. Se ha apagado el control real; la simulación continúa. **Qué hacer:** detén el otro sistema (o vuelve a ponerlo en simulación) y enciende de nuevo el control real.",
+            "submit": "Entendido"
+          }
+        }
+      }
+    },
+    "memoire_protegee": {
+      "title": "La memoria no se puede leer",
+      "description": "Lo que ha aprendido la calefacción no se puede leer ({detail}). El archivo se conserva tal cual y la calefacción arranca sin memoria. **Qué hacer:** en la integración, abre Configurar, luego Memoria aprendida, y restaura la copia del día anterior o un diagnóstico guardado."
+    },
+    "calendrier_exceptions_muet": {
+      "title": "Tu calendario ya no responde",
+      "description": "{nom} no responde desde hace unos minutos. La calefacción sigue solo el programa de la semana, sin tus excepciones (vacaciones, festivos, invitados). **Qué hacer:** comprueba que este calendario vuelve a estar accesible en Home Assistant. Este aviso desaparece en cuanto responda."
+    },
+    "calendrier_programme_muet": {
+      "title": "El calendario del programa ya no responde",
+      "description": "{nom} no responde desde hace unos minutos. La calefacción sigue solo tu calendario de excepciones, sin el programa de la semana. **Qué hacer:** recarga la integración o comprueba que el calendario local del programa sigue existiendo. Este aviso desaparece en cuanto responda."
+    },
+    "reglage_sous_conseil": {
+      "title": "Un ajuste está más bajo de lo aconsejado",
+      "description": "Estos ajustes están más bajos que el valor aconsejado:\n\n{liste}\n\nNo bloquea nada. **Qué hacer:** si no lo has querido así, sube el valor en la página Ajustes o en la página de la integración. Este aviso desaparece en cuanto se alcanza el valor aconsejado."
+    },
+    "tableau_indisponible": {
+      "title": "No se ha podido crear la página Veranillo",
+      "description": "No se ha podido añadir la página «Veranillo» (depende de la versión de Home Assistant). Todo funciona: coloca las entidades donde quieras."
+    },
+    "redemarrage_necessaire": {
+      "title": "Hace falta reiniciar",
+      "description": "Se ha instalado una actualización de la integración. Reinicia Home Assistant para aplicarla; mientras tanto, la versión anterior sigue funcionando."
+    },
+    "ordres_radio_total": {
+      "title": "La integración envía muchas órdenes por radio",
+      "description": "La integración ha enviado {nombre} órdenes a los dispositivos en la última hora, lo que sobrecarga la red Zigbee.\n\n**Qué hacer:** comprueba que los dispositivos responden (pilas, señal). La página «Pilas y señal» de Veranillo indica los dispositivos que más órdenes reciben y la calidad de su señal."
+    },
+    "ordres_radio_appareil": {
+      "title": "Muchas órdenes enviadas a un dispositivo",
+      "description": "La integración envía muchas órdenes a {appareil}: {nombre} en la última hora. Comprueba que responde (pila, señal).\n\n**Qué hacer:** consulta la página «Pilas y señal» de Veranillo (nivel de pila y señal de este dispositivo). El aviso desaparece solo cuando los envíos vuelven a ser normales."
+    },
+    "chauffage_arrete": {
+      "title": "La integración ya no funciona",
+      "description": "La integración ya no funciona: la caldera se ha parado por seguridad.\n\n**Qué hacer:** reactiva la integración en Ajustes, Dispositivos y servicios, o controla la caldera a mano."
+    },
+    "verrou_securite": {
+      "title": "La calefacción está bloqueada por seguridad",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "La calefacción está bloqueada por seguridad",
+            "description": "{schema}\nLa calefacción ha arrancado {nombre} veces seguidas sin que la temperatura suba (la última, {quand}): la caldera está parada.\nRevisa la caldera, las válvulas y los termómetros.\n¿Todo en orden? Pulsa «Rearmar»: la calefacción general se apaga y se vuelve a encender.",
+            "submit": "Rearmar"
+          }
+        },
+        "abort": {
+          "observation": "En observación no hay nada bloqueado: no hay nada que rearmar.",
+          "moteur_arrete": "La calefacción no ha arrancado: vuelve a intentarlo dentro de un minuto.",
+          "rearmement_echoue": "El rearme no ha funcionado: la calefacción no ha respondido a tiempo o sigue bloqueada. Revisa la caldera, las válvulas y los termómetros, y vuelve a intentarlo.",
+          "general_eteint": "La calefacción general está apagada: el bloqueo se quitará cuando la vuelvas a encender."
+        }
+      }
+    },
+    "pause_securite": {
+      "title": "La calefacción está en pausa por precaución",
+      "description": "{schema}\nEl último calentamiento no ha hecho subir la temperatura: la caldera seguirá parada otros {minutes} min.\nLa calefacción se reanudará sola; tras tres fallos seguidos, se bloqueará y habrá que rearmarla.\nYa puedes revisar la caldera, las válvulas y los termómetros."
+    },
+    "moteur_en_erreur": {
+      "title": "Una parte del cálculo ha dejado de funcionar",
+      "description": "Lo que ya no se calcula: {partie} ({nombre} errores en menos de una hora).\nEl resto continúa, pero las decisiones afectadas ya no se actualizan; no se pierde nada de lo aprendido.\nPara pedir ayuda, descarga los diagnósticos desde la página de la integración."
+    },
+    "moteur_muet": {
+      "title": "El cálculo ha dejado de funcionar",
+      "description": "No se ha calculado nada desde hace {minutes} min, aunque está previsto un cálculo cada 5 minutos.\nLas órdenes ya enviadas se mantienen, pero ya nada las ajusta.\nRecarga la integración desde su página; si sigue así, descarga los diagnósticos para pedir ayuda."
+    },
+    "minuterie_refusee": {
+      "title": "El relé rechaza el corte de seguridad",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "El relé rechaza el corte de seguridad",
+            "description": "{schema}\nEl relé ha rechazado varias veces el corte automático de seguridad: su software es probablemente demasiado antiguo.\nLa calefacción funciona, pero sin este corte si Home Assistant se detiene.\nPulsa «Desactivar» para quitarlo, o actualiza el relé y vuelve a activarlo.",
+            "submit": "Desactivar"
+          }
+        }
+      }
+    },
+    "apprentissage_en_pause": {
+      "title": "El aprendizaje lleva demasiado tiempo en pausa",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "El aprendizaje lleva demasiado tiempo en pausa",
+            "description": "{schema}\nEl interruptor «Mediciones alteradas» lleva encendido desde {depuis}: Veranillo ya no aprende nada.\nNo se está calentando nada ni se va a calentar en las próximas 2 horas: es buen momento para reanudar.\nPulsa «Reanudar».",
+            "submit": "Reanudar"
+          }
+        },
+        "abort": {
+          "moteur_arrete": "La calefacción no ha arrancado: vuelve a intentarlo dentro de un minuto.",
+          "chauffe_proche": "Una habitación se está calentando o va a hacerlo en las próximas 2 horas. Reanuda más tarde, cuando ya no se caliente ninguna."
+        }
+      }
+    },
+    "apprentissage_en_pause_chauffe": {
+      "title": "El aprendizaje lleva demasiado tiempo en pausa",
+      "description": "{schema}\nEl interruptor «Mediciones alteradas» lleva encendido desde {depuis}: Veranillo ya no aprende nada.\nUna habitación se está calentando o va a hacerlo {quand}: reanudar ahora falsearía el aprendizaje.\nApaga el interruptor más tarde, cuando ya no se caliente ninguna."
+    },
+    "commande_concurrente": {
+      "title": "Una automatización actúa sobre la caldera o los cabezales",
+      "description": "{schema}\nEstas automatizaciones o scripts usan la caldera o un cabezal:\n{liste}\nSi los controlan, contradicen a la integración: desactívalos o quita esas órdenes. No se modifica nada automáticamente."
+    },
+    "fuseau_different": {
+      "title": "La zona horaria del sistema no es la de Home Assistant",
+      "description": "La hora del sistema ({systeme}) no es la de tu región en Home Assistant ({ha}).\nLa integración sigue la hora del sistema: las horas de calefacción saldrían desplazadas.\nAjusta la zona horaria del sistema y reinicia Home Assistant."
+    },
+    "tete_echouee": {
+      "title": "Un cabezal no ha superado la prueba",
+      "description": "{schema}\nEl cabezal «{tete}» no ha superado la prueba: {raison}\nNo se puede activar el control real mientras no lo confirmes.\n**Qué hacer:** repite la prueba, o elige «Configurar» y luego «Puesta en servicio» para continuar de todos modos."
+    },
+    "detection": {
+      "title": "Ha cambiado un dispositivo de la habitación «{piece}»",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Ha cambiado un dispositivo de la habitación «{piece}»",
+            "description": "La integración ha detectado este cambio:\n{changements}\n\nPulsa «Actualizar» para aplicarlo a la habitación. No cambia nada mientras no lo confirmes.",
+            "submit": "Actualizar"
+          }
+        },
+        "abort": {
+          "piece_absente": "Esta habitación ya no existe.",
+          "mise_a_jour_invalide": "Este cambio invalidaría la configuración o dejaría un cabezal sin su sonda externa: abre la habitación en la integración para reconfigurarla."
+        }
+      }
+    },
+    "volets_autre_pilote": {
+      "title": "Otro sistema ya controla tus persianas",
+      "description": "{schema}\nOtro sistema ya controla las persianas. La integración se limita a observar: anota lo que habría hecho, sin controlar nada. El control real de las persianas sigue apagado."
+    },
+    "volets_commande_concurrente": {
+      "title": "Una automatización también mueve una persiana que controla la integración",
+      "description": "{schema}\nEstas automatizaciones o scripts usan una persiana que controla la integración:\n{liste}\nSi la mueven, pueden contradecir a la integración. No se modifica nada automáticamente: puedes adaptarlos, por ejemplo ignorando sus acciones cuando «Persiana en movimiento» esté activado."
+    },
+    "tete_echouee_electrique": {
+      "title": "Un radiador no ha superado la prueba",
+      "description": "{schema}\nEl radiador «{tete}» no ha superado la prueba: {raison}\nNo se puede activar el control real mientras no lo confirmes.\n**Qué hacer:** repite la prueba, o elige «Configurar» y luego «Puesta en servicio» para continuar de todos modos."
+    },
+    "commande_concurrente_electrique": {
+      "title": "Una automatización actúa sobre el relé de un radiador",
+      "description": "Estas automatizaciones o scripts usan el relé de un radiador:\n{liste}\nSi lo controlan, contradicen a la integración: desactívalos o quita esas órdenes. No se modifica nada automáticamente."
+    },
+    "chauffage_arrete_electrique": {
+      "title": "La integración ya no funciona",
+      "description": "La integración ya no funciona: los radiadores se han apagado por seguridad.\n\n**Qué hacer:** reactiva la integración en Ajustes, Dispositivos y servicios, o controla los radiadores a mano."
+    },
+    "tete_echouee_pac": {
+      "title": "Una unidad no ha superado la prueba",
+      "description": "{schema}\nLa unidad «{tete}» no ha superado la prueba: {raison}\nNo se puede activar el control real mientras no lo confirmes.\n**Qué hacer:** repite la prueba, o elige «Configurar» y luego «Puesta en servicio» para continuar de todos modos."
+    },
+    "commande_concurrente_pac": {
+      "title": "Una automatización actúa sobre una unidad de la bomba de calor",
+      "description": "Estas automatizaciones o scripts usan una unidad:\n{liste}\nSi la controlan, contradicen a Veranillo: desactívalos o quita esas órdenes. No se modifica nada automáticamente."
+    },
+    "chauffage_arrete_pac": {
+      "title": "Veranillo ya no controla tus unidades",
+      "description": "La integración ya no funciona. Tus unidades mantienen su último ajuste: siguen calentando o enfriando.\n\n**Qué hacer:** reactiva la integración en Ajustes, Dispositivos y servicios, o ajusta las unidades a mano."
+    },
+    "pac_ne_suit_pas": {
+      "title": "Una unidad no sigue las órdenes",
+      "description": "La orden se ha enviado dos veces sin efecto: {unites}.\nVeranillo lo vuelve a intentar cada hora.\n\n**Qué hacer:** prueba con el mando a distancia. Si la unidad obedece, revisa su conexión con Home Assistant y con Internet. Comprueba también que no hay ninguna programación activa en la aplicación del fabricante."
+    },
+    "pac_injoignable": {
+      "title": "Una unidad no responde desde hace más de una hora",
+      "description": "Home Assistant ya no ve: {unites}.\nMantiene su último ajuste. Veranillo se reanudará en cuanto vuelva.\n\n**Qué hacer:** revisa el wifi y la corriente de la unidad. Si han desaparecido todas las unidades, lo más probable es que falle la conexión del fabricante: mira su integración en Home Assistant."
+    },
+    "pac_modes_opposes": {
+      "title": "Dos unidades están en modos opuestos",
+      "description": "Se han puesto a mano una unidad en calefacción y otra en refrigeración. Comparten la misma unidad exterior: una de las dos espera, con el piloto parpadeando.\n\n**Qué hacer:** ponlas en el mismo modo, o apaga una de las dos. Mientras tanto, Veranillo espera."
+    },
+    "pac_limite_ordres": {
+      "title": "Se ha alcanzado el límite de órdenes del día",
+      "description": "Hoy ya se han enviado {nombre} órdenes a tus unidades. Veranillo reserva las últimas para las paradas y la protección contra las heladas. Todo se reanuda a medianoche.\n\n**Qué hacer:** hoy, nada. Si se repite, comprueba que ninguna programación ni automatización ajusta las mismas unidades."
+    },
+    "pac_arret_oublie": {
+      "title": "Una unidad ajustada a mano deja una habitación fría",
+      "description": "La habitación necesita calefacción desde hace más de 24 horas, pero has ajustado a mano: {unites}.\nVeranillo respeta esa elección.\n\n**Qué hacer:** vuelve a poner la unidad en calefacción, o pulsa **Devolver el control a Veranillo** en la página Bomba de calor. Si nadie la ha tocado, busca un temporizador en el mando a distancia: su piloto naranja está encendido."
+    },
+    "pac_vacances": {
+      "title": "El modo vacaciones del fabricante está encendido",
+      "description": "Veranillo ya no envía órdenes a: {unites}.\n\n**Qué hacer:** apaga el modo vacaciones en la aplicación del fabricante. Para tus ausencias, usa **Ausente** en tu programa."
+    },
+    "pac_froid_sans_effet": {
+      "title": "El aire acondicionado funciona sin refrescar la habitación",
+      "description": "Desde hace más de una hora y media, la temperatura ya no baja: {unites}.\n\n**Qué hacer:** cierra las ventanas y las puertas. Revisa después el ventilador y comprueba que la función Econo y el ojo inteligente están apagados."
+    },
+    "pac_programmation": {
+      "title": "Hay una programación del fabricante encendida",
+      "description": "Controla las mismas unidades que Veranillo: {unites}. Veranillo confundiría sus cambios con los tuyos.\n\n**Qué hacer:** apágala en la aplicación del fabricante. Tu programa se ajusta en Veranillo."
+    },
+    "delestage_compteur_muet": {
+      "title": "El límite de potencia ya no recibe el consumo",
+      "description": "El contador no da la potencia desde hace más de 10 minutos. Los radiadores siguen tu programa, sin límite de potencia.\n\n**Qué hacer:** revisa el contador en Home Assistant. El límite de potencia se reanuda en cuanto responda."
+    }
+  },
+  "exceptions": {
+    "moteur_absent": {
+      "message": "La integración no está configurada o todavía no se ha cargado."
+    },
+    "confirmation_requise": {
+      "message": "Esta operación borra mediciones aprendidas: activa «Confirmar» para ejecutarla."
+    },
+    "programme_calendrier_absent": {
+      "message": "El calendario del programa todavía no existe. Vuelve a pulsar Guardar."
+    },
+    "programme_calendrier_refuse": {
+      "message": "Este calendario no es el del programa: para proteger tus calendarios, no se escribe nada en él."
+    },
+    "programme_calendrier_indisponible": {
+      "message": "El calendario del programa no responde por ahora. Inténtalo de nuevo dentro de un minuto o recarga la integración."
+    },
+    "programme_creation_impossible": {
+      "message": "No se ha podido crear el calendario. Comprueba que la integración «Calendario local» está disponible y vuelve a intentarlo."
+    },
+    "programme_zone_inconnue": {
+      "message": "La zona {zone} no existe. Elige una zona de la lista."
+    },
+    "programme_grille_invalide": {
+      "message": "El programa es incorrecto: {detail} Vuelve a abrir la página Programa y empieza de nuevo."
+    },
+    "volets_autre_pilote": {
+      "message": "Otro sistema ya controla tus persianas: el control real sigue apagado."
+    },
+    "pilotage_reel_autre_moteur": {
+      "message": "Hay otro sistema de calefacción en marcha: detenlo antes de activar el control real."
+    },
+    "radiateur_observation": {
+      "message": "En observación no se controla nada: pasa a la simulación para controlar este radiador."
+    },
+    "radiateur_indisponible": {
+      "message": "El relé de este radiador no responde: la orden no se envía."
+    },
+    "fonction_inconnue": {
+      "message": "Esta función no existe: {cle}."
+    },
+    "fonction_indisponible": {
+      "message": "{fonction} no existe para tu tipo de calefacción."
+    },
+    "fonction_gaz_sans_capteur": {
+      "message": "No se ha encontrado ningún sensor GrDF Gazpar. Instala la integración GrDF Gazpar desde el Marketplace de Home Assistant (Ajustes, Marketplace), añade tu cuenta GRDF y vuelve a intentarlo."
+    },
+    "fonction_gaz_choix": {
+      "message": "Hay varios sensores de gas posibles: elige el tuyo en la lista y vuelve a intentarlo."
+    },
+    "fonction_gaz_prix": {
+      "message": "Indica el precio del kWh, entre {mini} y {maxi} euros, sin la cuota fija."
+    },
+    "fonction_gaz_debut": {
+      "message": "La hora a la que empieza el día del gas debe estar entre 0 y 23."
+    },
+    "fonction_volets_sans_fenetre": {
+      "message": "Ninguna ventana tiene persiana. Abre la página de la integración, elige la habitación afectada, luego sus ventanas, e indica la persiana de cada ventana."
+    },
+    "fonction_humidite_sans_capteur": {
+      "message": "Ninguna habitación tiene sensor de humedad. Abre la página de la integración, elige la habitación afectada e indica su sensor."
+    },
+    "fonction_exterieur_choix": {
+      "message": "Elige un termómetro exterior en la lista. No puede ser el termómetro de una habitación."
+    },
+    "fonction_notifications_choix": {
+      "message": "Elige al menos un destino en la lista."
+    },
+    "fonction_configuration_invalide": {
+      "message": "{fonction} no se puede activar con la configuración actual. Revisa la configuración de la integración."
+    },
+    "volets_aucun_choisi_interrupteur": {
+      "message": "Elige primero las persianas que quieres controlar: Configurar, luego Persianas."
+    },
+    "unite_observation": {
+      "message": "En observación no se controla nada: pasa a la simulación."
+    },
+    "clim_sans_unite": {
+      "message": "Ninguna de tus unidades ofrece la refrigeración en Home Assistant. Comprueba que responden y vuelve a intentarlo."
+    },
+    "fonction_presence_sans_appareil": {
+      "message": "Elige primero un sensor o un dispositivo: Configurar, luego Presencia."
+    },
+    "fonction_delestage_a_regler": {
+      "message": "Elige primero el contador y la potencia que no se debe superar: Configurar, luego Límite de potencia."
+    },
+    "heure_prevision": {
+      "message": "La previsión se envía entre las 17:00 y las 23:00. Elige una hora dentro de ese intervalo."
+    }
+  }
+}

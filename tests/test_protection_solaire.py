@@ -32,7 +32,7 @@ def t(mois, jour, h, m=0):
 
 
 print("--- Cœur : copie exacte de « À la fraîche » ---")
-EMPREINTE = "eb5d2210f2f6fef9"             # 16 premiers caractères
+EMPREINTE = "9cb4f596ef90619b"             # 16 premiers caractères
 COPIE = os.path.join(moteur_importable.DOSSIER_INTEGRATION, "protection_coeur.py")
 ORIGINAL = os.path.join(ICI, "..", "..", "a_la_fraiche", "custom_components", "a_la_fraiche", "coeur.py")
 contenu = open(COPIE, "rb").read()
@@ -324,7 +324,7 @@ mo = Monde()
 mo.passe(juillet, 26.0, 21, 35)
 mo.poser(EST, "open")
 cmd, pub = mo.passe(juillet + dt.timedelta(minutes=30), 26.0, 21, 35)
-check((EST, FERMER) not in cmd and "action manuelle" in pub["volets"][EST]["motif"], "geste respecté 2 h")
+check((EST, FERMER) not in cmd and "bougé à la main" in pub["volets"][EST]["motif"], "geste respecté 2 h")
 cmd, pub = Monde().passe(mai, 19.0, 11, 18, absence=["Jour"])
 check(sorted(cmd) == [(NUIT, FERMER), (OUEST, FERMER)], "absence inchangée")
 

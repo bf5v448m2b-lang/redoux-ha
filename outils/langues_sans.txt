@@ -1,0 +1,96 @@
+fenêtre ouverte probable
+mesure illisible
+fenêtres sans doute ouvertes
+chauffage possible
+réel
+fermé
+en simulation,
+jusqu'à la fin de ce passage du soleil
+pendant deux heures
+, sauf s'il faut le refermer une fois à cause du soleil
+« {0} » manœuvré par vous ou par une automatisation : on n'y touche plus {1}.
+« {0} » n'est pas encore {1} : second et dernier essai.
+Pas de fermeture ce soir : {0} aujourd'hui.
+un volet a été bougé à la main
+une personne suivie était à la maison
+à cause de la forte chaleur annoncée
+avec la priorité Fraîcheur
+avec la priorité Lumière
+Fermés {0}de {1} à {2}
+d'après la météo
+presque autant de degrés
+autant de degrés
+{0} au lieu de {1}
+Si vous préférez ne pas vous relever : ouvrir à {0} convient aussi, la pièce perd {1}.
+N'ouvrez pas les fenêtres avant {0} : dehors, il {1}.
+fait encore plus chaud que dedans
+ne fait pas encore assez frais
+Si vos fenêtres sont ouvertes, refermez-les maintenant : {0}.
+Si vos fenêtres sont ouvertes, refermez-les avant {0} : {1}.
+la maison est assez fraîche
+l'air extérieur ne rafraîchit plus la maison
+la maison sera assez fraîche
+dehors, il fera bientôt plus chaud que chez vous
+Sans tenir compte de {0} : {1}.
+ces pièces n'ont pas été aérées
+cette pièce n'a pas été aérée
+ces dernières nuits
+C'est le moment d'ouvrir les fenêtres : {0} dehors{1}, {2} dans la pièce « {3} ». Refermez vers {4}.
+{0} ces dernières nuits
+piece de vie
+salle a manger
+salle de sejour
+salle commune
+sala da pranzo
+sala de estar
+pokoj dzienny
+living room
+dining room
+\w+) et (?P
+un identifiant de la forme \w+\.objet
+Nom de zone de calendrier invalide
+Zone de calendrier en double
+La tête
+Clé inconnue
+aeiouyéèêàh
+entite piece nom tete
+entrée
+véranda
+bibliothèque
+dépendance
+de l'{0}
+de la {0}
+de l'
+de la
+(tête %d)
+, et {0} h à plus de 1 °C en dessous
+Sur {0} h de Confort : écart habituel {1}, au plus {2} au-dessus de la consigne
+: chauffe.
+: pas de chauffe.
+: le soleil suffit d'ici {0} h (+{1} °C), pas de chauffe.
+(préchauffe pour {0} à {1})
+(préchauffe pour {0} à {1}
+, visée {0} °C
+(fin à {0} anticipée : une chauffe lancée maintenant n'agirait qu'après, retard du plancher {1} h, arrêt calculé {2})
+pièce de référence satisfaite : seuil abaissé de {0} °C
+.json,application/json
+.yaml,.yml,.txt,text/plain
+{0} tête{1}
+Décalage en cours d'apprentissage ({0} mesure{1} sur {2})
+Décalage appris : {0} °C ({1} mesure{2})
+{0} : thermomètre{1}
+{0} radiateur{1} en attente : la maison consomme {2} W pour {3} W permis
+{0} fenêtre{1} enregistrée{2}.
+{0} unité{1} qui sa{2} refroidir.
+{0} appareil{1} ou capteur{2} suivi{3}.
+{0} fenêtre{1} avec un volet trouvée{2}.
+{0} pièce{1} avec un capteur d'humidité.
+{0} thermomètre{1} possible{2} trouvé{3}.
+{0} destination{1} trouvée{2}.
+{0} seule{1} à demander
+{0} °C prévus{1}, au-dessus de la limite de {2} °C
+None
+True
+False
+Unite
+(tête {0})

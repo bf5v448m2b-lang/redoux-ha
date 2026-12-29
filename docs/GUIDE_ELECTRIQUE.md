@@ -28,7 +28,7 @@ Vous installez et utilisez cette intégration sous votre responsabilité, sans g
 
 - Réglez le thermostat de chaque radiateur sur une température fixe, au-dessus de votre température Confort : par exemple 23 °C. Le relais fait la régulation ; le thermostat du radiateur coupe à 23 °C si le relais restait collé.
 - Le relais doit supporter le courant du radiateur, avec de la marge : ne dépassez pas 80 % du courant indiqué sur le relais. Courant = puissance ÷ 230.
-- Au retour du courant, le relais doit rester ouvert. Réglez-le ainsi dans Home Assistant (comportement à la mise sous tension : éteint).
+- Au retour du courant, le relais doit rester éteint. Réglez-le ainsi dans Home Assistant (comportement à la mise sous tension : éteint).
 - Le branchement en 230 V doit respecter la norme NF C 15-100. Faites-le faire par un électricien si vous n'êtes pas qualifié.
 
 ![Le relais allume ou coupe le radiateur ; son thermostat, réglé sur une température fixe, reste la sécurité](../custom_components/chauffage_predictif/schemas/securite_electrique.svg)
@@ -39,7 +39,7 @@ Dans **Paramètres, Marketplace**, ajoutez le dépôt depuis un lien : `https://
 
 ## 3. Répondre à l'assistant
 
-**Paramètres, Appareils et services, Ajouter une intégration**, « Redoux » : 15 minutes.
+**Paramètres, Appareils et services, Ajouter une intégration**, « Warm Spell (Redoux) » : 15 minutes.
 
 ![Les thermomètres renseignent l'intégration, qui commande les relais des radiateurs](../custom_components/chauffage_predictif/schemas/principe_electrique.svg)
 
@@ -54,17 +54,17 @@ Certains écrans expliquent : lisez, puis validez. Sur ceux-ci, vous avez un cho
 7. « Pièce 1 sur N », puis les suivantes : nom, thermomètre, **Relais des radiateurs de cette pièce**, fenêtres.
 8. « Vos zones de chauffage » : prenez **Une zone pour toutes les pièces** si l'horaire est le même partout.
 9. « Calendrier des exceptions » : **Créer un calendrier « Chauffage » pour vos exceptions (recommandé)**.
-10. « Options » : gardez les choix proposés. Tout se change ensuite dans l'onglet **Fonctions**.
+10. « Options » : gardez les choix proposés. Tout se change ensuite dans la page **Fonctions**.
 
-C'est bon quand **Chauffage** apparaît dans la barre latérale.
+C'est bon quand **Redoux** apparaît dans la barre latérale.
 
 ## 4. Régler la semaine
 
-1. Ouvrez **Chauffage** dans la barre latérale, onglet **Programme**. Une semaine est déjà proposée.
+1. Ouvrez **Redoux** dans la barre latérale, page **Programme**. Une semaine est déjà proposée.
 2. Touchez les demi-heures où vous voulez avoir chaud, ou glissez dessus. Orange : Confort. Le reste : Éco.
 3. Appuyez sur **Enregistrer**. Sans cela, la maison reste en hors-gel.
 
-C'est bon quand « Où en êtes-vous ? », dans l'onglet **Maison**, ne vous demande plus d'enregistrer la semaine.
+C'est bon quand « Où en êtes-vous ? », dans la page **Accueil**, ne vous demande plus d'enregistrer la semaine.
 
 ## 5. Laissez simuler 3 jours
 
@@ -78,9 +78,9 @@ Sur la page de l'intégration, ouvrez **Configurer**, puis **Mode de marche**, e
 
 ## 6. Faire les essais
 
-1. Relais ouvert : le radiateur reste froid.
-2. Relais fermé : le radiateur chauffe en quelques minutes.
-3. Coupez le courant du relais puis remettez-le : il doit revenir ouvert.
+1. Relais éteint : le radiateur reste froid.
+2. Relais allumé : le radiateur chauffe en quelques minutes.
+3. Coupez le courant du relais puis remettez-le : le relais doit rester éteint.
 4. Après une heure de chauffe, touchez le relais ou sa prise : ils doivent rester tièdes. S'ils sont chauds, coupez tout et prenez un relais plus puissant.
 
 L'essai des radiateurs se fait ensuite depuis Configurer, Essai des radiateurs. Cochez **Je suis près des radiateurs et je peux les toucher**, choisissez les radiateurs, validez. Chacun doit chauffer en moins de 3 minutes, puis s'éteindre.
@@ -91,8 +91,8 @@ L'essai des radiateurs se fait ensuite depuis Configurer, Essai des radiateurs. 
 
 Arrêtez d'abord votre ancien système.
 
-1. **Configurer**, **Mise en service** : l'essai et les 3 jours sont mesurés. Cochez les relais posés et essayés seulement si c'est vrai.
-2. Onglet **Maison** : allumez **Pilotage réel**.
+1. **Configurer**, **Mise en service** : l'essai et les 3 jours sont vérifiés automatiquement. Cochez la case des relais seulement s'ils sont posés et essayés.
+2. Page **Réglages** : allumez **Pilotage réel**.
 
 ![Trois conditions avant le pilotage réel](../custom_components/chauffage_predictif/schemas/mise_en_service_electrique.svg)
 

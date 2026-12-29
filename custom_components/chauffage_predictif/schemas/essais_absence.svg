@@ -20,5 +20,5 @@
 <text x="80" y="336" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Budget épuisé :</text>
 <text x="80" y="357" font-size="15" text-anchor="start" fill="#222" font-weight="bold">plus d'essai</text>
 <line x1="30" y1="386" x2="330" y2="386" stroke="#BBB" stroke-width="1" stroke-linecap="round"/>
-<text x="180" y="414" font-size="14" text-anchor="middle" fill="#222">Réglé dans les options</text>
+<text x="180" y="414" font-size="14" text-anchor="middle" fill="#222">Réglé dans « Essais »</text>
 </svg>

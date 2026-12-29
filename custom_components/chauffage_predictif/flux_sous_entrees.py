@@ -289,7 +289,7 @@ class FluxZone(_Base):
         champs = flux_pur.f_zone(valeurs, choix, "")
         avert = ""
         if courante:
-            avert = ("\n\nSi vous changez le repère calendrier, un bouton de l'onglet Maison renommera les événements « %s - » du calendrier."
+            avert = ("\n\nSi vous changez le repère calendrier, un bouton de la page Accueil renommera les événements « %s - » du calendrier."
                      % courante["code"])
         if user_input is None:
             return self._montrer("zone", champs, placeholders={"titres": self._titres(valeurs.get("code")), "avertissement": avert})
@@ -318,7 +318,7 @@ class FluxZone(_Base):
             message = "Zone enregistrée."
             if self._code_actuel != code:
                 message += (" Son repère calendrier est passé de « %s » à « %s ». Pour renommer les événements du calendrier, "
-                            "appuyez sur « Renommer les événements » dans l'onglet Maison."
+                            "appuyez sur « Renommer les événements » dans la page Accueil."
                             % (self._code_actuel, code))
                 await reglages.signaler_renommage(self.hass, entree, self._code_actuel, code)
             if quittees:

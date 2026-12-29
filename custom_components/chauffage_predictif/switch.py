@@ -3,7 +3,7 @@ from homeassistant.components.switch import SwitchEntity
 from homeassistant.core import callback
 from homeassistant.exceptions import ServiceValidationError
 
-from . import descriptions, fonctions, mise_en_service, pac, reglages, volets_pur
+from . import descriptions, entites_messages, fonctions, mise_en_service, pac, reglages, volets_pur
 from .const import DOMAIN, MODE_ACTIF
 from .entite import EntiteChauffage, EntiteReglage, appareil_principal, nettoyer_registre
 
@@ -115,6 +115,47 @@ class InterrupteurPac(EntiteChauffage, SwitchEntity):
         await self.moteur.pac.async_regler(self._cle, False)
 
 
+class ConseilsAeration(EntiteChauffage, SwitchEntity):
+    """Prévision du soir et messages pour ouvrir ou refermer les fenêtres, pendant la protection contre la chaleur."""
+
+    def __init__(self, entry, moteur):
+        super().__init__(entry, moteur, "switch", "aeration", "aeration", appareil_principal(entry), descriptions.CONFIG, "mdi:window-open-variant")
+
+    async def async_added_to_hass(self):
+        self.async_on_remove(self.moteur.aeration.abonner(self.async_write_ha_state))
+
+    @property
+    def is_on(self):
+        return self.moteur.aeration.active
+
+    async def async_turn_on(self, **kwargs):
+        self.moteur.aeration.activer(True)
+
+    async def async_turn_off(self, **kwargs):
+        self.moteur.aeration.activer(False)
+
+
+class AnticiperChaleur(EntiteChauffage, SwitchEntity):
+    """Conseils d'aération : chaleur cherchée sur 7 jours au lieu de 48 heures."""
+
+    def __init__(self, entry, moteur):
+        super().__init__(entry, moteur, "switch", "aeration_anticiper", "aeration_anticiper", appareil_principal(entry), descriptions.CONFIG,
+                         "mdi:calendar-week")
+
+    async def async_added_to_hass(self):
+        self.async_on_remove(self.moteur.aeration.abonner(self.async_write_ha_state))
+
+    @property
+    def is_on(self):
+        return self.moteur.aeration.anticipe
+
+    async def async_turn_on(self, **kwargs):
+        self.moteur.aeration.anticiper(True)
+
+    async def async_turn_off(self, **kwargs):
+        self.moteur.aeration.anticiper(False)
+
+
 class ConfortTemporaire(EntiteChauffage, SwitchEntity):
     """Confort tout de suite dans une zone, pour la durée réglée ; allumé aussi quand une présence l'a déclenché. L'éteindre rend la
     zone à son programme."""
@@ -122,7 +163,7 @@ class ConfortTemporaire(EntiteChauffage, SwitchEntity):
     def __init__(self, entry, moteur, code, nom):
         super().__init__(entry, moteur, "switch", "confort_temporaire_" + code.lower(), None, appareil_principal(entry), None, "mdi:sofa-single")
         self._attr_translation_key = None
-        self._attr_name = "Confort temporaire : " + nom
+        self._attr_name = self.traduire("Confort temporaire : " + nom)
         self._code = code
 
     async def async_added_to_hass(self):
@@ -150,7 +191,7 @@ class InterrupteurUnite(EntiteChauffage, SwitchEntity):
     def __init__(self, entry, moteur, unite, rang, appareil):
         super().__init__(entry, moteur, "switch", "pac_piloter_%s_%d" % (unite.piece, rang), "pac_piloter", appareil, None, "mdi:air-conditioner")
         self._attr_translation_key = None
-        self._attr_name = "Piloter l'" + unite.nom[:1].lower() + unite.nom[1:]
+        self._attr_name = self.traduire("Piloter l'" + unite.nom[:1].lower() + unite.nom[1:])
         self._unite = unite.entite
 
     async def async_added_to_hass(self):
@@ -243,6 +284,8 @@ async def async_setup_entry(hass, entry, async_add_entities):
         if descriptions.option_active(descriptions.OPTION_DE_L_INTERRUPTEUR.get(ligne[0]), entry.options):
             entites.append(InterrupteurChauffage(entry, moteur, ligne))
     entites.append(InterrupteurOptionPiles(entry, moteur))
+    entites += entites_messages.creer(entites_messages.Plage, entry, moteur, entites_messages.INTERRUPTEURS)
+    entites += [ConseilsAeration(entry, moteur), AnticiperChaleur(entry, moteur)]
     entites += [ConfortTemporaire(entry, moteur, code, nom) for code, nom in moteur.presence.zones]
     if moteur.pac is not None:
         entites += [InterrupteurPac(entry, moteur, cle) for cle in ("reprise_confort", "nuit_discrete")]

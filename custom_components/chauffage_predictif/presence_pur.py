@@ -115,7 +115,7 @@ def fenetre(liste, h, dernier, pivot=PIVOT_DEFAUT_H, marge_min=MARGE_DEFAUT_MIN,
     if mode == "CONFORT":
         return None, "déjà en Confort"
     if mode in MODES_BAS and not meme_absent:
-        return None, "absence au programme"
+        return None, "absence prévue"
     if h < a_l_heure(h, JOUR_DEBUT_H):
         return None, "la nuit"
     if dernier and h < dernier[1] + timedelta(minutes=marge_min) and h >= dernier[1]:

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="360" height="460" role="img" font-family="sans-serif">
 <title>Mise en service</title>
-<desc>Quatre conditions avant le pilotage réel : l'essai des têtes et trois jours de simulation sont mesurés, le relais posé et la sécurité du plancher sont à cocher.</desc>
+<desc>Quatre conditions avant le pilotage réel : l'essai des têtes et trois jours de simulation sont vérifiés automatiquement, le relais posé et la sécurité du plancher sont à cocher.</desc>
 <rect x="0" y="0" width="360" height="460" rx="14" fill="#F7F7F5"/>
 <text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Avant de piloter pour de vrai</text>
 <rect x="16" y="52" width="328" height="58" rx="12" fill="#FFFFFF" stroke="#3A9D5D" stroke-width="2"/>

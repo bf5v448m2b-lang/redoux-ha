@@ -129,11 +129,11 @@ def valider(grille):
             erreurs.append("Le %s contient autre chose que des cases cochées ou vides." % jour)
     suit = grille.get("suit")
     if not isinstance(suit, dict):
-        erreurs.append("Le suivi du lundi et du samedi est absent.")
+        erreurs.append("Le programme ne dit pas quels jours suivent lundi et samedi.")
     else:
         for jour in JOURS_SUIVANTS:
             if not isinstance(suit.get(jour), bool):
-                erreurs.append("Le suivi du %s est absent." % jour)
+                erreurs.append("Le programme ne dit pas si %s suit un autre jour." % jour)
     return erreurs
 
 

@@ -36,7 +36,8 @@ class CapteurChauffage(EntiteCalculee, SensorEntity):
 
     @property
     def native_value(self):
-        return self._lire()
+        valeur = self._lire()
+        return self.traduire(valeur) if isinstance(valeur, str) and not self.description["options"] else valeur
 
     def _attributs(self):
         # Le capteur d'état du régulateur porte les attributs complets (lus par le suivi) ; d'autres capteurs (mise en
@@ -186,6 +187,27 @@ class CapteurPresence(EntiteChauffage, SensorEntity):
                 "journal": list(self.moteur.presence.memoire.get("journal") or [])}
 
 
+class CapteurAeration(EntiteChauffage, SensorEntity):
+    """Prochaine plage pour ouvrir les fenêtres, et ce qui est prévu dans chaque pièce."""
+    _attr_device_class = "enum"
+    _attr_options = ["rien", "prevue", "maintenant"]
+    _unrecorded_attributes = frozenset({"pieces", "explication", "intemperie"})
+
+    def __init__(self, entry, moteur):
+        super().__init__(entry, moteur, "sensor", "aeration", "aeration", appareil_principal(entry), None, "mdi:window-open-variant")
+
+    async def async_added_to_hass(self):
+        self.async_on_remove(self.moteur.aeration.abonner(self.async_write_ha_state))
+
+    @property
+    def native_value(self):
+        return self.moteur.aeration.publication["etat"]
+
+    @property
+    def extra_state_attributes(self):
+        return {c: v for c, v in self.moteur.aeration.publication.items() if c != "etat"}
+
+
 class CapteurDelestage(EntiteChauffage, SensorEntity):
     """Radiateurs électriques mis en attente parce que la maison consomme trop."""
 
@@ -315,6 +337,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
     if moteur.pac is not None:
         principales.append(CapteurPac(entry, moteur))
     principales.append(CapteurBilan(entry, moteur))
+    principales.append(CapteurAeration(entry, moteur))
     if moteur.presence.active:
         principales.append(CapteurPresence(entry, moteur))
     if moteur.delestage is not None:

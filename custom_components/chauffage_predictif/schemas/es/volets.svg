@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" font-family="sans-serif">
+<title>Persianas, periodo cálido y periodo frío</title>
+<desc>Periodo cálido, cuando una habitación puede calentarse demasiado: su persiana se cierra antes de que llegue el sol y se vuelve a abrir cuando ha pasado. Periodo frío: el sol entra y no se cierra ninguna persiana por él.</desc>
+<rect x="0" y="0" width="360" height="450" rx="14" fill="#F7F7F5"/>
+<text x="180" y="34" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Las persianas según el periodo</text>
+<text x="24" y="70" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Periodo cálido</text>
+<rect x="24" y="84" width="312" height="34" rx="8" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+<rect x="24" y="84" width="76" height="34" rx="8" fill="#BFE3C9" stroke="#333" stroke-width="2"/>
+<rect x="100" y="84" width="130" height="34" fill="#F6C9A6" stroke="#333" stroke-width="2"/>
+<rect x="230" y="84" width="106" height="34" rx="8" fill="#BFE3C9" stroke="#333" stroke-width="2"/>
+<text x="62" y="106" font-size="14" text-anchor="middle" fill="#222">abierta</text>
+<text x="165" y="106" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">cerrada</text>
+<text x="283" y="106" font-size="14" text-anchor="middle" fill="#222">reabierta</text>
+<circle cx="165" cy="150" r="14" fill="#F2B632" stroke="#333" stroke-width="2"/>
+<text x="190" y="155" font-size="14" text-anchor="start" fill="#222">el sol da en el cristal</text>
+<text x="24" y="192" font-size="14" text-anchor="start" fill="#222">Una habitación puede pasar calor:</text>
+<text x="24" y="212" font-size="14" text-anchor="start" fill="#222">se cierra antes del sol y se abre después.</text>
+<line x1="30" y1="232" x2="330" y2="232" stroke="#BBB" stroke-width="1" stroke-linecap="round"/>
+<text x="24" y="264" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Periodo frío</text>
+<rect x="24" y="278" width="312" height="34" rx="8" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+<rect x="24" y="278" width="312" height="34" rx="8" fill="#BFE3C9" stroke="#333" stroke-width="2"/>
+<text x="180" y="300" font-size="14" text-anchor="middle" fill="#222">abierta: el sol entra</text>
+<circle cx="165" cy="344" r="14" fill="#F2B632" stroke="#333" stroke-width="2"/>
+<text x="190" y="349" font-size="14" text-anchor="start" fill="#222">el sol da en el cristal</text>
+<text x="24" y="402" font-size="14" text-anchor="start" fill="#222">Ninguna habitación pasará calor:</text>
+<text x="24" y="422" font-size="14" text-anchor="start" fill="#222">no se cierra nada por el sol.</text>
+</svg>

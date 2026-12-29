@@ -41,7 +41,7 @@ SECTIONS_PROPRES = {PRESENCE: "presence", DELESTAGE: "delestage"}      # réglé
 # clé -> (titre, une phrase qui dit à quoi elle sert)
 INFOS = {
     GAZ: ("Suivi du gaz", "Suit votre consommation de gaz et son coût, jour par jour."),
-    CLIM: ("Climatisation", "Rafraîchit vos pièces avec la même semaine : Confort veut dire frais l'été. Éteinte tant que vous ne l'activez pas."),
+    CLIM: ("Climatisation", ("Rafraîchit vos pièces l'été, aux mêmes heures de Confort que le chauffage. Éteinte tant que vous ne l'activez pas.")),
     VOLETS: ("Volets roulants", "Lit la position de vos volets pour calculer le soleil, et peut aussi les piloter."),
     PRESENCE: ("Présence", "Passe une zone en Confort quand quelqu'un est là en dehors des heures prévues."),
     DELESTAGE: ("Délestage", "Met des radiateurs en attente quand la maison consomme trop, la pièce la moins froide d'abord."),
@@ -161,7 +161,7 @@ def etat_prerequis(cle, ctx):
         if n == 0:
             return ["✗ Aucune de vos unités n'annonce la climatisation à Home Assistant pour l'instant."]
         return ["✓ %d unité%s qui sa%s refroidir." % (n, "s" if n > 1 else "", "vent" if n > 1 else "it"),
-                "✓ Températures : Confort et Éco se règlent dans l'onglet Pompe à chaleur."]
+                "✓ Températures : Confort et Éco se règlent dans la page Pompe à chaleur."]
     if cle == PRESENCE:
         n = int(ctx.get("temoins") or 0)
         if n == 0:

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" role="img" font-family="sans-serif">
+<title>Cosa ti serve</title>
+<desc>Tre colonne: il riscaldamento ad acqua ha bisogno di una testina termostatica per radiatore e di un relè per la caldaia; il riscaldamento elettrico, di un relè Zigbee per radiatore e di un termometro nella stanza; le tapparelle devono essere in Home Assistant e indicare la loro posizione. In ogni caso: una chiavetta Zigbee e un termometro per stanza.</desc>
+<rect x="0" y="0" width="360" height="380" rx="14" fill="#F7F7F5"/>
+<text x="180" y="32" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">Cosa ti serve</text>
+<rect x="16" y="46" width="328" height="52" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="68" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Per tutti: una chiavetta Zigbee</text>
+<text x="180" y="88" font-size="14" text-anchor="middle" fill="#222">e un termometro per stanza</text>
+<rect x="16" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="68" y="138" font-size="12.9" text-anchor="middle" fill="#222" font-weight="bold">Riscaldamento</text>
+<text x="68" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">ad acqua</text>
+<rect x="24" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="68" y="210" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Testina</text>
+<text x="68" y="229" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">termo-</text>
+<text x="68" y="248" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">statica</text>
+<rect x="24" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="68" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Relè</text>
+<text x="68" y="324" font-size="13" text-anchor="middle" fill="#222">caldaia</text>
+<rect x="128" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="180" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Radiatori</text>
+<text x="180" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">elettrici</text>
+<rect x="136" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="180" y="218" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Relè Zigbee</text>
+<text x="180" y="238" font-size="13" text-anchor="middle" fill="#222">per radiatore</text>
+<rect x="136" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="180" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Termometro</text>
+<text x="180" y="324" font-size="13" text-anchor="middle" fill="#222">nella stanza</text>
+<rect x="240" y="112" width="104" height="248" rx="10" fill="#FFFFFF" stroke="#888" stroke-width="2"/>
+<text x="292" y="138" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Tapparelle</text>
+<text x="292" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">comandate</text>
+<rect x="248" y="190" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="292" y="218" font-size="9.4" text-anchor="middle" fill="#222" font-weight="bold">Entità Tapparella</text>
+<text x="292" y="238" font-size="13" text-anchor="middle" fill="#222">apri, chiudi</text>
+<rect x="248" y="276" width="88" height="70" rx="8" fill="#FDF1E6" stroke="#E8833A" stroke-width="2"/>
+<text x="292" y="304" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Posizione</text>
+<text x="292" y="324" font-size="13" text-anchor="middle" fill="#222">nota</text>
+</svg>

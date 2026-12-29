@@ -20,10 +20,10 @@ verifier(egal(F.lignesMarkdown("- **A** : b\n\nTexte\n- c"), [
 verifier(egal(F.lignesMarkdown(null), []), "lignes : texte absent");
 
 const gaz = {cle: "gaz", titre: "Suivi du gaz", onglet_titre: "Gaz", active: false};
-verifier(F.messageChangement(gaz, true, false) === "Suivi du gaz activé : l'onglet Gaz est ajouté.", "message : activation avec onglet");
+verifier(F.messageChangement(gaz, true, false) === "Suivi du gaz activé : la page Gaz est ajoutée.", "message : activation avec onglet");
 verifier(F.messageChangement({cle: "gaz", titre: "Suivi du gaz", onglet_titre: "Gaz", active: true}, true, true) === "Suivi du gaz activé.",
   "message : choix enregistrés d'une fonction déjà active");
-verifier(F.messageChangement({cle: "gaz", titre: "Suivi du gaz", onglet_titre: "Gaz", active: true}, false, true) === "Suivi du gaz désactivé : l'onglet Gaz est retiré.",
+verifier(F.messageChangement({cle: "gaz", titre: "Suivi du gaz", onglet_titre: "Gaz", active: true}, false, true) === "Suivi du gaz désactivé : la page Gaz est retirée.",
   "message : désactivation avec onglet");
 verifier(F.messageChangement({cle: "notifications", titre: "Notifications", onglet_titre: null, active: false}, true, false) === "Notifications activé.",
   "message : fonction sans onglet");

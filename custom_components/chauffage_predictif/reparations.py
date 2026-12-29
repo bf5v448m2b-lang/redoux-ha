@@ -9,6 +9,7 @@ import datetime as dt
 import json
 import logging
 import pathlib
+import re
 from datetime import timedelta
 
 from homeassistant.core import HomeAssistant, callback
@@ -17,11 +18,12 @@ from homeassistant.helpers.event import async_call_later, async_track_time_inter
 from homeassistant.helpers.start import async_at_started
 from homeassistant.util import dt as dt_util
 
-from . import config_modele, controles, descriptions, exploitation, flux_pur, mise_en_service, pac, radiateurs_electriques, reglages_conseilles
+from . import config_modele, controles, descriptions, exploitation, flux_pur, langues, mise_en_service, pac, radiateurs_electriques, reglages_conseilles
 from .const import CLE_MODE, DOMAIN, MODE_ACTIF
 from .moteur import chauffage_fiche, correspondance
 
 _LOGGER = logging.getLogger(__name__)
+DUREE = re.compile(r"\d+ h")                    # « 5 h » dans une réparation est une durée, jamais une heure
 
 # Les entités de HA (ZHA, intégrations lentes) apparaissent parfois longtemps après le démarrage : on ne juge
 # qu'une « entité disparue » 2 minutes après le démarrage de HA, puis toutes les 30 minutes.
@@ -42,11 +44,13 @@ CLE_DEBUTS = DOMAIN + "_debuts_moteur"
 
 def signaler(hass: HomeAssistant, identifiant, cle_traduction, avertissement=True, *, corrigeable=False, data=None,
              **marqueurs):
-    """Crée ou met à jour une réparation. `corrigeable` : un « fix flow » existe (`repairs.py`, `data` lui est remis)."""
+    """Crée ou met à jour une réparation, dans la langue de Home Assistant. `corrigeable` : un « fix flow » existe (`repairs.py`, `data` lui est remis)."""
+    traduire = langues.de(hass, DOMAIN)
     ir.async_create_issue(
         hass, DOMAIN, identifiant, is_fixable=bool(corrigeable), data=data,
         severity=ir.IssueSeverity.WARNING if avertissement else ir.IssueSeverity.ERROR,
-        translation_key=cle_traduction, translation_placeholders={k: str(v) for k, v in marqueurs.items()} or None)
+        translation_key=cle_traduction, translation_placeholders={
+            k: str(v) if DUREE.fullmatch(str(v)) else traduire(str(v)) for k, v in marqueurs.items()} or None)
 
 
 def effacer(hass: HomeAssistant, identifiant):

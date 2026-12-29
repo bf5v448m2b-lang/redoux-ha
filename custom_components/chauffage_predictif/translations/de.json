@@ -1,0 +1,2775 @@
+{
+  "title": "Tauwetter",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Willkommen",
+        "description": "{schema}\nLass uns deine Heizung einrichten. Plane dafür 15 Minuten ein.\n\n'<details><summary>'Optional: ergänze es, wenn du es hast'</summary>'\n\n- Außenthermometer: misst, wie kalt es bei dir wirklich ist.\n- Rollläden: Ihre Position beeinflusst, wie viel Sonne hereinkommt.\n- Fenster (Breite, Höhe, Ausrichtung): für die Schätzung der einfallenden Sonne. Tipp: Stell dich vor die Scheibe und lies den Winkel am Kompass deines Handys ab.\n- Feuchtigkeitssensor: erkennt, wenn jemand duscht oder nachts im Raum schläft.\n- Gaszähler und Preis pro kWh (bei Gasheizung): für die Kosten.\n- Wolken- oder UV-Sensor: hilft, die einfallende Sonne zu schätzen.\n- Batterieüberwachung: warnt vor einem Ausfall.\n\n'</details>'{avertissement}{erreurs}",
+        "data": {
+          "observation": "Im Beobachtungsmodus starten (empfohlen)"
+        },
+        "data_description": {
+          "observation": "Es wird nichts gesteuert: Du prüfst erst die Berechnungen, bevor die Integration die Heizung steuert."
+        }
+      },
+      "chaudiere": {
+        "title": "Heizkessel",
+        "description": "{schema}\nSag, wie dein Heizkessel oder deine Therme startet: über ein Relais oder von selbst.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "commande": "Steuerung des Heizkessels",
+          "relais": "Relais des Heizkessels",
+          "marche": "Sensor für den Heizbetrieb (optional)"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "commande": "„Ein Relais steuert den Heizkessel“: Die Integration schaltet ihn ein. „Der Heizkessel arbeitet selbstständig“: Er startet von selbst.",
+          "relais": "Der Schalter, der den Heizkessel einschaltet. Beispiel: Relais Heizkessel.",
+          "marche": "Optional, wenn der Heizkessel von selbst startet: ein Sensor, der anzeigt, dass er heizt."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Sicherheitsabschaltung des Relais",
+            "description": "Das Relais schaltet sich von selbst aus, wenn die Integration ihm keine Befehle mehr sendet.",
+            "data": {
+              "minuterie": "Sicherheitsabschaltung aktivieren",
+              "minuterie_minutes": "Abschalten nach (Minuten)"
+            },
+            "data_description": {
+              "minuterie": "Das Relais schaltet sich von selbst aus, wenn Home Assistant nicht mehr antwortet; das Gerät wird automatisch erkannt.",
+              "minuterie_minutes": "Zwischen 6 und 109 Minuten; der Befehl wird alle 5 Minuten erneuert. Beispiel: 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Heizkörperthermostate",
+        "description": "{schema}\n{constat}\n\nDiese Werte stammen von deinen Geräten: Bestätige sie oder ändere sie.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "consigne_ouverture": "Öffnungstemperatur (°C)",
+          "consigne_fermeture": "Schließtemperatur (°C)",
+          "decalage": "Temperaturkorrektur der Thermostate (°C)"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "consigne_ouverture": "Temperatur, die an ein Thermostat gesendet wird, um es ganz zu öffnen. Beispiel: 30.",
+          "consigne_fermeture": "Temperatur, die an ein Thermostat gesendet wird, um es zu schließen. Beispiel: 5.",
+          "decalage": "So viele Grad werden zur Temperatur addiert, die das Thermostat misst; eine negative Zahl zieht sie ab. Leer lassen, um die aktuelle Einstellung der Thermostate zu behalten."
+        },
+        "sections": {
+          "avance": {
+            "name": "Erweitert",
+            "description": "Nur ändern, wenn der Vorschlag nicht passt.",
+            "data": {
+              "confirmation": "Wie erkannt wird, dass ein Thermostat heizt",
+              "role": "Funktionsweise der Thermostate"
+            },
+            "data_description": {
+              "confirmation": "Der Normalfall: Das Thermostat meldet selbst, ob es heizt.",
+              "role": "Ventil: Tauwetter öffnet oder schließt das Thermostat. Solltemperatur: Das Thermostat erhält eine Temperatur und regelt sein Ventil selbst."
+            }
+          }
+        }
+      },
+      "consignes": {
+        "title": "Starttemperaturen",
+        "description": "Wähle die Starttemperaturen; du änderst sie später auf der Seite Programm.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "confort": "Komfort (°C)",
+          "eco": "Eco (°C)",
+          "absent": "Abwesend (°C)",
+          "hors_gel": "Frostschutz (°C)"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "confort": "Solltemperatur, wenn jemand zu Hause ist. Beispiel: 20.",
+          "eco": "Solltemperatur nachts oder bei kurzer Abwesenheit. Beispiel: 17.",
+          "absent": "Solltemperatur, wenn niemand im Haus ist. Beispiel: 14.",
+          "hors_gel": "Mindesttemperatur, die das Haus schützt. Beispiel: 10."
+        }
+      },
+      "pieces_trouvees": {
+        "title": "Gefundene Räume",
+        "description": "{schema}\nJeder Bereich in Home Assistant mit einem Thermometer wird als beheizter Raum übernommen: Entferne den Haken bei denen, die du später hinzufügen willst.{incompletes}\n\n{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "pieces": "Räume"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "pieces": "Beispiel: Wohnzimmer, Schlafzimmer."
+        }
+      },
+      "piece": {
+        "title": "Raum {numero} von {total}",
+        "description": "Gib dem Raum einen Namen: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "nom": "Name des Raums",
+          "zone_ha": "Bereich in Home Assistant",
+          "appareil_sonde": "Thermometer (Gerät)",
+          "appareils_tetes": "Heizkörperthermostate (Geräte)",
+          "relais": "Relais der Heizkörper in diesem Raum"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "nom": "Der in der App angezeigte Name. Beispiel: Wohnzimmer.",
+          "zone_ha": "Das Thermometer und die Thermostate dieses Bereichs in Home Assistant werden automatisch gefunden.",
+          "appareil_sonde": "Optional, wenn der Bereich in Home Assistant gewählt ist. Nie das Gerät eines Thermostats.",
+          "appareils_tetes": "Optional, wenn der Bereich in Home Assistant gewählt ist. Ein Gerät gehört nur zu einem Raum.",
+          "relais": "Ein Relais pro Heizkörper: Ein Raum kann mehrere haben, aber ein Relais gehört nur zu einem Raum."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Fenster des Raums (für die Sonne)",
+            "description": "Die einfallende Sonne wärmt den Raum. Gib jedes Fenster und jede Fenstertür an: Breite, Höhe, Ausrichtung und den Rollladen, falls vorhanden.",
+            "data": {
+              "fenetres": "Fenster"
+            },
+            "data_description": {
+              "fenetres": "Tippe für jedes Fenster einmal auf „Hinzufügen“. Beispiel: 120 × 140 cm, genau nach Süden. Optional: Du kannst sie später ergänzen."
+            }
+          },
+          "options_piece": {
+            "name": "Optionen des Raums",
+            "description": "Selten gebrauchte Einstellungen, nur bei Bedarf ändern.",
+            "data": {
+              "douche": "Raum mit Dusche",
+              "occupation_nuit": "Nachts genutzter Raum",
+              "chaudiere_seule_limitee": "Kleiner Raum: Heizkessel nie für ihn allein einschalten",
+              "ouverte_sur": "Dieser Raum folgt einem größeren Nachbarraum",
+              "tolerance_ouverte": "Erlaubte Abweichung (°C)"
+            },
+            "data_description": {
+              "douche": "Braucht einen Feuchtigkeitssensor und die Option „Feuchtigkeit“.",
+              "occupation_nuit": "Braucht einen Feuchtigkeitssensor und die Option „Feuchtigkeit“.",
+              "chaudiere_seule_limitee": "Er wird geheizt, wenn ein anderer Raum schon geheizt wird, oder kurz davor.",
+              "ouverte_sur": "Im kleinen Raum einstellen: Bei einer zum Wohnzimmer offenen Küche wählst du das Wohnzimmer. Der kleine Raum schaltet den Heizkessel nicht allein ein. „Keiner“: unabhängiger Raum.",
+              "tolerance_ouverte": "Erlaubte Temperaturabweichung zum größeren Nachbarraum."
+            }
+          },
+          "avance_piece": {
+            "name": "Erweitert: Sensoren von Hand wählen",
+            "description": "Nur nötig, wenn die Erkennung falsch lag: Diese Auswahl ersetzt den Bereich in Home Assistant und die Geräte.",
+            "data": {
+              "sonde": "Thermometer des Raums",
+              "tetes": "Heizkörperthermostate",
+              "humidite": "Feuchtigkeitssensor (optional)"
+            },
+            "data_description": {
+              "sonde": "Das Raumthermometer, nie das eingebaute Thermometer eines Thermostats.",
+              "tetes": "Die Thermostate dieses Raums.",
+              "humidite": "Nötig für die Optionen „Raum mit Dusche“ und „Nachts genutzter Raum“."
+            }
+          }
+        }
+      },
+      "zones_choix": {
+        "title": "Deine Heizzonen",
+        "description": "{schema}\nEine Zone = Räume, die zu denselben Zeiten geheizt werden.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "mode": "Wie sollen deine Räume gruppiert werden?"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "mode": "Jede Zone hat ihren eigenen Wochenplan."
+        }
+      },
+      "zone": {
+        "title": "Deine Heizzonen",
+        "description": "{schema}\nEine Zone = Räume, die zu denselben Zeiten geheizt werden. Räume ohne Zone: {restantes}.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "nom": "Name der Zone",
+          "pieces": "Räume dieser Zone"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "nom": "Zum Beispiel: Tagzone, Obergeschoss.",
+          "pieces": "Kreuze die Räume an, die zu denselben Zeiten geheizt werden."
+        }
+      },
+      "options": {
+        "title": "Optionen",
+        "description": "Alles ist optional. Du kannst diese Funktionen später in Tauwetter aktivieren: Seite Einstellungen, Knopf „Funktionen“.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "humidite": "Feuchtigkeit",
+          "volets": "Rollläden",
+          "essais": "Heiztests während der Abwesenheit",
+          "piles": "Batterieüberwachung",
+          "notifications": "Benachrichtigungen"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "humidite": "Erkennt in Räumen mit Feuchtigkeitssensor, wenn jemand duscht oder nachts dort schläft.",
+          "volets": "Berücksichtigt die Position deiner Rollläden, um die einfallende Sonne zu berechnen. Schon angekreuzt, wenn ein Fenster einen Rollladen hat.",
+          "essais": "Erlaubt kurze Heiztests, wenn niemand im Haus ist.",
+          "piles": "Überwacht die Batterien deiner Thermometer und anderer drahtloser Geräte.",
+          "notifications": "Wohin die Warnungen gesendet werden. Beispiel: die mobile App."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gas",
+            "description": "Nur, wenn du deinen Gasverbrauch mit der Integration GrDF Gazpar erfasst, die du über den Marketplace von Home Assistant installierst. Ihre Messwerte kommen 2 bis 3 Tage nach dem Verbrauch an.",
+            "data": {
+              "gazpar": "Sensor für den Gasverbrauch",
+              "prix_kwh": "Preis pro kWh (€)",
+              "debut_journee_h": "Beginn des Gas-Tages (Stunde)"
+            },
+            "data_description": {
+              "gazpar": "Der Sensor der Integration GrDF Gazpar. Leer lassen, wenn du deinen Gasverbrauch nicht erfasst.",
+              "prix_kwh": "Zur Berechnung der Gaskosten, ohne Grundgebühr.",
+              "debut_journee_h": "Die Stunde, zu der bei deinem Anbieter ein neuer Tag beginnt. Beispiel: 6 bei GRDF."
+            }
+          }
+        }
+      },
+      "constat": {
+        "title": "Was die Integration gefunden hat",
+        "description": "{schema}\n{constat}\n\n„Bereit“: Es gibt nichts zu tun. „Zu prüfen“: Die Integration funktioniert, aber sieh dir diesen Punkt an. Du kannst alles später ändern.",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt."
+        }
+      },
+      "meteo": {
+        "title": "Wetterdienst",
+        "description": "Mit der Wettervorhersage stellt sich die Heizung früh genug auf Kälte und Sonne ein.\n\nOptional. Ein Thermometer draußen im Schatten misst, wie kalt es bei dir wirklich ist. Ohne Thermometer werden die ungenaueren Werte des Wetterdienstes genutzt. Tipp: Nordseite, vor Regen geschützt.{conseil}{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "previsions": "Wettervorhersage",
+          "nebulosite": "Bewölkungsvorhersage (optional)",
+          "sonde_exterieure": "Außenthermometer (optional)"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "previsions": "Damit die Heizung früher startet, wenn es kälter wird.",
+          "nebulosite": "Bei klarem Wetter wärmt die Sonne die Räume und die Heizung startet später. Wähle die Quelle, die deinem Wohnort am nächsten ist. Ohne Quelle rechnet Tauwetter nicht mit der Sonne.",
+          "sonde_exterieure": "Misst, wie kalt es bei dir wirklich ist."
+        },
+        "sections": {
+          "avance": {
+            "name": "Weitere Wettersensoren",
+            "description": "Nur, wenn du diese Sensoren hast.",
+            "data": {
+              "nuages": "Wolkensensor (optional)",
+              "uv": "UV-Sensor (optional)"
+            },
+            "data_description": {
+              "nuages": "Misst die Bewölkung, um die einfallende Sonne besser zu schätzen.",
+              "uv": "Misst die Sonnenstrahlung, um die einfallende Sonne besser zu schätzen."
+            }
+          }
+        }
+      },
+      "zone_code": {
+        "title": "Kalenderkürzel der Zone",
+        "description": "{schema}\nMit dem Kalenderkürzel beginnt der Titel der Kalenderereignisse. Beispiel: Z1 - Komfort.\n\nZone: {zone}{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "code": "Kalenderkürzel"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "code": "Damit beginnt der Titel der Kalenderereignisse. Beispiel: Z1 - Komfort."
+        }
+      },
+      "calendrier_choix": {
+        "title": "Kalender für Ausnahmen",
+        "description": "{schema}\nDie gewohnte Woche stellst du nach der Installation im Wochenplan ein. In diesen Kalender kommen deine Ausnahmen: Urlaub, Feiertage, Gäste.\n\n'<details><summary>'Wie trage ich eine Ausnahme ein?'</summary>'\n\n- {regle}\n- Erkannte Modi: Komfort, Eco, Abwesend, Frostschutz.\n- Urlaub: ein Ereignis „Abwesend“ über die ganze Dauer.\n- Feiertag: ein Ereignis „Komfort“ zu den gewünschten Zeiten.\n- Trage die Uhrzeit ein, zu der es warm sein soll, nicht die Einschaltzeit der Heizung.\n\n'</details>'",
+        "data": {
+          "mode": "Deine Wahl",
+          "revenir": "← Zurück zum vorherigen Bildschirm"
+        },
+        "data_description": {
+          "mode": "Du kannst sie später unter Konfigurieren ändern.",
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Dein Kalender",
+        "description": "Wähle den Kalender, den die Heizung lesen soll. Es wird nichts hineingeschrieben.",
+        "data": {
+          "calendrier": "Kalender",
+          "revenir": "← Zurück zum vorherigen Bildschirm"
+        },
+        "data_description": {
+          "calendrier": "Dein Kalender bleibt unverändert: Es wird nichts hinzugefügt oder geändert.",
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt."
+        }
+      },
+      "calendrier_creation": {
+        "title": "Neuer Kalender",
+        "description": "Ein leerer Kalender für deine Ausnahmen wird angelegt.",
+        "data": {
+          "nom": "Name des Kalenders",
+          "revenir": "← Zurück zum vorherigen Bildschirm"
+        },
+        "data_description": {
+          "nom": "Damit du ihn in Home Assistant wiederfindest. Beispiel: Heizung.",
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt."
+        }
+      },
+      "memoire_trouvee": {
+        "title": "Gespeicherte Daten gefunden",
+        "description": "{schema}\nTauwetter hat die Daten einer früheren Installation gefunden: was es über dein Haus gelernt hatte.\n\nZuletzt gespeichert: {date}.\n\nBekannte Räume: {pieces}.\n\nWenn du bei null beginnst, kommen sie ins Archiv: Nichts geht verloren.{reprise}{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "choix": "Was soll mit diesen Daten geschehen?"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "choix": "Übernehmen ist ohne Risiko. Wenn du bei null beginnst, kommen die Daten ins Archiv und die Heizung lernt neu."
+        }
+      },
+      "tete_sans_thermometre": {
+        "title": "Heizkörperthermostat ohne Raumthermometer",
+        "description": "{question}\n\nThermostat(e): {tetes}.\n\nEin Bereich in Home Assistant ohne Thermometer wird nicht als beheizter Raum übernommen: Ordne seine Thermostate dem Raum zu, den sie heizen, oder ignoriere sie.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "piece": "Raum dieser Thermostate"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "piece": "Beispiel: Thermostate im Bereich „Essecke“ von Home Assistant, der kein Thermometer hat, heizen vielleicht das Wohnzimmer."
+        }
+      },
+      "presentation": {
+        "title": "Was Tauwetter tut",
+        "description": "{schema}\nDu sagst, wann es warm sein soll. Tauwetter lernt, wie sich jeder Raum aufheizt und abkühlt, beachtet die Wettervorhersage und schaltet die Heizung genau rechtzeitig ein. So heizt es nicht früher als nötig, der Umwelt und deiner Rechnung zuliebe.\n\n- **Vorausplanung.** Bei großer Kälte beginnt das Heizen früher, später, wenn die Sonne helfen wird. Es endet vorzeitig, wenn die schon gespeicherte Wärme reicht.\n- **Lernen.** Für jeden Raum misst die Integration, wie schnell er warm wird, wie lange die Heizung zum Reagieren braucht, wie viel Wärme er je nach Außentemperatur verliert und wie viel Sonne er bekommt. Sie startet mit Durchschnittswerten und wird im Lauf der Wochen genauer.\n- **Kalender.** Die gewohnte Woche jeder Zone (Komfort oder Eco) stellst du in einem Wochenplan ein, Ausnahmen wie Urlaub in einem Kalender von Home Assistant.\n- **Rollläden (optional).** Die Integration liest ihre Position, um zu wissen, wie viel Sonne hereinkommt. Sie kann sie auch steuern: morgens öffnen, abends schließen. Wenn ein Raum zu warm würde, schließt sie seine Rollläden, bevor die Sonne kommt, und öffnet sie wieder, wenn sie vorbei ist.\n- **Überwachung.** Jedes Mal, wenn geheizt wird, muss die Temperatur steigen. Sonst stoppt Tauwetter das Heizen und benachrichtigt dich.\n\nAm Anfang wird nichts gesteuert: Die Integration beobachtet und notiert, was sie getan hätte. Den Echtbetrieb schaltest du später ein, wenn dir ihre Entscheidungen richtig erscheinen.",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt."
+        }
+      },
+      "besoins": {
+        "title": "Was du möchtest",
+        "description": "{schema}\nZwei Fragen, um die nächsten Schritte anzupassen. Die Steuerung der Rollläden kannst du später unter Konfigurieren ändern. Für eine andere Heizungsart musst du die Integration neu installieren.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "type_chauffage": "Deine Heizung",
+          "volets_pilotes": "Rollläden automatisch öffnen und schließen"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "type_chauffage": "Von dieser Wahl hängt die gesamte Vorausplanung der Heizung ab: Wähle sorgfältig.",
+          "volets_pilotes": "Morgens, abends und in warmen Perioden zum Schutz vor der Sonne. Ohne Haken wird nur ihre Position gelesen, um die einfallende Sonne zu berechnen."
+        }
+      },
+      "prerequis": {
+        "title": "Was du brauchst",
+        "description": "{schema}\n{prerequis}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt."
+        }
+      },
+      "donnees": {
+        "title": "Was du gefragt wirst und warum",
+        "description": "{schema}\n{donnees}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt."
+        }
+      },
+      "securite": {
+        "title": "Sicherheit: vor dem Fortfahren lesen",
+        "description": "{schema}\n{securite}{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "securite_lue": "Ich habe diese Hinweise gelesen und behalte die Sicherheitseinrichtungen meiner Anlage bei"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "securite_lue": "Zum Fortfahren ankreuzen."
+        }
+      },
+      "volets": {
+        "title": "Rollläden",
+        "description": "{schema}\nDie Integration öffnet die gewählten Rollläden morgens und schließt sie abends und immer dann, wenn die Sonne den Raum zu warm machen würde. Solange „Echtbetrieb der Rollläden“ ausgeschaltet ist, notiert sie nur, was sie getan hätte.\n{texte}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "actif": "Rollläden steuern",
+          "volets": "Gesteuerte Rollläden",
+          "chambres": "Schlafzimmer (späteres Öffnen)",
+          "heure_vie": "Früheste Öffnungszeit der Wohnräume",
+          "heure_chambres": "Früheste Öffnungszeit der Schlafzimmer",
+          "soir_avant_min": "Abends schließen: Minuten vor Sonnenuntergang",
+          "periode": "Periode",
+          "plafond_chaud": "Maximale Raumtemperatur",
+          "ouverts_absence": "Auch bei Abwesenheit öffnen",
+          "presence": "Anwesenheitssensor (optional)"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "actif": "Ankreuzen, damit die Integration die Bewegungen der Rollläden berechnet.",
+          "volets": "Nur diese Rollläden werden gesteuert, kein anderer wird bewegt.",
+          "chambres": "In diesen Räumen öffnen sich die Rollläden morgens später.",
+          "heure_vie": "Vor dieser Uhrzeit öffnet sich in den Wohnräumen kein Rollladen. Beispiel: 7:30.",
+          "heure_chambres": "Vor dieser Uhrzeit öffnet sich in den Schlafzimmern kein Rollladen. Beispiel: 9:00.",
+          "soir_avant_min": "Schließt einmal pro Abend, nur wenn den ganzen Tag niemand da war oder eine Zone auf Abwesend steht. Beispiel: 30. Bei einer negativen Zahl wird nach Sonnenuntergang geschlossen.",
+          "periode": "Automatisch: Jeder Raum wird für zwei Tage vorausberechnet, und nur die nötigen Rollläden schließen sich. Du kannst auch die warme oder die kalte Periode fest einstellen.",
+          "plafond_chaud": "Diese Temperatur soll im Sommer in keinem Raum überschritten werden. Sagt die Vorhersage mehr voraus, schließen sich die Rollläden, bevor die Sonne kommt. Mindestens 2 °C über der Komforttemperatur. Beispiel: 22,5 °C.",
+          "ouverts_absence": "Steht eine Zone auf Abwesend, öffnen und schließen sich nur noch diese Rollläden. Die anderen bleiben geschlossen.",
+          "presence": "Wählst du einen aus, schließen sich die Rollläden abends nur, wenn tagsüber niemand erkannt wurde."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Diese Funktionen aktivieren",
+            "description": "Jede Funktion hat auch einen eigenen Schalter auf der Seite Rollläden von Tauwetter.",
+            "data": {
+              "matin": "Morgens öffnen",
+              "soir": "Abends schließen",
+              "solaire": "Sonnenschutz",
+              "humain": "Handbedienung hat Vorrang",
+              "absence": "Abwesenheitsmodus",
+              "presence": "Anwesenheitssensor",
+              "chaine_matin": "Alle Rollläden öffnen",
+              "chaine_soir": "Letzten Rollladen schließen"
+            },
+            "data_description": {
+              "matin": "Öffnet die Rollläden morgens nach Sonnenaufgang und nie vor der gewählten Uhrzeit.",
+              "soir": "Schließt die Rollläden einmal pro Abend vor Sonnenuntergang, wenn tagsüber niemand da war oder eine Zone auf Abwesend steht.",
+              "solaire": "Schließt, bevor die Sonne kommt, wenn es im Raum zu warm zu werden droht, und öffnet danach wieder. Bei kaltem Wetter darf die Sonne immer herein.",
+              "humain": "Lässt einen Rollladen 2 h in Ruhe, nachdem du ihn von Hand bewegt hast. Ohne diese Funktion kann die Integration deine Bewegung wieder rückgängig machen.",
+              "absence": "Steht eine Zone auf Abwesend, öffnen und schließen sich nur noch die Rollläden mit Haken bei „Auch bei Abwesenheit öffnen“. Die anderen bleiben geschlossen.",
+              "presence": "Hat der Anwesenheitssensor tagsüber jemanden erkannt, schließen sich die Rollläden abends nicht.",
+              "chaine_matin": "Wenn du morgens einen Rollladen von Hand öffnest, öffnen sich die anderen auch. In den Schlafzimmern bewegt sich nichts, außer du hast sie ausgewählt. Rollläden und Uhrzeiten stellst du unten ein.",
+              "chaine_soir": "Wenn abends alle anderen Rollläden geschlossen sind, schließt sich auch der letzte. Rollläden und Uhrzeiten wählst du im Abschnitt unten."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Alle Rollläden öffnen, Regel 1",
+            "description": "Wenn du einen der auslösenden Rollläden öffnest, öffnen sich die zu öffnenden Rollläden mit.",
+            "data": {
+              "declencheurs": "Auslösende Rollläden",
+              "cibles": "Zu öffnende Rollläden",
+              "debut": "Startzeit",
+              "fin": "Endzeit",
+              "jours": "Tage"
+            },
+            "data_description": {
+              "declencheurs": "Wenn du einen davon von Hand öffnest, greift die Regel.",
+              "cibles": "Diese Rollläden öffnen sich, außer du hast sie in den letzten 2 Stunden selbst bewegt.",
+              "debut": "Die Regel gilt erst ab dieser Uhrzeit. Beispiel: 7:00.",
+              "fin": "Die Regel gilt ab dieser Uhrzeit nicht mehr. Beispiel: 10:00.",
+              "jours": "Kein Tag angekreuzt: jeden Tag. Beispiel: Montag bis Freitag."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Alle Rollläden öffnen, Regel 2",
+            "description": "Wenn du einen der auslösenden Rollläden öffnest, öffnen sich die zu öffnenden Rollläden mit.",
+            "data": {
+              "declencheurs": "Auslösende Rollläden",
+              "cibles": "Zu öffnende Rollläden",
+              "debut": "Startzeit",
+              "fin": "Endzeit",
+              "jours": "Tage"
+            },
+            "data_description": {
+              "declencheurs": "Wenn du einen davon von Hand öffnest, greift die Regel.",
+              "cibles": "Diese Rollläden öffnen sich, außer du hast sie in den letzten 2 Stunden selbst bewegt.",
+              "debut": "Die Regel gilt erst ab dieser Uhrzeit. Beispiel: 7:00.",
+              "fin": "Die Regel gilt ab dieser Uhrzeit nicht mehr. Beispiel: 10:00.",
+              "jours": "Kein Tag angekreuzt: jeden Tag. Beispiel: Montag bis Freitag."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Alle Rollläden öffnen, Regel 3",
+            "description": "Wenn du einen der auslösenden Rollläden öffnest, öffnen sich die zu öffnenden Rollläden mit.",
+            "data": {
+              "declencheurs": "Auslösende Rollläden",
+              "cibles": "Zu öffnende Rollläden",
+              "debut": "Startzeit",
+              "fin": "Endzeit",
+              "jours": "Tage"
+            },
+            "data_description": {
+              "declencheurs": "Wenn du einen davon von Hand öffnest, greift die Regel.",
+              "cibles": "Diese Rollläden öffnen sich, außer du hast sie in den letzten 2 Stunden selbst bewegt.",
+              "debut": "Die Regel gilt erst ab dieser Uhrzeit. Beispiel: 7:00.",
+              "fin": "Die Regel gilt ab dieser Uhrzeit nicht mehr. Beispiel: 10:00.",
+              "jours": "Kein Tag angekreuzt: jeden Tag. Beispiel: Montag bis Freitag."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Alle Rollläden öffnen, Regel 4",
+            "description": "Wenn du einen der auslösenden Rollläden öffnest, öffnen sich die zu öffnenden Rollläden mit.",
+            "data": {
+              "declencheurs": "Auslösende Rollläden",
+              "cibles": "Zu öffnende Rollläden",
+              "debut": "Startzeit",
+              "fin": "Endzeit",
+              "jours": "Tage"
+            },
+            "data_description": {
+              "declencheurs": "Wenn du einen davon von Hand öffnest, greift die Regel.",
+              "cibles": "Diese Rollläden öffnen sich, außer du hast sie in den letzten 2 Stunden selbst bewegt.",
+              "debut": "Die Regel gilt erst ab dieser Uhrzeit. Beispiel: 7:00.",
+              "fin": "Die Regel gilt ab dieser Uhrzeit nicht mehr. Beispiel: 10:00.",
+              "jours": "Kein Tag angekreuzt: jeden Tag. Beispiel: Montag bis Freitag."
+            }
+          },
+          "chaine_soir": {
+            "name": "Letzten Rollladen schließen",
+            "description": "Wenn du alle überwachten Rollläden geschlossen hast, schließt sich der letzte Rollladen, falls er offen geblieben ist.",
+            "data": {
+              "surveilles": "Überwachte Rollläden",
+              "dernier": "Rollladen, der zuletzt schließt",
+              "debut": "Beginn des Abendzeitraums",
+              "fin": "Ende des Abendzeitraums",
+              "verif_debut": "Beginn der Kontrollen",
+              "verif_fin": "Ende der Kontrollen",
+              "verif_pas_min": "Minuten zwischen zwei Kontrollen"
+            },
+            "data_description": {
+              "surveilles": "Wenn du alle diese Rollläden geschlossen hast, schließt sich der letzte.",
+              "dernier": "Dieser Rollladen schließt sich, wenn alle überwachten Rollläden geschlossen sind.",
+              "debut": "Die Regel gilt, wenn du ab dieser Uhrzeit einen Rollladen schließt. Beispiel: 19:00.",
+              "fin": "Ende der Regel. Die Uhrzeit darf nach Mitternacht liegen. Beispiel: 05:00.",
+              "verif_debut": "Ab dieser Uhrzeit prüft die Integration erneut, ob alle überwachten Rollläden geschlossen sind, falls einer seine Position nicht richtig gemeldet hat. Beispiel: 21:00.",
+              "verif_fin": "Ende der Kontrollen. Die Uhrzeit darf nach Mitternacht liegen. Beispiel: 01:00.",
+              "verif_pas_min": "Beispiel: 30 für eine Kontrolle alle 30 Minuten. 0: keine Kontrolle."
+            }
+          }
+        }
+      },
+      "piece_electrique": {
+        "title": "Raum {numero} von {total}",
+        "description": "Gib dem Raum einen Namen: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "nom": "Name des Raums",
+          "zone_ha": "Bereich in Home Assistant",
+          "appareil_sonde": "Thermometer (Gerät)",
+          "relais": "Relais der Heizkörper in diesem Raum"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "nom": "Der in der App angezeigte Name. Beispiel: Wohnzimmer.",
+          "zone_ha": "Sein Thermometer wird automatisch gefunden.",
+          "appareil_sonde": "Optional, wenn der Bereich in Home Assistant gewählt ist.",
+          "relais": "Ein Relais pro Heizkörper: Ein Raum kann mehrere haben, aber ein Relais gehört nur zu einem Raum."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Fenster des Raums (für die Sonne)",
+            "description": "Die einfallende Sonne wärmt den Raum. Gib jedes Fenster und jede Fenstertür an: Breite, Höhe, Ausrichtung und den Rollladen, falls vorhanden.",
+            "data": {
+              "fenetres": "Fenster"
+            },
+            "data_description": {
+              "fenetres": "Tippe für jedes Fenster einmal auf „Hinzufügen“. Beispiel: 120 × 140 cm, genau nach Süden. Optional: Du kannst sie später ergänzen."
+            }
+          },
+          "options_piece": {
+            "name": "Optionen des Raums",
+            "description": "Selten gebrauchte Einstellungen, nur bei Bedarf ändern.",
+            "data": {
+              "douche": "Raum mit Dusche",
+              "occupation_nuit": "Nachts genutzter Raum",
+              "ouverte_sur": "Dieser Raum folgt einem größeren Nachbarraum",
+              "tolerance_ouverte": "Erlaubte Abweichung (°C)"
+            },
+            "data_description": {
+              "douche": "Braucht einen Feuchtigkeitssensor und die Option „Feuchtigkeit“.",
+              "occupation_nuit": "Braucht einen Feuchtigkeitssensor und die Option „Feuchtigkeit“.",
+              "ouverte_sur": "Im kleinen Raum einstellen: Bei einer zum Wohnzimmer offenen Küche wählst du das Wohnzimmer. Der kleine Raum wird nicht allein geheizt. „Keiner“: unabhängiger Raum.",
+              "tolerance_ouverte": "Erlaubte Temperaturabweichung zum größeren Nachbarraum."
+            }
+          },
+          "avance_piece": {
+            "name": "Erweitert: Sensoren von Hand wählen",
+            "description": "Nur nötig, wenn die Erkennung falsch lag: Diese Auswahl ersetzt den Bereich in Home Assistant und die Geräte.",
+            "data": {
+              "sonde": "Thermometer des Raums",
+              "humidite": "Feuchtigkeitssensor (optional)"
+            },
+            "data_description": {
+              "sonde": "Das Thermometer des Raums.",
+              "humidite": "Nötig für die Optionen „Raum mit Dusche“ und „Nachts genutzter Raum“."
+            }
+          }
+        }
+      },
+      "piece_pac": {
+        "title": "Raum {numero} von {total}",
+        "description": "Gib dem Raum einen Namen: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "nom": "Name des Raums",
+          "zone_ha": "Bereich in Home Assistant",
+          "appareil_sonde": "Thermometer (Gerät)",
+          "unites": "Innengeräte in diesem Raum",
+          "contacts": "Fensterkontakte (optional)"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "nom": "Der in der App angezeigte Name. Beispiel: Wohnzimmer.",
+          "zone_ha": "Sein Thermometer wird automatisch gefunden.",
+          "appareil_sonde": "Optional, wenn der Bereich in Home Assistant gewählt ist.",
+          "unites": "Die Wandgeräte oder Truhengeräte in diesem Raum. Ein Innengerät gehört nur zu einem Raum.",
+          "contacts": "Das Innengerät stoppt 2 Minuten nach dem Öffnen eines Fensters und läuft wieder an, wenn alles geschlossen ist."
+        },
+        "sections": {
+          "fenetres_section": {
+            "name": "Fenster des Raums (für die Sonne)",
+            "description": "Die einfallende Sonne wärmt den Raum. Gib jedes Fenster und jede Fenstertür an: Breite, Höhe, Ausrichtung und den Rollladen, falls vorhanden.",
+            "data": {
+              "fenetres": "Fenster"
+            },
+            "data_description": {
+              "fenetres": "Tippe für jedes Fenster einmal auf „Hinzufügen“. Beispiel: 120 × 140 cm, genau nach Süden. Optional: Du kannst sie später ergänzen."
+            }
+          },
+          "options_piece": {
+            "name": "Optionen des Raums",
+            "description": "Selten gebrauchte Einstellungen, nur bei Bedarf ändern.",
+            "data": {
+              "douche": "Raum mit Dusche",
+              "occupation_nuit": "Nachts genutzter Raum",
+              "ouverte_sur": "Dieser Raum folgt einem größeren Nachbarraum",
+              "tolerance_ouverte": "Erlaubte Abweichung (°C)"
+            },
+            "data_description": {
+              "douche": "Braucht einen Feuchtigkeitssensor und die Option „Feuchtigkeit“.",
+              "occupation_nuit": "Braucht einen Feuchtigkeitssensor und die Option „Feuchtigkeit“.",
+              "ouverte_sur": "Im kleinen Raum einstellen: Bei einer zum Wohnzimmer offenen Küche wählst du das Wohnzimmer. Der kleine Raum wird nicht allein geheizt. „Keiner“: unabhängiger Raum.",
+              "tolerance_ouverte": "Erlaubte Temperaturabweichung zum größeren Nachbarraum."
+            }
+          },
+          "avance_piece": {
+            "name": "Erweitert: Sensoren von Hand wählen",
+            "description": "Nur nötig, wenn die Erkennung falsch lag: Diese Auswahl ersetzt den Bereich in Home Assistant und die Geräte.",
+            "data": {
+              "sonde": "Thermometer des Raums",
+              "humidite": "Feuchtigkeitssensor (optional)"
+            },
+            "data_description": {
+              "sonde": "Das Thermometer des Raums.",
+              "humidite": "Nötig für die Optionen „Raum mit Dusche“ und „Nachts genutzter Raum“."
+            }
+          }
+        }
+      },
+      "pac_groupes": {
+        "title": "Außengerät",
+        "description": "{schema}\nHängen alle deine Innengeräte an demselben Außengerät? Dann setze keinen Haken.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "plusieurs_groupes": "Ich habe mehrere Außengeräte"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "plusieurs_groupes": "Alle Innengeräte an einem Außengerät heizen oder kühlen gemeinsam: Tauwetter muss wissen, welche zusammengehören."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Innengeräte an jedem Außengerät",
+        "description": "{schema}\nInnengeräte, die du hier nicht nennst, gehören zum ersten Außengerät.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "groupe_2": "Innengeräte am zweiten Außengerät",
+          "groupe_3": "Innengeräte am dritten Außengerät",
+          "groupe_4": "Innengeräte am vierten Außengerät"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "groupe_2": "Folge den Leitungen oder frag deinen Installateur.",
+          "groupe_3": "Leer lassen, wenn du nur zwei hast.",
+          "groupe_4": "Leer lassen, wenn du keines hast."
+        }
+      }
+    },
+    "error": {
+      "champ_invalide": "Korrigiere den Wert, der oben im Formular genannt wird.",
+      "code_invalide": "Dieses Kalenderkürzel ist nicht zulässig: nur Großbuchstaben, Ziffern und _, höchstens 20 Zeichen.",
+      "code_en_double": "Dieses Kalenderkürzel wird schon von einer anderen Zone verwendet: Wähle ein anderes.",
+      "zone_sans_piece": "Kreuze mindestens einen Raum an.",
+      "liste_invalide": "Gib Zahlen durch Kommas getrennt ein.",
+      "sonde_introuvable": "Kein Thermometer gefunden: Wähle einen Bereich in Home Assistant oder das Gerät eines Thermometers.",
+      "sonde_est_une_tete": "Dieses Gerät ist ein Heizkörperthermostat: Wähle ein echtes Thermometer.",
+      "tetes_introuvables": "Kein Thermostat gefunden: Wähle einen Bereich in Home Assistant oder die Geräte der Thermostate.",
+      "fenetre_invalide": "Ein Fenster ist unvollständig: Ausrichtung (oder Winkel von 0 bis 360), Breite und Höhe (10 bis 1000 cm).",
+      "nom_manquant": "Gib einen Namen an.",
+      "calendrier_introuvable": "Dieser Kalender wurde nicht gefunden.",
+      "nom_vide": "Gib einen Namen ein.",
+      "creation_impossible": "Der Kalender konnte nicht erstellt werden. Prüfe, ob die Integration „Lokaler Kalender“ verfügbar ist.",
+      "archivage_impossible": "Die alten Daten konnten nicht archiviert werden und wurden deshalb nicht entfernt. Wähle „Übernehmen“ oder versuche es erneut.",
+      "securite_non_cochee": "Kreuze das Kästchen an, um fortzufahren.",
+      "relais_manquants": "Wähle mindestens ein Relais: eines pro Heizkörper des Raums.",
+      "relais_deja_utilise": "Eines dieser Relais wird schon für einen anderen Raum verwendet: Ein Relais gehört nur zu einem Raum.",
+      "volets_plafond_trop_bas": "Die maximale Raumtemperatur muss mindestens {minimum} °C betragen: 2 °C über der Komforttemperatur.",
+      "volets_aucun_choisi": "Wähle mindestens einen Rollladen oder entferne den Haken bei „Rollläden steuern“.",
+      "nom_reserve": "Dieser Name ist für das Wochenprogramm reserviert: Wähle einen anderen.",
+      "volets_chaine_incomplete": "In einer Öffnungsregel für den Morgen fehlen die zu öffnenden oder die auslösenden Rollläden.",
+      "volets_chaine_soir_incomplete": "„Letzten Rollladen schließen“ braucht überwachte Rollläden und einen Rollladen, der zuletzt schließt.",
+      "volets_chaine_dernier_surveille": "Der Rollladen, der zuletzt schließt, darf nicht zu den überwachten Rollläden gehören.",
+      "unite_deux_groupes": "Ein Innengerät ist bei zwei Außengeräten eingetragen: Es ist nur an eines angeschlossen.",
+      "unites_manquantes": "Wähle mindestens ein Innengerät in diesem Raum.",
+      "unite_deja_utilisee": "Eines dieser Innengeräte wird schon für einen anderen Raum verwendet: Ein Innengerät gehört nur zu einem Raum.",
+      "unite_sans_chauffage": "Eines dieser Geräte bietet in Home Assistant kein Heizen an: Wähle ein Innengerät, das heizen kann."
+    },
+    "abort": {
+      "already_configured": "Die Integration ist bereits konfiguriert."
+    },
+    "create_entry": {
+      "default": "{schema}\nDie Integration ist installiert. Letzter Schritt: Öffne „Tauwetter“ in der Seitenleiste, Seite Programm. Prüfe den vorgeschlagenen Wochenplan jeder Zone und tippe dann auf Speichern. Eine Ausnahme trägst du weiter unten auf derselben Seite als Ereignis ein."
+    }
+  },
+  "config_subentries": {
+    "piece": {
+      "step": {
+        "user": {
+          "title": "Raum hinzufügen",
+          "description": "{schema}\nWähle einen Raum, den Home Assistant schon kennt, oder gib ihn selbst ein.{erreurs}",
+          "data": {
+            "choix": "Neuer Raum"
+          },
+          "data_description": {
+            "choix": "Die vorgeschlagenen Räume haben schon ein Thermometer."
+          }
+        },
+        "piece": {
+          "title": "Raum",
+          "description": "Gib dem Raum einen Namen: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Name des Raums",
+            "zone_ha": "Bereich in Home Assistant",
+            "appareil_sonde": "Thermometer (Gerät)",
+            "appareils_tetes": "Heizkörperthermostate (Geräte)",
+            "zone": "Heizzone",
+            "relais": "Relais der Heizkörper in diesem Raum"
+          },
+          "data_description": {
+            "nom": "Der in der App angezeigte Name. Beispiel: Wohnzimmer.",
+            "zone_ha": "Das Thermometer und die Thermostate dieses Bereichs in Home Assistant werden automatisch gefunden.",
+            "appareil_sonde": "Optional, wenn der Bereich in Home Assistant gewählt ist. Nie das Gerät eines Thermostats.",
+            "appareils_tetes": "Optional, wenn der Bereich in Home Assistant gewählt ist. Ein Gerät gehört nur zu einem Raum.",
+            "zone": "Die Zone im Wochenplan, nach der dieser Raum geheizt wird. Beispiel: Tag.",
+            "relais": "Ein Relais pro Heizkörper: Ein Raum kann mehrere haben, aber ein Relais gehört nur zu einem Raum."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Fenster des Raums (für die Sonne)",
+              "description": "Die einfallende Sonne wärmt den Raum. Gib jedes Fenster und jede Fenstertür an: Breite, Höhe, Ausrichtung und den Rollladen, falls vorhanden.",
+              "data": {
+                "fenetres": "Fenster"
+              },
+              "data_description": {
+                "fenetres": "Tippe für jedes Fenster einmal auf „Hinzufügen“. Beispiel: 120 × 140 cm, genau nach Süden. Optional: Du kannst sie später ergänzen."
+              }
+            },
+            "options_piece": {
+              "name": "Optionen des Raums",
+              "description": "Selten gebrauchte Einstellungen, nur bei Bedarf ändern.",
+              "data": {
+                "douche": "Raum mit Dusche",
+                "occupation_nuit": "Nachts genutzter Raum",
+                "chaudiere_seule_limitee": "Kleiner Raum: Heizkessel nie für ihn allein einschalten",
+                "ouverte_sur": "Dieser Raum folgt einem größeren Nachbarraum",
+                "tolerance_ouverte": "Erlaubte Abweichung (°C)"
+              },
+              "data_description": {
+                "douche": "Braucht einen Feuchtigkeitssensor und die Option „Feuchtigkeit“.",
+                "occupation_nuit": "Braucht einen Feuchtigkeitssensor und die Option „Feuchtigkeit“.",
+                "chaudiere_seule_limitee": "Er wird geheizt, wenn ein anderer Raum schon geheizt wird, oder kurz davor.",
+                "ouverte_sur": "Im kleinen Raum einstellen: Bei einer zum Wohnzimmer offenen Küche wählst du das Wohnzimmer. Der kleine Raum schaltet den Heizkessel nicht allein ein. „Keiner“: unabhängiger Raum.",
+                "tolerance_ouverte": "Erlaubte Temperaturabweichung zum größeren Nachbarraum."
+              }
+            },
+            "avance_piece": {
+              "name": "Erweitert: Sensoren von Hand wählen",
+              "description": "Nur nötig, wenn die Erkennung falsch lag: Diese Auswahl ersetzt den Bereich in Home Assistant und die Geräte.",
+              "data": {
+                "sonde": "Thermometer des Raums",
+                "tetes": "Heizkörperthermostate",
+                "humidite": "Feuchtigkeitssensor (optional)"
+              },
+              "data_description": {
+                "sonde": "Das Raumthermometer, nie das eingebaute Thermometer eines Thermostats.",
+                "tetes": "Die Thermostate dieses Raums.",
+                "humidite": "Nötig für die Optionen „Raum mit Dusche“ und „Nachts genutzter Raum“."
+              }
+            }
+          }
+        },
+        "tete": {
+          "title": "Thermostat {numero} von {total}",
+          "description": "{schema}\nDie Batterie- und Signalsensoren werden automatisch gefunden. Öffne „Erweitert“ nur, um die Erkennung zu korrigieren.{erreurs}",
+          "data": {
+            "nom": "Name des Thermostats"
+          },
+          "data_description": {
+            "nom": "Der in der App angezeigte Name. Beispiel: Schlafzimmer."
+          },
+          "sections": {
+            "avance": {
+              "name": "Erweitert",
+              "description": "Nur ändern, wenn die Erkennung falsch lag.",
+              "data": {
+                "choix_externe": "Option „externer Fühler“",
+                "choix_interne": "Option „interner Fühler“",
+                "sonde_deportee": "An das Thermostat gesendete Temperatur",
+                "sonde_deportee_choix": "Auswahl des Fühlers",
+                "decalage_entite": "Temperaturkorrektur des Thermostats"
+              },
+              "data_description": {
+                "choix_externe": "Die Option in der Liste des Geräts, die den externen Fühler aktiviert.",
+                "choix_interne": "Die Option, mit der das Thermostat wieder seinen internen Fühler nutzt.",
+                "sonde_deportee": "Damit erhält das Thermostat die im Raum gemessene Temperatur.",
+                "sonde_deportee_choix": "Der Schalter oder die Liste, die den externen Fühler des Thermostats aktiviert.",
+                "decalage_entite": "Die Einstellung zur Temperaturkorrektur des Thermostats, falls vorhanden."
+              }
+            }
+          }
+        },
+        "fenetres": {
+          "title": "Fenster von {piece}",
+          "description": "{schema}\nLass die Fläche leer, um diesen Schritt zu überspringen. Entferne den Haken bei „Weiteres Fenster hinzufügen“, um fertig zu werden.{erreurs}",
+          "data": {
+            "surface": "Fensterfläche (m²)",
+            "orientation": "Ausrichtung",
+            "volet": "Rollladen (optional)",
+            "autre": "Weiteres Fenster hinzufügen"
+          },
+          "data_description": {
+            "surface": "In m². Beispiel: 1,5. Leer lassen, um zu überspringen.",
+            "orientation": "Die Richtung, in die die Scheibe zeigt. Beispiel: Süden.",
+            "volet": "Optional: So wird berücksichtigt, dass der Rollladen geschlossen ist.",
+            "autre": "Ankreuzen, um ein weiteres Fenster in diesem Raum zu beschreiben."
+          }
+        },
+        "constat": {
+          "title": "Was die Integration gefunden hat",
+          "description": "{schema}\n{constat}\n\n„Bereit“: Es gibt nichts zu tun. „Zu prüfen“: Die Integration funktioniert, aber sieh dir diesen Punkt an. Du kannst alles später ändern."
+        },
+        "piece_electrique": {
+          "title": "Raum",
+          "description": "Gib dem Raum einen Namen: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Name des Raums",
+            "zone_ha": "Bereich in Home Assistant",
+            "appareil_sonde": "Thermometer (Gerät)",
+            "zone": "Heizzone",
+            "relais": "Relais der Heizkörper in diesem Raum"
+          },
+          "data_description": {
+            "nom": "Der in der App angezeigte Name. Beispiel: Wohnzimmer.",
+            "zone_ha": "Sein Thermometer wird automatisch gefunden.",
+            "appareil_sonde": "Optional, wenn der Bereich in Home Assistant gewählt ist.",
+            "zone": "Die Zone im Wochenplan, nach der dieser Raum geheizt wird. Beispiel: Tag.",
+            "relais": "Ein Relais pro Heizkörper: Ein Raum kann mehrere haben, aber ein Relais gehört nur zu einem Raum."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Fenster des Raums (für die Sonne)",
+              "description": "Die einfallende Sonne wärmt den Raum. Gib jedes Fenster und jede Fenstertür an: Breite, Höhe, Ausrichtung und den Rollladen, falls vorhanden.",
+              "data": {
+                "fenetres": "Fenster"
+              },
+              "data_description": {
+                "fenetres": "Tippe für jedes Fenster einmal auf „Hinzufügen“. Beispiel: 120 × 140 cm, genau nach Süden. Optional: Du kannst sie später ergänzen."
+              }
+            },
+            "options_piece": {
+              "name": "Optionen des Raums",
+              "description": "Selten gebrauchte Einstellungen, nur bei Bedarf ändern.",
+              "data": {
+                "douche": "Raum mit Dusche",
+                "occupation_nuit": "Nachts genutzter Raum",
+                "ouverte_sur": "Dieser Raum folgt einem größeren Nachbarraum",
+                "tolerance_ouverte": "Erlaubte Abweichung (°C)"
+              },
+              "data_description": {
+                "douche": "Braucht einen Feuchtigkeitssensor und die Option „Feuchtigkeit“.",
+                "occupation_nuit": "Braucht einen Feuchtigkeitssensor und die Option „Feuchtigkeit“.",
+                "ouverte_sur": "Im kleinen Raum einstellen: Bei einer zum Wohnzimmer offenen Küche wählst du das Wohnzimmer. Der kleine Raum wird nicht allein geheizt. „Keiner“: unabhängiger Raum.",
+                "tolerance_ouverte": "Erlaubte Temperaturabweichung zum größeren Nachbarraum."
+              }
+            },
+            "avance_piece": {
+              "name": "Erweitert: Sensoren von Hand wählen",
+              "description": "Nur nötig, wenn die Erkennung falsch lag: Diese Auswahl ersetzt den Bereich in Home Assistant und die Geräte.",
+              "data": {
+                "sonde": "Thermometer des Raums",
+                "humidite": "Feuchtigkeitssensor (optional)"
+              },
+              "data_description": {
+                "sonde": "Das Thermometer des Raums.",
+                "humidite": "Nötig für die Optionen „Raum mit Dusche“ und „Nachts genutzter Raum“."
+              }
+            }
+          }
+        },
+        "piece_pac": {
+          "title": "Raum",
+          "description": "Gib dem Raum einen Namen: {trouve}{fenetres_nb}{suivie_par}{erreurs}",
+          "data": {
+            "nom": "Name des Raums",
+            "zone_ha": "Bereich in Home Assistant",
+            "appareil_sonde": "Thermometer (Gerät)",
+            "zone": "Heizzone",
+            "unites": "Innengeräte in diesem Raum",
+            "contacts": "Fensterkontakte (optional)"
+          },
+          "data_description": {
+            "nom": "Der in der App angezeigte Name. Beispiel: Wohnzimmer.",
+            "zone_ha": "Sein Thermometer wird automatisch gefunden.",
+            "appareil_sonde": "Optional, wenn der Bereich in Home Assistant gewählt ist.",
+            "zone": "Die Zone im Wochenplan, nach der dieser Raum geheizt wird. Beispiel: Tag.",
+            "unites": "Die Wandgeräte oder Truhengeräte in diesem Raum. Ein Innengerät gehört nur zu einem Raum.",
+            "contacts": "Das Innengerät stoppt 2 Minuten nach dem Öffnen eines Fensters und läuft wieder an, wenn alles geschlossen ist."
+          },
+          "sections": {
+            "fenetres_section": {
+              "name": "Fenster des Raums (für die Sonne)",
+              "description": "Die einfallende Sonne wärmt den Raum. Gib jedes Fenster und jede Fenstertür an: Breite, Höhe, Ausrichtung und den Rollladen, falls vorhanden.",
+              "data": {
+                "fenetres": "Fenster"
+              },
+              "data_description": {
+                "fenetres": "Tippe für jedes Fenster einmal auf „Hinzufügen“. Beispiel: 120 × 140 cm, genau nach Süden. Optional: Du kannst sie später ergänzen."
+              }
+            },
+            "options_piece": {
+              "name": "Optionen des Raums",
+              "description": "Selten gebrauchte Einstellungen, nur bei Bedarf ändern.",
+              "data": {
+                "douche": "Raum mit Dusche",
+                "occupation_nuit": "Nachts genutzter Raum",
+                "ouverte_sur": "Dieser Raum folgt einem größeren Nachbarraum",
+                "tolerance_ouverte": "Erlaubte Abweichung (°C)"
+              },
+              "data_description": {
+                "douche": "Braucht einen Feuchtigkeitssensor und die Option „Feuchtigkeit“.",
+                "occupation_nuit": "Braucht einen Feuchtigkeitssensor und die Option „Feuchtigkeit“.",
+                "ouverte_sur": "Im kleinen Raum einstellen: Bei einer zum Wohnzimmer offenen Küche wählst du das Wohnzimmer. Der kleine Raum wird nicht allein geheizt. „Keiner“: unabhängiger Raum.",
+                "tolerance_ouverte": "Erlaubte Temperaturabweichung zum größeren Nachbarraum."
+              }
+            },
+            "avance_piece": {
+              "name": "Erweitert: Sensoren von Hand wählen",
+              "description": "Nur nötig, wenn die Erkennung falsch lag: Diese Auswahl ersetzt den Bereich in Home Assistant und die Geräte.",
+              "data": {
+                "sonde": "Thermometer des Raums",
+                "humidite": "Feuchtigkeitssensor (optional)"
+              },
+              "data_description": {
+                "sonde": "Das Thermometer des Raums.",
+                "humidite": "Nötig für die Optionen „Raum mit Dusche“ und „Nachts genutzter Raum“."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Korrigiere den Wert, der oben im Formular genannt wird.",
+        "liste_invalide": "Gib Zahlen durch Kommas getrennt ein.",
+        "sonde_introuvable": "Kein Thermometer gefunden: Wähle einen Bereich in Home Assistant oder das Gerät eines Thermometers.",
+        "sonde_est_une_tete": "Dieses Gerät ist ein Heizkörperthermostat: Wähle ein echtes Thermometer.",
+        "tetes_introuvables": "Kein Thermostat gefunden: Wähle einen Bereich in Home Assistant oder die Geräte der Thermostate.",
+        "fenetre_invalide": "Ein Fenster ist unvollständig: Ausrichtung (oder Winkel von 0 bis 360), Breite und Höhe (10 bis 1000 cm).",
+        "relais_manquants": "Wähle mindestens ein Relais: eines pro Heizkörper des Raums.",
+        "relais_deja_utilise": "Eines dieser Relais wird schon für einen anderen Raum verwendet: Ein Relais gehört nur zu einem Raum.",
+        "unites_manquantes": "Wähle mindestens ein Innengerät in diesem Raum.",
+        "unite_deja_utilisee": "Eines dieser Innengeräte wird schon für einen anderen Raum verwendet: Ein Innengerät gehört nur zu einem Raum.",
+        "unite_sans_chauffage": "Eines dieser Geräte bietet in Home Assistant kein Heizen an: Wähle ein Innengerät, das heizen kann."
+      },
+      "initiate_flow": {
+        "user": "Raum hinzufügen",
+        "reconfigure": "Neu konfigurieren"
+      },
+      "entry_type": "Raum"
+    },
+    "zone": {
+      "step": {
+        "zone": {
+          "title": "Heizzone",
+          "description": "{schema}\nEine Zone = Räume, die zu denselben Zeiten geheizt werden.{avertissement}\n\nKalendertitel: {titres}{erreurs}",
+          "data": {
+            "nom": "Name der Zone",
+            "code": "Kalenderkürzel",
+            "pieces": "Räume dieser Zone"
+          },
+          "data_description": {
+            "nom": "Zum Beispiel: Tagzone, Obergeschoss.",
+            "code": "Damit beginnt der Titel der Kalenderereignisse, zum Beispiel: Z1 - Komfort. Leer lassen: Die Anfangsbuchstaben des Namens werden genommen.",
+            "pieces": "Gehört ein Raum schon zu einer anderen Zone, wird er dort beim Ankreuzen automatisch entfernt."
+          }
+        }
+      },
+      "error": {
+        "champ_invalide": "Korrigiere den Wert, der oben im Formular genannt wird.",
+        "code_invalide": "Dieses Kalenderkürzel ist nicht zulässig: nur Großbuchstaben, Ziffern und _, höchstens 20 Zeichen.",
+        "code_en_double": "Dieses Kalenderkürzel wird schon von einer anderen Zone verwendet: Wähle ein anderes.",
+        "zone_sans_piece": "Kreuze mindestens einen Raum an."
+      },
+      "abort": {
+        "zone_modifiee": "{message}"
+      },
+      "initiate_flow": {
+        "user": "Zone hinzufügen",
+        "reconfigure": "Neu konfigurieren"
+      },
+      "entry_type": "Zone"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tauwetter",
+        "description": "Was möchtest du einstellen?",
+        "menu_options": {
+          "constat": "Was die Integration gefunden hat",
+          "chaudiere": "Heizkessel",
+          "tetes": "Heizkörperthermostate",
+          "meteo": "Wetter und Außenthermometer",
+          "calendrier": "Kalender für die Heizung",
+          "options": "Optionen und Benachrichtigungen",
+          "avance": "Erweiterte Einstellungen",
+          "mode": "Betriebsmodus",
+          "mise_en_service": "Inbetriebnahme",
+          "memoire": "Gelernte Daten",
+          "importer_fiche": "Konfiguration importieren (erweitert)",
+          "essai_tetes": "Test der Thermostate",
+          "volets": "Rollläden",
+          "essai_radiateurs": "Test der Heizkörper",
+          "pac_groupes": "Außengeräte",
+          "essai_pac": "Test der Innengeräte",
+          "presence": "Anwesenheit",
+          "delestage": "Lastabwurf"
+        }
+      },
+      "chaudiere": {
+        "title": "Heizkessel",
+        "description": "{schema}\nWähle, wie der Heizkessel gesteuert wird.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "commande": "Steuerung des Heizkessels",
+          "relais": "Relais des Heizkessels",
+          "marche": "Sensor für den Heizbetrieb (optional)",
+          "piece_securite": "Referenzraum für die Sicherheit"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "commande": "„Ein Relais steuert den Heizkessel“: Die Integration schaltet ihn ein. „Der Heizkessel arbeitet selbstständig“: Er startet von selbst.",
+          "relais": "Der Schalter, der den Heizkessel einschaltet. Beispiel: Relais Heizkessel.",
+          "marche": "Optional, wenn der Heizkessel von selbst startet: ein Sensor, der anzeigt, dass er heizt.",
+          "piece_securite": "Raum, dessen Thermostate sich öffnen, wenn du das Relais von Hand einschaltest, damit das Wasser fließen kann. „Automatisch“: das Wohnzimmer, sonst der Raum mit der größten Fensterfläche, sonst der erste."
+        },
+        "sections": {
+          "minuterie_section": {
+            "name": "Sicherheitsabschaltung des Relais",
+            "description": "Das Relais schaltet sich von selbst aus, wenn die Integration ihm keine Befehle mehr sendet.",
+            "data": {
+              "minuterie": "Sicherheitsabschaltung aktivieren",
+              "minuterie_minutes": "Abschalten nach (Minuten)"
+            },
+            "data_description": {
+              "minuterie": "Das Relais schaltet sich von selbst aus, wenn Home Assistant nicht mehr antwortet; das Gerät wird automatisch erkannt.",
+              "minuterie_minutes": "Zwischen 6 und 109 Minuten; der Befehl wird alle 5 Minuten erneuert. Beispiel: 10."
+            }
+          }
+        }
+      },
+      "tetes": {
+        "title": "Heizkörperthermostate",
+        "description": "{schema}\n{constat}{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "consigne_ouverture": "Öffnungstemperatur (°C)",
+          "consigne_fermeture": "Schließtemperatur (°C)",
+          "decalage": "Temperaturkorrektur der Thermostate (°C)",
+          "apprendre_decalage": "Abweichung der Thermostate lernen"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "consigne_ouverture": "Temperatur, die an ein Thermostat gesendet wird, um es ganz zu öffnen. Beispiel: 30.",
+          "consigne_fermeture": "Temperatur, die an ein Thermostat gesendet wird, um es zu schließen. Beispiel: 5.",
+          "decalage": "So viele Grad werden zur Temperatur addiert, die das Thermostat misst; eine negative Zahl zieht sie ab. Leer lassen, um die aktuelle Einstellung der Thermostate zu behalten.",
+          "apprendre_decalage": "Vergleicht am Ende einer Komfortzeit die Temperatur, die jedes Thermostat misst, mit der seines Raums und leitet daraus seine Abweichung ab. Standardmäßig angekreuzt."
+        },
+        "sections": {
+          "avance": {
+            "name": "Erweitert",
+            "description": "Nur ändern, wenn der Vorschlag nicht passt.",
+            "data": {
+              "confirmation": "Wie erkannt wird, dass ein Thermostat heizt",
+              "role": "Funktionsweise der Thermostate"
+            },
+            "data_description": {
+              "confirmation": "Der Normalfall: Das Thermostat meldet selbst, ob es heizt.",
+              "role": "Ventil: Tauwetter öffnet oder schließt das Thermostat. Solltemperatur: Das Thermostat erhält eine Temperatur und regelt sein Ventil selbst."
+            }
+          }
+        }
+      },
+      "options": {
+        "title": "Optionen und Benachrichtigungen",
+        "description": "Du kannst diese Funktionen später in Tauwetter aktivieren: Seite Einstellungen, Knopf „Funktionen“.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "humidite": "Feuchtigkeit",
+          "volets": "Rollläden",
+          "essais": "Heiztests während der Abwesenheit",
+          "piles": "Batterieüberwachung",
+          "notifications": "Benachrichtigungen"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "humidite": "Erkennt in Räumen mit Feuchtigkeitssensor, wenn jemand duscht oder nachts dort schläft.",
+          "volets": "Berücksichtigt die Position deiner Rollläden, um die einfallende Sonne zu berechnen.",
+          "essais": "Erlaubt kurze Heiztests, wenn niemand im Haus ist.",
+          "piles": "Überwacht die Batterien deiner Thermometer und anderer drahtloser Geräte.",
+          "notifications": "Wohin die Warnungen gesendet werden. Beispiel: die mobile App."
+        },
+        "sections": {
+          "gaz_section": {
+            "name": "Gas",
+            "description": "Nur, wenn du deinen Gasverbrauch mit der Integration GrDF Gazpar erfasst, die du über den Marketplace von Home Assistant installierst. Ihre Messwerte kommen 2 bis 3 Tage nach dem Verbrauch an.",
+            "data": {
+              "gazpar": "Sensor für den Gasverbrauch",
+              "prix_kwh": "Preis pro kWh (€)",
+              "debut_journee_h": "Beginn des Gas-Tages (Stunde)"
+            },
+            "data_description": {
+              "gazpar": "Der Sensor der Integration GrDF Gazpar. Leer lassen, wenn du deinen Gasverbrauch nicht erfasst.",
+              "prix_kwh": "Zur Berechnung der Gaskosten, ohne Grundgebühr.",
+              "debut_journee_h": "Die Stunde, zu der bei deinem Anbieter ein neuer Tag beginnt. Beispiel: 6 bei GRDF."
+            }
+          }
+        }
+      },
+      "avance": {
+        "title": "Erweiterte Einstellungen",
+        "description": "{schema}\nDiese Einstellungen verfeinern die Berechnung. Lass ein Feld leer, um den Wert für deine Heizungsart zu behalten. Ändere nur etwas, wenn du weißt, warum.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "RETARD_REPONSE_DEFAUT_H": "Reaktionszeit der Heizung, Startwert (h)",
+          "VITESSE_MONTEE_DEFAUT": "Aufheizgeschwindigkeit, Startwert (°C/h)",
+          "DALLE_FROIDE_MIN": "Kaltstart: Mindestdauer ohne Heizen (min)",
+          "RESTITUTION_DALLE_MIN": "Dauer, in der die gespeicherte Wärme nach dem Abschalten noch abgegeben wird (min)",
+          "DERIVE_FENETRE_MIN": "Temperatur steigt nach dem Abschalten weiter: Mindestdauer (min)",
+          "DERIVE_FENETRE_MAX_MIN": "Temperatur steigt nach dem Abschalten weiter: Höchstdauer (min)",
+          "DERIVE_PLATEAU_MIN": "Ende des Anstiegs nach dem Abschalten: Dauer ohne neuen Höchstwert (min)",
+          "DERIVE_VITESSE_MAX": "Schnellster zulässiger Anstieg nach dem Abschalten (°C/h)",
+          "VITESSE_MAX": "Größte plausible Aufheizgeschwindigkeit (°C/h)",
+          "CHAUFFE_SANS_PROGRES_H": "Heizen ohne Fortschritt bis zur Warnung (h)",
+          "MARGE_PROGRES_APRES_RETARD_H": "Zusätzliche Wartezeit nach der Reaktionszeit der Heizung bis zur Warnung (h)",
+          "SAUT_BRUSQUE_C": "Plötzlicher Temperatursprung (°C)",
+          "PRECHAUFFE_MAX_H": "Maximale Vorheizzeit (h)",
+          "DALLE_BORNE_H": "Größter Abstand zwischen den Startzeiten der beiden Modelle (h)",
+          "GRILLE_Q": "Genaues Modell: getestete Aufheizgeschwindigkeiten (Liste, °C/h)",
+          "GRILLE_TAU": "Genaues Modell: getestete Aufheizdauern (Liste, h)",
+          "GRILLE_THETA": "Genaues Modell: getestete Reaktionszeiten (Liste, in Schritten von 5 min)",
+          "FENETRE_APRES_ARRET_MIN": "Genaues Modell: Dauer der Aufzeichnung nach dem Abschalten (min)",
+          "RELANCE_CLOT_APRES_MIN": "Genaues Modell: Pause nach dem Abschalten, ab der neues Heizen getrennt zählt (min)",
+          "INITIALISATION_MIN": "Genaues Modell: Wartezeit beim Start der Integration (min)",
+          "DALLE_VIDE_H": "Dauer ohne Heizen, bis die gespeicherte Wärme verbraucht ist (h)",
+          "VITESSE_MAX_SANS_SOURCE": "Ab diesem Anstieg kommt die Wärme von woanders: Backofen, Herd (°C/h)",
+          "HORIZON_SIMULATION_H": "Simulationshorizont (h)",
+          "MARGE_ARRIVEE_MIN": "Zusätzliche Zeitreserve zum berechneten Vorheizen (min)",
+          "ARRIVEE_ERREUR_MAX_MIN": "Genaues Modell: zulässiger Zeitfehler beim Erreichen der Zieltemperatur (min)",
+          "MARCHE_CONTINUE_ALERTE_H": "Dauerbetrieb bis zur Warnung (h)",
+          "OSCILLATION_DEMARRAGES": "Starts in 2 Stunden bis zur Warnung",
+          "DEMARRAGES_JOUR_ALERTE": "Starts pro Tag bis zur Warnung",
+          "TOLERANCE_ARRIVEE": "Toleranz beim Erreichen der Zieltemperatur (°C)",
+          "MARCHE_JOUR_ALERTE_H": "Betrieb pro Tag bis zur Warnung (h)",
+          "JOURS_APPRENTISSAGE_MIN": "Lerntage, bevor das genaue Modell verwendet wird"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "RETARD_REPONSE_DEFAUT_H": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "VITESSE_MONTEE_DEFAUT": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "DALLE_FROIDE_MIN": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "RESTITUTION_DALLE_MIN": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "DERIVE_FENETRE_MIN": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "DERIVE_FENETRE_MAX_MIN": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "DERIVE_PLATEAU_MIN": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "DERIVE_VITESSE_MAX": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "VITESSE_MAX": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "CHAUFFE_SANS_PROGRES_H": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "MARGE_PROGRES_APRES_RETARD_H": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "SAUT_BRUSQUE_C": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "PRECHAUFFE_MAX_H": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "DALLE_BORNE_H": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "GRILLE_Q": "Leer lassen, um den Wert für deine Heizungsart zu behalten. Zahlen durch Kommas getrennt.",
+          "GRILLE_TAU": "Leer lassen, um den Wert für deine Heizungsart zu behalten. Zahlen durch Kommas getrennt.",
+          "GRILLE_THETA": "Leer lassen, um den Wert für deine Heizungsart zu behalten. Zahlen durch Kommas getrennt.",
+          "FENETRE_APRES_ARRET_MIN": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "RELANCE_CLOT_APRES_MIN": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "INITIALISATION_MIN": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "DALLE_VIDE_H": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "VITESSE_MAX_SANS_SOURCE": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "HORIZON_SIMULATION_H": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "MARGE_ARRIVEE_MIN": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "ARRIVEE_ERREUR_MAX_MIN": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "MARCHE_CONTINUE_ALERTE_H": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "OSCILLATION_DEMARRAGES": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "DEMARRAGES_JOUR_ALERTE": "Leer lassen, um den Wert für deine Heizungsart zu behalten.",
+          "TOLERANCE_ARRIVEE": "So viel darf die Temperatur zur gewünschten Uhrzeit noch fehlen, von 0 bis 1,5 °C. Leer: 0,5 °C. Je größer die Toleranz, desto später startet die Heizung und desto weniger verbraucht sie.",
+          "MARCHE_JOUR_ALERTE_H": "Heizstunden pro Tag, die eine Warnung auslösen (6 bis 24). Leer: Standardwert.",
+          "JOURS_APPRENTISSAGE_MIN": "Anzahl der Lerntage (1 bis 60), bevor das genaue Modell die Startzeit berechnet. Leer: Standardwert."
+        }
+      },
+      "mode": {
+        "title": "Betriebsmodus",
+        "description": "{schema}\nIm Beobachtungsmodus wird nichts gesteuert. Wechsle zur Simulation: Dann beginnen die 3 Tage bis zum Echtbetrieb.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "actif": "Zur Simulation wechseln"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "actif": "Angekreuzt: Die Integration rechnet, ohne etwas zu steuern. Ein anderes System kann weiter steuern."
+        }
+      },
+      "importer_fiche": {
+        "title": "Konfiguration importieren",
+        "description": "Ersetzt die Konfiguration durch die aus einer Konfigurationsdatei (.yaml). Die gelernten Daten bleiben erhalten.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "fichier": "Konfigurationsdatei"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "fichier": "Eine Konfigurationsdatei (.yaml), die auf deinem Gerät gespeichert ist."
+        }
+      },
+      "importer_confirmer": {
+        "title": "Import bestätigen",
+        "description": "Die Datei enthält Räume: {pieces}, Zonen: {zones}.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "confirmer": "Ja, ersetzen"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "confirmer": "Die aktuellen Räume und Zonen werden ersetzt; die gelernten Daten bleiben erhalten."
+        }
+      },
+      "memoire": {
+        "title": "{titre}",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "action": "Was möchtest du tun?",
+          "fichier": "Diagnosedatei (.json)",
+          "correspond": "Dieser Raum entspricht",
+          "appareil_correspond": "Dieses Gerät entspricht",
+          "confirmer": "Ja, die Daten ersetzen",
+          "annuler": "Abbrechen und zum Menü zurückkehren"
+        }
+      },
+      "mise_en_service": {
+        "title": "Inbetriebnahme",
+        "description": "{schema}\n**Vor dem Echtbetrieb ist noch zu tun:**\n{reste}\n\nDer Test der Thermostate und die 3 Tage Simulation werden automatisch geprüft: Dafür musst du nichts ankreuzen.",
+        "data": {
+          "tetes_essayees": "Die Thermostate sind getestet (sie öffnen und schließen)",
+          "relais_pose": "Das Relais des Heizkessels ist von einer Fachkraft eingebaut und getestet",
+          "simulation_3j": "Mindestens 3 Tage Simulation sind durchgesehen und wirken richtig",
+          "securite_plancher": "Fußbodenheizung: Vorlauftemperatur begrenzt (etwa 35 °C) und Sicherheitsthermostat in Reihe mit dem Relais, beides von einer Fachkraft geprüft",
+          "tetes_acceptees": "Thermostate, die den Test nicht bestanden haben"
+        },
+        "data_description": {
+          "relais_pose": "Nur ankreuzen, wenn das Relais eingebaut und getestet ist, zum Beispiel von deinem Heizungsbauer oder einem Elektriker.",
+          "securite_plancher": "Ohne diesen Schutz kann eine Fußbodenheizung zu heiß werden: Der Echtbetrieb bleibt gesperrt.",
+          "tetes_acceptees": "Kreuze ein Thermostat an, um trotz des nicht bestandenen Tests fortzufahren. Du kannst den Test jederzeit wiederholen."
+        }
+      },
+      "essai_tetes": {
+        "title": "Test der Thermostate",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Thermostate für den Test",
+          "proche": "Ich bin bei den Heizkörpern und kann sie anfassen"
+        },
+        "data_description": {
+          "tetes": "Kreuze die Thermostate an, die geöffnet und wieder geschlossen werden sollen.",
+          "proche": "Der Test öffnet die Thermostate wirklich: Bleib bei den Heizkörpern."
+        }
+      },
+      "essai_tetes_en_cours": {
+        "title": "Test der Thermostate läuft"
+      },
+      "essai_tetes_rapport": {
+        "title": "Ergebnis des Thermostat-Tests",
+        "description": "{schema}\n{texte}\n\nBestätige, um diese Ergebnisse zu speichern. Hat ein Thermostat den Test nicht bestanden, kannst du unter „Inbetriebnahme“ entscheiden, trotzdem weiterzumachen."
+      },
+      "constat": {
+        "title": "Was die Integration gefunden hat",
+        "description": "{schema}\n{constat}\n\nDas sind die aktuellen Geräte in jedem Raum. Hier wird nichts geändert.",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt."
+        }
+      },
+      "meteo": {
+        "title": "Wetterdienst",
+        "description": "Mit der Wettervorhersage stellt sich die Heizung früh genug auf Kälte und Sonne ein.\n\nOptional. Ein Thermometer draußen im Schatten misst, wie kalt es bei dir wirklich ist. Ohne Thermometer werden die ungenaueren Werte des Wetterdienstes genutzt. Tipp: Nordseite, vor Regen geschützt.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "previsions": "Wettervorhersage",
+          "nebulosite": "Bewölkungsvorhersage (optional)",
+          "sonde_exterieure": "Außenthermometer (optional)"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "previsions": "Damit die Heizung früher startet, wenn es kälter wird.",
+          "nebulosite": "Bei klarem Wetter wärmt die Sonne die Räume und die Heizung startet später. Wähle die Quelle, die deinem Wohnort am nächsten ist. Ohne Quelle rechnet Tauwetter nicht mit der Sonne.",
+          "sonde_exterieure": "Misst, wie kalt es bei dir wirklich ist."
+        },
+        "sections": {
+          "avance": {
+            "name": "Weitere Wettersensoren",
+            "description": "Nur, wenn du diese Sensoren hast.",
+            "data": {
+              "nuages": "Wolkensensor (optional)",
+              "uv": "UV-Sensor (optional)"
+            },
+            "data_description": {
+              "nuages": "Misst die Bewölkung, um die einfallende Sonne besser zu schätzen.",
+              "uv": "Misst die Sonnenstrahlung, um die einfallende Sonne besser zu schätzen."
+            }
+          }
+        }
+      },
+      "calendrier_choix": {
+        "title": "Kalender für Ausnahmen",
+        "description": "{schema}\nDie gewohnte Woche stellst du nach der Installation im Wochenplan ein. In diesen Kalender kommen deine Ausnahmen: Urlaub, Feiertage, Gäste.\n\n'<details><summary>'Wie trage ich eine Ausnahme ein?'</summary>'\n\n- {regle}\n- Erkannte Modi: Komfort, Eco, Abwesend, Frostschutz.\n- Urlaub: ein Ereignis „Abwesend“ über die ganze Dauer.\n- Feiertag: ein Ereignis „Komfort“ zu den gewünschten Zeiten.\n- Trage die Uhrzeit ein, zu der es warm sein soll, nicht die Einschaltzeit der Heizung.\n\n'</details>'",
+        "data": {
+          "mode": "Deine Wahl",
+          "revenir": "← Zurück zum vorherigen Bildschirm"
+        },
+        "data_description": {
+          "mode": "Du kannst sie später unter Konfigurieren ändern.",
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt."
+        }
+      },
+      "calendrier_existant": {
+        "title": "Dein Kalender",
+        "description": "Wähle den Kalender, den die Heizung lesen soll. Es wird nichts hineingeschrieben.",
+        "data": {
+          "calendrier": "Kalender",
+          "revenir": "← Zurück zum vorherigen Bildschirm"
+        },
+        "data_description": {
+          "calendrier": "Dein Kalender bleibt unverändert: Es wird nichts hinzugefügt oder geändert.",
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt."
+        }
+      },
+      "calendrier_creation": {
+        "title": "Neuer Kalender",
+        "description": "Ein leerer Kalender für deine Ausnahmen wird angelegt.",
+        "data": {
+          "nom": "Name des Kalenders",
+          "revenir": "← Zurück zum vorherigen Bildschirm"
+        },
+        "data_description": {
+          "nom": "Damit du ihn in Home Assistant wiederfindest. Beispiel: Heizung.",
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt."
+        }
+      },
+      "volets": {
+        "title": "Rollläden",
+        "description": "{schema}\nDie Integration öffnet die gewählten Rollläden morgens und schließt sie abends und immer dann, wenn die Sonne den Raum zu warm machen würde. Solange „Echtbetrieb der Rollläden“ ausgeschaltet ist, notiert sie nur, was sie getan hätte.\n{texte}",
+        "data": {
+          "actif": "Rollläden steuern",
+          "volets": "Gesteuerte Rollläden",
+          "chambres": "Schlafzimmer (späteres Öffnen)",
+          "heure_vie": "Früheste Öffnungszeit der Wohnräume",
+          "heure_chambres": "Früheste Öffnungszeit der Schlafzimmer",
+          "soir_avant_min": "Abends schließen: Minuten vor Sonnenuntergang",
+          "periode": "Periode",
+          "plafond_chaud": "Maximale Raumtemperatur",
+          "ouverts_absence": "Auch bei Abwesenheit öffnen",
+          "presence": "Anwesenheitssensor (optional)"
+        },
+        "data_description": {
+          "actif": "Ankreuzen, damit die Integration die Bewegungen der Rollläden berechnet.",
+          "volets": "Nur diese Rollläden werden gesteuert, kein anderer wird bewegt.",
+          "chambres": "In diesen Räumen öffnen sich die Rollläden morgens später.",
+          "heure_vie": "Vor dieser Uhrzeit öffnet sich in den Wohnräumen kein Rollladen. Beispiel: 7:30.",
+          "heure_chambres": "Vor dieser Uhrzeit öffnet sich in den Schlafzimmern kein Rollladen. Beispiel: 9:00.",
+          "soir_avant_min": "Schließt einmal pro Abend, nur wenn den ganzen Tag niemand da war oder eine Zone auf Abwesend steht. Beispiel: 30. Bei einer negativen Zahl wird nach Sonnenuntergang geschlossen.",
+          "periode": "Automatisch: Jeder Raum wird für zwei Tage vorausberechnet, und nur die nötigen Rollläden schließen sich. Du kannst auch die warme oder die kalte Periode fest einstellen.",
+          "plafond_chaud": "Diese Temperatur soll im Sommer in keinem Raum überschritten werden. Sagt die Vorhersage mehr voraus, schließen sich die Rollläden, bevor die Sonne kommt. Mindestens 2 °C über der Komforttemperatur. Beispiel: 22,5 °C.",
+          "ouverts_absence": "Steht eine Zone auf Abwesend, öffnen und schließen sich nur noch diese Rollläden. Die anderen bleiben geschlossen.",
+          "presence": "Wählst du einen aus, schließen sich die Rollläden abends nur, wenn tagsüber niemand erkannt wurde."
+        },
+        "sections": {
+          "fonctions": {
+            "name": "Diese Funktionen aktivieren",
+            "description": "Jede Funktion hat auch einen eigenen Schalter auf der Seite Rollläden von Tauwetter.",
+            "data": {
+              "matin": "Morgens öffnen",
+              "soir": "Abends schließen",
+              "solaire": "Sonnenschutz",
+              "humain": "Handbedienung hat Vorrang",
+              "absence": "Abwesenheitsmodus",
+              "presence": "Anwesenheitssensor",
+              "chaine_matin": "Alle Rollläden öffnen",
+              "chaine_soir": "Letzten Rollladen schließen"
+            },
+            "data_description": {
+              "matin": "Öffnet die Rollläden morgens nach Sonnenaufgang und nie vor der gewählten Uhrzeit.",
+              "soir": "Schließt die Rollläden einmal pro Abend vor Sonnenuntergang, wenn tagsüber niemand da war oder eine Zone auf Abwesend steht.",
+              "solaire": "Schließt, bevor die Sonne kommt, wenn es im Raum zu warm zu werden droht, und öffnet danach wieder. Bei kaltem Wetter darf die Sonne immer herein.",
+              "humain": "Lässt einen Rollladen 2 h in Ruhe, nachdem du ihn von Hand bewegt hast. Ohne diese Funktion kann die Integration deine Bewegung wieder rückgängig machen.",
+              "absence": "Steht eine Zone auf Abwesend, öffnen und schließen sich nur noch die Rollläden mit Haken bei „Auch bei Abwesenheit öffnen“. Die anderen bleiben geschlossen.",
+              "presence": "Hat der Anwesenheitssensor tagsüber jemanden erkannt, schließen sich die Rollläden abends nicht.",
+              "chaine_matin": "Wenn du morgens einen Rollladen von Hand öffnest, öffnen sich die anderen auch. In den Schlafzimmern bewegt sich nichts, außer du hast sie ausgewählt. Rollläden und Uhrzeiten stellst du unten ein.",
+              "chaine_soir": "Wenn abends alle anderen Rollläden geschlossen sind, schließt sich auch der letzte. Rollläden und Uhrzeiten wählst du im Abschnitt unten."
+            }
+          },
+          "chaine_matin_1": {
+            "name": "Alle Rollläden öffnen, Regel 1",
+            "description": "Wenn du einen der auslösenden Rollläden öffnest, öffnen sich die zu öffnenden Rollläden mit.",
+            "data": {
+              "declencheurs": "Auslösende Rollläden",
+              "cibles": "Zu öffnende Rollläden",
+              "debut": "Startzeit",
+              "fin": "Endzeit",
+              "jours": "Tage"
+            },
+            "data_description": {
+              "declencheurs": "Wenn du einen davon von Hand öffnest, greift die Regel.",
+              "cibles": "Diese Rollläden öffnen sich, außer du hast sie in den letzten 2 Stunden selbst bewegt.",
+              "debut": "Die Regel gilt erst ab dieser Uhrzeit. Beispiel: 7:00.",
+              "fin": "Die Regel gilt ab dieser Uhrzeit nicht mehr. Beispiel: 10:00.",
+              "jours": "Kein Tag angekreuzt: jeden Tag. Beispiel: Montag bis Freitag."
+            }
+          },
+          "chaine_matin_2": {
+            "name": "Alle Rollläden öffnen, Regel 2",
+            "description": "Wenn du einen der auslösenden Rollläden öffnest, öffnen sich die zu öffnenden Rollläden mit.",
+            "data": {
+              "declencheurs": "Auslösende Rollläden",
+              "cibles": "Zu öffnende Rollläden",
+              "debut": "Startzeit",
+              "fin": "Endzeit",
+              "jours": "Tage"
+            },
+            "data_description": {
+              "declencheurs": "Wenn du einen davon von Hand öffnest, greift die Regel.",
+              "cibles": "Diese Rollläden öffnen sich, außer du hast sie in den letzten 2 Stunden selbst bewegt.",
+              "debut": "Die Regel gilt erst ab dieser Uhrzeit. Beispiel: 7:00.",
+              "fin": "Die Regel gilt ab dieser Uhrzeit nicht mehr. Beispiel: 10:00.",
+              "jours": "Kein Tag angekreuzt: jeden Tag. Beispiel: Montag bis Freitag."
+            }
+          },
+          "chaine_matin_3": {
+            "name": "Alle Rollläden öffnen, Regel 3",
+            "description": "Wenn du einen der auslösenden Rollläden öffnest, öffnen sich die zu öffnenden Rollläden mit.",
+            "data": {
+              "declencheurs": "Auslösende Rollläden",
+              "cibles": "Zu öffnende Rollläden",
+              "debut": "Startzeit",
+              "fin": "Endzeit",
+              "jours": "Tage"
+            },
+            "data_description": {
+              "declencheurs": "Wenn du einen davon von Hand öffnest, greift die Regel.",
+              "cibles": "Diese Rollläden öffnen sich, außer du hast sie in den letzten 2 Stunden selbst bewegt.",
+              "debut": "Die Regel gilt erst ab dieser Uhrzeit. Beispiel: 7:00.",
+              "fin": "Die Regel gilt ab dieser Uhrzeit nicht mehr. Beispiel: 10:00.",
+              "jours": "Kein Tag angekreuzt: jeden Tag. Beispiel: Montag bis Freitag."
+            }
+          },
+          "chaine_matin_4": {
+            "name": "Alle Rollläden öffnen, Regel 4",
+            "description": "Wenn du einen der auslösenden Rollläden öffnest, öffnen sich die zu öffnenden Rollläden mit.",
+            "data": {
+              "declencheurs": "Auslösende Rollläden",
+              "cibles": "Zu öffnende Rollläden",
+              "debut": "Startzeit",
+              "fin": "Endzeit",
+              "jours": "Tage"
+            },
+            "data_description": {
+              "declencheurs": "Wenn du einen davon von Hand öffnest, greift die Regel.",
+              "cibles": "Diese Rollläden öffnen sich, außer du hast sie in den letzten 2 Stunden selbst bewegt.",
+              "debut": "Die Regel gilt erst ab dieser Uhrzeit. Beispiel: 7:00.",
+              "fin": "Die Regel gilt ab dieser Uhrzeit nicht mehr. Beispiel: 10:00.",
+              "jours": "Kein Tag angekreuzt: jeden Tag. Beispiel: Montag bis Freitag."
+            }
+          },
+          "chaine_soir": {
+            "name": "Letzten Rollladen schließen",
+            "description": "Wenn du alle überwachten Rollläden geschlossen hast, schließt sich der letzte Rollladen, falls er offen geblieben ist.",
+            "data": {
+              "surveilles": "Überwachte Rollläden",
+              "dernier": "Rollladen, der zuletzt schließt",
+              "debut": "Beginn des Abendzeitraums",
+              "fin": "Ende des Abendzeitraums",
+              "verif_debut": "Beginn der Kontrollen",
+              "verif_fin": "Ende der Kontrollen",
+              "verif_pas_min": "Minuten zwischen zwei Kontrollen"
+            },
+            "data_description": {
+              "surveilles": "Wenn du alle diese Rollläden geschlossen hast, schließt sich der letzte.",
+              "dernier": "Dieser Rollladen schließt sich, wenn alle überwachten Rollläden geschlossen sind.",
+              "debut": "Die Regel gilt, wenn du ab dieser Uhrzeit einen Rollladen schließt. Beispiel: 19:00.",
+              "fin": "Ende der Regel. Die Uhrzeit darf nach Mitternacht liegen. Beispiel: 05:00.",
+              "verif_debut": "Ab dieser Uhrzeit prüft die Integration erneut, ob alle überwachten Rollläden geschlossen sind, falls einer seine Position nicht richtig gemeldet hat. Beispiel: 21:00.",
+              "verif_fin": "Ende der Kontrollen. Die Uhrzeit darf nach Mitternacht liegen. Beispiel: 01:00.",
+              "verif_pas_min": "Beispiel: 30 für eine Kontrolle alle 30 Minuten. 0: keine Kontrolle."
+            }
+          }
+        }
+      },
+      "essai_radiateurs": {
+        "title": "Test der Heizkörper",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Heizkörper für den Test",
+          "proche": "Ich bin bei den Heizkörpern und kann sie anfassen"
+        },
+        "data_description": {
+          "tetes": "Kreuze die Heizkörper an, die ein- und wieder ausgeschaltet werden sollen.",
+          "proche": "Der Test schaltet die Heizkörper wirklich ein: Bleib in der Nähe."
+        }
+      },
+      "essai_radiateurs_en_cours": {
+        "title": "Test der Heizkörper läuft"
+      },
+      "essai_radiateurs_rapport": {
+        "title": "Ergebnis des Heizkörper-Tests",
+        "description": "{schema}\n{texte}\n\nBestätige, um diese Ergebnisse zu speichern. Hat ein Heizkörper den Test nicht bestanden, kannst du unter „Inbetriebnahme“ entscheiden, trotzdem weiterzumachen."
+      },
+      "mise_en_service_electrique": {
+        "title": "Inbetriebnahme",
+        "description": "{schema}\n**Vor dem Echtbetrieb ist noch zu tun:**\n{reste}\n\nDer Test der Heizkörper und die 3 Tage Simulation werden automatisch geprüft: Dafür musst du nichts ankreuzen.",
+        "data": {
+          "relais_radiateurs": "Die Relais der Heizkörper sind von einer Fachkraft eingebaut und getestet",
+          "tetes_acceptees": "Heizkörper, die den Test nicht bestanden haben"
+        },
+        "data_description": {
+          "relais_radiateurs": "Ankreuzen, wenn die Tests der Seite Sicherheit erledigt sind. Relais aus: Der Heizkörper bleibt kalt. Relais ein: Er wird warm. Nach einem Stromausfall bleibt das Relais aus. Nach einer Stunde Heizen ist das Relais höchstens lauwarm.",
+          "tetes_acceptees": "Kreuze einen Heizkörper an, um trotz des nicht bestandenen Tests fortzufahren. Du kannst den Test jederzeit wiederholen."
+        }
+      },
+      "pac_groupes": {
+        "title": "Außengerät",
+        "description": "{schema}\nHängen alle deine Innengeräte an demselben Außengerät? Dann setze keinen Haken.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "plusieurs_groupes": "Ich habe mehrere Außengeräte"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "plusieurs_groupes": "Alle Innengeräte an einem Außengerät heizen oder kühlen gemeinsam: Tauwetter muss wissen, welche zusammengehören."
+        }
+      },
+      "pac_regroupement": {
+        "title": "Innengeräte an jedem Außengerät",
+        "description": "{schema}\nInnengeräte, die du hier nicht nennst, gehören zum ersten Außengerät.{erreurs}",
+        "data": {
+          "revenir": "← Zurück zum vorherigen Bildschirm",
+          "groupe_2": "Innengeräte am zweiten Außengerät",
+          "groupe_3": "Innengeräte am dritten Außengerät",
+          "groupe_4": "Innengeräte am vierten Außengerät"
+        },
+        "data_description": {
+          "revenir": "Ankreuzen, um zum vorherigen Bildschirm zurückzukehren. Dieser hier wird dann nicht bestätigt.",
+          "groupe_2": "Folge den Leitungen oder frag deinen Installateur.",
+          "groupe_3": "Leer lassen, wenn du nur zwei hast.",
+          "groupe_4": "Leer lassen, wenn du keines hast."
+        }
+      },
+      "essai_pac": {
+        "title": "Test der Innengeräte",
+        "description": "{schema}\n{texte}",
+        "data": {
+          "tetes": "Innengeräte für den Test",
+          "proche": "Ich bin bei den Innengeräten"
+        },
+        "data_description": {
+          "tetes": "Kreuze die Innengeräte an, die einige Minuten heizen sollen.",
+          "proche": "Der Test lässt die Innengeräte wirklich heizen: Bleib daneben, um die Luft zu spüren."
+        }
+      },
+      "essai_pac_en_cours": {
+        "title": "Test der Innengeräte läuft"
+      },
+      "essai_pac_rapport": {
+        "title": "Ergebnis des Tests der Innengeräte",
+        "description": "{schema}\n{texte}\n\nBestätige, um diese Ergebnisse zu speichern. Hat ein Innengerät den Test nicht bestanden, kannst du unter „Inbetriebnahme“ entscheiden, trotzdem weiterzumachen."
+      },
+      "mise_en_service_pac": {
+        "title": "Inbetriebnahme",
+        "description": "{schema}\n**Vor dem Echtbetrieb ist noch zu tun:**\n{reste}\n\nDer Test der Innengeräte und die 3 Tage Simulation werden automatisch geprüft: Dafür musst du nichts ankreuzen.",
+        "data": {
+          "programmations_eteintes": "Die Zeitprogramme sind ausgeschaltet und kein Innengerät hat Vorrang",
+          "tetes_acceptees": "Innengeräte, die den Test nicht bestanden haben"
+        },
+        "data_description": {
+          "programmations_eteintes": "Hersteller-App, Fernbedienungen und die Funktion „Prioritätsraum“ (frag deinen Installateur): Alles muss ausgeschaltet sein.",
+          "tetes_acceptees": "Kreuze ein Innengerät an, um trotz des nicht bestandenen Tests fortzufahren. Du kannst den Test jederzeit wiederholen."
+        }
+      },
+      "presence": {
+        "title": "Anwesenheit",
+        "description": "Ist jemand außerhalb der Komfortzeiten zu Hause? Dann wechselt die Zone auf Komfort: vormittags bis zum Beginn des Nachmittags, danach bis zur Komfortzeit am Abend. Deine Rollläden zählen schon mit: Es reicht, sie vor Ort zu bedienen.",
+        "data": {
+          "active": "Anwesenheit erkennen",
+          "capteurs": "Anwesenheitssensoren (optional)",
+          "appareils": "Weitere vor Ort bediente Geräte (optional)",
+          "personnes": "Bewohner (optional)",
+          "pivot": "Beginn des Nachmittags",
+          "marge_min": "Wartezeit nach einer Komfortzeit",
+          "meme_absent": "Auch während einer geplanten Abwesenheit erkennen"
+        },
+        "data_description": {
+          "active": "Auch ohne diese Funktion bleibt der vorübergehende Komfort auf der Seite Übersicht verfügbar.",
+          "capteurs": "Präsenz, Belegung oder Bewegung. Kurzes Vorbeigehen zählt nicht: Nötig sind 5 Minuten oder zwei Erkennungen innerhalb einer halben Stunde.",
+          "appareils": "Schalter, Lampen, Taster oder Türkontakte. Jedes Gerät zählt für die Zone seines Bereichs in Home Assistant. Ein Befehl aus einer App oder Automatisierung zählt nicht.",
+          "personnes": "Sind alle seit einer Viertelstunde außer Haus, gilt wieder das Programm und die Erkennung pausiert, bis jemand zurückkommt.",
+          "pivot": "Zwischen 11:00 und 17:00. Wird in der Stunde davor jemand erkannt, zählt das schon für den Nachmittag.",
+          "marge_min": "Handgriffe beim Weggehen, direkt nach der Komfortzeit am Morgen, zählen nicht.",
+          "meme_absent": "Nicht empfohlen, wenn jemand zum Blumengießen vorbeikommt: Die Zone würde auf Komfort wechseln."
+        }
+      },
+      "delestage": {
+        "title": "Lastabwurf",
+        "description": "Überschreitet das Haus diese Leistung, lässt Tauwetter Heizkörper warten und schaltet sie dann einzeln wieder ein. Der Sicherungsautomat bleibt der einzige Schutz deiner Anlage.",
+        "data": {
+          "active": "Lastabwurf aktivieren",
+          "compteur": "Leistung des ganzen Hauses",
+          "limite_w": "Leistung, die nicht überschritten werden soll",
+          "puissance_w": "Leistung eines Heizkörpers"
+        },
+        "data_description": {
+          "active": "Ohne Lastabwurf folgen die Heizkörper nur dem Programm.",
+          "compteur": "Der Sensor deines Zählers, mindestens einmal pro Minute aktualisiert.",
+          "limite_w": "Etwas weniger, als dein Stromanschluss erlaubt. Beispiel: 8000 W bei 9 kVA.",
+          "puissance_w": "Ein Durchschnittswert für den Anfang. Danach lernt Tauwetter den Wert jedes Heizkörpers."
+        }
+      }
+    },
+    "error": {
+      "champ_invalide": "Korrigiere den Wert, der oben im Formular genannt wird.",
+      "fichier_illisible": "Diese Datei konnte nicht gelesen werden.",
+      "fiche_invalide": "Die Datei enthält Fehler: siehe oben im Formular.",
+      "liste_invalide": "Gib Zahlen durch Kommas getrennt ein.",
+      "fichier_refuse": "Diese Datei kann nicht übernommen werden: Die Einzelheiten stehen oben.",
+      "memoire_autre_maison": "Diese Daten passen zu keinem Raum deiner Konfiguration: Sie können nicht übernommen werden.",
+      "confirmation_requise": "Kreuze das Kästchen an, um das Ersetzen zu bestätigen.",
+      "pas_de_copie_veille": "Es gibt noch keine Kopie vom Vortag: Sie ist nach einem Tag Betrieb da.",
+      "copie_veille_illisible": "Die Kopie vom Vortag ist unlesbar.",
+      "pas_de_moteur_pyscript": "Es wurde keine andere Heizungssteuerung gefunden.",
+      "moteur_pyscript_incompatible": "Die Daten dieser anderen Heizungssteuerung sind mit dieser Version nicht kompatibel.",
+      "essai_tetes_rien": "Wähle mindestens ein Thermostat für den Test.",
+      "essai_tetes_pas_pres": "Geh zu den Heizkörpern und kreuze dann das Kästchen an: Der Test öffnet und schließt die Thermostate wirklich.",
+      "fenetre_invalide": "Ein Fenster ist unvollständig: Ausrichtung (oder Winkel von 0 bis 360), Breite und Höhe (10 bis 1000 cm).",
+      "nom_manquant": "Gib einen Namen an.",
+      "calendrier_introuvable": "Dieser Kalender wurde nicht gefunden.",
+      "nom_vide": "Gib einen Namen ein.",
+      "creation_impossible": "Der Kalender konnte nicht erstellt werden. Prüfe, ob die Integration „Lokaler Kalender“ verfügbar ist.",
+      "volets_plafond_trop_bas": "Die maximale Raumtemperatur muss mindestens {minimum} °C betragen: 2 °C über der Komforttemperatur.",
+      "volets_aucun_choisi": "Wähle mindestens einen Rollladen oder entferne den Haken bei „Rollläden steuern“.",
+      "essai_radiateurs_rien": "Wähle mindestens einen Heizkörper für den Test.",
+      "essai_radiateurs_pas_pres": "Geh zu den Heizkörpern und kreuze dann das Kästchen an: Der Test schaltet die Heizkörper wirklich ein.",
+      "nom_reserve": "Dieser Name ist für das Wochenprogramm reserviert: Wähle einen anderen.",
+      "volets_chaine_incomplete": "In einer Öffnungsregel für den Morgen fehlen die zu öffnenden oder die auslösenden Rollläden.",
+      "volets_chaine_soir_incomplete": "„Letzten Rollladen schließen“ braucht überwachte Rollläden und einen Rollladen, der zuletzt schließt.",
+      "volets_chaine_dernier_surveille": "Der Rollladen, der zuletzt schließt, darf nicht zu den überwachten Rollläden gehören.",
+      "unite_deux_groupes": "Ein Innengerät ist bei zwei Außengeräten eingetragen: Es ist nur an eines angeschlossen.",
+      "essai_pac_rien": "Wähle mindestens ein Innengerät für den Test.",
+      "essai_pac_pas_pres": "Geh zu den Innengeräten und kreuze dann das Kästchen an: Der Test lässt die Innengeräte wirklich heizen.",
+      "presence_sans_piece": "Ordne diese Geräte zuerst in Home Assistant einem Bereich zu, den Tauwetter kennt: {appareils}.",
+      "presence_pivot": "Wähle eine Uhrzeit zwischen 11:00 und 17:00.",
+      "presence_sans_appareil": "Wähle mindestens einen Sensor oder ein Gerät: Bei deinen Fenstern ist kein Rollladen angegeben.",
+      "delestage_compteur": "Dieser Sensor liefert gerade keine Leistung. Wähle einen anderen oder versuche es erneut."
+    },
+    "abort": {
+      "bientot_disponible": "Dieser Bildschirm ist noch nicht verfügbar.",
+      "import_annule": "Import abgebrochen.",
+      "moteur_non_charge": "Die Heizung ist nicht gestartet: Behebe zuerst die Probleme unter Einstellungen, Reparaturen und versuche es dann erneut.",
+      "mise_en_service_observation": "Die Inbetriebnahme ist erst nach dem Wechsel zur Simulation sinnvoll: Öffne zuerst „Betriebsmodus“.",
+      "essai_tetes_observation": "Der Test öffnet und schließt die Thermostate wirklich: Wechsle zuerst zur Simulation („Betriebsmodus“).",
+      "essai_tetes_pilotage_actif": "Der Echtbetrieb läuft: Schalte ihn zuerst aus. Sonst würden die Heizung und der Test gleichzeitig dieselben Thermostate steuern.",
+      "essai_tetes_aucune": "Es ist kein Thermostat konfiguriert.",
+      "essai_tetes_perdu": "Der Test läuft nicht mehr. Starte ihn erneut über das Menü.",
+      "essai_tetes_vide": "Es konnte kein Thermostat getestet werden: Nichts wurde gespeichert.",
+      "constat_fait": "Nichts wurde geändert.",
+      "volets_aucun_declare": "Kein Fenster hat einen Rollladen. Füge ihn beim Fenster im jeweiligen Raum hinzu und komm dann hierher zurück.",
+      "essai_radiateurs_observation": "Der Test schaltet die Heizkörper wirklich ein: Wechsle zuerst zur Simulation („Betriebsmodus“).",
+      "essai_radiateurs_pilotage_actif": "Der Echtbetrieb läuft: Schalte ihn zuerst aus. Sonst würden die Heizung und der Test gleichzeitig dieselben Heizkörper steuern.",
+      "essai_radiateurs_aucune": "Es ist kein Heizkörper konfiguriert.",
+      "essai_radiateurs_perdu": "Der Test läuft nicht mehr. Starte ihn erneut über das Menü.",
+      "essai_radiateurs_vide": "Es konnte kein Heizkörper getestet werden: Nichts wurde gespeichert.",
+      "essai_pac_observation": "Der Test lässt die Innengeräte wirklich heizen: Wechsle zuerst zur Simulation („Betriebsmodus“).",
+      "essai_pac_pilotage_actif": "Der Echtbetrieb läuft: Schalte ihn zuerst aus. Sonst würden Tauwetter und der Test gleichzeitig dieselben Innengeräte steuern.",
+      "essai_pac_aucune": "Es ist kein Innengerät konfiguriert.",
+      "essai_pac_perdu": "Der Test läuft nicht mehr. Starte ihn erneut über das Menü.",
+      "essai_pac_vide": "Es konnte kein Innengerät getestet werden: Nichts wurde gespeichert.",
+      "essai_pac_mode_oppose": "Ein Innengerät läuft im Kühl-, Entfeuchtungs- oder Automatikmodus. Schalte es aus und starte den Test erneut: Alle Innengeräte laufen im selben Modus.",
+      "essai_pac_trop_chaud": "Draußen sind es mehr als 24 °C: Die Wärmepumpe kann nicht heizen. Wiederhole den Test früh am Morgen oder an einem kühleren Tag."
+    },
+    "progress": {
+      "essai": "{texte}\n\nVerlasse diesen Bildschirm nicht: Wenn du ihn schließt, bricht der Test ab und die Thermostate erhalten ihre vorherige Einstellung zurück.",
+      "essai_radiateurs": "{texte}\n\nVerlasse diesen Bildschirm nicht: Wenn du ihn schließt, bricht der Test ab und die Heizkörper kehren in ihren vorherigen Zustand zurück.",
+      "essai_pac": "{texte}\n\nVerlasse diesen Bildschirm nicht: Wenn du ihn schließt, bricht der Test ab und das Innengerät kehrt in seinen vorherigen Zustand zurück."
+    }
+  },
+  "selector": {
+    "apprentissage_quoi": {
+      "options": {
+        "tout": "Alles",
+        "pertes": "Verluste",
+        "solaire": "Sonnenwärme",
+        "chauffe": "Heizen"
+      }
+    },
+    "suivi_etat": {
+      "options": {
+        "en_cours": "Läuft",
+        "ok": "Ohne Probleme beendet",
+        "erreur": "Fehler",
+        "termine": "Überwachung beendet"
+      }
+    },
+    "volets_periode": {
+      "options": {
+        "auto": "Automatisch",
+        "chaude": "Immer warm",
+        "froide": "Immer kalt"
+      }
+    },
+    "volets_jours": {
+      "options": {
+        "mon": "Montag",
+        "tue": "Dienstag",
+        "wed": "Mittwoch",
+        "thu": "Donnerstag",
+        "fri": "Freitag",
+        "sat": "Samstag",
+        "sun": "Sonntag"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "signal_zigbee": {
+        "name": "Signal der Geräte"
+      },
+      "ordres_radio": {
+        "name": "Funkbefehle (letzte Stunde)"
+      },
+      "etat": {
+        "name": "Heizung",
+        "state": {
+          "simulation": "Simulation (keine Befehle)",
+          "reel": "Echtbetrieb",
+          "suspendu": "Angehalten (Gesamtheizung aus)",
+          "fiche_invalide": "Ungültige Konfiguration"
+        }
+      },
+      "zones_en_chauffe": {
+        "name": "Räume, die gerade geheizt werden"
+      },
+      "temps_chauffe_jour": {
+        "name": "Heizzeit heute"
+      },
+      "source_planning": {
+        "name": "Verwendeter Zeitplan"
+      },
+      "source_exterieure": {
+        "name": "Quelle der Außentemperatur"
+      },
+      "defauts": {
+        "name": "Heizphasen ohne Wirkung"
+      },
+      "verrou": {
+        "name": "Sicherheitssperre",
+        "state": {
+          "libre": "Nicht gesperrt",
+          "verrouillee": "Gesperrt"
+        }
+      },
+      "configuration": {
+        "name": "Konfiguration",
+        "state": {
+          "ok": "Gültig",
+          "erreur": "Fehler"
+        }
+      },
+      "modele": {
+        "name": "Räume mit gelerntem Modell"
+      },
+      "modele_dalle": {
+        "name": "Lerntage des genauen Modells"
+      },
+      "garde_fou": {
+        "name": "Schutzüberwachung"
+      },
+      "essais_etat": {
+        "name": "Heiztests"
+      },
+      "commandes_retenues": {
+        "name": "Nicht gesendete Befehle"
+      },
+      "dernier_calcul": {
+        "name": "Letzte Berechnung"
+      },
+      "gaz_jour_kwh": {
+        "name": "Gas des letzten bekannten Tages"
+      },
+      "gaz_jour_euros": {
+        "name": "Gaskosten des letzten bekannten Tages"
+      },
+      "gaz_semaine_kwh": {
+        "name": "Gas diese Woche"
+      },
+      "gaz_semaine_euros": {
+        "name": "Gaskosten diese Woche"
+      },
+      "gaz_mois_kwh": {
+        "name": "Gas diesen Monat"
+      },
+      "gaz_mois_euros": {
+        "name": "Gaskosten diesen Monat"
+      },
+      "gaz_annee_kwh": {
+        "name": "Gas dieses Jahr"
+      },
+      "gaz_annee_euros": {
+        "name": "Gaskosten dieses Jahr"
+      },
+      "piles_prochaine": {
+        "name": "Nächster Batteriewechsel"
+      },
+      "piles_minimum": {
+        "name": "Niedrigster Batteriestand"
+      },
+      "piles_appareil_bas": {
+        "name": "Gerät mit der schwächsten Batterie"
+      },
+      "mode_zone": {
+        "name": "Modus der Zone {zone}",
+        "state": {
+          "confort": "Komfort",
+          "eco": "Eco",
+          "absent": "Abwesend",
+          "hors_gel": "Frostschutz"
+        }
+      },
+      "consigne": {
+        "name": "Solltemperatur"
+      },
+      "etat_piece": {
+        "name": "Status"
+      },
+      "source_temperature": {
+        "name": "Quelle der Temperatur"
+      },
+      "apport_solaire": {
+        "name": "Sonneneinstrahlung"
+      },
+      "k": {
+        "name": "Verluste"
+      },
+      "tau": {
+        "name": "Zeitkonstante"
+      },
+      "gain_solaire": {
+        "name": "Solargewinn"
+      },
+      "confiance": {
+        "name": "Verlässlichkeit des Modells"
+      },
+      "erreur_1h": {
+        "name": "Vorhersagefehler nach 1 h"
+      },
+      "vitesse_montee": {
+        "name": "Aufheizgeschwindigkeit"
+      },
+      "retard": {
+        "name": "Reaktionszeit der Heizung"
+      },
+      "arret_avant_cible": {
+        "name": "Abschalten vor der Zieltemperatur"
+      },
+      "mise_en_service": {
+        "name": "Inbetriebnahme",
+        "state": {
+          "observation": "Beobachten",
+          "simulation": "Simulieren",
+          "a_completer": "Simulieren: noch Punkte offen",
+          "pret": "Bereit für den Echtbetrieb",
+          "reel": "Steuern"
+        }
+      },
+      "volets": {
+        "name": "Rollläden",
+        "state": {
+          "simulation": "Simulation (kein Befehl)",
+          "reel": "Echtbetrieb"
+        }
+      },
+      "decalages_tetes": {
+        "name": "Thermostate mit gelernter Abweichung"
+      },
+      "pac": {
+        "name": "Wärmepumpe",
+        "state": {
+          "arret": "Aus",
+          "chauffage": "Heizung",
+          "climatisation": "Kühlen",
+          "mixte": "Je Außengerät verschieden"
+        }
+      },
+      "bilan": {
+        "name": "Bilanz der Räume über 24 Stunden"
+      },
+      "presence": {
+        "name": "Zonen mit vorübergehendem Komfort"
+      },
+      "delestage": {
+        "name": "Lastabwurf"
+      },
+      "aeration": {
+        "name": "Nächstes Lüften",
+        "state": {
+          "rien": "Nichts geplant",
+          "prevue": "Geplant",
+          "maintenant": "Jetzt ist es so weit"
+        }
+      }
+    },
+    "binary_sensor": {
+      "relais_souhaite": {
+        "name": "Wärmeanforderung"
+      },
+      "fenetre_detectee": {
+        "name": "Offenes Fenster erkannt"
+      },
+      "pile_a_remplacer": {
+        "name": "Batterie wechseln"
+      },
+      "observation": {
+        "name": "Nur Beobachtung"
+      },
+      "chauffe": {
+        "name": "Heizt gerade"
+      },
+      "renommage_en_attente": {
+        "name": "Kalender muss aktualisiert werden"
+      },
+      "commande_volets": {
+        "name": "Rollladen in Bewegung"
+      }
+    },
+    "number": {
+      "confort": {
+        "name": "Komforttemperatur"
+      },
+      "eco": {
+        "name": "Eco-Temperatur"
+      },
+      "absent": {
+        "name": "Abwesend-Temperatur"
+      },
+      "hors_gel": {
+        "name": "Frostschutztemperatur"
+      },
+      "cycle_min": {
+        "name": "Mindestdauer eines Zyklus"
+      },
+      "fenetre_delta": {
+        "name": "Fenster offen: Temperaturabfall"
+      },
+      "fenetre_duree": {
+        "name": "Fenster offen: Dauer"
+      },
+      "attente_solaire": {
+        "name": "Warten auf die Sonne"
+      },
+      "essais_budget_h": {
+        "name": "Stundenbudget für Heiztests"
+      },
+      "prix_kwh": {
+        "name": "Preis pro kWh"
+      },
+      "volets_soir_avant_min": {
+        "name": "Schließen vor Sonnenuntergang (min)"
+      },
+      "volets_plafond_chaud": {
+        "name": "Maximale Raumtemperatur"
+      },
+      "clim_confort": {
+        "name": "Kühltemperatur Komfort"
+      },
+      "clim_eco": {
+        "name": "Kühltemperatur Eco"
+      },
+      "confort_temporaire_duree": {
+        "name": "Dauer des vorübergehenden Komforts"
+      }
+    },
+    "select": {
+      "volets_periode": {
+        "name": "Periode der Rollläden",
+        "state": {
+          "auto": "Automatisch",
+          "chaude": "Immer warm",
+          "froide": "Immer kalt"
+        }
+      },
+      "messages_alertes": {
+        "name": "Benachrichtigung bei Störungen und Sicherheitsproblemen",
+        "state": {
+          "non": "Deaktiviert",
+          "normale": "Normal",
+          "urgente": "Dringend"
+        }
+      },
+      "messages_infos": {
+        "name": "Benachrichtigung zur Information",
+        "state": {
+          "non": "Deaktiviert",
+          "normale": "Normal",
+          "urgente": "Dringend"
+        }
+      },
+      "messages_ouvrir": {
+        "name": "Benachrichtigung zum Öffnen der Fenster",
+        "state": {
+          "non": "Deaktiviert",
+          "normale": "Normal",
+          "urgente": "Dringend"
+        }
+      },
+      "messages_fermer": {
+        "name": "Benachrichtigung zum Schließen der Fenster",
+        "state": {
+          "non": "Deaktiviert",
+          "normale": "Normal",
+          "urgente": "Dringend"
+        }
+      },
+      "saison": {
+        "name": "Angezeigte Jahreszeit",
+        "state": {
+          "auto": "Automatisch",
+          "chauffage": "Heizung",
+          "protection": "Hitzeschutz"
+        }
+      }
+    },
+    "time": {
+      "volets_heure_vie": {
+        "name": "Früheste Öffnungszeit der Wohnräume"
+      },
+      "volets_heure_chambres": {
+        "name": "Früheste Öffnungszeit der Schlafzimmer"
+      },
+      "messages_calme_debut": {
+        "name": "Normale Benachrichtigungen deaktiviert von"
+      },
+      "messages_calme_fin": {
+        "name": "Normale Benachrichtigungen deaktiviert bis"
+      },
+      "messages_sourdine_debut": {
+        "name": "Dringende Benachrichtigungen deaktiviert von"
+      },
+      "messages_sourdine_fin": {
+        "name": "Dringende Benachrichtigungen deaktiviert bis"
+      },
+      "messages_jour_debut": {
+        "name": "Dringende Benachrichtigungen auch deaktiviert von"
+      },
+      "messages_jour_fin": {
+        "name": "Dringende Benachrichtigungen auch deaktiviert bis"
+      },
+      "messages_prevision_heure": {
+        "name": "Uhrzeit der Abendvorhersage"
+      }
+    },
+    "switch": {
+      "general": {
+        "name": "Gesamtheizung"
+      },
+      "pilotage_reel": {
+        "name": "Echtbetrieb"
+      },
+      "apprentissage": {
+        "name": "Wärmeverhalten lernen"
+      },
+      "mesures_perturbees": {
+        "name": "Messungen gestört"
+      },
+      "essais": {
+        "name": "Heiztests"
+      },
+      "suivi_piles": {
+        "name": "Batterieüberwachung"
+      },
+      "pilotage_reel_volets": {
+        "name": "Echtbetrieb der Rollläden"
+      },
+      "volets_fonction_matin": {
+        "name": "Morgens öffnen"
+      },
+      "volets_fonction_soir": {
+        "name": "Abends schließen"
+      },
+      "volets_fonction_solaire": {
+        "name": "Sonnenschutz"
+      },
+      "volets_fonction_humain": {
+        "name": "Handbedienung hat Vorrang"
+      },
+      "volets_fonction_absence": {
+        "name": "Abwesenheitsmodus"
+      },
+      "volets_fonction_presence": {
+        "name": "Anwesenheitssensor"
+      },
+      "volets_fonction_chaine_matin": {
+        "name": "Alle Rollläden öffnen"
+      },
+      "volets_fonction_chaine_soir": {
+        "name": "Letzten Rollladen schließen"
+      },
+      "piloter_volets": {
+        "name": "Rollläden steuern"
+      },
+      "pac_clim_auto": {
+        "name": "Kühlen automatisch starten"
+      },
+      "pac_reprise_confort": {
+        "name": "Nach dem Ausschalten von Hand zur nächsten Komfortzeit wieder starten"
+      },
+      "pac_nuit_discrete": {
+        "name": "Leiser Lüfter in der Nacht"
+      },
+      "messages_calme": {
+        "name": "Normale Benachrichtigungen zu jeder Zeit"
+      },
+      "messages_discret": {
+        "name": "Dringende Benachrichtigungen durch normale ersetzen"
+      },
+      "messages_prevision": {
+        "name": "Abendvorhersage"
+      },
+      "messages_sourdine": {
+        "name": "Dringende Benachrichtigungen zu jeder Zeit"
+      },
+      "messages_jour": {
+        "name": "Zweiter Zeitraum ohne dringende Benachrichtigungen"
+      },
+      "aeration": {
+        "name": "Lüftungsempfehlungen"
+      },
+      "aeration_anticiper": {
+        "name": "Schon vor der Hitze lüften"
+      }
+    },
+    "calendar": {
+      "gaz_consommation": {
+        "name": "Gasverbrauch"
+      }
+    },
+    "button": {
+      "recalculer": {
+        "name": "Jetzt neu berechnen"
+      },
+      "piles_annuler": {
+        "name": "Letztes Zurücksetzen der Batterien rückgängig machen"
+      },
+      "renommer_evenements": {
+        "name": "Ereignisse umbenennen"
+      },
+      "pac_rendre_main": {
+        "name": "Steuerung an Tauwetter zurückgeben"
+      }
+    }
+  },
+  "services": {
+    "essai_programmer": {
+      "name": "Heiztest planen",
+      "description": "Plant einen Heiztest während einer Abwesenheit: eine Kalenderzone, ein Modus und ein Zeitraum. Wird abgelehnt, wenn die Tests deaktiviert sind, das Budget aufgebraucht ist oder der Kalender schon Komfort oder Eco vorsieht.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Kalenderkürzel der Zone (zum Beispiel TAG)."
+        },
+        "mode": {
+          "name": "Modus",
+          "description": "Getesteter Modus: Komfort oder Eco."
+        },
+        "debut": {
+          "name": "Beginn",
+          "description": "Beginn des Tests."
+        },
+        "fin": {
+          "name": "Ende",
+          "description": "Ende des Tests."
+        },
+        "motif": {
+          "name": "Grund",
+          "description": "Was der Test messen soll (optional)."
+        }
+      }
+    },
+    "essai_annuler": {
+      "name": "Heiztests abbrechen",
+      "description": "Bricht geplante oder laufende Tests ab: alle, die einer Zone oder nur einen.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Beschränkt das Abbrechen auf diese Zone (optional)."
+        },
+        "identifiant": {
+          "name": "Kennung",
+          "description": "Bricht nur einen Test ab (optional)."
+        }
+      }
+    },
+    "apprentissage_reinitialiser": {
+      "name": "Lernen zurücksetzen",
+      "description": "Löscht die gelernten Messwerte (alle Zonen oder nur eine). Nur verwenden, wenn die bisherigen Werte nicht mehr stimmen: Thermometer versetzt, Umbau. Muss bestätigt werden.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Zone, die zurückgesetzt wird; leer für alle."
+        },
+        "quoi": {
+          "name": "Was gelöscht wird",
+          "description": "Alles, nur die Verluste, nur die Sonnenwärme oder nur das Heizen."
+        },
+        "confirmer": {
+          "name": "Bestätigen",
+          "description": "Muss aktiviert sein, damit gelöscht wird."
+        }
+      }
+    },
+    "apprentissage_amorcer_solaire": {
+      "name": "Startwert für den Solargewinn setzen",
+      "description": "Setzt einen bekannten Solargewinn als Startwert für das Lernen. Er hat wenig Gewicht: Echte Messungen korrigieren ihn schnell.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Betroffene Zone."
+        },
+        "gain": {
+          "name": "Gewinn",
+          "description": "Bekannter Solargewinn in Grad pro Stunde bei voller Sonne."
+        },
+        "poids": {
+          "name": "Gewicht",
+          "description": "Anzahl fiktiver Messungen (standardmäßig 20)."
+        }
+      }
+    },
+    "modele_dalle_ecarter": {
+      "name": "Heizzyklen vom Lernen ausschließen",
+      "description": "Schließt die seit einem Datum gelernten Heizzyklen vom Lernen aus, zum Beispiel nach einer erst später bemerkten Störung. Nur auf ausdrücklichen Wunsch verwenden.",
+      "fields": {
+        "depuis": {
+          "name": "Seit",
+          "description": "Datum, ab dem die Heizzyklen ausgeschlossen werden."
+        },
+        "raison": {
+          "name": "Grund",
+          "description": "In den Daten vermerkter Grund."
+        }
+      }
+    },
+    "gaz_importer_heures": {
+      "name": "Betriebsstunden des Heizkessels importieren",
+      "description": "Einmalige Übernahme der bisherigen Betriebsstunden: Die angegebenen Tage ersetzen die schon bekannten.",
+      "fields": {
+        "heures": {
+          "name": "Stunden",
+          "description": "Betriebsstunden pro Tag im JSON-Format: ein Datum JJJJ-MM-TT und seine Stunden."
+        }
+      }
+    },
+    "piles_importer": {
+      "name": "Bisherige Batteriedaten importieren",
+      "description": "Einmalige Übernahme bisheriger Batteriedaten: Einsetzdatum, Zähler, frühere Laufzeiten.",
+      "fields": {
+        "donnees": {
+          "name": "Daten",
+          "description": "Bisherige Batteriedaten."
+        },
+        "forcer": {
+          "name": "Erzwingen",
+          "description": "Beginnt von vorn, auch wenn schon Daten übernommen wurden."
+        }
+      }
+    },
+    "recalculer": {
+      "name": "Jetzt neu berechnen",
+      "description": "Berechnet die Heizung sofort neu, ohne den nächsten Durchlauf abzuwarten."
+    },
+    "lire_etat": {
+      "name": "Zustand der Integration lesen",
+      "description": "Gibt den vollständigen internen Zustand der Integration zurück (nur Rückgabe, für Überwachung und Fehlersuche)."
+    },
+    "signaler_suivi": {
+      "name": "Zustand der Überwachung melden",
+      "description": "Gibt den Zustand der automatischen Kontrolle an (läuft, in Ordnung, Fehler, beendet).",
+      "fields": {
+        "etat": {
+          "name": "Status",
+          "description": "Zustand der Kontrolle."
+        }
+      }
+    },
+    "programme_enregistrer": {
+      "name": "Programm einer Zone speichern",
+      "description": "Speichert den Wochenplan einer Zone und schreibt ihn in den Programmkalender. Deine eigenen Kalender werden nie geändert.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Kalenderkürzel der Zone (zum Beispiel Z1)."
+        },
+        "grille": {
+          "name": "Wochenplan",
+          "description": "Die 48 halben Stunden jedes Tages. Angekreuztes Feld: Komfort. Leeres Feld: Eco."
+        }
+      }
+    },
+    "programme_lire": {
+      "name": "Programm lesen",
+      "description": "Gibt die Zonen, ihren Wochenplan und den Zustand des Programmkalenders zurück (nur Rückgabe)."
+    },
+    "fonctions_lire": {
+      "name": "Optionale Funktionen lesen",
+      "description": "Gibt für jede optionale Funktion zurück: ihren Zustand, was zum Aktivieren nötig ist und was gefunden wurde (nur Rückgabe)."
+    },
+    "fonction_regler": {
+      "name": "Funktion aktivieren oder deaktivieren",
+      "description": "Aktiviert oder deaktiviert eine optionale Funktion der Heizung. Die Integration lädt neu; die gelernten Daten und der Verlauf bleiben erhalten.",
+      "fields": {
+        "cle": {
+          "name": "Funktion",
+          "description": "Die einzustellende Funktion: Gas, Rollläden, Feuchtigkeit, Batterien, Heiztests, Außenthermometer oder Benachrichtigungen."
+        },
+        "active": {
+          "name": "Aktiviert",
+          "description": "Aktiviere, um die Funktion einzuschalten, deaktiviere, um sie zu stoppen."
+        },
+        "reglages": {
+          "name": "Einstellungen",
+          "description": "Angaben, die zum Aktivieren nötig sind, zum Beispiel der Sensor für den Gasverbrauch und der Preis pro kWh."
+        }
+      }
+    }
+  },
+  "issues": {
+    "configuration_invalide": {
+      "title": "Die Konfiguration ist fehlerhaft",
+      "description": "Die Integration kann erst rechnen, wenn die Konfiguration korrigiert ist. Das stimmt nicht:\n\n{erreurs}\n\n**Zu tun:** Öffne die Integration, wähle „Konfigurieren“, dann den passenden Bildschirm, und korrigiere das Feld."
+    },
+    "calendrier_absent": {
+      "title": "Kein Kalender gewählt",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Kein Kalender gewählt",
+            "description": "Die Integration braucht einen Kalender, um zu wissen, wann geheizt wird. Wähle unten einen; gibt es keinen, [füge zuerst einen „Lokalen Kalender“ hinzu]({lien}) und komm dann hierher zurück.",
+            "data": {
+              "calendrier": "Kalender"
+            }
+          }
+        }
+      }
+    },
+    "calendrier_disparu": {
+      "title": "Der Kalender existiert nicht mehr",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Der Kalender existiert nicht mehr",
+            "description": "Der verwendete Kalender wurde gelöscht oder umbenannt: Moduswechsel werden nicht mehr gelesen. Wähle den zu verwendenden Kalender oder [füge einen „Lokalen Kalender“ hinzu]({lien}) und komm dann hierher zurück.",
+            "data": {
+              "calendrier": "Kalender"
+            }
+          }
+        }
+      }
+    },
+    "entite_disparue": {
+      "title": "Ein Gerät ist verschwunden",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Ein Gerät ist verschwunden",
+            "description": "Home Assistant findet {usage} nicht mehr. Wenn das Gerät ersetzt wurde, wähle unten das neue: Die Konfiguration wird überall aktualisiert. Wenn es von selbst wiederkommen soll, warte ein paar Minuten: Diese Reparatur verschwindet dann automatisch.",
+            "data": {
+              "remplacement": "Ersatzgerät"
+            }
+          }
+        }
+      }
+    },
+    "piece_sans_zone": {
+      "title": "Ein Raum ist in keiner Zone",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Ein Raum ist in keiner Zone",
+            "description": "Der Raum „{piece}“ ist in keiner Zone: Sein Modus wird nie aus dem Kalender gelesen. Ordne ihn einer bestehenden Zone zu oder lege eine Zone nur für ihn an.",
+            "data": {
+              "zone": "Zone"
+            }
+          }
+        }
+      }
+    },
+    "zone_sans_piece": {
+      "title": "Eine Zone ist leer",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Eine Zone ist leer",
+            "description": "Die Zone „{zone}“ enthält keinen Raum: Ihre Kalenderereignisse haben keine Wirkung. Lösche sie (die gelernten Messwerte bleiben erhalten) oder füge ihr über die Konfiguration eines Raums diesen Raum hinzu.",
+            "submit": "Zone löschen"
+          }
+        }
+      }
+    },
+    "zone_piece_inconnue": {
+      "title": "Eine Zone enthält einen gelöschten Raum",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Eine Zone enthält einen gelöschten Raum",
+            "description": "Die Zone „{zone}“ enthält einen Raum, den es nicht mehr gibt. Entferne ihn aus der Zone, damit die Konfiguration wieder gültig ist.",
+            "submit": "Aus der Zone entfernen"
+          }
+        }
+      }
+    },
+    "piece_plusieurs_zones": {
+      "title": "Ein Raum ist in mehreren Zonen",
+      "description": "Der Raum „{piece}“ ist in mehreren Zonen ({zones}): Er kann nur einem Programm folgen. **Zu tun:** Öffne die Integration und lass ihn nur in einer Zone."
+    },
+    "code_zone_double": {
+      "title": "Zwei Zonen haben dasselbe Kalenderkürzel",
+      "description": "Zwei Zonen verwenden „{code}“ im Kalender. **Zu tun:** Ändere das Kalenderkürzel einer von ihnen (Zone neu konfigurieren) und passe dann die Titel deiner Ereignisse an."
+    },
+    "code_zone_invalide": {
+      "title": "Das Kalenderkürzel einer Zone ist nicht zulässig",
+      "description": "„{code}“ ist nicht zulässig: Großbuchstaben ohne Akzent, Ziffern oder „_“, höchstens 20 Zeichen (zum Beispiel TAG). **Zu tun:** Konfiguriere die Zone neu."
+    },
+    "cle_piece_double": {
+      "title": "Ein Raum kommt zweimal vor",
+      "description": "Der Raum „{piece}“ kommt zweimal vor. **Zu tun:** Lösche einen der beiden in der Integration."
+    },
+    "moteur_pyscript_actif": {
+      "title": "Zwei Systeme steuern gleichzeitig die Heizung",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Zwei Systeme steuern gleichzeitig die Heizung",
+            "description": "Vor weniger als einer Stunde lief noch eine andere Heizungssteuerung, obwohl der Echtbetrieb eingeschaltet war: Beide würden gleichzeitig Befehle senden. Der Echtbetrieb wurde ausgeschaltet; die Simulation läuft weiter. **Zu tun:** Stoppe die andere Steuerung (oder stelle sie wieder auf Simulation) und schalte dann den Echtbetrieb wieder ein.",
+            "submit": "Verstanden"
+          }
+        }
+      }
+    },
+    "memoire_protegee": {
+      "title": "Die gespeicherten Daten sind unlesbar",
+      "description": "Was die Heizung gelernt hat, ist unlesbar ({detail}). Die Datei bleibt unverändert erhalten und die Heizung startet ohne gelernte Daten neu. **Zu tun:** Öffne in der Integration Konfigurieren, dann Gelernte Daten, und stelle die Kopie vom Vortag oder eine gesicherte Diagnosedatei wieder her."
+    },
+    "calendrier_exceptions_muet": {
+      "title": "Dein Kalender antwortet nicht mehr",
+      "description": "{nom} antwortet seit ein paar Minuten nicht. Die Heizung folgt nur dem Wochenprogramm, ohne deine Ausnahmen (Urlaub, Feiertage, Gäste). **Zu tun:** Prüfe, ob dieser Kalender in Home Assistant wieder erreichbar ist. Diese Warnung verschwindet, sobald er antwortet."
+    },
+    "calendrier_programme_muet": {
+      "title": "Der Programmkalender antwortet nicht mehr",
+      "description": "{nom} antwortet seit ein paar Minuten nicht. Die Heizung folgt nur deinem Kalender für Ausnahmen, ohne das Wochenprogramm. **Zu tun:** Lade die Integration neu oder prüfe, ob der lokale Kalender des Programms noch existiert. Diese Warnung verschwindet, sobald er antwortet."
+    },
+    "reglage_sous_conseil": {
+      "title": "Eine Einstellung liegt unter der Empfehlung",
+      "description": "Diese Einstellungen liegen unter dem empfohlenen Wert:\n\n{liste}\n\nDas blockiert nichts. **Zu tun:** Wenn das nicht gewollt ist, erhöhe den Wert auf der Seite Einstellungen oder auf der Seite der Integration. Diese Warnung verschwindet, sobald der empfohlene Wert erreicht ist."
+    },
+    "tableau_indisponible": {
+      "title": "Die Seite Tauwetter konnte nicht erstellt werden",
+      "description": "Die Seite „Tauwetter“ konnte nicht hinzugefügt werden (das hängt von der Version von Home Assistant ab). Alles funktioniert: Platziere die Entitäten, wo du willst."
+    },
+    "redemarrage_necessaire": {
+      "title": "Neustart nötig",
+      "description": "Ein Update der Integration ist installiert. Starte Home Assistant neu, um es anzuwenden; bis dahin läuft die alte Version weiter."
+    },
+    "ordres_radio_total": {
+      "title": "Die Integration sendet viele Funkbefehle",
+      "description": "Die Integration hat in der letzten Stunde {nombre} Befehle an die Geräte gesendet. Das belastet das Zigbee-Netz.\n\n**Zu tun:** Prüfe, ob die Geräte antworten (Batterien, Signal). Die Seite „Batterien“ von Tauwetter zeigt, welche Geräte am meisten Befehle erhalten und wie gut ihr Signal ist."
+    },
+    "ordres_radio_appareil": {
+      "title": "Viele Befehle an ein Gerät gesendet",
+      "description": "Die Integration sendet viele Befehle an {appareil}: {nombre} in der letzten Stunde. Prüfe, ob es antwortet (Batterie, Signal).\n\n**Zu tun:** Sieh dir die Seite „Batterien“ von Tauwetter an (Batteriestand und Signal dieses Geräts). Die Warnung verschwindet von selbst, sobald wieder normal viele Befehle gesendet werden."
+    },
+    "chauffage_arrete": {
+      "title": "Die Integration läuft nicht mehr",
+      "description": "Die Integration läuft nicht mehr: Der Heizkessel wurde aus Sicherheitsgründen ausgeschaltet.\n\n**Zu tun:** Aktiviere die Integration wieder unter Einstellungen, Geräte & Dienste, oder steuere den Heizkessel selbst."
+    },
+    "verrou_securite": {
+      "title": "Die Heizung ist aus Sicherheitsgründen gesperrt",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Die Heizung ist aus Sicherheitsgründen gesperrt",
+            "description": "{schema}\nDie Heizung hat {nombre} Mal hintereinander geheizt, ohne dass die Temperatur gestiegen ist (zuletzt {quand}): Der Heizkessel ist ausgeschaltet.\nPrüfe den Heizkessel, die Ventile und die Thermometer.\nAlles in Ordnung? Tippe auf „Entsperren“: Die Gesamtheizung wird aus- und wieder eingeschaltet.",
+            "submit": "Entsperren"
+          }
+        },
+        "abort": {
+          "observation": "Im Beobachtungsmodus ist nichts gesperrt: Es gibt nichts zu entsperren.",
+          "moteur_arrete": "Die Heizung ist nicht gestartet: Versuche es in einer Minute noch einmal.",
+          "rearmement_echoue": "Das Entsperren hat nicht geklappt: Die Heizung hat nicht rechtzeitig geantwortet oder bleibt gesperrt. Prüfe den Heizkessel, die Ventile und die Thermometer und versuche es dann erneut.",
+          "general_eteint": "Die Gesamtheizung ist ausgeschaltet: Die Sperre wird aufgehoben, wenn du sie wieder einschaltest."
+        }
+      }
+    },
+    "pause_securite": {
+      "title": "Die Heizung macht vorsichtshalber Pause",
+      "description": "{schema}\nBeim letzten Heizen ist die Temperatur nicht gestiegen: Der Heizkessel bleibt noch {minutes} min ausgeschaltet.\nDie Heizung läuft von selbst wieder an. Nach drei Fehlversuchen hintereinander wird sie gesperrt und muss entsperrt werden.\nDu kannst schon den Heizkessel, die Ventile und die Thermometer prüfen."
+    },
+    "moteur_en_erreur": {
+      "title": "Ein Teil der Berechnung funktioniert nicht mehr",
+      "description": "Das wird nicht mehr berechnet: {partie} ({nombre} Fehler in weniger als einer Stunde).\nDer Rest läuft weiter, aber die betroffenen Entscheidungen werden nicht mehr aktualisiert. Das Gelernte geht nicht verloren.\nUm Hilfe zu bekommen, lade die Diagnose auf der Seite der Integration herunter."
+    },
+    "moteur_muet": {
+      "title": "Die Berechnung läuft nicht mehr",
+      "description": "Seit {minutes} min wurde nichts berechnet, obwohl das alle 5 Minuten geschehen soll.\nSchon gesendete Befehle bleiben bestehen, aber nichts passt sie mehr an.\nLade die Integration auf ihrer Seite neu. Hilft das nicht, lade die Diagnose herunter, um Hilfe zu bekommen."
+    },
+    "minuterie_refusee": {
+      "title": "Das Relais lehnt die Sicherheitsabschaltung ab",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Das Relais lehnt die Sicherheitsabschaltung ab",
+            "description": "{schema}\nDas Relais hat die automatische Sicherheitsabschaltung mehrmals abgelehnt: Seine Firmware ist wahrscheinlich zu alt.\nDie Heizung läuft, aber ohne diese Abschaltung, falls Home Assistant ausfällt.\nTippe auf „Deaktivieren“, um sie zu entfernen, oder aktualisiere das Relais und aktiviere sie dann wieder.",
+            "submit": "Deaktivieren"
+          }
+        }
+      }
+    },
+    "apprentissage_en_pause": {
+      "title": "Das Lernen ist schon zu lange pausiert",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Das Lernen ist schon zu lange pausiert",
+            "description": "{schema}\nDer Schalter „Messungen gestört“ wurde {depuis} eingeschaltet: Seitdem lernt Tauwetter nichts mehr.\nJetzt und in den nächsten 2 Stunden wird nicht geheizt: Das ist ein guter Zeitpunkt, um das Lernen fortzusetzen.\nTippe auf „Fortsetzen“.",
+            "submit": "Fortsetzen"
+          }
+        },
+        "abort": {
+          "moteur_arrete": "Die Heizung ist nicht gestartet: Versuche es in einer Minute noch einmal.",
+          "chauffe_proche": "Ein Raum wird gerade geheizt oder wird in den nächsten 2 Stunden geheizt. Setze das Lernen später fort, wenn nichts mehr heizt."
+        }
+      }
+    },
+    "apprentissage_en_pause_chauffe": {
+      "title": "Das Lernen ist schon zu lange pausiert",
+      "description": "{schema}\nDer Schalter „Messungen gestört“ wurde {depuis} eingeschaltet: Seitdem lernt Tauwetter nichts mehr.\nEin Raum wird geheizt oder bald geheizt ({quand}): Jetzt fortzusetzen würde das Lernen verfälschen.\nSchalte den Schalter später aus, wenn nichts mehr heizt."
+    },
+    "commande_concurrente": {
+      "title": "Eine Automatisierung verwendet auch den Heizkessel oder die Thermostate",
+      "description": "{schema}\nDiese Automatisierungen oder Skripte verwenden den Heizkessel oder ein Thermostat:\n{liste}\nSteuern sie das Gerät, stören sie die Integration: Deaktiviere sie oder entferne diese Befehle. Nichts wird automatisch geändert."
+    },
+    "fuseau_different": {
+      "title": "Die Zeitzone des Systems stimmt nicht mit der von Home Assistant überein",
+      "description": "Die Systemzeit ({systeme}) stimmt nicht mit der deiner Region in Home Assistant ({ha}) überein.\nDie Integration richtet sich nach der Systemzeit: Die Heizzeiten wären verschoben.\nStelle die Zeitzone des Systems ein und starte dann Home Assistant neu."
+    },
+    "tete_echouee": {
+      "title": "Ein Thermostat hat den Test nicht bestanden",
+      "description": "{schema}\nDas Thermostat „{tete}“ hat den Test nicht bestanden: {raison}\nDer Echtbetrieb bleibt gesperrt, bis du das bestätigt hast.\n**Zu tun:** Wiederhole den Test oder wähle „Konfigurieren“ und dann „Inbetriebnahme“, um trotzdem fortzufahren."
+    },
+    "detection": {
+      "title": "Im Raum „{piece}“ hat sich ein Gerät geändert",
+      "fix_flow": {
+        "step": {
+          "confirmer": {
+            "title": "Im Raum „{piece}“ hat sich ein Gerät geändert",
+            "description": "Die Integration hat diese Änderung bemerkt:\n{changements}\n\nTippe auf „Aktualisieren“, um sie für den Raum zu übernehmen. Ohne deine Bestätigung ändert sich nichts.",
+            "submit": "Aktualisieren"
+          }
+        },
+        "abort": {
+          "piece_absente": "Dieser Raum existiert nicht mehr.",
+          "mise_a_jour_invalide": "Diese Änderung würde die Konfiguration ungültig machen, oder ein Thermostat würde seinen externen Fühler verlieren: Öffne den Raum in der Integration, um ihn neu zu konfigurieren."
+        }
+      }
+    },
+    "volets_autre_pilote": {
+      "title": "Ein anderes System steuert bereits deine Rollläden",
+      "description": "{schema}\nEin anderes System steuert bereits die Rollläden. Die Integration beobachtet nur: Sie notiert, was sie getan hätte, ohne etwas zu steuern. Der Echtbetrieb der Rollläden bleibt ausgeschaltet."
+    },
+    "volets_commande_concurrente": {
+      "title": "Eine Automatisierung steuert denselben Rollladen wie die Integration",
+      "description": "{schema}\nDiese Automatisierungen oder Skripte verwenden einen Rollladen, den die Integration steuert:\n{liste}\nSteuern sie ihn, können sie die Integration stören. Nichts wird automatisch geändert: Du kannst sie anpassen, zum Beispiel so, dass sie nichts tun, solange „Rollladen in Bewegung“ eingeschaltet ist."
+    },
+    "tete_echouee_electrique": {
+      "title": "Ein Heizkörper hat den Test nicht bestanden",
+      "description": "{schema}\nDer Heizkörper „{tete}“ hat den Test nicht bestanden: {raison}\nDer Echtbetrieb bleibt gesperrt, bis du das bestätigt hast.\n**Zu tun:** Wiederhole den Test oder wähle „Konfigurieren“ und dann „Inbetriebnahme“, um trotzdem fortzufahren."
+    },
+    "commande_concurrente_electrique": {
+      "title": "Eine Automatisierung verwendet auch das Relais eines Heizkörpers",
+      "description": "Diese Automatisierungen oder Skripte verwenden das Relais eines Heizkörpers:\n{liste}\nSteuern sie es, stören sie die Integration: Deaktiviere sie oder entferne diese Befehle. Nichts wird automatisch geändert."
+    },
+    "chauffage_arrete_electrique": {
+      "title": "Die Integration läuft nicht mehr",
+      "description": "Die Integration läuft nicht mehr: Die Heizkörper wurden aus Sicherheitsgründen ausgeschaltet.\n\n**Zu tun:** Aktiviere die Integration wieder unter Einstellungen, Geräte & Dienste, oder steuere die Heizkörper selbst."
+    },
+    "tete_echouee_pac": {
+      "title": "Ein Innengerät hat den Test nicht bestanden",
+      "description": "{schema}\nDas Innengerät „{tete}“ hat den Test nicht bestanden: {raison}\nDer Echtbetrieb bleibt gesperrt, bis du das bestätigt hast.\n**Zu tun:** Wiederhole den Test oder wähle „Konfigurieren“ und dann „Inbetriebnahme“, um trotzdem fortzufahren."
+    },
+    "commande_concurrente_pac": {
+      "title": "Eine Automatisierung verwendet auch ein Innengerät der Wärmepumpe",
+      "description": "Diese Automatisierungen oder Skripte verwenden ein Innengerät:\n{liste}\nSteuern sie es, stören sie Tauwetter: Deaktiviere sie oder entferne diese Befehle. Nichts wird automatisch geändert."
+    },
+    "chauffage_arrete_pac": {
+      "title": "Tauwetter steuert deine Innengeräte nicht mehr",
+      "description": "Die Integration läuft nicht mehr. Deine Innengeräte behalten ihre letzte Einstellung: Sie heizen oder kühlen weiter.\n\n**Zu tun:** Aktiviere die Integration wieder unter Einstellungen, Geräte & Dienste, oder stelle die Innengeräte selbst ein."
+    },
+    "pac_ne_suit_pas": {
+      "title": "Ein Innengerät befolgt die Befehle nicht",
+      "description": "Der Befehl wurde zweimal ohne Wirkung gesendet: {unites}.\nTauwetter versucht es jede Stunde erneut.\n\n**Zu tun:** Probiere die Fernbedienung aus. Reagiert das Innengerät darauf, prüfe seine Verbindung zu Home Assistant und zum Internet. Prüfe auch, dass in der App des Herstellers kein Zeitprogramm aktiv ist."
+    },
+    "pac_injoignable": {
+      "title": "Ein Innengerät ist seit über einer Stunde nicht erreichbar",
+      "description": "Home Assistant erreicht nicht mehr: {unites}.\nDie letzte Einstellung bleibt erhalten. Tauwetter steuert weiter, sobald die Verbindung zurück ist.\n\n**Zu tun:** Prüfe WLAN und Stromversorgung des Innengeräts. Sind alle Innengeräte verschwunden, liegt es wohl an der Verbindung zum Hersteller: Sieh dir seine Integration in Home Assistant an."
+    },
+    "pac_modes_opposes": {
+      "title": "Zwei Innengeräte sind auf gegensätzliche Modi eingestellt",
+      "description": "Ein Innengerät wurde von Hand auf Heizen gestellt, ein anderes auf Kühlen. Sie hängen am selben Außengerät: Eines der beiden wartet, seine Anzeige blinkt.\n\n**Zu tun:** Stelle beide auf denselben Modus oder schalte eines aus. Tauwetter wartet."
+    },
+    "pac_limite_ordres": {
+      "title": "Tageslimit für Befehle erreicht",
+      "description": "Heute sind schon {nombre} Befehle an deine Innengeräte gegangen. Tauwetter hebt die letzten für das Ausschalten und den Frostschutz auf. Ab Mitternacht läuft alles wieder normal.\n\n**Zu tun:** Heute nichts. Wiederholt es sich, prüfe, dass kein Zeitprogramm und keine Automatisierung dieselben Innengeräte einstellt."
+    },
+    "pac_arret_oublie": {
+      "title": "Wegen eines von Hand eingestellten Innengeräts bleibt ein Raum kalt",
+      "description": "Seit über 24 Stunden müsste der Raum geheizt werden, aber du hast selbst eingestellt: {unites}.\nTauwetter respektiert diese Wahl.\n\n**Zu tun:** Stelle das Innengerät wieder auf Heizen oder tippe auf der Seite Wärmepumpe auf **Steuerung an Tauwetter zurückgeben**. Wenn niemand etwas verstellt hat, such auf der Fernbedienung nach einem Timer: Dann leuchtet seine orange Anzeige."
+    },
+    "pac_vacances": {
+      "title": "Der Urlaubsmodus des Herstellers ist an",
+      "description": "Tauwetter sendet keine Befehle mehr an: {unites}.\n\n**Zu tun:** Schalte den Urlaubsmodus in der App des Herstellers aus. Wenn du weg bist, nutze **Abwesend** in deinem Programm."
+    },
+    "pac_froid_sans_effet": {
+      "title": "Die Klimaanlage läuft, aber der Raum wird nicht kühler",
+      "description": "Seit über anderthalb Stunden sinkt die Temperatur nicht mehr: {unites}.\n\n**Zu tun:** Schließe Fenster und Türen. Prüfe dann die Lüfterstufe und dass die Funktionen „Econo“ und „Intelligentes Auge“ ausgeschaltet sind."
+    },
+    "pac_programmation": {
+      "title": "Ein Zeitprogramm des Herstellers ist an",
+      "description": "Es steuert dieselben Innengeräte wie Tauwetter: {unites}. Tauwetter würde seine Änderungen für deine halten.\n\n**Zu tun:** Schalte es in der App des Herstellers aus. Dein Programm stellst du in Tauwetter ein."
+    },
+    "delestage_compteur_muet": {
+      "title": "Der Lastabwurf erhält keine Verbrauchswerte mehr",
+      "description": "Der Zähler liefert seit über 10 Minuten keine Leistungswerte mehr. Die Heizkörper folgen deinem Programm, ohne Lastabwurf.\n\n**Zu tun:** Prüfe den Zähler in Home Assistant. Der Lastabwurf läuft wieder, sobald neue Werte kommen."
+    }
+  },
+  "exceptions": {
+    "moteur_absent": {
+      "message": "Die Integration ist nicht konfiguriert oder noch nicht geladen."
+    },
+    "confirmation_requise": {
+      "message": "Dieser Vorgang löscht gelernte Messwerte: Aktiviere „Bestätigen“, um ihn zu starten."
+    },
+    "programme_calendrier_absent": {
+      "message": "Der Programmkalender existiert noch nicht. Tippe erneut auf Speichern."
+    },
+    "programme_calendrier_refuse": {
+      "message": "Dieser Kalender ist nicht der des Programms: Zum Schutz deiner Kalender wird nichts hineingeschrieben."
+    },
+    "programme_calendrier_indisponible": {
+      "message": "Der Programmkalender antwortet im Moment nicht. Versuche es in einer Minute erneut oder lade die Integration neu."
+    },
+    "programme_creation_impossible": {
+      "message": "Der Kalender konnte nicht erstellt werden. Prüfe, ob die Integration „Lokaler Kalender“ verfügbar ist, und versuche es dann erneut."
+    },
+    "programme_zone_inconnue": {
+      "message": "Die Zone {zone} existiert nicht. Wähle eine Zone aus der Liste."
+    },
+    "programme_grille_invalide": {
+      "message": "Das Programm ist fehlerhaft: {detail} Öffne die Seite Programm noch einmal und versuche es erneut."
+    },
+    "volets_autre_pilote": {
+      "message": "Ein anderes System steuert bereits deine Rollläden: Der Echtbetrieb bleibt ausgeschaltet."
+    },
+    "pilotage_reel_autre_moteur": {
+      "message": "Eine andere Heizungssteuerung ist in Betrieb: Stoppe sie vor dem Echtbetrieb."
+    },
+    "radiateur_observation": {
+      "message": "Im Beobachtungsmodus wird nichts gesteuert: Wechsle zur Simulation, um diesen Heizkörper zu steuern."
+    },
+    "radiateur_indisponible": {
+      "message": "Das Relais dieses Heizkörpers antwortet nicht: Der Befehl wird nicht gesendet."
+    },
+    "fonction_inconnue": {
+      "message": "Diese Funktion gibt es nicht: {cle}."
+    },
+    "fonction_indisponible": {
+      "message": "{fonction} gibt es für deine Heizungsart nicht."
+    },
+    "fonction_gaz_sans_capteur": {
+      "message": "Es wurde kein GrDF-Gazpar-Sensor gefunden. Installiere die Integration GrDF Gazpar über den Marketplace von Home Assistant (Einstellungen, Marketplace), füge dein GRDF-Konto hinzu und versuche es dann erneut."
+    },
+    "fonction_gaz_choix": {
+      "message": "Es kommen mehrere Sensoren für den Gasverbrauch infrage: Wähle deinen aus der Liste und versuche es dann erneut."
+    },
+    "fonction_gaz_prix": {
+      "message": "Gib den Preis pro kWh zwischen {mini} und {maxi} Euro an, ohne Grundgebühr."
+    },
+    "fonction_gaz_debut": {
+      "message": "Der Beginn des Gas-Tages muss zwischen 0 und 23 liegen."
+    },
+    "fonction_volets_sans_fenetre": {
+      "message": "Kein Fenster hat einen Rollladen. Öffne die Seite der Integration, wähle den betroffenen Raum, dann seine Fenster, und gib den Rollladen jedes Fensters an."
+    },
+    "fonction_humidite_sans_capteur": {
+      "message": "Kein Raum hat einen Feuchtigkeitssensor. Öffne die Seite der Integration, wähle den betroffenen Raum und gib seinen Sensor an."
+    },
+    "fonction_exterieur_choix": {
+      "message": "Wähle ein Außenthermometer aus der Liste. Es darf nicht das Thermometer eines Raums sein."
+    },
+    "fonction_notifications_choix": {
+      "message": "Wähle mindestens ein Ziel aus der Liste."
+    },
+    "fonction_configuration_invalide": {
+      "message": "{fonction} kann mit der aktuellen Konfiguration nicht aktiviert werden. Prüfe die Konfiguration der Integration."
+    },
+    "volets_aucun_choisi_interrupteur": {
+      "message": "Wähle zuerst die Rollläden, die gesteuert werden sollen: Konfigurieren, dann Rollläden."
+    },
+    "unite_observation": {
+      "message": "Im Beobachtungsmodus wird nichts gesteuert: Wechsle zur Simulation."
+    },
+    "clim_sans_unite": {
+      "message": "Keines deiner Innengeräte meldet Home Assistant, dass es kühlen kann. Prüfe, ob sie antworten, und versuche es dann erneut."
+    },
+    "fonction_presence_sans_appareil": {
+      "message": "Wähle zuerst einen Sensor oder ein Gerät: Konfigurieren, dann Anwesenheit."
+    },
+    "fonction_delestage_a_regler": {
+      "message": "Wähle zuerst den Zähler und die Leistung, die nicht überschritten werden soll: Konfigurieren, dann Lastabwurf."
+    },
+    "heure_prevision": {
+      "message": "Die Vorhersage kommt zwischen 17:00 und 23:00. Wähle eine Uhrzeit dazwischen."
+    }
+  }
+}

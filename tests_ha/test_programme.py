@@ -305,7 +305,7 @@ async def test_message_d_erreur_en_clair(hass):
         with pytest.raises(ServiceValidationError) as err:
             await programme.async_creer_calendrier(hass)
     assert "programme_creation_impossible" not in str(err.value)
-    assert "Calendrier local" in str(err.value)
+    assert "Local Calendar" in str(err.value)          # Home Assistant écrit ses erreurs en anglais dans le journal
 
 
 async def test_entite_du_calendrier_attendue_apres_creation(hass):
