@@ -371,8 +371,9 @@ def valeur_consigne(src, cle):
 
 
 def valeur_etat_piece(src, cle):
+    """Code en minuscules : son nom affiché est dans `translations/`."""
     z = _zone_regulateur(src, cle)
-    return z.get("etat", "inconnu") if z else "inconnu"
+    return str(z.get("etat") or "inconnu").lower() if z else "inconnu"
 
 
 def texte_source_temperature(source, nom_sonde):
@@ -436,10 +437,11 @@ def valeur_chauffe(src, cle):
 # ============================================================
 
 def _d(plateforme, suffixe, cle_trad, valeur, unite=None, classe=None, categorie=None, icone=None, option=None,
-       mesure=False, options=None, attributs=False, disponible_observation=True, attributs_de=None):
+       mesure=False, options=None, attributs=False, disponible_observation=True, attributs_de=None, code_etat=False):
+    """`code_etat` : l'état est un code, dont Home Assistant affiche le nom (`translations/`, clé `state`)."""
     return {"plateforme": plateforme, "suffixe": suffixe, "cle_trad": cle_trad, "valeur": valeur, "unite": unite,
             "classe": classe, "categorie": categorie, "icone": icone, "option": option, "mesure": mesure,
-            "options": options, "attributs": attributs, "attributs_de": attributs_de}
+            "options": options, "attributs": attributs, "attributs_de": attributs_de, "code_etat": code_etat}
 
 
 def descriptions_principales():
@@ -451,8 +453,9 @@ def descriptions_principales():
         _d(S, "zones_en_chauffe", "zones_en_chauffe", valeur_zones_en_chauffe, mesure=True, icone="mdi:radiator"),
         _d(S, "temps_chauffe_jour", "temps_chauffe_jour", valeur_temps_chauffe_jour, unite="min", mesure=True,
            icone="mdi:timer-outline"),
-        _d(S, "source_planning", "source_planning", valeur_source_planning, icone="mdi:calendar-clock"),
-        _d(S, "source_exterieure", "source_exterieure", valeur_source_exterieure, icone="mdi:thermometer-lines"),
+        _d(S, "source_planning", "source_planning", valeur_source_planning, icone="mdi:calendar-clock", code_etat=True),
+        _d(S, "source_exterieure", "source_exterieure", valeur_source_exterieure, icone="mdi:thermometer-lines",
+           code_etat=True),
         _d(S, "defauts", "defauts", valeur_defauts, mesure=True, icone="mdi:alert-circle-outline"),
         _d(S, "verrou", "verrou", valeur_verrou, classe="enum", options=["libre", "verrouillee"],
            icone="mdi:lock-alert-outline"),
@@ -463,9 +466,10 @@ def descriptions_principales():
         _d(S, "modele", "modele", valeur_modele, categorie=DIAGNOSTIC, icone="mdi:brain"),
         _d(S, "modele_dalle", "modele_dalle", valeur_modele_dalle, unite="j", categorie=DIAGNOSTIC,
            icone="mdi:layers-outline"),
-        _d(S, "garde_fou", "garde_fou", valeur_garde_fou, categorie=DIAGNOSTIC, icone="mdi:shield-check-outline"),
+        _d(S, "garde_fou", "garde_fou", valeur_garde_fou, categorie=DIAGNOSTIC, icone="mdi:shield-check-outline",
+           code_etat=True),
         _d(S, "essais_etat", "essais_etat", valeur_essais, categorie=DIAGNOSTIC, icone="mdi:flask-outline",
-           option=OPTION_ESSAIS),
+           option=OPTION_ESSAIS, code_etat=True),
         _d(S, "commandes_retenues", "commandes_retenues", valeur_commandes_retenues, categorie=DIAGNOSTIC,
            icone="mdi:tray-full"),
         _d(S, "dernier_calcul", "dernier_calcul", valeur_dernier_calcul, classe="timestamp", categorie=DIAGNOSTIC,
@@ -523,7 +527,7 @@ def descriptions_piece(cle, nom_sonde):
     p = cle + "_"
     return [
         _d(S, p + "consigne", "consigne", lie(valeur_consigne), unite="°C", classe="temperature", mesure=True),
-        _d(S, p + "etat", "etat_piece", lie(valeur_etat_piece), icone="mdi:radiator"),
+        _d(S, p + "etat", "etat_piece", lie(valeur_etat_piece), icone="mdi:radiator", code_etat=True),
         _d(S, p + "source_temperature", "source_temperature", source, icone="mdi:thermometer-check"),
         _d(S, p + "apport_solaire", "apport_solaire", lie(valeur_apport_solaire), unite="°C/h", mesure=True,
            icone="mdi:weather-sunny"),

@@ -29,6 +29,7 @@ CLE_ENREGISTRE_LE = "enregistre_le"
 CLE_VERSION_INTEGRATION = "version_integration"
 # Copie de la mémoire avant une mise à jour de l'intégration ; `inconnue` : mémoire écrite avant que
 # la version soit enregistrée.
+CLE_TEMOIN_PILOTAGE = DOMAIN + ".temoin_pilotage"
 PREFIXE_MEMOIRE_AVANT_MAJ = DOMAIN + ".memoire_avant_maj_"
 VERSION_ANCIENNE_INCONNUE = "inconnue"
 
@@ -232,6 +233,31 @@ class Memoire:
         await self._store.async_save(donnees)
         self._derniere = None
         return cle
+
+
+class TemoinPilotage:
+    """« Pilotage réel » allumé ou quitté, dans un petit fichier à part, écrit à chaque changement. Il dit à qui est la chaudière
+    quand la mémoire est perdue ou illisible. Contenu : `{"pilotage": bool, "quitte_le": horodatage ou None}`."""
+
+    def __init__(self, hass: HomeAssistant):
+        self._store = Store(hass, VERSION_MEMOIRE, CLE_TEMOIN_PILOTAGE)
+
+    async def async_lire(self):
+        """Contenu, ou None (jamais écrit, ou illisible)."""
+        try:
+            contenu = await self._store.async_load()
+        except Exception as erreur:
+            _LOGGER.warning("témoin du pilotage illisible : %s", erreur)
+            return None
+        return contenu if isinstance(contenu, dict) and isinstance(contenu.get("pilotage"), bool) else None
+
+    async def async_noter(self, pilotage):
+        await self._store.async_save({"pilotage": bool(pilotage), "quitte_le": None if pilotage else dt_util.utcnow().isoformat()})
+
+    async def async_remettre_a_zero(self):
+        """Entrée supprimée : une nouvelle installation ne doit pas croire que Redoux pilotait."""
+        if await self.async_lire() is not None:
+            await self._store.async_save({"pilotage": False, "quitte_le": None})
 
 
 def _copier_fichier(source, destination, base):

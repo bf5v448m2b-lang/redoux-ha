@@ -28,7 +28,7 @@ class CapteurChauffage(EntiteCalculee, SensorEntity):
         if description["options"]:
             self._attr_options = list(description["options"])
         if description["unite"] and classe != "temperature":
-            self._attr_native_unit_of_measurement = description["unite"]
+            self._attr_native_unit_of_measurement = self.traduire(description["unite"])
         elif classe == "temperature":
             self._attr_native_unit_of_measurement = "°C"
         if description["mesure"]:
@@ -37,7 +37,8 @@ class CapteurChauffage(EntiteCalculee, SensorEntity):
     @property
     def native_value(self):
         valeur = self._lire()
-        return self.traduire(valeur) if isinstance(valeur, str) and not self.description["options"] else valeur
+        code = self.description["options"] or self.description["code_etat"]
+        return valeur if code or not isinstance(valeur, str) else self.traduire(valeur)
 
     def _attributs(self):
         # Le capteur d'état du régulateur porte les attributs complets (lus par le suivi) ; d'autres capteurs (mise en

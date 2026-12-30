@@ -1803,10 +1803,20 @@
         "name": "Temps de chauffe du jour"
       },
       "source_planning": {
-        "name": "Horaires suivis"
+        "name": "Horaires suivis",
+        "state": {
+          "calendrier": "Calendrier",
+          "dernier_planning_connu": "Dernier programme connu",
+          "aucun": "Aucun"
+        }
       },
       "source_exterieure": {
-        "name": "Source de la température extérieure"
+        "name": "Source de la température extérieure",
+        "state": {
+          "sonde_exterieure": "Thermomètre extérieur",
+          "meteo_france": "Prévisions météo",
+          "indisponible": "Indisponible"
+        }
       },
       "defauts": {
         "name": "Chauffes sans effet"
@@ -1832,10 +1842,18 @@
         "name": "Jours d'apprentissage du modèle précis"
       },
       "garde_fou": {
-        "name": "Garde-fou"
+        "name": "Garde-fou",
+        "state": {
+          "ok": "OK"
+        }
       },
       "essais_etat": {
-        "name": "Essais de chauffe"
+        "name": "Essais de chauffe",
+        "state": {
+          "suspendus": "Suspendus",
+          "programmes": "Programmés",
+          "aucun": "Aucun essai prévu"
+        }
       },
       "commandes_retenues": {
         "name": "Ordres non envoyés"
@@ -1889,7 +1907,20 @@
         "name": "Consigne"
       },
       "etat_piece": {
-        "name": "État"
+        "name": "État",
+        "state": {
+          "sonde_indisponible": "Pas de mesure",
+          "fenetre_ouverte": "Fenêtre ouverte",
+          "attente_solaire": "Attend le soleil",
+          "chauffe": "Chauffe",
+          "prechauffe": "Préchauffe",
+          "tolerance_piece_ouverte": "Attend la pièce voisine",
+          "prechauffe_atteinte": "Prête en avance",
+          "fin_anticipee": "Fin de période proche",
+          "cible_atteinte": "Température atteinte",
+          "hors_gel": "Hors-gel",
+          "inconnu": "Inconnu"
+        }
       },
       "source_temperature": {
         "name": "Source de la température"

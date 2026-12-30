@@ -158,3 +158,6 @@ radiateur {0}
 {0} °C ({1})
 « {0} » est obligatoire (prix du kWh, nombre positif).
 « {0} » doit être l'une des zones de « {1} » (reçu : {2}).
+j
+« Confort » · « Éco » · « Absent » · « Hors-gel »
+**{0}** : « {1} - Confort » · « {2} - Éco » · « {3} - Absent » · « {4} - Hors-gel »

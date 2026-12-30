@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 0.5.3 (bêta)
+
+- **Simulation** : quand le pilotage réel est éteint, désactiver ou supprimer Redoux, ou un démarrage en échec, ne coupe plus la chaudière ni les radiateurs électriques. Ils appartiennent à votre autre chauffage. En pilotage réel, ou juste après l'avoir quitté, ils sont toujours coupés par sécurité.
+- **Délestage des radiateurs électriques** : en simulation, il ne coupe plus un radiateur allumé par un autre chauffage.
+- **Configuration invalide** : en simulation, le relais de la chaudière n'est plus coupé.
+- **Passage en observation, ou relais remplacé** : si la chaudière ou un radiateur était allumé en pilotage réel, il est maintenant éteint. Avant, il restait allumé sans que rien ne le commande.
+- **Mémoire perdue** : si le fichier de ce que Redoux a appris est perdu ou illisible alors qu'il pilotait, la chaudière est éteinte au lieu de rester allumée.
+- **Langues** : les derniers mots restés en français sont traduits, comme « Garde-fou » et « Hors-gel ». L'état d'une pièce a maintenant un nom clair, comme « Température atteinte », au lieu d'un code. Si une de vos automatisations lit cet état, sa valeur est maintenant en minuscules (`cible_atteinte`).
+- La régulation ne change pas.
+
 ## 0.5.2 (bêta)
 
 - **Installation, retour en arrière** : « Revenir » ne perd plus ce que vous avez saisi. Thermomètres, têtes, fenêtres et volets sont toujours là quand vous revenez sur un écran, et un champ vidé reste vide. Avec des zones personnalisées, la bonne zone s'affiche. Le retour marche aussi dans toutes les langues quand un champ obligatoire est vide.

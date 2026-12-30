@@ -56,9 +56,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoteurConfigEntry) -> bo
     moteur = MoteurHA(hass, entry)
     await programme.async_charger(hass)           # grilles du programme (stockage indépendant de la mémoire apprise)
     try:
-        return await _installer(hass, entry, moteur)
+        resultat = await _installer(hass, entry, moteur)
+        hass.data.get(moteur_ha.CLE_RELAIS_RENDUS, set()).discard(entry.entry_id)
+        return resultat
     except Exception:
-        # P11 : une entrée active qui ne démarre pas ne laisse pas la chaudière allumée sans pilote.
+        # P11 : une entrée qui pilotait et ne démarre plus ne laisse pas la chaudière allumée sans pilote.
         try:
             await moteur.async_decharger()
         except Exception:
@@ -134,15 +136,19 @@ async def async_unload_entry(hass: HomeAssistant, entry: MoteurConfigEntry) -> b
         # (il ne se ferme pas sous les yeux de l'utilisateur), le chargement suivant le met à jour sur place.
         await tableau.async_retirer(hass, entry)
         await moteur_ha.async_couper_relais(hass, entry)
+    else:
+        await moteur_ha.async_couper_relais_abandonnes(hass, entry)
     return True
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Suppression de l'entrée : la mémoire apprise est archivée (jamais effacée)."""
-    from .memoire import Memoire
+    from .memoire import Memoire, TemoinPilotage
     reparations.effacer_tout(hass)
     await tableau.async_retirer(hass, entry)           # suppression : le tableau de bord disparaît avec l'entrée
-    await moteur_ha.async_couper_relais(hass, entry)   # après l'effacement des réparations : la sienne reste affichée
+    if entry.disabled_by is None:                      # déjà désactivée : relais coupé à ce moment-là, un autre chauffage peut s'en servir
+        await moteur_ha.async_couper_relais(hass, entry)   # après l'effacement des réparations : la sienne reste affichée
+    await TemoinPilotage(hass).async_remettre_a_zero()
     cle = await Memoire(hass).async_archiver()
     if cle is not None:
         _LOGGER.info("mémoire archivée dans %s", cle)

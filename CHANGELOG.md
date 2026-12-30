@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.3 (beta)
+
+- **Simulation**: while live control is off, turning off or deleting Warm Spell, or a failed start, no longer turns off the boiler or the electric radiators. They belong to your other heating system. In live control, or just after leaving it, they are still turned off for safety.
+- **Load shedding, electric radiators**: in simulation, it no longer turns off a radiator that another heating system turned on.
+- **Invalid configuration**: in simulation, the boiler relay is no longer turned off.
+- **Switching to observation, or replacing a relay**: if the boiler or a radiator was on in live control, it is now turned off. Before, it stayed on with nothing controlling it.
+- **Lost memory**: if the file holding what Warm Spell has learned is lost or unreadable while it was in live control, the boiler is turned off instead of staying on.
+- **Languages**: the last words left in French are translated, such as “Garde-fou” and “Hors-gel”. The status of a room now has a clear name, such as “Temperature reached”, instead of a code. If one of your automations reads this status, its value is now in lowercase (`cible_atteinte`).
+- The way the heating is controlled does not change.
+
 ## 0.5.2 (beta)
 
 - **Setup, going back**: “Back to the previous screen” no longer loses what you entered. Your thermometers, TRVs, windows and shutters are still there when you return to a screen, and a field you emptied stays empty. With custom zones, the right zone is shown. Going back now also works in every language when a required field is empty.

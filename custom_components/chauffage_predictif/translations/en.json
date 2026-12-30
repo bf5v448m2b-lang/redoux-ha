@@ -1792,10 +1792,20 @@
         "name": "Heating time today"
       },
       "source_planning": {
-        "name": "Schedule in use"
+        "name": "Schedule in use",
+        "state": {
+          "calendrier": "Calendar",
+          "dernier_planning_connu": "Last known schedule",
+          "aucun": "None"
+        }
       },
       "source_exterieure": {
-        "name": "Outdoor temperature source"
+        "name": "Outdoor temperature source",
+        "state": {
+          "sonde_exterieure": "Outdoor thermometer",
+          "meteo_france": "Weather forecast",
+          "indisponible": "Unavailable"
+        }
       },
       "defauts": {
         "name": "Heating runs with no effect"
@@ -1821,10 +1831,18 @@
         "name": "Learning days for the detailed model"
       },
       "garde_fou": {
-        "name": "Safeguard"
+        "name": "Safeguard",
+        "state": {
+          "ok": "OK"
+        }
       },
       "essais_etat": {
-        "name": "Heating trials"
+        "name": "Heating trials",
+        "state": {
+          "suspendus": "Paused",
+          "programmes": "Scheduled",
+          "aucun": "No trials planned"
+        }
       },
       "commandes_retenues": {
         "name": "Commands not sent"
@@ -1878,7 +1896,20 @@
         "name": "Target temperature"
       },
       "etat_piece": {
-        "name": "Status"
+        "name": "Status",
+        "state": {
+          "sonde_indisponible": "No measurement",
+          "fenetre_ouverte": "Window open",
+          "attente_solaire": "Waiting for the sun",
+          "chauffe": "Heating",
+          "prechauffe": "Preheating",
+          "tolerance_piece_ouverte": "Waiting for the room next to it",
+          "prechauffe_atteinte": "Ready early",
+          "fin_anticipee": "Period ending soon",
+          "cible_atteinte": "Temperature reached",
+          "hors_gel": "Frost protection",
+          "inconnu": "Unknown"
+        }
       },
       "source_temperature": {
         "name": "Temperature source"

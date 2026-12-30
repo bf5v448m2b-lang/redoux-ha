@@ -26,7 +26,7 @@ _spec.loader.exec_module(pur)
 
 SPECIF = re.compile(r"%(?:\(\w+\))?[-+0#]*\d*(?:\.\d+)?[sdfgi]")
 FRANCAIS = re.compile(r"[à-ÿÀ-Ý]|[a-zA-Z']{2,}[ ,:;]+[a-zA-Z«'({]")
-TITRE = re.compile(r"[A-Z][a-zà-ÿ]{2,}")        # un seul mot avec une majuscule : le titre d'une page ou d'une carte
+TITRE = re.compile(r"[A-Z][a-zà-ÿ]{2,}(?:-[a-zà-ÿ]+)*")        # un seul mot avec une majuscule : le titre d'une page ou d'une carte
 JOURNAUX = {"debug", "info", "warning", "error", "exception", "critical"}
 NOMS = json.loads((RACINE / "outils" / "langues_noms.json").read_text(encoding="utf-8"))
 

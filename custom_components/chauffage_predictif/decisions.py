@@ -97,6 +97,11 @@ def rediriger(domaine, service, donnees):
     return DOMAINES_PROPRES[domaine], service, nouvelles
 
 
+NOM_PILOTAGE_REEL = "input_boolean.chauffage_pilotage_reel"
+NOM_MEMOIRE_REGULATEUR = correspondance.PREFIXE_INTERNE + "regulateur_memoire"
+SORTIE_PILOTAGE_MAX_S = 15 * 60          # comme RELAIS_SORTIE_MAX_MIN du moteur
+
+
 def decider(mode, domaine, service, donnees):
     """Décision pour un appel de service du moteur : (PASSER | RETENIR, domaine, service, donnees).
 
@@ -249,6 +254,33 @@ def reglages_initiaux(options):
             continue
         sortie[CONSIGNES_INITIALES[cle]] = str(float(valeur))
     return sortie
+
+
+def pilotait(contenu, maintenant):
+    """Vrai si la mémoire du moteur (`exporter`, ou son stockage) dit que Redoux commandait le chauffage : « Pilotage réel »
+    allumé, ou tout juste quitté (sortie pas encore vue par le moteur, ou arrêt du relais encore attendu). Faux en
+    simulation : les relais appartiennent à un autre chauffage. Mémoire absente ou illisible : faux, comme au démarrage."""
+    contenu = contenu if isinstance(contenu, dict) else {}
+    reglage = (contenu.get("reglages") or {}).get(NOM_PILOTAGE_REEL) or {}
+    if str(reglage.get("v")) == "on":
+        return True
+    memoire = ((contenu.get("cles") or {}).get(NOM_MEMOIRE_REGULATEUR) or {}).get("a") or {}
+    if memoire.get("reel_prec"):
+        return True
+    return _sortie_recente(memoire.get("relais_sortie"), maintenant)
+
+
+def pilotait_temoin(temoin, maintenant):
+    """Même question, d'après le témoin du pilotage (`memoire.TemoinPilotage`)."""
+    return bool(temoin.get("pilotage")) or _sortie_recente(temoin.get("quitte_le"), maintenant)
+
+
+def _sortie_recente(horodatage, maintenant):
+    try:
+        sortie = dt.datetime.fromisoformat(horodatage)
+        return (maintenant - sortie).total_seconds() <= SORTIE_PILOTAGE_MAX_S
+    except (TypeError, ValueError):
+        return False
 
 
 def jour_local(horodatage_iso):

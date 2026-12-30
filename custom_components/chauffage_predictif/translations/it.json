@@ -1792,10 +1792,20 @@
         "name": "Tempo di riscaldamento del giorno"
       },
       "source_planning": {
-        "name": "Orari seguiti"
+        "name": "Orari seguiti",
+        "state": {
+          "calendrier": "Calendario",
+          "dernier_planning_connu": "Ultimo programma noto",
+          "aucun": "Nessuno"
+        }
       },
       "source_exterieure": {
-        "name": "Fonte della temperatura esterna"
+        "name": "Fonte della temperatura esterna",
+        "state": {
+          "sonde_exterieure": "Termometro esterno",
+          "meteo_france": "Previsioni meteo",
+          "indisponible": "Non disponibile"
+        }
       },
       "defauts": {
         "name": "Accensioni senza effetto"
@@ -1821,10 +1831,18 @@
         "name": "Giorni di apprendimento del modello preciso"
       },
       "garde_fou": {
-        "name": "Protezione"
+        "name": "Protezione",
+        "state": {
+          "ok": "OK"
+        }
       },
       "essais_etat": {
-        "name": "Prove di riscaldamento"
+        "name": "Prove di riscaldamento",
+        "state": {
+          "suspendus": "Sospese",
+          "programmes": "Programmate",
+          "aucun": "Nessuna prova prevista"
+        }
       },
       "commandes_retenues": {
         "name": "Comandi non inviati"
@@ -1878,7 +1896,20 @@
         "name": "Temperatura impostata"
       },
       "etat_piece": {
-        "name": "Stato"
+        "name": "Stato",
+        "state": {
+          "sonde_indisponible": "Nessuna misura",
+          "fenetre_ouverte": "Finestra aperta",
+          "attente_solaire": "Aspetta il sole",
+          "chauffe": "Riscalda",
+          "prechauffe": "Preriscalda",
+          "tolerance_piece_ouverte": "Aspetta la stanza vicina",
+          "prechauffe_atteinte": "Pronta in anticipo",
+          "fin_anticipee": "Fine periodo vicina",
+          "cible_atteinte": "Temperatura raggiunta",
+          "hors_gel": "Antigelo",
+          "inconnu": "Sconosciuto"
+        }
       },
       "source_temperature": {
         "name": "Fonte della temperatura"

@@ -1792,10 +1792,20 @@
         "name": "Czas ogrzewania dzisiaj"
       },
       "source_planning": {
-        "name": "Źródło harmonogramu"
+        "name": "Źródło harmonogramu",
+        "state": {
+          "calendrier": "Kalendarz",
+          "dernier_planning_connu": "Ostatni znany harmonogram",
+          "aucun": "Brak"
+        }
       },
       "source_exterieure": {
-        "name": "Źródło temperatury zewnętrznej"
+        "name": "Źródło temperatury zewnętrznej",
+        "state": {
+          "sonde_exterieure": "Termometr zewnętrzny",
+          "meteo_france": "Prognoza pogody",
+          "indisponible": "Niedostępne"
+        }
       },
       "defauts": {
         "name": "Cykle grzania bez efektu"
@@ -1821,10 +1831,18 @@
         "name": "Dni nauki dokładnego modelu"
       },
       "garde_fou": {
-        "name": "Zabezpieczenie"
+        "name": "Zabezpieczenie",
+        "state": {
+          "ok": "OK"
+        }
       },
       "essais_etat": {
-        "name": "Próby ogrzewania"
+        "name": "Próby ogrzewania",
+        "state": {
+          "suspendus": "Wstrzymane",
+          "programmes": "Zaplanowane",
+          "aucun": "Brak zaplanowanych prób"
+        }
       },
       "commandes_retenues": {
         "name": "Niewysłane polecenia"
@@ -1878,7 +1896,20 @@
         "name": "Temperatura zadana"
       },
       "etat_piece": {
-        "name": "Stan"
+        "name": "Stan",
+        "state": {
+          "sonde_indisponible": "Brak pomiaru",
+          "fenetre_ouverte": "Okno otwarte",
+          "attente_solaire": "Czeka na słońce",
+          "chauffe": "Grzeje",
+          "prechauffe": "Nagrzewa z wyprzedzeniem",
+          "tolerance_piece_ouverte": "Czeka na sąsiedni pokój",
+          "prechauffe_atteinte": "Gotowe przed czasem",
+          "fin_anticipee": "Koniec okresu blisko",
+          "cible_atteinte": "Temperatura osiągnięta",
+          "hors_gel": "Ochrona przed mrozem",
+          "inconnu": "Nieznany"
+        }
       },
       "source_temperature": {
         "name": "Źródło temperatury"

@@ -101,7 +101,7 @@ check(descriptions.valeur_source_planning(src) == "calendrier", "source du plann
 check(descriptions.valeur_source_exterieure(src) == "sonde_exterieure", "source extérieure")
 check(descriptions.valeur_zones_en_chauffe(src) >= 1, "zones en chauffe")
 check(descriptions.valeur_consigne(src, cle) == 20.0, "consigne de la pièce")
-check(descriptions.valeur_etat_piece(src, cle) == "CHAUFFE", "état de la pièce")
+check(descriptions.valeur_etat_piece(src, cle) == "chauffe", "état de la pièce")
 check(descriptions.valeur_source_temperature(src, cle, "Thermomètre séjour") == "Thermomètre séjour", "source : sonde")
 check(descriptions.valeur_apport_solaire(src, cle) == 0.0, "apport solaire")
 check(descriptions.valeur_vitesse_montee(src, cle) == 0.4, "vitesse de montée")

@@ -1792,10 +1792,20 @@
         "name": "Tiempo de calefacción de hoy"
       },
       "source_planning": {
-        "name": "Horario en uso"
+        "name": "Horario en uso",
+        "state": {
+          "calendrier": "Calendario",
+          "dernier_planning_connu": "Último horario conocido",
+          "aucun": "Ninguno"
+        }
       },
       "source_exterieure": {
-        "name": "Fuente de la temperatura exterior"
+        "name": "Fuente de la temperatura exterior",
+        "state": {
+          "sonde_exterieure": "Termómetro exterior",
+          "meteo_france": "Previsión meteorológica",
+          "indisponible": "No disponible"
+        }
       },
       "defauts": {
         "name": "Calentamientos sin efecto"
@@ -1821,10 +1831,18 @@
         "name": "Días de aprendizaje del modelo preciso"
       },
       "garde_fou": {
-        "name": "Salvaguarda"
+        "name": "Salvaguarda",
+        "state": {
+          "ok": "OK"
+        }
       },
       "essais_etat": {
-        "name": "Pruebas de calentamiento"
+        "name": "Pruebas de calentamiento",
+        "state": {
+          "suspendus": "Suspendidas",
+          "programmes": "Programadas",
+          "aucun": "Ninguna prueba prevista"
+        }
       },
       "commandes_retenues": {
         "name": "Órdenes no enviadas"
@@ -1878,7 +1896,20 @@
         "name": "Temperatura objetivo"
       },
       "etat_piece": {
-        "name": "Estado"
+        "name": "Estado",
+        "state": {
+          "sonde_indisponible": "Sin medición",
+          "fenetre_ouverte": "Ventana abierta",
+          "attente_solaire": "Espera el sol",
+          "chauffe": "Calienta",
+          "prechauffe": "Precalienta",
+          "tolerance_piece_ouverte": "Espera a la habitación contigua",
+          "prechauffe_atteinte": "Lista antes de tiempo",
+          "fin_anticipee": "Fin del período próximo",
+          "cible_atteinte": "Temperatura alcanzada",
+          "hors_gel": "Antihielo",
+          "inconnu": "Desconocido"
+        }
       },
       "source_temperature": {
         "name": "Fuente de la temperatura"

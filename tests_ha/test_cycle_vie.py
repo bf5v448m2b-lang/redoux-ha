@@ -25,8 +25,13 @@ def ids_reparations(hass):
     return sorted(i for (d, i) in ir.async_get(hass).issues if d == DOMAIN)
 
 
-def stocker_memoire(hass_storage, version=None):
+PILOTAGE = "input_boolean.chauffage_pilotage_reel"
+
+
+def stocker_memoire(hass_storage, version=None, pilotage=None):
     donnees = {"version_moteur": 1, "cles": {}, "reglages": {}, "enregistre_le": "2000-01-01T10:00:00+00:00"}
+    if pilotage is not None:
+        donnees["reglages"][PILOTAGE] = {"v": pilotage, "a": {}, "maj": "2000-01-01T10:00:00+00:00"}
     if version is not None:
         donnees["version_integration"] = version
     hass_storage[CLE_MEMOIRE] = {"version": 1, "minor_version": 1, "key": CLE_MEMOIRE, "data": donnees}
@@ -41,7 +46,7 @@ async def test_code_identique_aucune_reparation(hass, services_simules):
     entree, moteur = await installer(hass)
     assert moteur.classement_code == version_code.IDENTIQUE
     infos = moteur.infos_code()
-    assert infos["redemarrage_necessaire"] is False and infos["version_integration"] == "0.5.2"
+    assert infos["redemarrage_necessaire"] is False and infos["version_integration"] == "0.5.3"
     assert len(infos["empreinte_moteur"]) == 16
     assert "redemarrage_necessaire" not in ids_reparations(hass)
     assert moteur.etat_complet()["code"] == infos
@@ -109,7 +114,7 @@ async def test_memoire_ancienne_version_copiee(hass, hass_storage, services_simu
     assert moteur.memoire.copie_avant_maj == CLE_AVANT_MAJ + "0.1.0"
     # L'enregistrement courant porte maintenant la nouvelle version ; la copie reste intacte.
     await moteur.memoire.async_sauver()
-    assert hass_storage[CLE_MEMOIRE]["data"]["version_integration"] == "0.5.2"
+    assert hass_storage[CLE_MEMOIRE]["data"]["version_integration"] == "0.5.3"
     assert hass_storage[CLE_AVANT_MAJ + "0.1.0"]["data"] == ancienne
     # Même version au rechargement suivant : aucune nouvelle copie.
     assert await hass.config_entries.async_reload(entree.entry_id)
@@ -120,7 +125,7 @@ async def test_memoire_ancienne_version_copiee(hass, hass_storage, services_simu
 
 
 async def test_memoire_meme_version_pas_de_copie(hass, hass_storage, services_simules):
-    stocker_memoire(hass_storage, "0.5.2")
+    stocker_memoire(hass_storage, "0.5.3")
     await installer(hass)
     assert [k for k in hass_storage if k.startswith(CLE_AVANT_MAJ)] == []
 
@@ -169,6 +174,8 @@ def appels_relais(services_simules):
 
 async def test_desactivation_coupe_le_relais(hass, services_simules):
     entree, moteur = await installer(hass, "actif")
+    moteur.ecrire_reglage(PILOTAGE, "on")
+    await hass.async_block_till_done()
     turn_off = simuler_relais(hass, "on")
     patcher, retours = espion_couper()
     with patcher:
@@ -214,13 +221,15 @@ async def test_observation_ne_coupe_rien(hass, services_simules):
         await hass.async_block_till_done()
         assert await hass.config_entries.async_remove(entree.entry_id) is not None
         await hass.async_block_till_done()
-    assert retours == [False, False]                              # appelée à la désactivation et à la suppression : refusée
+    assert retours == [False]                                     # appelée à la désactivation : refusée ; plus à la suppression
     assert turn_off == []
     assert ids_reparations(hass) == []
 
 
 async def test_suppression_coupe_le_relais(hass, services_simules):
     entree, moteur = await installer(hass, "actif")
+    moteur.ecrire_reglage(PILOTAGE, "on")
+    await hass.async_block_till_done()
     turn_off = simuler_relais(hass, "on")
     await hass.config_entries.async_remove(entree.entry_id)
     await hass.async_block_till_done()
@@ -235,7 +244,8 @@ async def test_commande_aucune_pas_de_relais(hass, services_simules):
     assert moteur_ha.relais_a_couper(type("E", (), {"options": options})()) is None
 
 
-async def test_echec_de_demarrage_coupe_le_relais(hass, services_simules):
+async def test_echec_de_demarrage_coupe_le_relais(hass, hass_storage, services_simules):
+    stocker_memoire(hass_storage, "0.5.3", "on")
     entree = creer_entree("radiateurs_3_pieces", "actif")
     entree.add_to_hass(hass)
     turn_off = simuler_relais(hass, "on")

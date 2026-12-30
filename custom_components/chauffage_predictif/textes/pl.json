@@ -1701,5 +1701,14 @@
   "{0} et {1}": "{0} i {1}",
   "{0} °C ({1})": "{0} °C ({1})",
   "« {0} » est obligatoire (prix du kWh, nombre positif).": "„{0}” jest wymagane (cena kWh, liczba dodatnia).",
-  "« {0} » doit être l'une des zones de « {1} » (reçu : {2}).": "„{0}” musi być jedną ze stref z „{1}” (otrzymano: {2})."
+  "« {0} » doit être l'une des zones de « {1} » (reçu : {2}).": "„{0}” musi być jedną ze stref z „{1}” (otrzymano: {2}).",
+  "Garde-fou": "Zabezpieczenie",
+  "j": "d",
+  "Nord-est": "Północny wschód",
+  "Sud-est": "Południowy wschód",
+  "Sud-ouest": "Południowy zachód",
+  "Nord-ouest": "Północny zachód",
+  "Hors-gel": "Ochrona przed mrozem",
+  "« Confort » · « Éco » · « Absent » · « Hors-gel »": "„Komfort” · „Eko” · „Nieobecność” · „Ochrona przed mrozem”",
+  "**{0}** : « {1} - Confort » · « {2} - Éco » · « {3} - Absent » · « {4} - Hors-gel »": "**{0}**: „{1} - Komfort” · „{2} - Eko” · „{3} - Nieobecność” · „{4} - Ochrona przed mrozem”"
 }

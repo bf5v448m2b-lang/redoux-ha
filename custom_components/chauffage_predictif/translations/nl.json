@@ -1792,10 +1792,20 @@
         "name": "Verwarmingstijd vandaag"
       },
       "source_planning": {
-        "name": "Gevolgd programma"
+        "name": "Gevolgd programma",
+        "state": {
+          "calendrier": "Kalender",
+          "dernier_planning_connu": "Laatst bekende programma",
+          "aucun": "Geen"
+        }
       },
       "source_exterieure": {
-        "name": "Bron van de buitentemperatuur"
+        "name": "Bron van de buitentemperatuur",
+        "state": {
+          "sonde_exterieure": "Buitenthermometer",
+          "meteo_france": "Weersverwachting",
+          "indisponible": "Niet beschikbaar"
+        }
       },
       "defauts": {
         "name": "Keren verwarmd zonder effect"
@@ -1821,10 +1831,18 @@
         "name": "Leerdagen van het nauwkeurige model"
       },
       "garde_fou": {
-        "name": "Beveiliging"
+        "name": "Beveiliging",
+        "state": {
+          "ok": "OK"
+        }
       },
       "essais_etat": {
-        "name": "Verwarmingstests"
+        "name": "Verwarmingstests",
+        "state": {
+          "suspendus": "Onderbroken",
+          "programmes": "Gepland",
+          "aucun": "Geen test gepland"
+        }
       },
       "commandes_retenues": {
         "name": "Niet-verzonden commando's"
@@ -1878,7 +1896,20 @@
         "name": "Doeltemperatuur"
       },
       "etat_piece": {
-        "name": "Status"
+        "name": "Status",
+        "state": {
+          "sonde_indisponible": "Geen meting",
+          "fenetre_ouverte": "Raam open",
+          "attente_solaire": "Wacht op de zon",
+          "chauffe": "Verwarmt",
+          "prechauffe": "Verwarmt voor",
+          "tolerance_piece_ouverte": "Wacht op de kamer ernaast",
+          "prechauffe_atteinte": "Eerder klaar",
+          "fin_anticipee": "Periode loopt af",
+          "cible_atteinte": "Temperatuur bereikt",
+          "hors_gel": "Vorstbeveiliging",
+          "inconnu": "Onbekend"
+        }
       },
       "source_temperature": {
         "name": "Bron van de temperatuur"

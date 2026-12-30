@@ -181,7 +181,7 @@ def carte_pourquoi(cle):
         pieces.append("'" + code + "': \"" + phrase.replace('"', "'") + "\"")
     lignes.append(", ".join(pieces))
     lignes.append("} %}")
-    lignes.append("{% set e = states('" + etat + "') %}")
+    lignes.append("{% set e = states('" + etat + "') | upper %}")
     lignes.append("**Pourquoi ?** {{ phrases.get(e, \"Pas d'information pour l'instant.\") }}")
     lignes.append("{% set zones = state_attr('" + _e("etat") + "', 'zones') or {} %}")
     lignes.append("{% set raison = (zones.get('" + cle + "') or {}).get('raison') %}")

@@ -17,7 +17,7 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.restore_state import RestoreEntity
 
-from . import file_radio_ha, pac, pac_ha, radiateurs_electriques as rad
+from . import file_radio_ha, langues, pac, pac_ha, radiateurs_electriques as rad
 from .const import DOMAIN
 from .entite import nettoyer_registre, pieces_de
 
@@ -54,13 +54,15 @@ class RadiateurElectrique(ClimateEntity, RestoreEntity):
         self.moteur = moteur
         self.entity_id = rad.entite_tete(cle, rang)
         self._attr_unique_id = rad.identifiant_unique(entry.entry_id, cle, rang)
-        self._attr_name = nom
+        self.nom_usage = nom                  # en français : le moteur cite ce nom dans ses messages
+        self._attr_name = langues.de(moteur.hass, DOMAIN)(nom)
         self._relais = relais
         self.piece = cle
         self._sonde = sonde
         self._ouverture, self._fermeture = rad.consignes_tetes(entry.options)
         self._mode = HVACMode.HEAT
         self._consigne = self._fermeture      # au départ : radiateur arrêté
+        self._alignee = True                  # consigne recopiée du relais : personne ne l'a encore demandée
 
     # ------------------------------------------------------------------ état publié
     @property
@@ -113,6 +115,7 @@ class RadiateurElectrique(ClimateEntity, RestoreEntity):
             self._consigne = self._ouverture if etat == STATE_ON else self._fermeture
             if self._mode == HVACMode.OFF and etat == STATE_ON:
                 self._mode = HVACMode.HEAT          # relais fermé : le mode « arrêt » restauré ne dit plus vrai
+        self._alignee = not rad.consigne_intermediaire(self._consigne, self._ouverture, self._fermeture)
         if self.moteur.delestage is not None:
             self.async_on_remove(self.moteur.delestage.inscrire(self))
         suivis = [self._relais] + ([self._sonde] if self._sonde else [])
@@ -157,6 +160,12 @@ class RadiateurElectrique(ClimateEntity, RestoreEntity):
     def relais_ferme_reel(self):
         return self._etat_relais == STATE_ON
 
+    @property
+    def commandee(self):
+        """Le radiateur suit un ordre passé par cette tête. Faux en simulation, tant que la consigne recopie seulement le relais :
+        il appartient à un autre chauffage."""
+        return self.moteur.pilotage_reel or not self._alignee
+
     def relais_voulu(self):
         """Ce que demande la consigne (ouvert si le mode est « arrêt »), délestage mis à part. Pendant une attente, un thermostat
         simple entre ses deux seuils veut toujours chauffer : le relais ouvert ne vient pas de lui."""
@@ -180,6 +189,7 @@ class RadiateurElectrique(ClimateEntity, RestoreEntity):
             return
         self._refuser_en_observation()
         self._consigne = min(max(consigne, self._attr_min_temp), self._attr_max_temp)
+        self._alignee = False
         self.async_write_ha_state()
         await self._appliquer()
         self.async_write_ha_state()
@@ -187,6 +197,7 @@ class RadiateurElectrique(ClimateEntity, RestoreEntity):
     async def async_set_hvac_mode(self, hvac_mode):
         self._refuser_en_observation()
         self._mode = HVACMode(hvac_mode)
+        self._alignee = False
         self.async_write_ha_state()
         await self._appliquer()
         self.async_write_ha_state()
@@ -213,7 +224,8 @@ class UnitePac(ClimateEntity, RestoreEntity):
         self.moteur = moteur
         self.entity_id = pac.entite_tete(cle, rang)
         self._attr_unique_id = "%s_%s" % (entry.entry_id, pac.suffixe_tete(cle, rang))
-        self._attr_name = nom
+        self.nom_usage = nom                  # en français : le moteur cite ce nom dans ses messages
+        self._attr_name = langues.de(moteur.hass, DOMAIN)(nom)
         self._unite = unite
         self._sonde = sonde
         self._attr_target_temperature = None

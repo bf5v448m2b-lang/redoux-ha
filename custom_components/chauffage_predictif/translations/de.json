@@ -1792,10 +1792,20 @@
         "name": "Heizzeit heute"
       },
       "source_planning": {
-        "name": "Verwendeter Zeitplan"
+        "name": "Verwendeter Zeitplan",
+        "state": {
+          "calendrier": "Kalender",
+          "dernier_planning_connu": "Letzter bekannter Zeitplan",
+          "aucun": "Keiner"
+        }
       },
       "source_exterieure": {
-        "name": "Quelle der Außentemperatur"
+        "name": "Quelle der Außentemperatur",
+        "state": {
+          "sonde_exterieure": "Außenthermometer",
+          "meteo_france": "Wettervorhersage",
+          "indisponible": "Nicht verfügbar"
+        }
       },
       "defauts": {
         "name": "Heizphasen ohne Wirkung"
@@ -1821,10 +1831,18 @@
         "name": "Lerntage des genauen Modells"
       },
       "garde_fou": {
-        "name": "Schutzüberwachung"
+        "name": "Schutzüberwachung",
+        "state": {
+          "ok": "OK"
+        }
       },
       "essais_etat": {
-        "name": "Heiztests"
+        "name": "Heiztests",
+        "state": {
+          "suspendus": "Ausgesetzt",
+          "programmes": "Geplant",
+          "aucun": "Kein Test geplant"
+        }
       },
       "commandes_retenues": {
         "name": "Nicht gesendete Befehle"
@@ -1878,7 +1896,20 @@
         "name": "Solltemperatur"
       },
       "etat_piece": {
-        "name": "Status"
+        "name": "Status",
+        "state": {
+          "sonde_indisponible": "Keine Messung",
+          "fenetre_ouverte": "Fenster offen",
+          "attente_solaire": "Wartet auf die Sonne",
+          "chauffe": "Heizt",
+          "prechauffe": "Heizt vor",
+          "tolerance_piece_ouverte": "Wartet auf den Nachbarraum",
+          "prechauffe_atteinte": "Vorzeitig bereit",
+          "fin_anticipee": "Zeitraum endet bald",
+          "cible_atteinte": "Temperatur erreicht",
+          "hors_gel": "Frostschutz",
+          "inconnu": "Unbekannt"
+        }
       },
       "source_temperature": {
         "name": "Quelle der Temperatur"

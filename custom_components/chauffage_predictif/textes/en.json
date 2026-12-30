@@ -1701,5 +1701,14 @@
   "{0} et {1}": "{0} and {1}",
   "{0} °C ({1})": "{0} °C ({1})",
   "« {0} » est obligatoire (prix du kWh, nombre positif).": "“{0}” is required (price per kWh, positive number).",
-  "« {0} » doit être l'une des zones de « {1} » (reçu : {2}).": "“{0}” must be one of the zones in “{1}” (received: {2})."
+  "« {0} » doit être l'une des zones de « {1} » (reçu : {2}).": "“{0}” must be one of the zones in “{1}” (received: {2}).",
+  "Garde-fou": "Safeguard",
+  "j": "d",
+  "Nord-est": "Northeast",
+  "Sud-est": "Southeast",
+  "Sud-ouest": "Southwest",
+  "Nord-ouest": "Northwest",
+  "Hors-gel": "Frost protection",
+  "« Confort » · « Éco » · « Absent » · « Hors-gel »": "“Comfort” · “Eco” · “Away” · “Frost protection”",
+  "**{0}** : « {1} - Confort » · « {2} - Éco » · « {3} - Absent » · « {4} - Hors-gel »": "**{0}**: “{1} - Comfort” · “{2} - Eco” · “{3} - Away” · “{4} - Frost protection”"
 }

@@ -178,6 +178,7 @@ async def test_pas_de_resume_de_chaudiere_le_soir(hass, services_simules):
 
 async def test_desactivation_coupe_les_relais_allumes(hass, services_simules):
     entree, appels = await installer(hass, services_simules, mode="actif", etat="off")
+    entree.runtime_data.bus.poser_reglage("input_boolean.chauffage_pilotage_reel", "on")
     hass.states.async_set(R_SEJOUR_2, "on")
     hass.states.async_set(R_BUREAU, "on")
     assert await moteur_ha.async_couper_relais(hass, entree) is True

@@ -4,10 +4,10 @@ import re
 
 import pytest
 from homeassistant.components import persistent_notification
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import device_registry as dr, entity_registry as er, translation
 from pytest_homeassistant_custom_component.common import async_fire_time_changed, async_mock_service
 
-from custom_components.chauffage_predictif import langues, messages_ha, programme, tableau
+from custom_components.chauffage_predictif import descriptions, langues, messages_ha, programme, tableau
 from custom_components.chauffage_predictif import grille as gr
 from custom_components.chauffage_predictif.const import DOMAIN
 
@@ -51,6 +51,27 @@ async def test_page_et_entites(hass, langue):
     for e in er.async_get(hass).entities.values():
         if e.platform == DOMAIN and e.original_name:
             verifier(e.original_name, langue, pieces)
+
+
+async def test_ni_code_ni_mot_oublie(hass):
+    """Relevés sur un téléphone en anglais : « Garde-fou », « suspendus », « 9 j », « CIBLE_ATTEINTE », « Hors-gel »."""
+    hass.config.language = "en"
+    entree = await installer(hass)
+    page = textes(tableau.traduite(tableau.configuration_depuis_entree(entree, entree.runtime_data), langues.de(hass, DOMAIN)))
+    assert "Safeguard" in page and "Frost protection" in page
+    assert not [t for t in page if "Garde-fou" in t or "Hors-gel" in t or "“Confort”" in t]
+    assert hass.states.get("sensor.chauffage_predictif_modele_dalle").attributes["unit_of_measurement"] == "d"
+    codes = [d for d in descriptions.descriptions_principales() + descriptions.descriptions_piece("sejour", "x") if d["code_etat"]]
+    assert {d["cle_trad"] for d in codes} == {"source_planning", "source_exterieure", "garde_fou", "essais_etat", "etat_piece"}
+    connus = {code.lower() for code, _phrase in tableau.PHRASES_ETAT} | {"inconnu"}
+    for langue in ("fr", *NOMS):
+        noms = await translation.async_get_translations(hass, langue, "entity", [DOMAIN])
+        debut = "component.%s.entity.sensor." % DOMAIN
+        for d in codes:
+            assert [c for c in noms if c.startswith(debut + d["cle_trad"] + ".state.")], (langue, d["cle_trad"])
+        assert {c.rsplit(".", 1)[1] for c in noms if c.startswith(debut + "etat_piece.state.")} == connus
+        etat = hass.states.get("sensor.chauffage_predictif_garde_fou").state
+        assert debut + "garde_fou.state." + etat in noms
 
 
 async def test_le_calendrier_parle_allemand(hass, freezer):

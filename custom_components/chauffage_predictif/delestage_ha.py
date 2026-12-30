@@ -90,13 +90,14 @@ class Delestage:
 
     def _calculer(self, demandeur=None):
         """Un radiateur ne compte que s'il chauffe, s'il attend à cause de nous, ou s'il demande à l'instant : un relais ouvert à la
-        main ou par une coupure de courant n'est pas refermé d'ici."""
+        main ou par une coupure de courant n'est pas refermé d'ici. En simulation, un radiateur allumé par un autre chauffage n'est
+        ni coupé ni rallumé."""
         etat, maintenant = self.hass.states.get(self.compteur), dt_util.utcnow()
         zones = (self.moteur.attributs(descriptions.interne("regulateur")) or {}).get("zones") or {}
         radiateurs = {}
         for ident, tete in self._radiateurs.items():
             t, cible = tete.current_temperature, (zones.get(tete.piece) or {}).get("cible_optimisee")
-            suivi = tete is demandeur or tete.relais_ferme_reel or ident in self._tenus
+            suivi = tete.commandee and (tete is demandeur or tete.relais_ferme_reel or ident in self._tenus)
             radiateurs[ident] = {"voulu": suivi and tete.available and tete.relais_voulu(), "allume": tete.relais_ferme_reel,
                                  "besoin": cible - t if isinstance(cible, (int, float)) and t is not None else None,
                                  "gel": t is not None and t < TEMPERATURE_GEL_C}
@@ -107,7 +108,7 @@ class Delestage:
         for ident in self.resultat["eteints"]:
             self._vus[ident] = maintenant
         self._vus = {i: h for i, h in self._vus.items() if (maintenant - h).total_seconds() < SILENCE_APRES_H * 3600 and i in self._radiateurs}
-        self.recents = tuple((self._radiateurs[i].name, self._radiateurs[i].piece) for i in self._vus)
+        self.recents = tuple((self._radiateurs[i].nom_usage, self._radiateurs[i].piece) for i in self._vus)
         self._signaler(maintenant)
 
     def _signaler(self, maintenant):
@@ -144,6 +145,6 @@ class Delestage:
 
     def etat(self):
         """Attributs du capteur « Délestage »."""
-        noms = [self._radiateurs[i].name for i in sorted(self.resultat["eteints"]) if i in self._radiateurs]
+        noms = [self._radiateurs[i].nom_usage for i in sorted(self.resultat["eteints"]) if i in self._radiateurs]
         return {"en_attente": noms, "raison": self.resultat["raison"], "disponible_w": self.resultat["disponible_w"], "limite_w": self.cfg["limite_w"],
-                "puissances_apprises": {self._radiateurs[i].name: w for i, w in delestage_pur.puissances(self.memoire).items() if i in self._radiateurs}}
+                "puissances_apprises": {self._radiateurs[i].nom_usage: w for i, w in delestage_pur.puissances(self.memoire).items() if i in self._radiateurs}}
