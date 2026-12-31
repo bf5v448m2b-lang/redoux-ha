@@ -21,7 +21,7 @@ Jusqu'à 7 jours avant une forte chaleur, il conseille d'aérer si la maison gar
 
 ## La semaine habituelle
 
-Page **Programme** : choisissez la zone avec les boutons du haut. Touchez ou glissez sur les demi-heures où vous voulez avoir chaud, puis appuyez sur **Enregistrer**. Une case orange est en Confort, le reste en Éco. **Annuler** abandonne vos changements.
+Page **Programme** : choisissez la zone avec les boutons du haut. Touchez ou glissez sur les demi-heures où vous voulez avoir chaud, puis appuyez sur **Enregistrer**. Une case orange est en Confort, le reste en Éco. **Annuler** abandonne vos changements. La première fois, utilisez un compte administrateur de Home Assistant.
 
 Au départ, une semaine type est proposée. Du mardi au vendredi, les jours suivent le lundi ; dimanche suit samedi. Un jour modifié affiche « modifié » et un lien « suivre lundi » (ou « suivre samedi »). Ce lien lui rend le programme du lundi (ou du samedi).
 
@@ -51,7 +51,7 @@ Avec une pompe à chaleur, les températures de la climatisation se règlent dan
 
 ## Les fonctions facultatives
 
-Page **Réglages**, bouton **Fonctions** : une carte par fonction, avec son utilité et ce qu'il faut. Appuyez sur **Activer**, **Enregistrer les choix** ou **Désactiver**. L'intégration se recharge en quelques secondes, sans redémarrer Home Assistant. Désactiver une fonction garde ce qu'elle a appris.
+Page **Réglages**, bouton **Fonctions** : une carte par fonction, avec son utilité et ce qu'il faut. Appuyez sur **Activer**, **Enregistrer les choix** ou **Désactiver**. L'intégration se recharge en quelques secondes, sans redémarrer Home Assistant. Désactiver une fonction garde ce qu'elle a appris. Seul un administrateur peut changer ces fonctions.
 
 - **Climatisation** (pompe à chaleur) : voir [GUIDE_PAC.md](GUIDE_PAC.md).
 - **Volets roulants** : voir [VOLETS.md](VOLETS.md).
@@ -98,6 +98,7 @@ Les alertes apparaissent dans **Paramètres, Réparations**.
 > |---|---|
 > | Un radiateur a échoué à l'essai | Refaites l'essai, ou confirmez dans **Mise en service**. |
 > | L'intégration ne tourne plus | Réactivez-la dans **Paramètres, Appareils et services**. |
+> | Redoux éteint vos radiateurs et ne les commande plus | **Pilotage réel** vient de s'éteindre : remettez un chauffage en route. |
 > | Une automatisation touche à un relais de radiateur | Désactivez-la : elle contredit l'intégration. |
 
 > **Pompe à chaleur**
@@ -140,7 +141,7 @@ Depuis la page de l'intégration : ajoutez la pièce, ou **Reconfigurer** l'exis
 
 ### Comment revenir à la simulation ?
 
-Éteignez **Pilotage réel**.
+Éteignez **Pilotage réel**. Redoux arrête le chauffage, puis n'envoie plus aucun ordre : remettez votre ancien chauffage en route, sinon la maison n'est plus chauffée. Avec une pompe à chaleur, les unités gardent leur dernier réglage.
 
 ### Combien de temps pour apprendre ?
 

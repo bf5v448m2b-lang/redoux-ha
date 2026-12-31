@@ -70,7 +70,7 @@ Installeer “Warm Spell (Redoux)” zoals in [hoofdstuk 2 van de elektrische ha
 5. “Buitenunit”: laat het vakje uitgevinkt als al je units op dezelfde buitenunit zijn aangesloten.
 6. Laat op de andere schermen de voorgestelde keuzes staan.
 
-Open daarna **Dooi** in de zijbalk en ga naar de pagina **Programma**. Tik op de halve uren voor Comfort en druk op **Opslaan**. Doe je dat niet, dan blijft het huis op Vorstbeveiliging.
+Open daarna **Dooi** in de zijbalk en ga naar de pagina **Programma**. Tik op de halve uren voor Comfort en druk op **Opslaan**. Doe je dat niet, dan blijft het huis op Vorstbeveiliging. De eerste keer heb je een beheerdersaccount van Home Assistant nodig.
 
 ## 5. Simuleren, testen, aansturen
 

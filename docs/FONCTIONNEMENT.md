@@ -10,7 +10,7 @@ L'intégration décide quand allumer pour atteindre la température demandée à
 
 > **Radiateurs électriques**
 >
-> L'intégration commande un relais par radiateur. Il n'y a ni chaudière ni tête. Elle crée un thermostat par relais : une consigne haute l'allume, une consigne basse l'éteint. Avec une consigne intermédiaire, le relais suit le thermomètre de la pièce ; sans mesure, il reste éteint. En observation, tout ordre est refusé.
+> L'intégration commande un relais par radiateur. Il n'y a ni chaudière ni tête. Elle crée un thermostat par relais : une consigne haute l'allume, une consigne basse l'éteint. Avec une consigne intermédiaire, le relais suit le thermomètre de la pièce ; sans mesure, il reste éteint. Ces thermostats n'obéissent que si **Pilotage réel** et **Chauffage général** sont allumés, et pendant l'essai des radiateurs. Sinon, ils refusent les ordres et montrent l'état du relais.
 
 > **Pompe à chaleur air/air**
 >
@@ -98,7 +98,7 @@ Il rend la main s'il se dégrade, et une notification prévient dans les deux ca
 
 > **Chauffage à eau**
 >
-> Si les têtes ont un réglage de décalage de température locale, l'intégration peut apprendre ce décalage. Après chaque période Confort, elle compare la température lue par la tête à celle du thermomètre. Les conditions sont strictes : pièce chauffée 2 des 3 derniers jours, mesures récentes, pièce proche de sa consigne, fenêtres fermées. Dès 3 mesures, le décalage appris remplace le décalage fixe. En observation, rien n'est envoyé : la page **Pièces** affiche la valeur.
+> Si les têtes ont un réglage de décalage de température locale, l'intégration peut apprendre ce décalage. Après chaque période Confort, elle compare la température lue par la tête à celle du thermomètre. Les conditions sont strictes : pièce chauffée 2 des 3 derniers jours, mesures récentes, pièce proche de sa consigne, fenêtres fermées. Dès 3 mesures, le décalage appris remplace le décalage fixe. En observation et en simulation, rien n'est envoyé : la page **Pièces** affiche la valeur.
 
 ## Valeurs de départ
 
@@ -109,7 +109,7 @@ Les réglages chiffrés prennent une valeur conseillée à leur création. Exemp
 - **Chauffe sans effet** : si une zone chauffe longtemps sans gagner de température, un défaut est compté. Au bout de trois défauts, le chauffage est bloqué et une notification l'indique. Un gain suffisant efface les défauts.
 - **Thermomètre muet** : sans relevé depuis 120 minutes, il est traité comme muet. Un thermomètre extérieur défaillant est remplacé par la météo.
 - **Autre système de chauffage** : s'il pilote pour de vrai, l'observation et la simulation restent possibles, mais le pilotage réel est refusé. S'il réapparaît en pilotage réel, celui-ci est coupé et une alerte l'explique.
-- **Arrêt de l'intégration** : désactivée, supprimée ou incapable de démarrer en pilotage réel, elle coupe les relais et le signale. Un simple rechargement ne coupe rien.
+- **Arrêt de l'intégration** : désactivée, supprimée ou incapable de démarrer en pilotage réel, elle coupe les relais et le signale. Un simple rechargement ne coupe rien. En simulation, elle ne coupe rien : les relais appartiennent à votre autre chauffage.
 - **Ordres radio** : espacés pour ménager le réseau Zigbee, sauf une coupure de relais, toujours immédiate.
 - **Mise en service** : le pilotage réel n'est possible qu'une fois la liste complète. L'essai et les 3 jours de simulation sont vérifiés automatiquement. Le reste est à cocher.
 
@@ -117,7 +117,7 @@ Les réglages chiffrés prennent une valeur conseillée à leur création. Exemp
 
 > **Chauffage à eau**
 >
-> Le relais ne s'allume jamais sans qu'une tête ait confirmé son ouverture. L'intégration lit l'état réel de la tête, la consigne affichée ne suffit pas. À l'arrêt, le relais s'éteint d'abord, puis les têtes se ferment, pour ne pas faire tourner le circulateur contre des vannes fermées. Un relais allumé à la main sans demande de chauffe est éteint après 5 minutes. Avec la coupure de secours (facultative), le relais s'éteint seul si Home Assistant s'arrête.
+> Le relais ne s'allume jamais sans qu'une tête ait confirmé son ouverture. L'intégration lit l'état réel de la tête, la consigne affichée ne suffit pas. À l'arrêt, le relais s'éteint d'abord, puis les têtes se ferment, pour ne pas faire tourner le circulateur contre des vannes fermées. En pilotage réel, un relais allumé à la main sans demande de chauffe est éteint après 5 minutes ; en simulation, vous êtes seulement prévenu. Quand vous quittez le pilotage réel, le relais est éteint. Si la chaudière fonctionne seule, chaque tête reçoit une fois la température Éco. Avec la coupure de secours (facultative), le relais s'éteint seul si Home Assistant s'arrête.
 
 > **Pompe à chaleur air/air**
 >
@@ -125,7 +125,7 @@ Les réglages chiffrés prennent une valeur conseillée à leur création. Exemp
 
 > **Radiateurs électriques**
 >
-> Au démarrage, rien n'est commandé : la consigne s'aligne sur l'état réel du relais. Si l'intégration est désactivée pendant le pilotage réel, les relais allumés sont éteints.
+> Au démarrage, rien n'est commandé : la consigne s'aligne sur l'état réel du relais. Si l'intégration est désactivée pendant le pilotage réel, les relais allumés sont éteints. Quand vous éteignez **Pilotage réel** ou **Chauffage général**, les relais sont éteints, puis ne sont plus commandés : un autre chauffage peut s'en servir.
 
 ## Les fonctions facultatives
 

@@ -10,7 +10,7 @@ The integration decides when to turn the heating on so that each room reaches th
 
 > **Electric radiators**
 >
-> The integration controls one relay per radiator. There is no boiler and no TRV. It creates one thermostat per relay: a high target temperature turns it on, a low one turns it off. With a target temperature in between, the relay follows the room thermometer. Without a measurement, it stays off. In observation mode, every command is refused.
+> The integration controls one relay per radiator. There is no boiler and no TRV. It creates one thermostat per relay: a high target temperature turns it on, a low one turns it off. With a target temperature in between, the relay follows the room thermometer. Without a measurement, it stays off. These thermostats only obey while **Live control** and **Main heating** are on, and during the radiator test. Otherwise, they refuse commands and show the state of the relay.
 
 > **Air-to-air heat pump**
 >
@@ -98,7 +98,7 @@ It hands control back if it gets worse, and a notification tells you in both cas
 
 > **Hot-water heating**
 >
-> If the TRVs have a local temperature offset setting, the integration can learn this offset. After each Comfort period, it compares the temperature read by the TRV with the one from the thermometer. The conditions are strict: room heated on 2 of the last 3 days, recent measurements, room close to its target temperature, windows closed. From 3 measurements on, the learned offset replaces the fixed one. In observation mode, nothing is sent: the **Rooms** page shows the value.
+> If the TRVs have a local temperature offset setting, the integration can learn this offset. After each Comfort period, it compares the temperature read by the TRV with the one from the thermometer. The conditions are strict: room heated on 2 of the last 3 days, recent measurements, room close to its target temperature, windows closed. From 3 measurements on, the learned offset replaces the fixed one. In observation mode and in simulation, nothing is sent: the **Rooms** page shows the value.
 
 ## Starting values
 
@@ -109,7 +109,7 @@ The numeric settings get a recommended value when they are created. Examples: mi
 - **Heating run with no effect**: if a zone heats for a long time without getting warmer, a fault is counted. After three faults, the heating is locked and a notification tells you. A sufficient rise in temperature clears the faults.
 - **Thermometer not responding**: with no reading for 120 minutes, it is treated as not responding. A faulty outdoor thermometer is replaced by the weather service.
 - **Another heating system**: if it is really in control, observation and simulation are still possible, but live control is refused. If it comes back during live control, live control is turned off and an alert explains why.
-- **Integration stopped**: if it is turned off, deleted or unable to start while in live control, it turns the relays off and tells you. Simply reloading it turns nothing off.
+- **Integration stopped**: if it is turned off, deleted or unable to start while in live control, it turns the relays off and tells you. Simply reloading it turns nothing off. In simulation, it turns nothing off: the relays belong to your other heating system.
 - **Radio commands**: spaced out to go easy on the Zigbee network, except for turning a relay off, which is always immediate.
 - **Steps to live control**: live control is only possible once the list is complete. The test and the 3 days of simulation are tracked automatically. You check the rest yourself.
 
@@ -117,7 +117,7 @@ The numeric settings get a recommended value when they are created. Examples: mi
 
 > **Hot-water heating**
 >
-> The relay never turns on unless a TRV has confirmed that it is open. The integration reads the actual state of the TRV: the target temperature it shows is not enough. When heating stops, the relay turns off first, then the TRVs close, so that the circulation pump does not run against closed valves. A relay turned on by hand while no room is calling for heat is turned off after 5 minutes. With the fail-safe (optional), the relay turns off by itself if Home Assistant stops.
+> The relay never turns on unless a TRV has confirmed that it is open. The integration reads the actual state of the TRV: the target temperature it shows is not enough. When heating stops, the relay turns off first, then the TRVs close, so that the circulation pump does not run against closed valves. In live control, a relay turned on by hand while no room is calling for heat is turned off after 5 minutes; in simulation, you are only notified. When you leave live control, the relay is turned off. If the boiler runs on its own, each TRV is sent the Eco temperature once. With the fail-safe (optional), the relay turns off by itself if Home Assistant stops.
 
 > **Air-to-air heat pump**
 >
@@ -125,7 +125,7 @@ The numeric settings get a recommended value when they are created. Examples: mi
 
 > **Electric radiators**
 >
-> At startup, nothing is controlled: the target temperature is aligned with the actual state of the relay. If the integration is turned off during live control, the relays that are on are turned off.
+> At startup, nothing is controlled: the target temperature is aligned with the actual state of the relay. If the integration is turned off during live control, the relays that are on are turned off. When you turn off **Live control** or **Main heating**, the relays are turned off, then no longer controlled: another heating system can use them.
 
 ## Optional features
 

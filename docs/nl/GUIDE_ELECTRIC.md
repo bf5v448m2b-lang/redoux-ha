@@ -39,7 +39,7 @@ Voeg bij **Instellingen, Marketplace** de repository toe via een link: `https://
 
 ## 3. De vragen beantwoorden
 
-**Instellingen, Apparaten & diensten, Integratie toevoegen**, “Warm Spell (Redoux)”: 15 minuten.
+**Instellingen, Apparaten & diensten, Integratie toevoegen**, “Warm Spell (Redoux)”: 15 minuten. Op elk scherm kun je terug, zonder iets kwijt te raken van wat je hebt ingevuld.
 
 ![De thermometers geven hun metingen door aan de integratie, die de relais van de radiatoren aanstuurt](../../custom_components/chauffage_predictif/schemas/nl/principe_electrique.svg)
 
@@ -62,13 +62,13 @@ Het is gelukt als **Dooi** in de zijbalk staat.
 
 1. Open **Dooi** in de zijbalk en ga naar de pagina **Programma**. Er staat al een voorgestelde week.
 2. Tik op de halve uren waarop je het warm wilt hebben, of veeg eroverheen. Oranje: Comfort. De rest: Eco.
-3. Druk op **Opslaan**. Doe je dat niet, dan blijft het huis op Vorstbeveiliging.
+3. Druk op **Opslaan**. Doe je dat niet, dan blijft het huis op Vorstbeveiliging. De eerste keer heb je een beheerdersaccount van Home Assistant nodig.
 
 Het is gelukt als “Waar sta je?” op de pagina **Start** niet meer vraagt om de week op te slaan.
 
 ## 5. Laat 3 dagen simuleren
 
-De integratie berekent alles en zet niets aan. Je huidige verwarming blijft gewoon werken.
+De integratie berekent alles, maar zet niets aan of uit. Je huidige verwarming blijft gewoon werken.
 
 Open op de pagina van de integratie **Configureren**, dan **Bedrijfsmodus**, en vink **Overgaan op simulatie** aan.
 
@@ -96,7 +96,7 @@ Zet eerst je oude systeem uit.
 
 ![Drie voorwaarden voordat je Dooi echt laat aansturen](../../custom_components/chauffage_predictif/schemas/nl/mise_en_service_electrique.svg)
 
-Het is gelukt als bij “Waar sta je?” staat: “Stap 3 van 3: aansturen”. Wil je terug, zet **Echt aansturen** dan uit.
+Het is gelukt als bij “Waar sta je?” staat: “Stap 3 van 3: aansturen”. Wil je terug, zet **Echt aansturen** dan uit. Dooi zet dan je radiatoren uit en stuurt niets meer: zet je oude verwarming weer aan, anders wordt het huis niet meer verwarmd.
 
 ## 8. Als het niet goed gaat
 

@@ -70,7 +70,7 @@ Install “Warm Spell (Redoux)” as in [chapter 2 of the electric radiator guid
 5. “Outdoor unit”: leave the box unchecked if all your indoor units are connected to the same outdoor unit.
 6. On the other screens, keep the suggested choices.
 
-Then open **Warm Spell** in the sidebar, **Schedule** page. Tap the half-hours for Comfort, then **Save**. Until you do, the house stays on Frost protection.
+Then open **Warm Spell** in the sidebar, **Schedule** page. Tap the half-hours for Comfort, then **Save**. Until you do, the house stays on Frost protection. The first time, use a Home Assistant administrator account.
 
 ## 5. Simulate, test, control
 

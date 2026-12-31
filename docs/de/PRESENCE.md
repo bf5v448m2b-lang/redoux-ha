@@ -51,6 +51,6 @@ Ein Befehl aus der App des Rollladenherstellers oder aus deren Zeitprogrammen l�
 >
 > Du brauchst einen Zähler, der die Leistung des ganzen Hauses mindestens einmal pro Minute an Home Assistant meldet. Wähle ihn unter **Konfigurieren**, **Lastabwurf**, mit einer Grenze etwas unter der Anschlussleistung aus deinem Stromvertrag.
 >
-> Meldet der Zähler 10 Minuten lang nichts mehr, stoppt der Lastabwurf und eine Warnung weist darauf hin. Der Sicherungsautomat bleibt der einzige Schutz deiner Anlage.
+> Meldet der Zähler 10 Minuten lang nichts mehr, stoppt der Lastabwurf und eine Warnung weist darauf hin. Der Sicherungsautomat bleibt der einzige Schutz deiner Anlage. In der Simulation greift der Lastabwurf bei keinem Heizkörper ein.
 
 Diese Funktionen wurden in der Simulation getestet. Sieh dir in den ersten Tagen ihr Protokoll an.

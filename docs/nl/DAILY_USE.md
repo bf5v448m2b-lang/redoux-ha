@@ -21,7 +21,7 @@ Tot 7 dagen voordat het erg heet wordt, raadt Dooi aan om te luchten, als het hu
 
 ## De gewone week
 
-Pagina **Programma**: kies de zone met de knoppen bovenaan. Tik op de halve uren waarop je het warm wilt hebben, of veeg eroverheen. Druk dan op **Opslaan**. Een oranje vakje is Comfort, de rest is Eco. Met **Annuleren** gooi je je wijzigingen weg.
+Pagina **Programma**: kies de zone met de knoppen bovenaan. Tik op de halve uren waarop je het warm wilt hebben, of veeg eroverheen. Druk dan op **Opslaan**. Een oranje vakje is Comfort, de rest is Eco. Met **Annuleren** gooi je je wijzigingen weg. De eerste keer heb je een beheerdersaccount van Home Assistant nodig.
 
 In het begin staat er een voorgestelde week. Dinsdag tot en met vrijdag volgen maandag, en zondag volgt zaterdag. Bij een aangepaste dag staat “gewijzigd” en een link “volg maandag” (of “volg zaterdag”). Met die link krijgt de dag weer het programma van maandag (of zaterdag).
 
@@ -51,7 +51,7 @@ Met een warmtepomp stel je de temperaturen voor het koelen in op de pagina **War
 
 ## De optionele functies
 
-Pagina **Instellingen**, knop **Functies**: per functie een kaart, met wat je eraan hebt en wat je ervoor nodig hebt. Druk op **Inschakelen**, **Keuzes opslaan** of **Uitschakelen**. De integratie wordt in een paar seconden opnieuw geladen, zonder Home Assistant te herstarten. Zet je een functie uit, dan blijft bewaard wat ze heeft geleerd.
+Pagina **Instellingen**, knop **Functies**: per functie een kaart, met wat je eraan hebt en wat je ervoor nodig hebt. Druk op **Inschakelen**, **Keuzes opslaan** of **Uitschakelen**. De integratie wordt in een paar seconden opnieuw geladen, zonder Home Assistant te herstarten. Zet je een functie uit, dan blijft bewaard wat ze heeft geleerd. Alleen een beheerder kan deze functies wijzigen.
 
 - **Koeling** (warmtepomp): zie [GUIDE_HEAT_PUMP.md](GUIDE_HEAT_PUMP.md).
 - **Rolluiken**: zie [SHUTTERS.md](SHUTTERS.md).
@@ -98,6 +98,7 @@ De waarschuwingen staan bij **Instellingen, Reparaties**.
 > |---|---|
 > | Een radiator is niet door de test gekomen | Doe de test opnieuw, of bevestig bij **Ingebruikname**. |
 > | De integratie draait niet meer | Zet de integratie weer aan bij **Instellingen, Apparaten & diensten**. |
+> | Dooi zet je radiatoren uit en stuurt ze niet meer aan | **Echt aansturen** is net uitgezet: zet een andere verwarming aan. |
 > | Een automatisering gebruikt een radiatorrelais | Zet die uit, want die werkt de integratie tegen. |
 
 > **Warmtepomp**
@@ -140,7 +141,7 @@ Op de pagina van de integratie: voeg de kamer toe, of kies **Opnieuw configurere
 
 ### Hoe ga ik terug naar de simulatie?
 
-Zet **Echt aansturen** uit.
+Zet **Echt aansturen** uit. Dooi stopt de verwarming en stuurt daarna geen commando's meer: zet je oude verwarming weer aan, anders wordt het huis niet meer verwarmd. Bij een warmtepomp houden de units hun laatste instelling.
 
 ### Hoelang duurt het leren?
 

@@ -70,7 +70,7 @@ Installiere „Warm Spell (Redoux)“ wie in [Kapitel 2 der Anleitung für Elekt
 5. „Außengerät“: Kreuze das Kästchen nicht an, wenn alle deine Innengeräte am selben Außengerät hängen.
 6. Behalte auf den anderen Bildschirmen die Vorschläge.
 
-Öffne danach **Tauwetter** in der Seitenleiste, Seite **Programm**. Tippe auf die halben Stunden für Komfort und dann auf **Speichern**. Sonst bleibt das Haus auf Frostschutz.
+Öffne danach **Tauwetter** in der Seitenleiste, Seite **Programm**. Tippe auf die halben Stunden für Komfort und dann auf **Speichern**. Sonst bleibt das Haus auf Frostschutz. Beim ersten Mal brauchst du ein Administratorkonto von Home Assistant.
 
 ## 5. Simulieren, testen, steuern
 

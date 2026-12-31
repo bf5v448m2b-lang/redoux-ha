@@ -51,6 +51,6 @@ Een commando via de app van de fabrikant van het rolluik, of via de timers van d
 >
 > Je hebt een meter nodig die het vermogen van het hele huis aan Home Assistant doorgeeft, minstens één keer per minuut. Kies hem bij **Configureren**, **Vermogensbegrenzing**, met een grens die iets lager ligt dan wat je aansluiting aankan.
 >
-> Reageert de meter 10 minuten niet, dan stopt de vermogensbegrenzing en krijg je een waarschuwing. De automatische zekering blijft de enige bescherming van je installatie.
+> Reageert de meter 10 minuten niet, dan stopt de vermogensbegrenzing en krijg je een waarschuwing. De automatische zekering blijft de enige bescherming van je installatie. Bij simulatie doet de vermogensbegrenzing niets met je radiatoren.
 
 Deze functies zijn getest in simulatie. Bekijk de eerste dagen hun logboek.

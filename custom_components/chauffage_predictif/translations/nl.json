@@ -2756,6 +2756,9 @@
     "radiateur_observation": {
       "message": "Bij observeren wordt er niets aangestuurd: ga over op simulatie om deze radiator te bedienen."
     },
+    "radiateur_simulation": {
+      "message": "Bij simulatie, of als de hoofdschakelaar uit staat, stuurt Dooi deze radiator niet aan: zet “Echt aansturen” en “Hoofdschakelaar verwarming” aan om hem te bedienen."
+    },
     "radiateur_indisponible": {
       "message": "Het relais van deze radiator reageert niet: het commando is niet verstuurd."
     },

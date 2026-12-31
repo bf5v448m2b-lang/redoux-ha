@@ -21,7 +21,7 @@ Hasta 7 días antes de un calor intenso, te aconseja ventilar si la casa conserv
 
 ## La semana habitual
 
-Página **Programa**: elige la zona con los botones de arriba. Toca las medias horas en las que quieres la casa caliente, o desliza el dedo por encima, y pulsa **Guardar**. Una casilla naranja está en Confort; el resto, en Eco. **Cancelar** descarta tus cambios.
+Página **Programa**: elige la zona con los botones de arriba. Toca las medias horas en las que quieres la casa caliente, o desliza el dedo por encima, y pulsa **Guardar**. Una casilla naranja está en Confort; el resto, en Eco. **Cancelar** descarta tus cambios. La primera vez, usa una cuenta de administrador de Home Assistant.
 
 Al principio se propone una semana tipo. De martes a viernes, los días copian el lunes; el domingo copia el sábado. Un día cambiado muestra «modificado» y un enlace «copiar el lunes» (o «copiar el sábado»). Ese enlace le devuelve el programa del lunes (o del sábado).
 
@@ -51,7 +51,7 @@ Con una bomba de calor, las temperaturas del aire acondicionado se ajustan en la
 
 ## Las funciones opcionales
 
-Página **Ajustes**, botón **Funciones**: una tarjeta por función, con su utilidad y lo que hace falta. Pulsa **Activar**, **Guardar la selección** o **Desactivar**. La integración se recarga en unos segundos, sin reiniciar Home Assistant. Si desactivas una función, se conserva lo que ha aprendido.
+Página **Ajustes**, botón **Funciones**: una tarjeta por función, con su utilidad y lo que hace falta. Pulsa **Activar**, **Guardar la selección** o **Desactivar**. La integración se recarga en unos segundos, sin reiniciar Home Assistant. Si desactivas una función, se conserva lo que ha aprendido. Solo un administrador puede cambiar estas funciones.
 
 - **Refrigeración** (bomba de calor): mira [GUIDE_HEAT_PUMP.md](GUIDE_HEAT_PUMP.md).
 - **Persianas**: mira [SHUTTERS.md](SHUTTERS.md).
@@ -98,6 +98,7 @@ Las alertas aparecen en **Ajustes, Reparaciones**.
 > |---|---|
 > | Un radiador no ha superado la prueba | Repite la prueba o confirma en **Puesta en servicio**. |
 > | La integración ya no funciona | Reactívala en **Ajustes, Dispositivos y servicios**. |
+> | Veranillo apaga tus radiadores y ya no los controla | **Control real** se acaba de apagar: pon en marcha otra calefacción. |
 > | Una automatización actúa sobre el relé de un radiador | Desactívala: contradice a la integración. |
 
 > **Bomba de calor**
@@ -140,7 +141,7 @@ Desde la página de la integración: añade la habitación, o usa **Reconfigurar
 
 ### ¿Cómo vuelvo a la simulación?
 
-Apaga **Control real**.
+Apaga **Control real**. Veranillo detiene la calefacción y luego no envía más órdenes: vuelve a poner en marcha tu antigua calefacción; si no, la casa se queda sin calefacción. Con una bomba de calor, las unidades mantienen su último ajuste.
 
 ### ¿Cuánto tarda en aprender?
 

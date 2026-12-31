@@ -2756,6 +2756,9 @@
     "radiateur_observation": {
       "message": "W trybie obserwacji integracja niczym nie steruje: przejdź do symulacji, aby sterować tym grzejnikiem."
     },
+    "radiateur_simulation": {
+      "message": "W symulacji lub przy wyłączonym całym ogrzewaniu Odwilż nie steruje tym grzejnikiem: włącz „Rzeczywiste sterowanie” i „Całe ogrzewanie”, aby nim sterować."
+    },
     "radiateur_indisponible": {
       "message": "Przekaźnik tego grzejnika nie odpowiada: polecenie nie zostało wysłane."
     },

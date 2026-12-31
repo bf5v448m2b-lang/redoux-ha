@@ -775,6 +775,7 @@
   "nombre d'échanges du jour atteint": "osiągnięto dzienny limit połączeń",
   "ordre non envoyé, {0}": "polecenie niewysłane, {0}",
   "Fin du pilotage réel : vos unités restent dans leur état": "Koniec rzeczywistego sterowania: stan twoich jednostek się nie zmienia",
+  "Redoux éteint vos radiateurs et ne les commande plus. Remettez votre ancien chauffage en route, ou allumez-les vous-même : sans cela, le logement n'est plus chauffé.": "Odwilż wyłącza twoje grzejniki i już nimi nie steruje. Uruchom ponownie dotychczasowe ogrzewanie albo włącz je samodzielnie: inaczej mieszkanie nie będzie ogrzewane.",
   "Redoux ne commande plus vos unités. Elles restent dans leur état :": "Odwilż już nie steruje twoimi jednostkami. Ich obecny stan się nie zmienia:",
   "Réglez-les vous-même si besoin.": "W razie potrzeby ustaw je samodzielnie.",
   "arrêt": "wyłączenie",

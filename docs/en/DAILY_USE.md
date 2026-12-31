@@ -21,7 +21,7 @@ Up to 7 days before a heat wave, it advises you to open the windows if the house
 
 ## The usual week
 
-**Schedule** page: choose the zone with the buttons at the top. Tap the half-hours when you want to be warm, or swipe across them, then press **Save**. An orange box is Comfort, the rest is Eco. **Cancel** discards your changes.
+**Schedule** page: choose the zone with the buttons at the top. Tap the half-hours when you want to be warm, or swipe across them, then press **Save**. An orange box is Comfort, the rest is Eco. **Cancel** discards your changes. The first time, use a Home Assistant administrator account.
 
 A typical week is suggested to start with. Tuesday to Friday follow Monday, and Sunday follows Saturday. A day you have edited shows “changed” and a “follow Monday” link (or “follow Saturday”). This link gives it back Monday's (or Saturday's) schedule.
 
@@ -51,7 +51,7 @@ With a heat pump, you set the cooling temperatures on the **Heat pump** page.
 
 ## Optional features
 
-**Settings** page, **Features** button: one card per feature, with what it does and what it needs. Press **Turn on**, **Save the choices** or **Turn off**. The integration reloads in a few seconds, without restarting Home Assistant. Turning a feature off keeps what it has learned.
+**Settings** page, **Features** button: one card per feature, with what it does and what it needs. Press **Turn on**, **Save the choices** or **Turn off**. The integration reloads in a few seconds, without restarting Home Assistant. Turning a feature off keeps what it has learned. Only an administrator can change these features.
 
 - **Cooling** (heat pump): see [GUIDE_HEAT_PUMP.md](GUIDE_HEAT_PUMP.md).
 - **Roller shutters**: see [SHUTTERS.md](SHUTTERS.md).
@@ -98,6 +98,7 @@ Alerts appear in **Settings, Repairs**.
 > |---|---|
 > | A radiator failed the test | Run the test again, or confirm in **Steps to live control**. |
 > | The integration is no longer running | Turn it back on in **Settings, Devices & services**. |
+> | Warm Spell is turning your radiators off and no longer controls them | **Live control** has just been turned off: start another heating system. |
 > | An automation may be controlling a radiator relay | Turn it off: it works against the integration. |
 
 > **Heat pump**
@@ -140,7 +141,7 @@ From the integration's page: add the room, or **Reconfigure** the existing one.
 
 ### How do I go back to simulation?
 
-Turn off **Live control**.
+Turn off **Live control**. Warm Spell stops the heating, then sends no more commands: start your old heating system again, or the house is no longer heated. With a heat pump, the units keep their last setting.
 
 ### How long does it take to learn?
 

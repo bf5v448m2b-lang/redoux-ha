@@ -51,6 +51,6 @@ Polecenie z aplikacji producenta rolety albo z jej własnego harmonogramu nie pr
 >
 > Potrzebny jest licznik, który podaje moc całego domu do Home Assistant, co najmniej raz na minutę. Wybierz go w **Konfiguruj**, **Ograniczanie mocy**, z limitem trochę niższym niż twoja moc umowna.
 >
-> Jeśli licznik nie odpowiada przez 10 minut, ograniczanie mocy się wyłącza i informuje o tym alert. Jedynym zabezpieczeniem twojej instalacji pozostaje bezpiecznik.
+> Jeśli licznik nie odpowiada przez 10 minut, ograniczanie mocy się wyłącza i informuje o tym alert. Jedynym zabezpieczeniem twojej instalacji pozostaje bezpiecznik. W symulacji ograniczanie mocy nie dotyka żadnego grzejnika.
 
 Te funkcje testowano w symulacji. Przez pierwsze dni śledź ich dziennik.

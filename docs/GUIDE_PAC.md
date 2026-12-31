@@ -70,7 +70,7 @@ Installez « Warm Spell (Redoux) » comme au [chapitre 2 du guide électrique](G
 5. « Groupe extérieur » : laissez la case décochée si toutes vos unités sont sur le même appareil extérieur.
 6. Aux autres écrans, gardez les choix proposés.
 
-Ouvrez ensuite **Redoux** dans la barre latérale, page **Programme**. Touchez les demi-heures de Confort, puis **Enregistrer**. Sans cela, la maison reste en hors-gel.
+Ouvrez ensuite **Redoux** dans la barre latérale, page **Programme**. Touchez les demi-heures de Confort, puis **Enregistrer**. Sans cela, la maison reste en hors-gel. La première fois, utilisez un compte administrateur de Home Assistant.
 
 ## 5. Simuler, essayer, piloter
 

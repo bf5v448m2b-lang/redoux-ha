@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.4 (beta)
+
+- **Electric radiators, going back to simulation**: when you turn off “Live control”, Warm Spell turns your radiators off, then stops controlling them. Before, it kept them at the Eco temperature with no time limit, and turned off a radiator that your other heating system had turned on. A notification reminds you to start another heating system: otherwise, your home is no longer heated.
+- **Electric radiators, “Main heating” off**: the radiators are now turned off, like a boiler. Before, they stayed at the Eco temperature.
+- **Thermostats of the electric radiators**: in simulation, they refuse commands and only show the state of the relay. The radiator test still works, and turns a radiator back on afterward if your other heating system had turned it on.
+- **Update**: if Warm Spell was still holding your radiators at Eco, it turns them off once and tells you.
+- **Documentation**: the guides now say what Warm Spell does in simulation, what happens when you go back to simulation, and who can change the settings.
+- Boiler and heat pump: nothing changes.
+
 ## 0.5.3 (beta)
 
 - **Simulation**: while live control is off, turning off or deleting Warm Spell, or a failed start, no longer turns off the boiler or the electric radiators. They belong to your other heating system. In live control, or just after leaving it, they are still turned off for safety.

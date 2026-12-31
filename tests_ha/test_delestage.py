@@ -28,6 +28,7 @@ async def installer(hass, services_simules, section):
     assert await hass.config_entries.async_setup(entree.entry_id)
     await hass.async_block_till_done()
     await entree.runtime_data.async_attendre_repos()
+    tr.piloter(entree)
     return entree, tr.services_relais(hass)
 
 

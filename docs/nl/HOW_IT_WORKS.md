@@ -10,7 +10,7 @@ De integratie beslist wanneer de verwarming aangaat, zodat het op de gevraagde t
 
 > **Elektrische radiatoren**
 >
-> De integratie stuurt één relais per radiator aan. Er is geen cv-ketel en geen thermostaatkraan. Ze maakt per relais een thermostaat: een hoge doeltemperatuur zet het relais aan, een lage zet het uit. Bij een doeltemperatuur daartussenin volgt het relais de thermometer in de kamer; zonder meting blijft het uit. Bij observeren wordt elk commando geweigerd.
+> De integratie stuurt één relais per radiator aan. Er is geen cv-ketel en geen thermostaatkraan. Ze maakt per relais een thermostaat: een hoge doeltemperatuur zet het relais aan, een lage zet het uit. Bij een doeltemperatuur daartussenin volgt het relais de thermometer in de kamer; zonder meting blijft het uit. Deze thermostaten luisteren alleen als **Echt aansturen** en **Hoofdschakelaar verwarming** aanstaan, en tijdens de radiatortest. Anders weigeren ze commando's en tonen ze de stand van het relais.
 
 > **Lucht-luchtwarmtepomp**
 >
@@ -98,7 +98,7 @@ Wordt het minder nauwkeurig, dan neemt het eenvoudige model het weer over. In be
 
 > **Verwarming met water**
 >
-> Hebben de thermostaatkranen een eigen instelling voor temperatuurcorrectie, dan kan de integratie die correctie leren. Na elke Comfort-periode vergelijkt ze de temperatuur die de kraan meet met die van de thermometer. De voorwaarden zijn streng: de kamer is op 2 van de laatste 3 dagen verwarmd, de metingen zijn recent, de kamer zit dicht bij haar doeltemperatuur en de ramen zijn dicht. Vanaf 3 metingen vervangt de geleerde correctie de vaste. Bij observeren wordt er niets verstuurd: de waarde staat op de pagina **Kamers**.
+> Hebben de thermostaatkranen een eigen instelling voor temperatuurcorrectie, dan kan de integratie die correctie leren. Na elke Comfort-periode vergelijkt ze de temperatuur die de kraan meet met die van de thermometer. De voorwaarden zijn streng: de kamer is op 2 van de laatste 3 dagen verwarmd, de metingen zijn recent, de kamer zit dicht bij haar doeltemperatuur en de ramen zijn dicht. Vanaf 3 metingen vervangt de geleerde correctie de vaste. Bij observeren en bij simulatie wordt er niets verstuurd: de waarde staat op de pagina **Kamers**.
 
 ## Startwaarden
 
@@ -109,7 +109,7 @@ Instellingen met een getal krijgen in het begin een aanbevolen waarde. Voorbeeld
 - **Verwarming zonder effect**: wordt een zone lang verwarmd zonder dat het warmer wordt, dan telt dat als een fout. Na drie fouten wordt de verwarming geblokkeerd en krijg je een melding. Wordt het wel genoeg warmer, dan vervallen de fouten.
 - **Thermometer zonder signaal**: komt er 120 minuten geen meting, dan rekent Dooi niet meer op die thermometer. Een defecte buitenthermometer wordt vervangen door de weerdienst.
 - **Ander verwarmingssysteem**: stuurt dat systeem echt aan, dan blijven observeren en simuleren mogelijk, maar wordt “Echt aansturen” geweigerd. Duikt het op terwijl “Echt aansturen” aanstaat, dan gaat die schakelaar uit en legt een waarschuwing uit waarom.
-- **De integratie stopt**: is ze uitgeschakeld, verwijderd of kan ze niet starten terwijl “Echt aansturen” aanstaat, dan zet ze de relais uit en meldt dat. Bij gewoon opnieuw laden gaat er niets uit.
+- **De integratie stopt**: is ze uitgeschakeld, verwijderd of kan ze niet starten terwijl “Echt aansturen” aanstaat, dan zet ze de relais uit en meldt dat. Bij gewoon opnieuw laden gaat er niets uit. Bij simulatie zet ze niets uit: de relais horen bij je andere verwarming.
 - **Radiocommando's**: die worden gespreid om het Zigbee-netwerk te ontlasten. Een relais uitschakelen gebeurt altijd meteen.
 - **Ingebruikname**: “Echt aansturen” kan pas als de hele lijst klaar is. De test en de 3 dagen simulatie worden automatisch gecontroleerd. De rest vink je zelf aan.
 
@@ -117,7 +117,7 @@ Instellingen met een getal krijgen in het begin een aanbevolen waarde. Voorbeeld
 
 > **Verwarming met water**
 >
-> Het relais gaat nooit aan voordat een thermostaatkraan heeft gemeld dat hij open is. De integratie leest de werkelijke status van de kraan, de getoonde doeltemperatuur is niet genoeg. Bij het stoppen gaat eerst het relais uit, dan gaan de kranen dicht. Zo pompt de pomp niet tegen dichte kranen in. Een relais dat met de hand is ingeschakeld zonder warmtevraag, gaat na 5 minuten uit. Met de nooduitschakeling (optioneel) schakelt het relais vanzelf uit als Home Assistant stopt.
+> Het relais gaat nooit aan voordat een thermostaatkraan heeft gemeld dat hij open is. De integratie leest de werkelijke status van de kraan, de getoonde doeltemperatuur is niet genoeg. Bij het stoppen gaat eerst het relais uit, dan gaan de kranen dicht. Zo pompt de pomp niet tegen dichte kranen in. Staat “Echt aansturen” aan, dan gaat een relais dat met de hand is ingeschakeld zonder warmtevraag na 5 minuten uit; bij simulatie krijg je alleen een melding. Zet je “Echt aansturen” uit, dan gaat het relais uit. Werkt de cv-ketel zelfstandig, dan krijgt elke thermostaatkraan één keer de Eco-temperatuur. Met de nooduitschakeling (optioneel) schakelt het relais vanzelf uit als Home Assistant stopt.
 
 > **Lucht-luchtwarmtepomp**
 >
@@ -125,7 +125,7 @@ Instellingen met een getal krijgen in het begin een aanbevolen waarde. Voorbeeld
 
 > **Elektrische radiatoren**
 >
-> Bij het starten wordt er niets aangestuurd: de doeltemperatuur past zich aan de werkelijke stand van het relais aan. Wordt de integratie uitgeschakeld terwijl “Echt aansturen” aanstaat, dan gaan de ingeschakelde relais uit.
+> Bij het starten wordt er niets aangestuurd: de doeltemperatuur past zich aan de werkelijke stand van het relais aan. Wordt de integratie uitgeschakeld terwijl “Echt aansturen” aanstaat, dan gaan de ingeschakelde relais uit. Zet je **Echt aansturen** of **Hoofdschakelaar verwarming** uit, dan gaan de relais uit en worden ze daarna niet meer aangestuurd: een andere verwarming kan ze gebruiken.
 
 ## De optionele functies
 

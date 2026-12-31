@@ -70,7 +70,7 @@ Instala «Warm Spell (Redoux)» como en el [capítulo 2 de la guía eléctrica](
 5. «Unidad exterior»: deja la casilla sin marcar si todas tus unidades están conectadas al mismo aparato exterior.
 6. En las demás pantallas, conserva las opciones propuestas.
 
-Después, abre **Veranillo** en la barra lateral, página **Programa**. Toca las medias horas de Confort y luego **Guardar**. Si no lo haces, la casa se queda en Antihielo.
+Después, abre **Veranillo** en la barra lateral, página **Programa**. Toca las medias horas de Confort y luego **Guardar**. Si no lo haces, la casa se queda en Antihielo. La primera vez, usa una cuenta de administrador de Home Assistant.
 
 ## 5. Simular, probar, controlar
 

@@ -74,3 +74,8 @@ CLE_SANS_RECHARGEMENT = DOMAIN + "_sans_rechargement"
 CLE_RECHARGEMENT = DOMAIN + "_rechargement"
 CLE_CHANGEMENT_FONCTION = DOMAIN + "_changement_fonction"
 DUREE_CHANGEMENT_FONCTION_S = 60
+
+# `hass.data` : nombre d'essais de radiateurs électriques en cours (seul moment où un relais est commandé hors pilotage réel).
+CLE_ESSAI_RADIATEURS = DOMAIN + "_essai_radiateurs"
+# `hass.data` : relais de radiateurs que Redoux vient d'éteindre en quittant le pilotage réel, et qui n'ont pas encore répondu.
+CLE_RADIATEURS_EN_SORTIE = DOMAIN + "_radiateurs_en_sortie"

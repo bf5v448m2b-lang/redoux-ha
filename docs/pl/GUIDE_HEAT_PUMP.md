@@ -70,7 +70,7 @@ Zainstaluj „Warm Spell (Redoux)” tak jak w [rozdziale 2 przewodnika po grzej
 5. „Jednostka zewnętrzna”: zostaw pole niezaznaczone, jeśli wszystkie jednostki wewnętrzne są podłączone do tej samej jednostki zewnętrznej.
 6. Na pozostałych ekranach zostaw proponowane wybory.
 
-Następnie otwórz **Odwilż** w pasku bocznym, na stronie **Program**. Dotknij półgodzin Komfortu, potem **Zapisz**. Bez tego w domu działa tylko ochrona przed mrozem.
+Następnie otwórz **Odwilż** w pasku bocznym, na stronie **Program**. Dotknij półgodzin Komfortu, potem **Zapisz**. Bez tego w domu działa tylko ochrona przed mrozem. Za pierwszym razem użyj konta administratora Home Assistant.
 
 ## 5. Symulacja, próby, sterowanie
 

@@ -42,7 +42,7 @@ In **Impostazioni, Marketplace**, aggiungi il repository da un link: `https://gi
 
 ## 3. Rispondere alla procedura guidata
 
-**Impostazioni, Dispositivi e servizi, Aggiungi integrazione**, «Warm Spell (Redoux)»: 15 minuti. Da ogni schermata puoi tornare indietro.
+**Impostazioni, Dispositivi e servizi, Aggiungi integrazione**, «Warm Spell (Redoux)»: 15 minuti. Da ogni schermata puoi tornare indietro senza perdere ciò che hai inserito.
 
 Alcune schermate spiegano soltanto: leggi, poi conferma. In queste, invece, devi scegliere:
 
@@ -67,13 +67,13 @@ Hai finito quando **Disgelo** compare nella barra laterale.
 
 1. Apri **Disgelo** nella barra laterale, pagina **Programma**. Una settimana è già proposta.
 2. Tocca le mezz'ore in cui vuoi avere caldo, oppure fai scorrere il dito. Arancione: Comfort. Il resto: Eco.
-3. Premi **Salva**. Altrimenti la casa resta in Antigelo.
+3. Premi **Salva**. Altrimenti la casa resta in Antigelo. La prima volta serve un account amministratore di Home Assistant.
 
 Hai finito quando «A che punto sei?», nella pagina **Home**, non ti chiede più di salvare la settimana.
 
 ## 5. Lascia simulare per 3 giorni
 
-L'integrazione calcola tutto e non accende nulla. Il tuo riscaldamento attuale continua a funzionare.
+L'integrazione calcola tutto, ma non accende e non spegne nulla. Il tuo riscaldamento attuale continua a funzionare.
 
 Nella pagina dell'integrazione apri **Configura**, poi **Modalità di funzionamento**, e spunta **Passa alla simulazione**.
 
@@ -107,7 +107,7 @@ Prima ferma il tuo vecchio sistema.
 
 ![Quattro condizioni prima della modalità reale](../../custom_components/chauffage_predictif/schemas/it/mise_en_service.svg)
 
-Hai finito quando «A che punto sei?» annuncia «Passaggio 3 di 3: comandare». Per tornare indietro, spegni **Modalità reale**.
+Hai finito quando «A che punto sei?» annuncia «Passaggio 3 di 3: comandare». Per tornare indietro, spegni **Modalità reale**. Disgelo spegne allora la caldaia e non invia più nulla: rimetti in funzione il vecchio riscaldamento.
 
 ## 8. E se qualcosa non va
 

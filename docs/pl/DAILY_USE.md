@@ -21,7 +21,7 @@ Już do 7 dni przed upałem radzi wietrzyć, jeśli dom zachowa ten chłód. Mo�
 
 ## Zwykły tydzień
 
-Strona **Program**: wybierz strefę przyciskami u góry. Dotknij półgodzin, w których ma być ciepło, lub przesuń po nich palcem, a potem naciśnij **Zapisz**. Pomarańczowe pole to Komfort, reszta to Eko. **Anuluj** odrzuca zmiany.
+Strona **Program**: wybierz strefę przyciskami u góry. Dotknij półgodzin, w których ma być ciepło, lub przesuń po nich palcem, a potem naciśnij **Zapisz**. Pomarańczowe pole to Komfort, reszta to Eko. **Anuluj** odrzuca zmiany. Za pierwszym razem użyj konta administratora Home Assistant.
 
 Na początku dostajesz proponowany tydzień. Od wtorku do piątku dni powtarzają poniedziałek, a niedziela powtarza sobotę. Przy zmienionym dniu widać „zmieniono” i link „powtórz poniedziałek” (lub „powtórz sobotę”). Ten link przywraca program poniedziałku (lub soboty).
 
@@ -51,7 +51,7 @@ Przy pompie ciepła temperatury klimatyzacji ustawiasz na stronie **Pompa ciepł
 
 ## Funkcje opcjonalne
 
-Strona **Ustawienia**, przycisk **Funkcje**: każda funkcja ma kartę, która mówi, do czego służy i co jest potrzebne. Naciśnij **Włącz**, **Zapisz wybory** lub **Wyłącz**. Integracja przeładowuje się w kilka sekund, bez ponownego uruchamiania Home Assistant. Po wyłączeniu funkcji to, czego się nauczyła, pozostaje zapisane.
+Strona **Ustawienia**, przycisk **Funkcje**: każda funkcja ma kartę, która mówi, do czego służy i co jest potrzebne. Naciśnij **Włącz**, **Zapisz wybory** lub **Wyłącz**. Integracja przeładowuje się w kilka sekund, bez ponownego uruchamiania Home Assistant. Po wyłączeniu funkcji to, czego się nauczyła, pozostaje zapisane. Te funkcje może zmieniać tylko administrator.
 
 - **Klimatyzacja** (pompa ciepła): zobacz [GUIDE_HEAT_PUMP.md](GUIDE_HEAT_PUMP.md).
 - **Rolety**: zobacz [SHUTTERS.md](SHUTTERS.md).
@@ -98,6 +98,7 @@ Alerty pojawiają się w **Ustawienia, Naprawy**.
 > |---|---|
 > | Grzejnik nie przeszedł próby | Powtórz próbę albo potwierdź na ekranie **Uruchomienie**. |
 > | Integracja już nie działa | Włącz ją ponownie w **Ustawienia, Urządzenia oraz usługi**. |
+> | Odwilż wyłącza twoje grzejniki i już nimi nie steruje | **Rzeczywiste sterowanie** zostało właśnie wyłączone: uruchom inne ogrzewanie. |
 > | Automatyzacja steruje przekaźnikiem grzejnika | Wyłącz ją: działa wbrew integracji. |
 
 > **Pompa ciepła**
@@ -140,7 +141,7 @@ Na stronie integracji: dodaj pokój albo wybierz **Skonfiguruj ponownie** przy i
 
 ### Jak wrócić do symulacji?
 
-Wyłącz **Rzeczywiste sterowanie**.
+Wyłącz **Rzeczywiste sterowanie**. Odwilż zatrzymuje ogrzewanie i nie wysyła już żadnych poleceń: uruchom ponownie dotychczasowe ogrzewanie, inaczej dom nie będzie ogrzewany. Przy pompie ciepła jednostki zachowują ostatnie ustawienie.
 
 ### Jak długo trwa nauka?
 

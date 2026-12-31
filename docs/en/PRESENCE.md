@@ -51,6 +51,6 @@ A command given in the shutter manufacturer's app, or by its own schedules, does
 >
 > You need a meter that reports the power used by the whole house to Home Assistant, at least once a minute. Choose it in **Configure**, **Power limit**, with a limit a little lower than your electricity contract allows.
 >
-> If the meter stops responding for 10 minutes, the power limit stops working and an alert tells you so. The circuit breaker is still your only protection.
+> If the meter stops responding for 10 minutes, the power limit stops working and an alert tells you so. The circuit breaker is still your only protection. In simulation, the power limit does not touch any radiator.
 
 These features have been tested in simulation. Keep an eye on their log for the first few days.

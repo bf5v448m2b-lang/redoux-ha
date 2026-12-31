@@ -10,7 +10,7 @@ L'integrazione decide quando accendere per raggiungere la temperatura richiesta 
 
 > **Radiatori elettrici**
 >
-> L'integrazione comanda un relè per radiatore. Non ci sono né caldaia né testine. Crea un termostato per ogni relè: una temperatura impostata alta lo accende, una bassa lo spegne. Con una temperatura intermedia, il relè segue il termometro della stanza; senza misura, resta spento. In osservazione, ogni comando viene rifiutato.
+> L'integrazione comanda un relè per radiatore. Non ci sono né caldaia né testine. Crea un termostato per ogni relè: una temperatura impostata alta lo accende, una bassa lo spegne. Con una temperatura intermedia, il relè segue il termometro della stanza; senza misura, resta spento. Questi termostati obbediscono solo se **Modalità reale** e **Riscaldamento generale** sono accesi, e durante la prova dei radiatori. Altrimenti rifiutano i comandi e mostrano lo stato del relè.
 
 > **Pompa di calore aria-aria**
 >
@@ -98,7 +98,7 @@ Restituisce il comando se peggiora, e una notifica avvisa in entrambi i casi. De
 
 > **Riscaldamento ad acqua**
 >
-> Se le testine hanno un'impostazione di correzione della temperatura locale, l'integrazione può imparare questa correzione. Dopo ogni periodo Comfort, confronta la temperatura letta dalla testina con quella del termometro. Le condizioni sono rigide: stanza riscaldata 2 degli ultimi 3 giorni, misure recenti, stanza vicina alla sua temperatura impostata, finestre chiuse. Dopo 3 misure, la correzione appresa sostituisce quella fissa. In osservazione non viene inviato nulla: la pagina **Stanze** mostra il valore.
+> Se le testine hanno un'impostazione di correzione della temperatura locale, l'integrazione può imparare questa correzione. Dopo ogni periodo Comfort, confronta la temperatura letta dalla testina con quella del termometro. Le condizioni sono rigide: stanza riscaldata 2 degli ultimi 3 giorni, misure recenti, stanza vicina alla sua temperatura impostata, finestre chiuse. Dopo 3 misure, la correzione appresa sostituisce quella fissa. In osservazione e in simulazione non viene inviato nulla: la pagina **Stanze** mostra il valore.
 
 ## Valori di partenza
 
@@ -109,7 +109,7 @@ Le impostazioni numeriche prendono un valore consigliato quando vengono create. 
 - **Riscaldamento senza effetto**: se una zona scalda a lungo senza guadagnare temperatura, viene contato un difetto. Al terzo difetto, il riscaldamento viene bloccato e una notifica lo indica. Un aumento sufficiente cancella i difetti.
 - **Termometro muto**: senza letture da 120 minuti, viene considerato muto. Un termometro esterno guasto viene sostituito dal meteo.
 - **Altro sistema di riscaldamento**: se comanda davvero, l'osservazione e la simulazione restano possibili, ma la modalità reale viene rifiutata. Se ricompare durante la modalità reale, questa viene spenta e un avviso lo spiega.
-- **Arresto dell'integrazione**: se viene disattivata, eliminata o non riesce ad avviarsi in modalità reale, spegne i relè e lo segnala. Un semplice ricaricamento non spegne nulla.
+- **Arresto dell'integrazione**: se viene disattivata, eliminata o non riesce ad avviarsi in modalità reale, spegne i relè e lo segnala. Un semplice ricaricamento non spegne nulla. In simulazione non spegne nulla: i relè appartengono all'altro riscaldamento.
 - **Comandi radio**: distanziati per non sovraccaricare la rete Zigbee, tranne lo spegnimento di un relè, sempre immediato.
 - **Messa in servizio**: la modalità reale è possibile solo quando la lista è completa. La prova e i 3 giorni di simulazione vengono verificati in automatico. Il resto è da spuntare.
 
@@ -117,7 +117,7 @@ Le impostazioni numeriche prendono un valore consigliato quando vengono create. 
 
 > **Riscaldamento ad acqua**
 >
-> Il relè non si accende mai se una testina non ha confermato la sua apertura. L'integrazione legge lo stato reale della testina, la temperatura mostrata non basta. Allo spegnimento, prima si spegne il relè, poi si chiudono le testine, per non far girare il circolatore contro valvole chiuse. Un relè acceso a mano senza richiesta di riscaldamento viene spento dopo 5 minuti. Con lo spegnimento di sicurezza (facoltativo), il relè si spegne da solo se Home Assistant si ferma.
+> Il relè non si accende mai se una testina non ha confermato la sua apertura. L'integrazione legge lo stato reale della testina, la temperatura mostrata non basta. Allo spegnimento, prima si spegne il relè, poi si chiudono le testine, per non far girare il circolatore contro valvole chiuse. In modalità reale, un relè acceso a mano senza richiesta di riscaldamento viene spento dopo 5 minuti; in simulazione ricevi solo un avviso. Quando esci dalla modalità reale, il relè viene spento. Se la caldaia funziona da sola, ogni testina riceve una volta la temperatura Eco. Con lo spegnimento di sicurezza (facoltativo), il relè si spegne da solo se Home Assistant si ferma.
 
 > **Pompa di calore aria-aria**
 >
@@ -125,7 +125,7 @@ Le impostazioni numeriche prendono un valore consigliato quando vengono create. 
 
 > **Radiatori elettrici**
 >
-> All'avvio non viene comandato nulla: la temperatura impostata si allinea allo stato reale del relè. Se l'integrazione viene disattivata durante la modalità reale, i relè accesi vengono spenti.
+> All'avvio non viene comandato nulla: la temperatura impostata si allinea allo stato reale del relè. Se l'integrazione viene disattivata durante la modalità reale, i relè accesi vengono spenti. Quando spegni **Modalità reale** o **Riscaldamento generale**, i relè vengono spenti e poi non sono più comandati: un altro riscaldamento può usarli.
 
 ## Le funzioni facoltative
 

@@ -16,27 +16,29 @@ import logging
 import threading
 import time
 
+from homeassistant.components import persistent_notification
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EVENT_HOMEASSISTANT_FINAL_WRITE
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryError
 from homeassistant.helpers.event import (async_track_point_in_utc_time, async_track_state_change_event,
                                          async_track_time_change, async_track_time_interval)
-from homeassistant.helpers import entity_registry as er
-from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.start import async_at_started
 from homeassistant.util import dt as dt_util
 from homeassistant.util.async_ import run_callback_threadsafe
 
-from . import decalage_tetes, decalage_tetes_ha, decisions, file_radio_ha, messages_ha, programme, reparations, version_code
-from .const import (BOUTON_RECALCULER, CLE_MODE, DELAI_APPEL_S, DOMAIN, ATTENTE_DECHARGEMENT_S, ETATS_SUIVI, MODE_ACTIF,
-                    MODE_OBSERVATION, SEUIL_CALCUL_LONG_S, SERVICES_MOTEUR, TAILLE_JOURNAL_ERREURS)
+from . import (decalage_tetes, decalage_tetes_ha, decisions, file_radio_ha, messages_ha, programme, radiateurs_electriques, reparations,
+               version_code)
+from .const import (BOUTON_RECALCULER, CLE_MODE, CLE_RADIATEURS_EN_SORTIE, DELAI_APPEL_S, DOMAIN, ATTENTE_DECHARGEMENT_S,
+                    ETATS_SUIVI, MODE_ACTIF, MODE_OBSERVATION, SEUIL_CALCUL_LONG_S, SERVICES_MOTEUR, TAILLE_JOURNAL_ERREURS, TITRE)
 from .memoire import Memoire, TemoinPilotage
 from .moteur import correspondance, runtime
 
 _LOGGER = logging.getLogger(__name__)
 
 NOM_PILOTAGE_REEL = decisions.NOM_PILOTAGE_REEL
+NOM_GENERAL = "input_boolean.chauffage_general"
+NOTIFICATION_RADIATEURS = DOMAIN + "_radiateurs_arret"
 
 # Les échéances « startup » passent avant toutes les autres (comme sous pyscript) ; ensuite l'ordre fixe des modules.
 PHASE_DEMARRAGE = 0
@@ -85,35 +87,18 @@ async def async_pilotait(hass, entry):
         memoire = Memoire(hass)
         contenu = await memoire.async_charger()
         temoin = await TemoinPilotage(hass).async_lire()
-        if temoin is not None and (contenu is None or not decisions.pilotait(contenu, dt_util.utcnow())):
+        if contenu is None and temoin is not None:
             return decisions.pilotait_temoin(temoin, dt_util.utcnow())
+        if temoin is not None and temoin["pilotage"]:       # mémoire recréée après une perte : elle ne sait pas que Redoux pilotait
+            return True
         if contenu is None:
             contenu = await memoire.async_charger_veille()
     return decisions.pilotait(contenu, dt_util.utcnow())
 
 
-async def async_relais_en_thermostat(hass, entry):
-    """Hors pilotage réel, relais que Redoux commande quand même : radiateurs électriques laissés sur une consigne à tenir
-    (Éco, envoyée à la sortie du pilotage réel). Lu dans le dernier état de leur tête, gardé par Home Assistant."""
-    from . import radiateurs_electriques as rad
-    from .entite import pieces_de
-    if not rad.est_electrique(entry.options):
-        return []
-    ouverture, fermeture = rad.consignes_tetes(entry.options)
-    registre = er.async_get(hass)
-    res = []
-    for _sous, cle, _titre, donnees in pieces_de(entry):
-        for rang, relais in enumerate(rad.relais_de_piece(donnees), start=1):
-            entite = registre.async_get_entity_id("climate", DOMAIN, rad.identifiant_unique(entry.entry_id, cle, rang))
-            if entite is None:
-                continue
-            lecteur = RestoreEntity()
-            lecteur.hass, lecteur.entity_id, lecteur.registry_entry = hass, entite, registre.async_get(entite)
-            etat = await lecteur.async_get_last_state()
-            if etat is not None and etat.state == "heat" and rad.consigne_intermediaire(
-                    etat.attributes.get("temperature"), ouverture, fermeture):
-                res.append(relais)
-    return res
+def _en_sortie(hass, relais):
+    """Parmi `relais`, ceux des radiateurs éteints à la sortie du pilotage réel qui n'ont pas encore répondu « éteint »."""
+    return [r for r in relais if r in hass.data.get(CLE_RADIATEURS_EN_SORTIE, ())]
 
 
 def relais_commandes(entry):
@@ -146,8 +131,7 @@ async def async_couper_relais_abandonnes(hass, entry):
     if not abandonnes or hass.is_stopping:
         return False
     if not await async_pilotait(hass, entry):
-        thermostats = await async_relais_en_thermostat(hass, entry)
-        abandonnes = [r for r in abandonnes if r in thermostats]
+        abandonnes = _en_sortie(hass, abandonnes)
     return (await _eteindre(hass, abandonnes))[0]
 
 
@@ -164,7 +148,8 @@ async def async_couper_relais(hass, entry):
         pac_ha.prevenir_arret(hass, entry)       # pompe à chaleur : les unités restent dans leur état, la personne est prévenue
         cibles = relais_commandes(entry)
     else:
-        cibles = await async_relais_en_thermostat(hass, entry)
+        cibles = _en_sortie(hass, relais_commandes(entry))
+    hass.data.pop(CLE_RADIATEURS_EN_SORTIE, None)
     coupe, tous = await _eteindre(hass, cibles)
     if cibles and tous:
         rendus.add(entry.entry_id)
@@ -241,6 +226,9 @@ class MoteurHA:
         self.relais_commandes = relais_commandes(entry)      # réglages de ce chargement (voir `async_couper_relais_abandonnes`)
         self._pilotage_note = None                  # dernière valeur écrite dans le témoin ; None : pas encore lu
         self._temoin_lu = None                      # témoin du pilotage lu au démarrage (voir `_sortir_si_memoire_perdue`)
+        self.memoire_perdue = False                 # Redoux pilotait, et sa mémoire ne le dit plus
+        self._radiateurs = []                       # têtes virtuelles des radiateurs électriques (voir `climate.py`)
+        self._radiateurs_commandes = False          # dernière valeur vue de `commande_radiateurs`
         self._fiche_imposee = fiche_brute           # bancs : fiche fournie sans passer par la conversion de l'entrée
         self.horloge = dt_util.utcnow
         self.bus = BusHA(self.horloge)
@@ -287,6 +275,12 @@ class MoteurHA:
         return not self.observation and str(self.valeur(NOM_PILOTAGE_REEL)) == "on"
 
     @property
+    def commande_radiateurs(self):
+        """Redoux commande les radiateurs électriques : « Pilotage réel » et « Chauffage général » allumés. Sinon il les a éteints
+        en s'arrêtant, et ne leur envoie plus rien : un autre chauffage peut s'en servir."""
+        return self.pilotage_reel and str(self.valeur(NOM_GENERAL)) == "on"
+
+    @property
     def fiche_invalide(self):
         return bool(getattr(self.modules.get("regulateur"), "ERREURS_FICHE", None))
 
@@ -314,6 +308,7 @@ class MoteurHA:
         self.bus.abonner(self._sur_changement_bus)
         self.memoire.brancher(self.exporter)
         self._pilotage_note = bool((self._temoin_lu or {}).get("pilotage"))
+        self._radiateurs_commandes = self.commande_radiateurs
         await self._noter_pilotage()
         self._brancher_horloges()
         self.decalages.brancher()
@@ -399,6 +394,7 @@ class MoteurHA:
         if self.observation or self.pilotage_reel or not (self._temoin_lu or {}).get("pilotage"):
             return
         _LOGGER.warning("le pilotage réel était allumé et la mémoire ne le dit plus : sortie du pilotage réel")
+        self.memoire_perdue = True
         attributs = dict(self.bus.attributs(decisions.NOM_MEMOIRE_REGULATEUR) or {}, reel_prec=True)
         self.bus.ecrire(decisions.NOM_MEMOIRE_REGULATEUR, "ok", attributs)
 
@@ -409,6 +405,33 @@ class MoteurHA:
         self._pilotage_note = self.pilotage_reel
         await self.temoin.async_noter(self._pilotage_note)
         await self.memoire.async_sauver()
+
+    @callback
+    def inscrire_radiateur(self, tete):
+        """Une tête virtuelle est prête : elle sera prévenue de la sortie du pilotage réel. Renvoie de quoi la retirer."""
+        self._radiateurs.append(tete)
+        return lambda: self._radiateurs.remove(tete)
+
+    @callback
+    def _suivre_radiateurs(self):
+        """« Pilotage réel » ou « Chauffage général » a changé. À l'extinction, les radiateurs électriques sont éteints une fois,
+        comme la chaudière ; ensuite, plus aucun ordre."""
+        avant, self._radiateurs_commandes = self._radiateurs_commandes, self.commande_radiateurs
+        if not self._radiateurs:
+            return
+        if self._radiateurs_commandes:
+            persistent_notification.async_dismiss(self.hass, NOTIFICATION_RADIATEURS)
+        elif avant:
+            for tete in list(self._radiateurs):
+                tete.sortir()
+            if not self.pilotage_reel:
+                self.prevenir_radiateurs()
+
+    @callback
+    def prevenir_radiateurs(self):
+        messages_ha.afficher(
+            self.hass, "Redoux éteint vos radiateurs et ne les commande plus. Remettez votre ancien chauffage en route, ou "
+            "allumez-les vous-même : sans cela, le logement n'est plus chauffé.", TITRE, NOTIFICATION_RADIATEURS)
 
     def _brancher_horloges(self):
         plan = decisions.plan_declencheurs(self.contexte.declencheurs)
@@ -467,6 +490,8 @@ class MoteurHA:
             self.memoire.planifier()
         if nom == NOM_PILOTAGE_REEL:
             self.hass.async_create_task(self._noter_pilotage())
+        if nom in (NOM_PILOTAGE_REEL, NOM_GENERAL):
+            self._suivre_radiateurs()
         self._reprogrammer_maintien()
         for rappel in list(self._abonnes):
             try:
@@ -628,6 +653,12 @@ class MoteurHA:
         if domaine == "switch" and self.fiche_invalide and not self.pilotage_reel:
             # Configuration invalide : le moteur coupe le relais par sécurité, mais en simulation il n'est pas à lui.
             _LOGGER.debug("simulation : commande retenue %s.%s", domaine, service)
+            return None
+        if (domaine == "climate" and not self.observation and not self.commande_radiateurs
+                and radiateurs_electriques.est_electrique(self.entry.options)):
+            # À sa sortie du pilotage réel, le moteur envoie Éco à chaque tête : une vraie tête la tient seule, mais un radiateur
+            # électrique ne la tiendrait que commandé par Redoux. Il est éteint à la place (voir `_suivre_radiateurs`).
+            _LOGGER.debug("radiateurs non commandés : ordre retenu %s.%s", domaine, service)
             return None
         action, domaine, service, donnees = decisions.decider(self.mode, domaine, service, donnees)
         if action == decisions.RETENIR:

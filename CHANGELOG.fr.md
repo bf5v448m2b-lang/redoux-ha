@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 0.5.4 (bêta)
+
+- **Radiateurs électriques, retour en simulation** : quand vous éteignez « Pilotage réel », Redoux éteint vos radiateurs, puis ne les commande plus. Avant, il les tenait à la température Éco sans limite de temps, et éteignait un radiateur allumé par votre autre chauffage. Une notification vous rappelle de remettre un chauffage en route : sans cela, le logement n'est plus chauffé.
+- **Radiateurs électriques, « Chauffage général » éteint** : les radiateurs sont maintenant éteints, comme une chaudière. Avant, ils restaient à la température Éco.
+- **Thermostats des radiateurs électriques** : en simulation, ils refusent les ordres et montrent seulement l'état du relais. L'essai des radiateurs marche toujours, et rallume ensuite un radiateur que votre autre chauffage avait allumé.
+- **Mise à jour** : si Redoux tenait encore vos radiateurs en Éco, il les éteint une fois et vous prévient.
+- **Documentation** : les guides disent ce que fait Redoux en simulation, au retour en simulation, et qui peut changer les réglages.
+- Chaudière et pompe à chaleur : rien ne change.
+
 ## 0.5.3 (bêta)
 
 - **Simulation** : quand le pilotage réel est éteint, désactiver ou supprimer Redoux, ou un démarrage en échec, ne coupe plus la chaudière ni les radiateurs électriques. Ils appartiennent à votre autre chauffage. En pilotage réel, ou juste après l'avoir quitté, ils sont toujours coupés par sécurité.

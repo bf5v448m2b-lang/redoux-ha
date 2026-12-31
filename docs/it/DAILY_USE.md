@@ -21,7 +21,7 @@ Fino a 7 giorni prima di un forte caldo, consiglia di arieggiare se la casa cons
 
 ## La settimana abituale
 
-Pagina **Programma**: scegli la zona con i pulsanti in alto. Tocca o fai scorrere il dito sulle mezz'ore in cui vuoi avere caldo, poi premi **Salva**. Una casella arancione è in Comfort, il resto in Eco. **Annulla** scarta le tue modifiche.
+Pagina **Programma**: scegli la zona con i pulsanti in alto. Tocca o fai scorrere il dito sulle mezz'ore in cui vuoi avere caldo, poi premi **Salva**. Una casella arancione è in Comfort, il resto in Eco. **Annulla** scarta le tue modifiche. La prima volta serve un account amministratore di Home Assistant.
 
 All'inizio viene proposta una settimana tipo. Dal martedì al venerdì, i giorni seguono il lunedì; la domenica segue il sabato. Un giorno modificato mostra «modificato» e un link «segui lunedì» (o «segui sabato»). Questo link gli ridà il programma del lunedì (o del sabato).
 
@@ -51,7 +51,7 @@ Con una pompa di calore, le temperature della climatizzazione si impostano nella
 
 ## Le funzioni facoltative
 
-Pagina **Impostazioni**, pulsante **Funzioni**: una scheda per funzione, con la sua utilità e ciò che serve. Premi **Attiva**, **Salva le scelte** o **Disattiva**. L'integrazione si ricarica in pochi secondi, senza riavviare Home Assistant. Se disattivi una funzione, ciò che ha imparato viene conservato.
+Pagina **Impostazioni**, pulsante **Funzioni**: una scheda per funzione, con la sua utilità e ciò che serve. Premi **Attiva**, **Salva le scelte** o **Disattiva**. L'integrazione si ricarica in pochi secondi, senza riavviare Home Assistant. Se disattivi una funzione, ciò che ha imparato viene conservato. Solo un amministratore può cambiare queste funzioni.
 
 - **Climatizzazione** (pompa di calore): vedi [GUIDE_HEAT_PUMP.md](GUIDE_HEAT_PUMP.md).
 - **Tapparelle**: vedi [SHUTTERS.md](SHUTTERS.md).
@@ -98,6 +98,7 @@ Gli avvisi compaiono in **Impostazioni, Riparazioni**.
 > |---|---|
 > | Un radiatore non ha superato la prova | Rifai la prova, oppure conferma in **Messa in servizio**. |
 > | L'integrazione non è più in funzione | Riattivala in **Impostazioni, Dispositivi e servizi**. |
+> | Disgelo spegne i tuoi radiatori e non li comanda più | **Modalità reale** è appena stata spenta: metti in funzione un altro riscaldamento. |
 > | Un'automazione interviene sul relè di un radiatore | Disattivala: contraddice l'integrazione. |
 
 > **Pompa di calore**
@@ -140,7 +141,7 @@ Dalla pagina dell'integrazione: aggiungi la stanza, oppure **Riconfigura** quell
 
 ### Come torno alla simulazione?
 
-Spegni **Modalità reale**.
+Spegni **Modalità reale**. Disgelo ferma il riscaldamento, poi non invia più alcun comando: rimetti in funzione il vecchio riscaldamento, altrimenti la casa non è più riscaldata. Con una pompa di calore, le unità mantengono l'ultima impostazione.
 
 ### Quanto tempo serve per imparare?
 

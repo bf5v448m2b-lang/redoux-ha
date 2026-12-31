@@ -42,7 +42,7 @@ En **Ajustes, Marketplace**, añade el repositorio desde un enlace: `https://git
 
 ## 3. Responder al asistente
 
-**Ajustes, Dispositivos y servicios, Añadir integración**, «Warm Spell (Redoux)»: 15 minutos. Desde cada pantalla puedes volver atrás.
+**Ajustes, Dispositivos y servicios, Añadir integración**, «Warm Spell (Redoux)»: 15 minutos. Desde cada pantalla puedes volver atrás sin perder lo que has introducido.
 
 Algunas pantallas solo explican: lee y confirma. En estas, tienes algo que elegir:
 
@@ -67,13 +67,13 @@ Todo va bien si **Veranillo** aparece en la barra lateral.
 
 1. Abre **Veranillo** en la barra lateral, página **Programa**. Ya hay una semana propuesta.
 2. Toca las medias horas en las que quieres la casa caliente, o desliza el dedo por encima. Naranja: Confort. El resto: Eco.
-3. Pulsa **Guardar**. Si no lo haces, la casa se queda en Antihielo.
+3. Pulsa **Guardar**. Si no lo haces, la casa se queda en Antihielo. La primera vez, usa una cuenta de administrador de Home Assistant.
 
 Todo va bien si «¿En qué punto estás?», en la página **Inicio**, ya no te pide que guardes la semana.
 
 ## 5. Deja que simule 3 días
 
-La integración lo calcula todo y no enciende nada. Tu calefacción actual sigue funcionando.
+La integración lo calcula todo, pero no enciende ni apaga nada. Tu calefacción actual sigue funcionando.
 
 En la página de la integración, abre **Configurar**, luego **Modo de funcionamiento**, y marca **Pasar a la simulación**.
 
@@ -107,7 +107,7 @@ Detén primero tu sistema anterior.
 
 ![Cuatro condiciones antes del control real](../../custom_components/chauffage_predictif/schemas/es/mise_en_service.svg)
 
-Todo va bien si «¿En qué punto estás?» indica «Etapa 3 de 3: controlar». Apaga **Control real** para volver atrás.
+Todo va bien si «¿En qué punto estás?» indica «Etapa 3 de 3: controlar». Apaga **Control real** para volver atrás. Veranillo apaga entonces la caldera y no envía nada más: vuelve a poner en marcha tu antigua calefacción.
 
 ## 8. Si algo no va bien
 

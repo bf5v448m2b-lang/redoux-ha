@@ -10,7 +10,7 @@ La integración decide cuándo encender para alcanzar la temperatura pedida a la
 
 > **Radiadores eléctricos**
 >
-> La integración controla un relé por radiador. No hay caldera ni cabezales. Crea un termostato por relé: una temperatura objetivo alta lo enciende, una baja lo apaga. Con una temperatura objetivo intermedia, el relé sigue el termómetro de la habitación; sin medición, se queda apagado. En observación, se rechaza cualquier orden.
+> La integración controla un relé por radiador. No hay caldera ni cabezales. Crea un termostato por relé: una temperatura objetivo alta lo enciende, una baja lo apaga. Con una temperatura objetivo intermedia, el relé sigue el termómetro de la habitación; sin medición, se queda apagado. Estos termostatos solo obedecen si **Control real** y **Calefacción general** están encendidos, y durante la prueba de los radiadores. Si no, rechazan las órdenes y muestran el estado del relé.
 
 > **Bomba de calor aire-aire**
 >
@@ -98,7 +98,7 @@ Devuelve el control si empeora, y una notificación avisa en los dos casos. Solo
 
 > **Calefacción de agua**
 >
-> Si los cabezales tienen un ajuste de desviación de la temperatura local, la integración puede aprender esta desviación. Después de cada periodo Confort, compara la temperatura que lee el cabezal con la del termómetro. Las condiciones son estrictas: habitación calentada 2 de los últimos 3 días, mediciones recientes, habitación cerca de su temperatura objetivo, ventanas cerradas. A partir de 3 mediciones, la desviación aprendida sustituye a la desviación fija. En observación, no se envía nada: la página **Habitaciones** muestra el valor.
+> Si los cabezales tienen un ajuste de desviación de la temperatura local, la integración puede aprender esta desviación. Después de cada periodo Confort, compara la temperatura que lee el cabezal con la del termómetro. Las condiciones son estrictas: habitación calentada 2 de los últimos 3 días, mediciones recientes, habitación cerca de su temperatura objetivo, ventanas cerradas. A partir de 3 mediciones, la desviación aprendida sustituye a la desviación fija. En observación y en simulación, no se envía nada: la página **Habitaciones** muestra el valor.
 
 ## Valores iniciales
 
@@ -109,7 +109,7 @@ Los ajustes numéricos toman un valor aconsejado al crearse. Ejemplos: duración
 - **Calentamiento sin efecto**: si una zona calienta mucho tiempo y la temperatura no sube, se cuenta un fallo. A los tres fallos, la calefacción se bloquea y una notificación lo indica. Una subida suficiente borra los fallos.
 - **Termómetro que no responde**: si no da lecturas desde hace 120 minutos, se considera que no responde. Un termómetro exterior averiado se sustituye por la previsión del tiempo.
 - **Otro sistema de calefacción**: si controla de verdad la calefacción, la observación y la simulación siguen siendo posibles, pero el control real se rechaza. Si reaparece durante el control real, este se apaga y una alerta lo explica.
-- **Parada de la integración**: si está desactivada, eliminada o no puede arrancar en control real, apaga los relés y lo indica. Una simple recarga no apaga nada.
+- **Parada de la integración**: si está desactivada, eliminada o no puede arrancar en control real, apaga los relés y lo indica. Una simple recarga no apaga nada. En simulación, no apaga nada: los relés pertenecen a tu otra calefacción.
 - **Órdenes por radio**: espaciadas para no sobrecargar la red Zigbee, salvo la de apagar un relé, siempre inmediata.
 - **Puesta en servicio**: el control real solo es posible con la lista completa. La prueba y los 3 días de simulación se comprueban solos. Lo demás se marca a mano.
 
@@ -117,7 +117,7 @@ Los ajustes numéricos toman un valor aconsejado al crearse. Ejemplos: duración
 
 > **Calefacción de agua**
 >
-> El relé nunca se enciende sin que un cabezal haya confirmado que está abierto. La integración lee el estado real del cabezal; la temperatura objetivo que muestra no basta. Al parar, primero se apaga el relé y luego se cierran los cabezales, para que la bomba de circulación no trabaje contra válvulas cerradas. Un relé encendido a mano sin petición de calor se apaga después de 5 minutos. Con el corte de seguridad (opcional), el relé se apaga solo si Home Assistant se detiene.
+> El relé nunca se enciende sin que un cabezal haya confirmado que está abierto. La integración lee el estado real del cabezal; la temperatura objetivo que muestra no basta. Al parar, primero se apaga el relé y luego se cierran los cabezales, para que la bomba de circulación no trabaje contra válvulas cerradas. En control real, un relé encendido a mano sin petición de calor se apaga después de 5 minutos; en simulación, solo recibes un aviso. Al salir del control real, el relé se apaga. Si la caldera funciona sola, cada cabezal recibe una vez la temperatura Eco. Con el corte de seguridad (opcional), el relé se apaga solo si Home Assistant se detiene.
 
 > **Bomba de calor aire-aire**
 >
@@ -125,7 +125,7 @@ Los ajustes numéricos toman un valor aconsejado al crearse. Ejemplos: duración
 
 > **Radiadores eléctricos**
 >
-> Al arrancar, no se envía ninguna orden: la temperatura objetivo se adapta al estado real del relé. Si la integración se desactiva durante el control real, los relés encendidos se apagan.
+> Al arrancar, no se envía ninguna orden: la temperatura objetivo se adapta al estado real del relé. Si la integración se desactiva durante el control real, los relés encendidos se apagan. Cuando apagas **Control real** o **Calefacción general**, los relés se apagan y después ya no se controlan: otra calefacción puede usarlos.
 
 ## Las funciones opcionales
 

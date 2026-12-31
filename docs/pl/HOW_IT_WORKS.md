@@ -10,7 +10,7 @@ Integracja decyduje, kiedy włączyć ogrzewanie, aby osiągnąć żądaną temp
 
 > **Grzejniki elektryczne**
 >
-> Integracja steruje jednym przekaźnikiem na grzejnik. Nie ma ani kotła, ani głowic. Dla każdego przekaźnika tworzy termostat: wysoka temperatura zadana go włącza, a niska wyłącza. Przy pośredniej temperaturze zadanej przekaźnik kieruje się termometrem pokoju; bez pomiaru pozostaje wyłączony. W trybie obserwacji każde polecenie jest odrzucane.
+> Integracja steruje jednym przekaźnikiem na grzejnik. Nie ma ani kotła, ani głowic. Dla każdego przekaźnika tworzy termostat: wysoka temperatura zadana go włącza, a niska wyłącza. Przy pośredniej temperaturze zadanej przekaźnik kieruje się termometrem pokoju; bez pomiaru pozostaje wyłączony. Te termostaty reagują tylko wtedy, gdy włączone są **Rzeczywiste sterowanie** i **Całe ogrzewanie**, oraz podczas próby grzejników. W innych przypadkach odrzucają polecenia i pokazują stan przekaźnika.
 
 > **Pompa ciepła powietrze-powietrze**
 >
@@ -98,7 +98,7 @@ Oddaje sterowanie, gdy zaczyna działać gorzej, a w obu przypadkach dostajesz p
 
 > **Ogrzewanie wodne**
 >
-> Jeśli głowice mają ustawienie korekty temperatury, integracja może się tej korekty nauczyć. Po każdym okresie Komfort porównuje temperaturę odczytaną przez głowicę z temperaturą termometru. Warunki są surowe: pokój ogrzewany przez 2 z 3 ostatnich dni, świeże pomiary, temperatura pokoju bliska zadanej, zamknięte okna. Już od 3 pomiarów wyuczona korekta zastępuje stałą. W trybie obserwacji nic nie jest wysyłane: wartość widać na stronie **Pokoje**.
+> Jeśli głowice mają ustawienie korekty temperatury, integracja może się tej korekty nauczyć. Po każdym okresie Komfort porównuje temperaturę odczytaną przez głowicę z temperaturą termometru. Warunki są surowe: pokój ogrzewany przez 2 z 3 ostatnich dni, świeże pomiary, temperatura pokoju bliska zadanej, zamknięte okna. Już od 3 pomiarów wyuczona korekta zastępuje stałą. W trybie obserwacji i w symulacji nic nie jest wysyłane: wartość widać na stronie **Pokoje**.
 
 ## Wartości początkowe
 
@@ -109,7 +109,7 @@ Ustawienia liczbowe dostają przy tworzeniu zalecaną wartość. Przykłady: min
 - **Grzanie bez efektu**: jeśli strefa grzeje długo, a temperatura nie rośnie, integracja liczy to jako niepowodzenie. Po trzech niepowodzeniach ogrzewanie zostaje zablokowane i dostajesz powiadomienie. Wystarczający wzrost temperatury zeruje licznik.
 - **Milczący termometr**: jeśli od 120 minut nie ma pomiaru, termometr jest uznawany za niedziałający. Uszkodzony termometr zewnętrzny zastępuje prognoza pogody.
 - **Inny system ogrzewania**: jeśli naprawdę steruje, obserwacja i symulacja są nadal możliwe, ale nie da się włączyć rzeczywistego sterowania. Jeśli pojawi się ponownie, gdy działa rzeczywiste sterowanie, zostaje ono wyłączone i wyjaśnia to alert.
-- **Zatrzymanie integracji**: gdy zostanie wyłączona, usunięta lub nie może się uruchomić podczas rzeczywistego sterowania, wyłącza przekaźniki i o tym informuje. Zwykłe przeładowanie niczego nie wyłącza.
+- **Zatrzymanie integracji**: gdy zostanie wyłączona, usunięta lub nie może się uruchomić podczas rzeczywistego sterowania, wyłącza przekaźniki i o tym informuje. Zwykłe przeładowanie niczego nie wyłącza. W symulacji niczego nie wyłącza: przekaźniki należą do twojego innego ogrzewania.
 - **Polecenia radiowe**: wysyłane w odstępach, aby nie obciążać sieci Zigbee. Wyjątkiem jest wyłączenie przekaźnika, zawsze natychmiastowe.
 - **Uruchomienie**: rzeczywiste sterowanie da się włączyć dopiero po ukończeniu całej listy. Próbę i 3 dni symulacji integracja sprawdza sama. Resztę trzeba zaznaczyć.
 
@@ -117,7 +117,7 @@ Ustawienia liczbowe dostają przy tworzeniu zalecaną wartość. Przykłady: min
 
 > **Ogrzewanie wodne**
 >
-> Przekaźnik nigdy się nie włącza, jeśli żadna głowica nie potwierdziła otwarcia. Integracja odczytuje rzeczywisty stan głowicy, wyświetlana temperatura zadana nie wystarcza. Przy wyłączaniu najpierw wyłącza się przekaźnik, a potem zamykają się głowice, aby pompa obiegowa nie pracowała przy zamkniętych zaworach. Przekaźnik włączony ręcznie bez żądania ogrzewania wyłącza się po 5 minutach. Z awaryjnym wyłączaniem (opcjonalnie) przekaźnik wyłącza się sam, jeśli Home Assistant się zatrzyma.
+> Przekaźnik nigdy się nie włącza, jeśli żadna głowica nie potwierdziła otwarcia. Integracja odczytuje rzeczywisty stan głowicy, wyświetlana temperatura zadana nie wystarcza. Przy wyłączaniu najpierw wyłącza się przekaźnik, a potem zamykają się głowice, aby pompa obiegowa nie pracowała przy zamkniętych zaworach. Podczas rzeczywistego sterowania przekaźnik włączony ręcznie bez żądania ogrzewania wyłącza się po 5 minutach; w symulacji dostajesz tylko powiadomienie. Gdy kończysz rzeczywiste sterowanie, przekaźnik zostaje wyłączony. Jeśli kocioł działa samodzielnie, każda głowica dostaje raz temperaturę Eko. Z awaryjnym wyłączaniem (opcjonalnie) przekaźnik wyłącza się sam, jeśli Home Assistant się zatrzyma.
 
 > **Pompa ciepła powietrze-powietrze**
 >
@@ -125,7 +125,7 @@ Ustawienia liczbowe dostają przy tworzeniu zalecaną wartość. Przykłady: min
 
 > **Grzejniki elektryczne**
 >
-> Po uruchomieniu integracja nie wysyła żadnego polecenia: temperatura zadana dopasowuje się do rzeczywistego stanu przekaźnika. Jeśli integracja zostanie wyłączona podczas rzeczywistego sterowania, włączone przekaźniki zostają wyłączone.
+> Po uruchomieniu integracja nie wysyła żadnego polecenia: temperatura zadana dopasowuje się do rzeczywistego stanu przekaźnika. Jeśli integracja zostanie wyłączona podczas rzeczywistego sterowania, włączone przekaźniki zostają wyłączone. Gdy wyłączysz **Rzeczywiste sterowanie** lub **Całe ogrzewanie**, przekaźniki zostają wyłączone, a potem integracja już nimi nie steruje: może ich używać inne ogrzewanie.
 
 ## Funkcje opcjonalne
 

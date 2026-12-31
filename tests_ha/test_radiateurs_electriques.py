@@ -77,6 +77,15 @@ async def installer(hass, services_simules, mode="actif", etat="off"):
     return entree, services_relais(hass)
 
 
+def piloter(entree):
+    """« Pilotage réel » et « Chauffage général » allumés, sans lancer de calcul : les ordres du test sont les seuls."""
+    for nom in (moteur_ha.NOM_PILOTAGE_REEL, moteur_ha.NOM_GENERAL):
+        entree.runtime_data.bus._reglages.ecrire(nom, "on", None)
+    entree.runtime_data._radiateurs_commandes = True
+    entree.runtime_data._planifier = lambda *_a, **_k: None
+    assert entree.runtime_data.commande_radiateurs
+
+
 async def test_tetes_virtuelles_creees_avec_noms_d_usage(hass, services_simules):
     entree, _appels = await installer(hass, services_simules)
     for eid, nom in ((TETE_SEJOUR_1, "Radiateur du séjour"), (TETE_SEJOUR_2, "Radiateur 2 du séjour"),
@@ -98,6 +107,7 @@ async def test_tetes_virtuelles_creees_avec_noms_d_usage(hass, services_simules)
 
 async def test_consigne_d_ouverture_ferme_le_relais_puis_fermeture_l_ouvre(hass, services_simules):
     entree, appels = await installer(hass, services_simules)
+    piloter(entree)
     await hass.services.async_call("climate", "set_temperature", {"entity_id": TETE_SEJOUR_1, "temperature": 30}, blocking=True)
     assert appels == [("on", R_SEJOUR_1)]
     assert hass.states.get(R_SEJOUR_2).state == "off"                         # l'autre radiateur n'est pas touché
@@ -113,6 +123,7 @@ async def test_consigne_d_ouverture_ferme_le_relais_puis_fermeture_l_ouvre(hass,
 
 async def test_mode_arret_ouvre_le_relais_et_chauffage_le_referme(hass, services_simules):
     entree, appels = await installer(hass, services_simules)
+    piloter(entree)
     await hass.services.async_call("climate", "set_hvac_mode", {"entity_id": TETE_CHAMBRE, "hvac_mode": "heat"}, blocking=True)
     await hass.services.async_call("climate", "set_temperature", {"entity_id": TETE_CHAMBRE, "temperature": 30}, blocking=True)
     assert hass.states.get(R_CHAMBRE).state == "on"
@@ -366,10 +377,11 @@ async def test_essai_des_tetes_sur_les_tetes_virtuelles(hass, services_simules, 
     await hass.config_entries.async_unload(entree.entry_id)
 
 
-async def test_consigne_eco_thermostat_simple_sur_le_thermometre(hass, services_simules):
-    """Sortie du pilotage réel : le moteur envoie la consigne Éco (18 °C). La tête ne doit pas laisser le relais fermé
-    sans fin : elle suit le thermomètre de la pièce, avec hystérésis."""
+async def test_consigne_intermediaire_thermostat_simple_sur_le_thermometre(hass, services_simules):
+    """En pilotage réel, la personne règle 18 °C sur la tête : le relais ne reste pas fermé sans fin, il suit le thermomètre de
+    la pièce, avec hystérésis."""
     entree, appels = await installer(hass, services_simules)
+    piloter(entree)
     sonde = "sensor.test_sejour_temperature"
     hass.states.async_set(sonde, "17.2", {"device_class": "temperature"})
     await hass.services.async_call("climate", "set_temperature", {"entity_id": TETE_SEJOUR_1, "temperature": 18}, blocking=True)
@@ -382,6 +394,20 @@ async def test_consigne_eco_thermostat_simple_sur_le_thermometre(hass, services_
     hass.states.async_set(sonde, "18.0", {"device_class": "temperature"})      # dans l'hystérésis : rien ne bouge
     await hass.async_block_till_done()
     assert len(appels) == n
+    await hass.config_entries.async_unload(entree.entry_id)
+
+
+async def test_simulation_la_tete_refuse_les_ordres_et_recopie_le_relais(hass, services_simules):
+    entree, appels = await installer(hass, services_simules)
+    for service, donnees in (("set_temperature", {"temperature": 30}), ("set_temperature", {"temperature": 18}), ("set_hvac_mode", {"hvac_mode": "off"})):
+        with pytest.raises(ServiceValidationError) as refus:
+            await hass.services.async_call("climate", service, dict(donnees, entity_id=TETE_SEJOUR_1), blocking=True)
+        assert refus.value.translation_key == "radiateur_simulation"
+    for etat, consigne in (("on", 30), ("off", 5)):                           # un autre chauffage commande le relais
+        hass.states.async_set(R_SEJOUR_1, etat)
+        await hass.async_block_till_done()
+        assert hass.states.get(TETE_SEJOUR_1).attributes["temperature"] == consigne
+    assert appels == []
     await hass.config_entries.async_unload(entree.entry_id)
 
 

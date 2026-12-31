@@ -39,7 +39,7 @@ Füge unter **Einstellungen, Marketplace** das Repository über einen Link hinzu
 
 ## 3. Die Fragen des Assistenten beantworten
 
-**Einstellungen, Geräte & Dienste, Integration hinzufügen**, „Warm Spell (Redoux)“: 15 Minuten.
+**Einstellungen, Geräte & Dienste, Integration hinzufügen**, „Warm Spell (Redoux)“: 15 Minuten. Du kannst auf jedem Bildschirm zurückgehen, ohne deine Eingaben zu verlieren.
 
 ![Die Thermometer liefern Werte an die Integration, die die Relais der Heizkörper steuert](../../custom_components/chauffage_predictif/schemas/de/principe_electrique.svg)
 
@@ -62,13 +62,13 @@ Geschafft, sobald **Tauwetter** in der Seitenleiste erscheint.
 
 1. Öffne **Tauwetter** in der Seitenleiste, Seite **Programm**. Eine Woche ist schon vorgeschlagen.
 2. Tippe oder wische über die halben Stunden, in denen du es warm haben willst. Orange: Komfort. Der Rest: Eco.
-3. Tippe auf **Speichern**. Sonst bleibt das Haus auf Frostschutz.
+3. Tippe auf **Speichern**. Sonst bleibt das Haus auf Frostschutz. Beim ersten Mal brauchst du ein Administratorkonto von Home Assistant.
 
 Geschafft, sobald dich „Wo stehst du?“ auf der Seite **Übersicht** nicht mehr auffordert, die Woche zu speichern.
 
 ## 5. 3 Tage simulieren
 
-Die Integration berechnet alles und schaltet nichts ein. Deine bisherige Heizung läuft weiter.
+Die Integration berechnet alles, schaltet aber nichts ein oder aus. Deine bisherige Heizung läuft weiter.
 
 Öffne auf der Seite der Integration **Konfigurieren**, dann **Betriebsmodus**, und kreuze **Zur Simulation wechseln** an.
 
@@ -96,7 +96,7 @@ Stoppe zuerst deine bisherige Heizungssteuerung.
 
 ![Drei Bedingungen vor dem Echtbetrieb](../../custom_components/chauffage_predictif/schemas/de/mise_en_service_electrique.svg)
 
-Geschafft, sobald „Wo stehst du?“ den „Schritt 3 von 3: steuern“ meldet. Um zurückzugehen, schalte **Echtbetrieb** aus.
+Geschafft, sobald „Wo stehst du?“ den „Schritt 3 von 3: steuern“ meldet. Um zurückzugehen, schalte **Echtbetrieb** aus. Tauwetter schaltet dann deine Heizkörper aus und sendet nichts mehr: Nimm deine bisherige Heizung wieder in Betrieb, sonst wird das Haus nicht mehr geheizt.
 
 ## 8. Wenn etwas nicht klappt
 

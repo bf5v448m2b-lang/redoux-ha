@@ -775,6 +775,7 @@
   "nombre d'échanges du jour atteint": "Tageslimit für Cloud-Anfragen erreicht",
   "ordre non envoyé, {0}": "Befehl nicht gesendet, {0}",
   "Fin du pilotage réel : vos unités restent dans leur état": "Ende des Echtbetriebs: Deine Innengeräte bleiben, wie sie sind",
+  "Redoux éteint vos radiateurs et ne les commande plus. Remettez votre ancien chauffage en route, ou allumez-les vous-même : sans cela, le logement n'est plus chauffé.": "Tauwetter schaltet deine Heizkörper aus und steuert sie nicht mehr. Nimm dein altes Heizsystem wieder in Betrieb oder schalte sie selbst ein: Sonst wird die Wohnung nicht mehr geheizt.",
   "Redoux ne commande plus vos unités. Elles restent dans leur état :": "Tauwetter steuert deine Innengeräte nicht mehr. Sie bleiben, wie sie sind:",
   "Réglez-les vous-même si besoin.": "Stelle sie bei Bedarf selbst ein.",
   "arrêt": "Aus",

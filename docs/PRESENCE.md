@@ -51,6 +51,6 @@ Un ordre donné dans l'application du fabricant du volet, ou par ses propres pro
 >
 > Il faut un compteur qui donne la puissance de toute la maison à Home Assistant, au moins une fois par minute. Choisissez-le dans **Configurer**, **Délestage**, avec une limite un peu plus basse que votre abonnement.
 >
-> Si le compteur ne répond plus pendant 10 minutes, le délestage s'arrête et une alerte le dit. Le disjoncteur reste la seule protection de votre installation.
+> Si le compteur ne répond plus pendant 10 minutes, le délestage s'arrête et une alerte le dit. Le disjoncteur reste la seule protection de votre installation. En simulation, le délestage ne touche à aucun radiateur.
 
 Ces fonctions ont été testées en simulation. Suivez leur journal les premiers jours.

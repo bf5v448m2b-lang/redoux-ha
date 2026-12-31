@@ -42,7 +42,7 @@ W **Ustawienia, Marketplace** dodaj repozytorium z linku: `https://github.com/bf
 
 ## 3. Pytania kreatora
 
-**Ustawienia, Urządzenia oraz usługi, Dodaj integrację**, „Warm Spell (Redoux)”: 15 minut. Na każdym ekranie możesz się cofnąć.
+**Ustawienia, Urządzenia oraz usługi, Dodaj integrację**, „Warm Spell (Redoux)”: 15 minut. Na każdym ekranie możesz się cofnąć bez utraty wpisanych danych.
 
 Niektóre ekrany tylko wyjaśniają: przeczytaj i zatwierdź. Na tych trzeba coś wybrać:
 
@@ -67,13 +67,13 @@ Gotowe, gdy w pasku bocznym pojawi się **Odwilż**.
 
 1. Otwórz **Odwilż** w pasku bocznym, na stronie **Program**. Proponowany tydzień już tam jest.
 2. Dotknij półgodzin, w których ma być ciepło, lub przesuń po nich palcem. Pomarańczowe: Komfort. Reszta: Eko.
-3. Naciśnij **Zapisz**. Bez tego w domu działa tylko ochrona przed mrozem.
+3. Naciśnij **Zapisz**. Bez tego w domu działa tylko ochrona przed mrozem. Za pierwszym razem użyj konta administratora Home Assistant.
 
 Gotowe, gdy karta „Na jakim etapie jesteś?” na stronie **Start** nie prosi już o zapisanie tygodnia.
 
 ## 5. Poczekaj na 3 dni symulacji
 
-Integracja wszystko oblicza, ale niczego nie włącza. Twoje obecne ogrzewanie działa dalej.
+Integracja wszystko oblicza, ale niczego nie włącza ani nie wyłącza. Twoje obecne ogrzewanie działa dalej.
 
 Na stronie integracji otwórz **Konfiguruj**, potem **Tryb działania** i zaznacz **Przejdź do symulacji**.
 
@@ -107,7 +107,7 @@ Najpierw zatrzymaj dotychczasowy system ogrzewania.
 
 ![Cztery warunki, zanim włączysz rzeczywiste sterowanie](../../custom_components/chauffage_predictif/schemas/pl/mise_en_service.svg)
 
-Gotowe, gdy karta „Na jakim etapie jesteś?” pokazuje „Etap 3 z 3: sterowanie”. Aby się wycofać, wyłącz **Rzeczywiste sterowanie**.
+Gotowe, gdy karta „Na jakim etapie jesteś?” pokazuje „Etap 3 z 3: sterowanie”. Aby się wycofać, wyłącz **Rzeczywiste sterowanie**. Odwilż wyłącza wtedy kocioł i nic więcej nie wysyła: uruchom ponownie dotychczasowe ogrzewanie.
 
 ## 8. Gdy coś nie działa
 

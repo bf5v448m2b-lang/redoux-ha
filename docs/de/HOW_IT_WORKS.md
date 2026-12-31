@@ -10,7 +10,7 @@ Die Integration entscheidet, wann sie einschaltet, damit die gewünschte Tempera
 
 > **Elektroheizkörper**
 >
-> Die Integration steuert ein Relais pro Heizkörper. Es gibt weder Heizkessel noch Heizkörperthermostate. Sie legt pro Relais ein Thermostat an: Eine hohe Solltemperatur schaltet es ein, eine niedrige schaltet es aus. Bei einer Solltemperatur dazwischen folgt das Relais dem Thermometer des Raums; ohne Messung bleibt es aus. Im Beobachtungsmodus wird jeder Befehl abgelehnt.
+> Die Integration steuert ein Relais pro Heizkörper. Es gibt weder Heizkessel noch Heizkörperthermostate. Sie legt pro Relais ein Thermostat an: Eine hohe Solltemperatur schaltet es ein, eine niedrige schaltet es aus. Bei einer Solltemperatur dazwischen folgt das Relais dem Thermometer des Raums; ohne Messung bleibt es aus. Diese Thermostate gehorchen nur, wenn **Echtbetrieb** und **Gesamtheizung** eingeschaltet sind, und während des Tests der Heizkörper. Sonst lehnen sie Befehle ab und zeigen den Zustand des Relais.
 
 > **Luft-Luft-Wärmepumpe**
 >
@@ -98,7 +98,7 @@ Wird es schlechter, gibt es wieder ab. In beiden Fällen erhältst du eine Benac
 
 > **Warmwasserheizung**
 >
-> Haben die Thermostate eine Einstellung zur Temperaturkorrektur, kann die Integration diese Korrektur lernen. Nach jeder Komfortzeit vergleicht sie die Temperatur des Thermostats mit der des Thermometers. Die Bedingungen sind streng: Raum an 2 der letzten 3 Tage geheizt, aktuelle Messungen, Raum nahe an seiner Solltemperatur, Fenster geschlossen. Ab 3 Messungen ersetzt die gelernte Korrektur die feste. Im Beobachtungsmodus wird nichts gesendet: Die Seite **Räume** zeigt den Wert.
+> Haben die Thermostate eine Einstellung zur Temperaturkorrektur, kann die Integration diese Korrektur lernen. Nach jeder Komfortzeit vergleicht sie die Temperatur des Thermostats mit der des Thermometers. Die Bedingungen sind streng: Raum an 2 der letzten 3 Tage geheizt, aktuelle Messungen, Raum nahe an seiner Solltemperatur, Fenster geschlossen. Ab 3 Messungen ersetzt die gelernte Korrektur die feste. Im Beobachtungsmodus und in der Simulation wird nichts gesendet: Die Seite **Räume** zeigt den Wert.
 
 ## Startwerte
 
@@ -109,7 +109,7 @@ Einstellungen mit Zahlen erhalten beim Anlegen einen empfohlenen Wert. Beispiele
 - **Heizen ohne Wirkung**: Wird eine Zone lange geheizt, ohne wärmer zu werden, zählt das als Fehlversuch. Nach drei Fehlversuchen wird die Heizung gesperrt und du erhältst eine Benachrichtigung. Steigt die Temperatur genug, werden die Fehlversuche gelöscht.
 - **Stummes Thermometer**: Kommt 120 Minuten lang kein Messwert, gilt es als stumm. Fällt ein Außenthermometer aus, springt der Wetterdienst ein.
 - **Andere Heizungssteuerung**: Steuert sie im Echtbetrieb, bleiben Beobachtung und Simulation möglich, der Echtbetrieb wird aber abgelehnt. Taucht sie während des Echtbetriebs wieder auf, wird dieser ausgeschaltet und eine Warnung erklärt es.
-- **Ende der Integration**: Wird sie im Echtbetrieb deaktiviert oder gelöscht oder kann sie nicht starten, schaltet sie die Relais aus und meldet es. Beim bloßen Neuladen wird nichts ausgeschaltet.
+- **Ende der Integration**: Wird sie im Echtbetrieb deaktiviert oder gelöscht oder kann sie nicht starten, schaltet sie die Relais aus und meldet es. Beim bloßen Neuladen wird nichts ausgeschaltet. In der Simulation schaltet sie nichts aus: Die Relais gehören zu deiner anderen Heizung.
 - **Funkbefehle**: Sie werden mit Abstand gesendet, um das Zigbee-Netz zu schonen. Nur das Ausschalten eines Relais geschieht immer sofort.
 - **Inbetriebnahme**: Der Echtbetrieb ist erst möglich, wenn die Liste vollständig ist. Der Test und die 3 Tage Simulation werden automatisch geprüft. Den Rest kreuzt du an.
 
@@ -117,7 +117,7 @@ Einstellungen mit Zahlen erhalten beim Anlegen einen empfohlenen Wert. Beispiele
 
 > **Warmwasserheizung**
 >
-> Das Relais schaltet nie ein, ohne dass ein Thermostat bestätigt hat, dass es offen ist. Die Integration liest den tatsächlichen Zustand des Thermostats, die angezeigte Solltemperatur genügt nicht. Beim Abschalten geht zuerst das Relais aus, dann schließen sich die Thermostate. So läuft die Umwälzpumpe nicht gegen geschlossene Ventile. Ein Relais, das ohne Wärmeanforderung von Hand eingeschaltet wurde, wird nach 5 Minuten ausgeschaltet. Mit der Sicherheitsabschaltung (optional) schaltet sich das Relais von selbst aus, wenn Home Assistant ausfällt.
+> Das Relais schaltet nie ein, ohne dass ein Thermostat bestätigt hat, dass es offen ist. Die Integration liest den tatsächlichen Zustand des Thermostats, die angezeigte Solltemperatur genügt nicht. Beim Abschalten geht zuerst das Relais aus, dann schließen sich die Thermostate. So läuft die Umwälzpumpe nicht gegen geschlossene Ventile. Im Echtbetrieb wird ein Relais, das ohne Wärmeanforderung von Hand eingeschaltet wurde, nach 5 Minuten ausgeschaltet; in der Simulation bekommst du nur eine Meldung. Wenn du den Echtbetrieb beendest, wird das Relais ausgeschaltet. Arbeitet der Heizkessel selbstständig, erhält jedes Thermostat einmal die Eco-Temperatur. Mit der Sicherheitsabschaltung (optional) schaltet sich das Relais von selbst aus, wenn Home Assistant ausfällt.
 
 > **Luft-Luft-Wärmepumpe**
 >
@@ -125,7 +125,7 @@ Einstellungen mit Zahlen erhalten beim Anlegen einen empfohlenen Wert. Beispiele
 
 > **Elektroheizkörper**
 >
-> Beim Start wird nichts gesteuert: Die Solltemperatur richtet sich nach dem tatsächlichen Zustand des Relais. Wird die Integration im Echtbetrieb deaktiviert, werden die eingeschalteten Relais ausgeschaltet.
+> Beim Start wird nichts gesteuert: Die Solltemperatur richtet sich nach dem tatsächlichen Zustand des Relais. Wird die Integration im Echtbetrieb deaktiviert, werden die eingeschalteten Relais ausgeschaltet. Wenn du **Echtbetrieb** oder **Gesamtheizung** ausschaltest, werden die Relais ausgeschaltet und danach nicht mehr gesteuert: Eine andere Heizung kann sie nutzen.
 
 ## Die optionalen Funktionen
 

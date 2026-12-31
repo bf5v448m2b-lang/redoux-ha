@@ -42,7 +42,7 @@ Dans **Paramètres, Marketplace**, ajoutez le dépôt depuis un lien : `https://
 
 ## 3. Répondre à l'assistant
 
-**Paramètres, Appareils et services, Ajouter une intégration**, « Warm Spell (Redoux) » : 15 minutes. Chaque écran permet de revenir en arrière.
+**Paramètres, Appareils et services, Ajouter une intégration**, « Warm Spell (Redoux) » : 15 minutes. Chaque écran permet de revenir en arrière sans rien perdre de votre saisie.
 
 Certains écrans expliquent : lisez, puis validez. Sur ceux-ci, vous avez un choix à faire :
 
@@ -67,13 +67,13 @@ C'est bon quand **Redoux** apparaît dans la barre latérale.
 
 1. Ouvrez **Redoux** dans la barre latérale, page **Programme**. Une semaine est déjà proposée.
 2. Touchez les demi-heures où vous voulez avoir chaud, ou glissez dessus. Orange : Confort. Le reste : Éco.
-3. Appuyez sur **Enregistrer**. Sans cela, la maison reste en hors-gel.
+3. Appuyez sur **Enregistrer**. Sans cela, la maison reste en hors-gel. La première fois, utilisez un compte administrateur de Home Assistant.
 
 C'est bon quand « Où en êtes-vous ? », dans la page **Accueil**, ne vous demande plus d'enregistrer la semaine.
 
 ## 5. Laissez simuler 3 jours
 
-L'intégration calcule tout et n'allume rien. Votre chauffage actuel continue de fonctionner.
+L'intégration calcule tout, mais n'allume et n'éteint rien. Votre chauffage actuel continue de fonctionner.
 
 Sur la page de l'intégration, ouvrez **Configurer**, puis **Mode de marche**, et cochez **Passer à la simulation**.
 
@@ -107,7 +107,7 @@ Arrêtez d'abord votre ancien système.
 
 ![Quatre conditions avant le pilotage réel](../custom_components/chauffage_predictif/schemas/mise_en_service.svg)
 
-C'est bon quand « Où en êtes-vous ? » annonce « Étape 3 sur 3 : piloter ». Éteignez **Pilotage réel** pour revenir en arrière.
+C'est bon quand « Où en êtes-vous ? » annonce « Étape 3 sur 3 : piloter ». Éteignez **Pilotage réel** pour revenir en arrière. Redoux éteint alors la chaudière, puis n'envoie plus rien : remettez votre ancien chauffage en route.
 
 ## 8. Et si ça ne va pas
 

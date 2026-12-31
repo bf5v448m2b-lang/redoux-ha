@@ -42,7 +42,7 @@ In **Settings, Marketplace**, add the repository from a link: `https://github.co
 
 ## 3. Follow the setup wizard
 
-**Settings, Devices & services, Add integration**, “Warm Spell (Redoux)”: 15 minutes. You can go back from any screen.
+**Settings, Devices & services, Add integration**, “Warm Spell (Redoux)”: 15 minutes. You can go back from any screen without losing what you entered.
 
 Some screens only explain: read them, then confirm. On these screens, you have a choice to make:
 
@@ -67,13 +67,13 @@ You are done when **Warm Spell** appears in the sidebar.
 
 1. Open **Warm Spell** in the sidebar, then the **Schedule** page. A week is already suggested.
 2. Tap the half-hours when you want to be warm, or swipe across them. Orange: Comfort. The rest: Eco.
-3. Press **Save**. Until you do, the house stays on Frost protection.
+3. Press **Save**. Until you do, the house stays on Frost protection. The first time, use a Home Assistant administrator account.
 
 You are done when “Your progress”, on the **Home** page, no longer asks you to save the week.
 
 ## 5. Let it simulate for 3 days
 
-The integration calculates everything and turns nothing on. Your current heating keeps working.
+The integration calculates everything, but turns nothing on or off. Your current heating keeps working.
 
 On the integration's page, open **Configure**, then **Operating mode**, and check **Switch to simulation**.
 
@@ -107,7 +107,7 @@ Stop your old system first.
 
 ![Four conditions before live control](../../custom_components/chauffage_predictif/schemas/en/mise_en_service.svg)
 
-You are done when “Your progress” shows “Step 3 of 3: live control”. To go back, turn off **Live control**.
+You are done when “Your progress” shows “Step 3 of 3: live control”. To go back, turn off **Live control**. Warm Spell then turns the boiler off and sends nothing more: start your old heating system again.
 
 ## 8. If something goes wrong
 

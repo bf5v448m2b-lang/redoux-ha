@@ -2779,6 +2779,9 @@
     "radiateur_observation": {
       "message": "En observation, rien n'est commandé : passez à la simulation pour piloter ce radiateur."
     },
+    "radiateur_simulation": {
+      "message": "En simulation ou chauffage général éteint, Redoux ne commande pas ce radiateur : allumez « Pilotage réel » et « Chauffage général » pour le piloter."
+    },
     "radiateur_indisponible": {
       "message": "Le relais de ce radiateur ne répond pas : l'ordre n'est pas envoyé."
     },

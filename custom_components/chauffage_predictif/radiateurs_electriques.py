@@ -60,8 +60,8 @@ def relais_ferme(consigne, ouverture=OUVERTURE_DEFAUT_C, fermeture=FERMETURE_DEF
 
     - Consigne d'ouverture (à 0,5 °C près ou au-dessus) : relais fermé, le radiateur chauffe (ordre du moteur).
     - Consigne de fermeture (à 0,5 °C près ou en dessous) : relais ouvert.
-    - Consigne intermédiaire (par exemple la consigne Éco envoyée à la sortie du pilotage réel) : thermostat simple sur
-      le thermomètre de la pièce, avec hystérésis. Sans température lisible, le relais s'ouvre : un radiateur ne doit
+    - Consigne intermédiaire (choisie par la personne sur la tête, en pilotage réel) : thermostat simple sur le thermomètre de
+      la pièce, avec hystérésis. Sans température lisible, le relais s'ouvre : un radiateur ne doit
       jamais chauffer sans mesure.
     `None` si la consigne ou les seuils sont illisibles (rien n'est décidé)."""
     try:

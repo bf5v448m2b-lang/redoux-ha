@@ -108,18 +108,6 @@ async def test_supprimer_apres_un_demarrage_en_echec_ne_recoupe_pas(hass, hass_s
     assert len(appels_relais(turn_off)) == 1
 
 
-@pytest.mark.parametrize("geste", GESTES)
-async def test_radiateur_laisse_en_eco_est_coupe(hass, services_simules, geste):
-    """Après la sortie du pilotage réel, la tête tient encore la consigne Éco : sans Redoux, ce radiateur chaufferait sans fin."""
-    entree, appels = await tr.installer(hass, services_simules)
-    await hass.services.async_call("climate", "set_temperature", {"entity_id": tr.TETE_SEJOUR_1, "temperature": 21}, blocking=True)
-    assert appels == [("on", tr.R_SEJOUR_1)]
-    hass.states.async_set(tr.R_BUREAU, "on")                # celui-ci est allumé par un autre chauffage
-    await hass.async_block_till_done()
-    await arreter(hass, entree, geste)
-    assert appels == [("on", tr.R_SEJOUR_1), ("off", tr.R_SEJOUR_1)] and hass.states.get(tr.R_BUREAU).state == "on"
-
-
 async def test_delestage_en_simulation_ne_touche_pas_un_autre_chauffage(hass, services_simules, freezer):
     compteur(hass, 9000)
     entree = tr.entree_electrique("actif")
@@ -137,6 +125,7 @@ async def test_delestage_en_simulation_ne_touche_pas_un_autre_chauffage(hass, se
         await hass.async_block_till_done()
     assert eteints == [] and appels == []
     # Pilotage réel allumé : les mêmes radiateurs sont à Redoux, le délestage joue.
+    entree.runtime_data.bus.poser_reglage(moteur_ha.NOM_GENERAL, "on")
     entree.runtime_data.bus.poser_reglage(PILOTAGE, "on")
     freezer.tick(dt.timedelta(seconds=30))
     compteur(hass, 9000)
@@ -182,15 +171,6 @@ async def test_relais_abandonne_par_un_reglage(hass, services_simules, changemen
     await changer(hass, entree, **autre)
     assert bool(appels_relais(turn_off)) is (pilotage == "on")
     assert not [i for i in ids_reparations(hass) if i.startswith("chauffage_arrete")]
-    await hass.config_entries.async_unload(entree.entry_id)
-
-
-async def test_radiateur_en_eco_eteint_au_passage_en_observation(hass, services_simules):
-    entree, appels = await tr.installer(hass, services_simules)
-    await hass.services.async_call("climate", "set_temperature", {"entity_id": tr.TETE_SEJOUR_1, "temperature": 21}, blocking=True)
-    hass.states.async_set(tr.R_BUREAU, "on")                # allumé par un autre chauffage
-    await changer(hass, entree, mode="observation")
-    assert appels == [("on", tr.R_SEJOUR_1), ("off", tr.R_SEJOUR_1)] and hass.states.get(tr.R_BUREAU).state == "on"
     await hass.config_entries.async_unload(entree.entry_id)
 
 

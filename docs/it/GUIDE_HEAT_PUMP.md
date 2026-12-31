@@ -70,7 +70,7 @@ Installa «Warm Spell (Redoux)» come nel [capitolo 2 della guida elettrica](GUI
 5. «Unità esterna»: lascia la casella senza spunta se tutte le tue unità sono collegate allo stesso apparecchio esterno.
 6. Nelle altre schermate, mantieni le scelte proposte.
 
-Poi apri **Disgelo** nella barra laterale, pagina **Programma**. Tocca le mezz'ore di Comfort, poi **Salva**. Altrimenti la casa resta in Antigelo.
+Poi apri **Disgelo** nella barra laterale, pagina **Programma**. Tocca le mezz'ore di Comfort, poi **Salva**. Altrimenti la casa resta in Antigelo. La prima volta serve un account amministratore di Home Assistant.
 
 ## 5. Simulare, provare, comandare
 

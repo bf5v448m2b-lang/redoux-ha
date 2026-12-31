@@ -2756,6 +2756,9 @@
     "radiateur_observation": {
       "message": "In osservazione non viene comandato nulla: passa alla simulazione per comandare questo radiatore."
     },
+    "radiateur_simulation": {
+      "message": "In simulazione, o con il riscaldamento generale spento, Disgelo non comanda questo radiatore: accendi «Modalità reale» e «Riscaldamento generale» per comandarlo."
+    },
     "radiateur_indisponible": {
       "message": "Il relè di questo radiatore non risponde: il comando non viene inviato."
     },

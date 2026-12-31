@@ -14,7 +14,7 @@ from homeassistant.helpers import selector
 from homeassistant.util import dt as dt_util
 
 from . import config_modele, descriptions, essai_pac, essai_tetes, file_radio_ha, mise_en_service, pac, pac_pur, radiateurs_electriques, schemas
-from .const import CLE_MODE, MODE_ACTIF
+from .const import CLE_ESSAI_RADIATEURS, CLE_MODE, MODE_ACTIF
 
 CLE_OPTIONS = "essai_tetes"          # options["essai_tetes"] = {"resultats": {entité: résultat}, "le": horodatage}
 NOM_PILOTAGE_REEL = "input_boolean.chauffage_pilotage_reel"
@@ -162,6 +162,15 @@ async def _lancer_pac(pilote, essai):
         await pilote.async_essai(False)
 
 
+async def _lancer_radiateurs(hass, essai):
+    """L'essai demandé par la personne : les têtes virtuelles acceptent ses ordres, même en simulation (voir `climate.py`)."""
+    hass.data[CLE_ESSAI_RADIATEURS] = int(hass.data.get(CLE_ESSAI_RADIATEURS) or 0) + 1
+    try:
+        return await essai.lancer()
+    finally:
+        hass.data[CLE_ESSAI_RADIATEURS] -= 1
+
+
 class AccesPac(AccesHA):
     """Les appels de l'essai comptent dans les échanges du jour, comme ceux du pilote."""
 
@@ -180,9 +189,10 @@ def _demarrer(flux, choisies, toutes):
         essai = essai_pac.EssaiPac(AccesPac(flux.hass, pilote), choisies, flux.config_entry.options.get(CLE_MODE) == MODE_ACTIF)
         tache = flux.hass.async_create_task(_lancer_pac(pilote, essai), name="chauffage_predictif_essai_pac")
         return {"essai": essai, "task": tache, "tic": None, "choisies": choisies, "toutes": toutes}
-    essai = essai_tetes.Essai(AccesHA(flux.hass), choisies, flux.config_entry.options.get(CLE_MODE) == MODE_ACTIF,
-                              electrique=radiateurs_electriques.est_electrique(flux.config_entry.options))
-    tache = flux.hass.async_create_task(essai.lancer(), name="chauffage_predictif_essai_tetes")
+    electrique = radiateurs_electriques.est_electrique(flux.config_entry.options)
+    essai = essai_tetes.Essai(AccesHA(flux.hass), choisies, flux.config_entry.options.get(CLE_MODE) == MODE_ACTIF, electrique=electrique)
+    tache = flux.hass.async_create_task(_lancer_radiateurs(flux.hass, essai) if electrique else essai.lancer(),
+                                        name="chauffage_predictif_essai_tetes")
     return {"essai": essai, "task": tache, "tic": None, "choisies": choisies, "toutes": toutes}
 
 

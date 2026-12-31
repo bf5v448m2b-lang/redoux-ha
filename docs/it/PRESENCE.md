@@ -51,6 +51,6 @@ Un comando dato dall'app del produttore della tapparella, o dalle sue programmaz
 >
 > Serve un contatore che comunichi a Home Assistant la potenza di tutta la casa, almeno una volta al minuto. Sceglilo in **Configura**, **Gestione dei carichi**, con un limite un po' più basso della potenza del tuo contratto.
 >
-> Se il contatore non risponde più per 10 minuti, la gestione dei carichi si ferma e un avviso lo segnala. Il magnetotermico del quadro elettrico resta l'unica protezione del tuo impianto.
+> Se il contatore non risponde più per 10 minuti, la gestione dei carichi si ferma e un avviso lo segnala. Il magnetotermico del quadro elettrico resta l'unica protezione del tuo impianto. In simulazione, la gestione dei carichi non tocca nessun radiatore.
 
 Queste funzioni sono state provate in simulazione. Segui il loro registro nei primi giorni.

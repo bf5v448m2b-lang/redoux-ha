@@ -2756,6 +2756,9 @@
     "radiateur_observation": {
       "message": "En observación no se controla nada: pasa a la simulación para controlar este radiador."
     },
+    "radiateur_simulation": {
+      "message": "En simulación, o con la calefacción general apagada, Veranillo no controla este radiador: enciende «Control real» y «Calefacción general» para controlarlo."
+    },
     "radiateur_indisponible": {
       "message": "El relé de este radiador no responde: la orden no se envía."
     },

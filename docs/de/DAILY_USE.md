@@ -21,7 +21,7 @@ Bis zu 7 Tage vor großer Hitze empfiehlt es das Lüften, wenn das Haus diese K�
 
 ## Die gewohnte Woche
 
-Seite **Programm**: Wähle die Zone mit den Knöpfen oben. Tippe oder wische über die halben Stunden, in denen du es warm haben willst, und tippe dann auf **Speichern**. Ein oranges Feld steht für Komfort, der Rest für Eco. **Abbrechen** verwirft deine Änderungen.
+Seite **Programm**: Wähle die Zone mit den Knöpfen oben. Tippe oder wische über die halben Stunden, in denen du es warm haben willst, und tippe dann auf **Speichern**. Ein oranges Feld steht für Komfort, der Rest für Eco. **Abbrechen** verwirft deine Änderungen. Beim ersten Mal brauchst du ein Administratorkonto von Home Assistant.
 
 Am Anfang ist eine typische Woche vorgeschlagen. Dienstag bis Freitag folgen dem Montag, der Sonntag folgt dem Samstag. Ein geänderter Tag zeigt „geändert“ und einen Link „Montag übernehmen“ (oder „Samstag übernehmen“). Damit bekommt er wieder das Programm vom Montag (oder vom Samstag).
 
@@ -51,7 +51,7 @@ Mit einer Wärmepumpe stellst du die Temperaturen zum Kühlen auf der Seite **W�
 
 ## Die optionalen Funktionen
 
-Seite **Einstellungen**, Knopf **Funktionen**: eine Karte pro Funktion. Sie zeigt, wozu die Funktion dient und was du dafür brauchst. Tippe auf **Aktivieren**, **Auswahl speichern** oder **Deaktivieren**. Die Integration lädt in wenigen Sekunden neu, ohne dass Home Assistant neu startet. Deaktivierst du eine Funktion, bleibt erhalten, was sie gelernt hat.
+Seite **Einstellungen**, Knopf **Funktionen**: eine Karte pro Funktion. Sie zeigt, wozu die Funktion dient und was du dafür brauchst. Tippe auf **Aktivieren**, **Auswahl speichern** oder **Deaktivieren**. Die Integration lädt in wenigen Sekunden neu, ohne dass Home Assistant neu startet. Deaktivierst du eine Funktion, bleibt erhalten, was sie gelernt hat. Nur ein Administrator kann diese Funktionen ändern.
 
 - **Kühlen** (Wärmepumpe): siehe [GUIDE_HEAT_PUMP.md](GUIDE_HEAT_PUMP.md).
 - **Rollläden**: siehe [SHUTTERS.md](SHUTTERS.md).
@@ -98,6 +98,7 @@ Die Warnungen erscheinen unter **Einstellungen, Reparaturen**.
 > |---|---|
 > | Ein Heizkörper hat den Test nicht bestanden | Wiederhole den Test oder bestätige unter **Inbetriebnahme**. |
 > | Die Integration läuft nicht mehr | Aktiviere sie wieder unter **Einstellungen, Geräte & Dienste**. |
+> | Tauwetter schaltet deine Heizkörper aus und steuert sie nicht mehr | **Echtbetrieb** wurde gerade ausgeschaltet: Nimm eine andere Heizung in Betrieb. |
 > | Eine Automatisierung verwendet auch das Relais eines Heizkörpers | Deaktiviere sie: Sie arbeitet gegen die Integration. |
 
 > **Wärmepumpe**
@@ -140,7 +141,7 @@ Auf der Seite der Integration: Füge den Raum hinzu oder tippe beim vorhandenen 
 
 ### Wie kehre ich zur Simulation zurück?
 
-Schalte **Echtbetrieb** aus.
+Schalte **Echtbetrieb** aus. Tauwetter stoppt die Heizung und sendet danach keine Befehle mehr: Nimm deine bisherige Heizung wieder in Betrieb, sonst wird das Haus nicht mehr geheizt. Bei einer Wärmepumpe behalten die Innengeräte ihre letzte Einstellung.
 
 ### Wie lange dauert das Lernen?
 

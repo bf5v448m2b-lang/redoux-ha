@@ -2756,6 +2756,9 @@
     "radiateur_observation": {
       "message": "In observation mode, nothing is controlled: switch to simulation to control this radiator."
     },
+    "radiateur_simulation": {
+      "message": "In simulation, or with the main heating off, Warm Spell does not control this radiator: turn on “Live control” and “Main heating” to control it."
+    },
     "radiateur_indisponible": {
       "message": "This radiator's relay is not responding: the command was not sent."
     },

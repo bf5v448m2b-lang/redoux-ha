@@ -51,6 +51,6 @@ Una orden dada en la aplicación del fabricante de la persiana, o por sus propia
 >
 > Hace falta un contador que envíe a Home Assistant la potencia de toda la casa, al menos una vez por minuto. Elígelo en **Configurar**, **Límite de potencia**, con un límite un poco más bajo que tu potencia contratada.
 >
-> Si el contador deja de responder durante 10 minutos, el límite de potencia se detiene y una alerta te lo indica. El interruptor automático del cuadro eléctrico sigue siendo la única protección de tu instalación.
+> Si el contador deja de responder durante 10 minutos, el límite de potencia se detiene y una alerta te lo indica. El interruptor automático del cuadro eléctrico sigue siendo la única protección de tu instalación. En simulación, el límite de potencia no toca ningún radiador.
 
 Estas funciones se han probado en simulación. Mira su registro los primeros días.

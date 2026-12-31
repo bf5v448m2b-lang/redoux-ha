@@ -2756,6 +2756,9 @@
     "radiateur_observation": {
       "message": "Im Beobachtungsmodus wird nichts gesteuert: Wechsle zur Simulation, um diesen Heizkörper zu steuern."
     },
+    "radiateur_simulation": {
+      "message": "In der Simulation oder bei ausgeschalteter Gesamtheizung steuert Tauwetter diesen Heizkörper nicht: Schalte „Echtbetrieb“ und „Gesamtheizung“ ein, um ihn zu steuern."
+    },
     "radiateur_indisponible": {
       "message": "Das Relais dieses Heizkörpers antwortet nicht: Der Befehl wird nicht gesendet."
     },
