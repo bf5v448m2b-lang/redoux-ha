@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.5 (beta)
+
+- **Going from simulation to live control**: when your other heating system goes into simulation or stops, the “Live control” switch now becomes available by itself, within a minute. Before, it stayed greyed out until Home Assistant restarted, and a planned switchover could fail.
+- Nothing else changes.
+
 ## 0.5.4 (beta)
 
 - **Electric radiators, going back to simulation**: when you turn off “Live control”, Warm Spell turns your radiators off, then stops controlling them. Before, it kept them at the Eco temperature with no time limit, and turned off a radiator that your other heating system had turned on. A notification reminds you to start another heating system: otherwise, your home is no longer heated.

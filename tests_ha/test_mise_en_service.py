@@ -134,3 +134,29 @@ async def test_autre_moteur_bloque_le_pilotage_reel_pas_la_simulation(hass, serv
     assert mise_en_service.heures_simulation(entree.options) >= 72           # les 3 jours sont comptés
     assert moteur.commandes_retenues is not None
     await hass.config_entries.async_unload(entree.entry_id)
+
+
+async def test_pilotage_reel_se_libere_seul_quand_l_autre_moteur_s_arrete(hass, services_simules, freezer):
+    """L'autre moteur passe en simulation, l'interrupteur de pilotage réel doit redevenir
+    disponible de lui-même (sans rafraîchissement forcé), puis se bloquer de nouveau si l'autre moteur reprend."""
+    from homeassistant.util import dt as dt_util
+    from pytest_homeassistant_custom_component.common import async_fire_time_changed
+    entree, moteur = await installer(hass, mode="actif")
+    pilotage = "switch.chauffage_predictif_pilotage_reel"
+    hass.states.async_set("pyscript.chauffage_regulateur", "reel", {"mode": "REEL"})
+    tetes, opts = _options_actif(entree)
+    hass.config_entries.async_update_entry(entree, options=opts)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert hass.states.get(pilotage).state == "unavailable"
+    hass.states.async_set("pyscript.chauffage_regulateur", "simulation", {"mode": "SIMULATION"})
+    await hass.async_block_till_done()
+    assert hass.states.get(pilotage).state != "unavailable"
+    hass.states.async_set("pyscript.chauffage_regulateur", "reel", {"mode": "REEL"})
+    await hass.async_block_till_done()
+    assert hass.states.get(pilotage).state == "unavailable"
+    # L'autre moteur se tait (retiré, module arrêté) : libre après une heure sans publication, sans autre événement.
+    freezer.tick(dt.timedelta(minutes=65))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    assert hass.states.get(pilotage).state != "unavailable"
+    await hass.config_entries.async_unload(entree.entry_id)

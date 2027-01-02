@@ -46,7 +46,7 @@ async def test_code_identique_aucune_reparation(hass, services_simules):
     entree, moteur = await installer(hass)
     assert moteur.classement_code == version_code.IDENTIQUE
     infos = moteur.infos_code()
-    assert infos["redemarrage_necessaire"] is False and infos["version_integration"] == "0.5.4"
+    assert infos["redemarrage_necessaire"] is False and infos["version_integration"] == "0.5.5"
     assert len(infos["empreinte_moteur"]) == 16
     assert "redemarrage_necessaire" not in ids_reparations(hass)
     assert moteur.etat_complet()["code"] == infos
@@ -114,7 +114,7 @@ async def test_memoire_ancienne_version_copiee(hass, hass_storage, services_simu
     assert moteur.memoire.copie_avant_maj == CLE_AVANT_MAJ + "0.1.0"
     # L'enregistrement courant porte maintenant la nouvelle version ; la copie reste intacte.
     await moteur.memoire.async_sauver()
-    assert hass_storage[CLE_MEMOIRE]["data"]["version_integration"] == "0.5.4"
+    assert hass_storage[CLE_MEMOIRE]["data"]["version_integration"] == "0.5.5"
     assert hass_storage[CLE_AVANT_MAJ + "0.1.0"]["data"] == ancienne
     # Même version au rechargement suivant : aucune nouvelle copie.
     assert await hass.config_entries.async_reload(entree.entry_id)
@@ -125,7 +125,7 @@ async def test_memoire_ancienne_version_copiee(hass, hass_storage, services_simu
 
 
 async def test_memoire_meme_version_pas_de_copie(hass, hass_storage, services_simules):
-    stocker_memoire(hass_storage, "0.5.4")
+    stocker_memoire(hass_storage, "0.5.5")
     await installer(hass)
     assert [k for k in hass_storage if k.startswith(CLE_AVANT_MAJ)] == []
 

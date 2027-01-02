@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.5.5 (bêta)
+
+- **Passage de la simulation au pilotage réel** : quand votre autre système de chauffage passe en simulation ou s'arrête, l'interrupteur « Pilotage réel » devient disponible de lui-même, en moins d'une minute. Avant, il restait grisé jusqu'au redémarrage de Home Assistant, et une bascule prévue pouvait échouer.
+- Rien d'autre ne change.
+
 ## 0.5.4 (bêta)
 
 - **Radiateurs électriques, retour en simulation** : quand vous éteignez « Pilotage réel », Redoux éteint vos radiateurs, puis ne les commande plus. Avant, il les tenait à la température Éco sans limite de temps, et éteignait un radiateur allumé par votre autre chauffage. Une notification vous rappelle de remettre un chauffage en route : sans cela, le logement n'est plus chauffé.

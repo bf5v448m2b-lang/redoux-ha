@@ -7,6 +7,8 @@ from . import descriptions, entites_messages, fonctions, mise_en_service, pac, r
 from .const import DOMAIN, MODE_ACTIF
 from .entite import EntiteChauffage, EntiteReglage, appareil_principal, nettoyer_registre
 
+INTERVALLE_DISPONIBILITE_S = 60     # relecture de la disponibilité du pilotage réel (autre moteur devenu muet)
+
 
 class InterrupteurChauffage(EntiteReglage, SwitchEntity):
     def __init__(self, entry, moteur, ligne):
@@ -18,6 +20,25 @@ class InterrupteurChauffage(EntiteReglage, SwitchEntity):
         await super().async_added_to_hass()
         if self.moteur.valeur(self.nom_reglage) is None:     # comme une aide « interrupteur » à sa création
             self.moteur.ecrire_reglage(self.nom_reglage, "off")
+        if self._suffixe == "pilotage_reel":
+            # Disponibilité recalculée quand l'autre moteur change d'état (passage en simulation : sinon
+            # l'interrupteur restait indisponible) et chaque minute (l'autre moteur muet depuis une heure ne bloque plus).
+            from datetime import timedelta
+            from homeassistant.helpers.event import async_track_state_change_event, async_track_time_interval
+            from . import flux_pur
+            self.async_on_remove(async_track_state_change_event(
+                self.hass, [flux_pur.NOM_ETAT_PYSCRIPT], self._sur_autre_moteur))
+            self.async_on_remove(async_track_time_interval(
+                self.hass, self._sur_autre_moteur, timedelta(seconds=INTERVALLE_DISPONIBILITE_S)))
+
+    @callback
+    def _sur_autre_moteur(self, _evenement):
+        if self.available != self._disponible_publie():
+            self.async_write_ha_state()
+
+    def _disponible_publie(self):
+        etat = self.hass.states.get(self.entity_id)
+        return etat is not None and etat.state != "unavailable"
 
     @property
     def available(self):
